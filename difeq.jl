@@ -23,16 +23,17 @@ end
 "uc = [qx, qy, qz, px, py, pz]"
 
 function Pc!(du, u, p, t)
+    mt = t + pi
     A = Po(t+to,ra,w)
-    B = -Po(t+to,rb,w)
+    B = Po(mt+to,rb,w)
     du[1] = u[4]
     du[2] = u[5]
     du[3] = u[6]
     rac = sqrt((u[1]-A[1])^2 + (u[2]-A[2])^2 + (u[3]-A[3])^2)^3
     rbc = sqrt((u[1]-B[1])^2 + (u[2]-B[2])^2 + (u[3]-B[3])^2)^3
-    du[4] = -(G*Mb*(u[1]-B[1])/(rbc) + G*Ma*(u[1]-A[1])/(rac))
-    du[5] = -(G*Mb*(u[2]-B[2])/(rbc) + G*Ma*(u[1]-A[2])/(rac))
-    du[6] = -(G*Mb*(u[3]-B[3])/(rbc) + G*Ma*(u[1]-A[3])/(rac))
+    du[4] = -G*((Ma*Mc)*(u[1]-A[1])/(rac^3) + (Mc*Mb)*(u[1]-B[1])/(rbc^3))
+    du[5] = -G*((Ma*Mc)*(u[2]-A[2])/(rac^3) + (Mc*Mb)*(u[2]-B[2])/(rbc^3))
+    du[6] = 0
 end
 
 function lorenz!(du, u, p, t)
