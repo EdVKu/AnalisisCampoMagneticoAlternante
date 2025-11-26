@@ -1,0 +1,9 @@
+Metodo de Promediado
+[1] 	N.M. Krylov, N.N. Bogolyubov, "Méthodes approchées de la mécanique non-linéaire dans leurs application à l'Aeetude de la perturbation des mouvements périodiques de divers phénomènes de résonance s'y rapportant" , Kiev (1935)
+[2] 	N.M. Krylov, N.N. Bogolyubov, "Introduction to non-linear mechanics" , Princeton Univ. Press (1947) (Translated from Russian)
+[3] 	N.N. Bogolyubov, "On certain statistical methods in mathematical physics" , Kiev (1945) (In Russian)
+[4] 	N.N. Bogolyubov, Sb. Tr. Inst. Stroitel. Mekh. Akad. Nauk SSSR , 14 (1950) pp. 9–34
+[5] 	N.N. Bogolyubov, Yu.A. Mitropol'skii, "Asymptotic methods in the theory of nonlinear oscillations" , Gordon & Breach , Delhi (1961) (Translated from Russian)
+[6] 	Yu.A. Mitropol'skii, "An averaging method in non-linear mechanics" , Kiev (1971) (In Russian)
+[7] 	Yu.A. Mitropol'skii, "Nonstationary processes in non-linear oscillatory systems" , ATIC-270579 F-9085/V , Qir Techn. Intell. Transl. (1961) (Translated from Russian)
+[8] 	V.M. Volosov, , Mechanics in the USSR during 50 years , 1 , Moscow (1968) pp. 115–135 (In Russian)

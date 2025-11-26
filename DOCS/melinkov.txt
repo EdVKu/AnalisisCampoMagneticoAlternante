@@ -1,0 +1,36 @@
+Libros y recursos sobre el Criterio de Melnikov
+-------------------------------------------------
+
+1. "Nonlinear Oscillations, Dynamical Systems, and Bifurcations of Vector Fields"
+   - Autores: J. Guckenheimer & P. Holmes
+   - Editorial: Springer
+   - Contenido: Clásico texto que aborda el Criterio de Melnikov en sistemas dinámicos no lineales, con aplicaciones a ecuaciones diferenciales perturbadas.
+
+2. "Introduction to Applied Nonlinear Dynamical Systems and Chaos"
+   - Autor: S. Wiggins
+   - Editorial: Springer
+   - Contenido: Explicación detallada del método de Melnikov para analizar órbitas homoclínicas y su conexión con el caos.
+
+3. "Chaos: An Introduction to Dynamical Systems"
+   - Autores: K. Alligood, T. Sauer, J. Yorke
+   - Editorial: Springer
+   - Contenido: Fundamentos del caos, incluyendo el rol del Criterio de Melnikov.
+
+4. Artículos especializados:
+   - Revistas recomendadas: Physica D, Journal of Nonlinear Science
+   - Términos de búsqueda: "Melnikov method" + "chaos"
+   - Plataforma arXiv: https://arxiv.org (buscar preprints sobre el método)
+
+5. Recursos adicionales:
+   - "Handbook of Dynamical Systems" (Hasselblatt & Katok)
+   - Capítulos sobre teoría de perturbaciones en libros de mecánica clásica avanzada
+
+Nota sobre Konstantín Mélnikov:
+- El arquitecto ruso homónimo no está relacionado con el método matemático.
+- Su obra (como la Casa Mélnikov) pertenece al ámbito artístico.
+
+-------------------------------------------------
+Para localizar estos libros:
+1. Bibliotecas universitarias (secciones de matemáticas aplicadas/física teórica)
+2. Plataformas académicas: SpringerLink, ScienceDirect
+3. Google Scholar para artículos técnicos

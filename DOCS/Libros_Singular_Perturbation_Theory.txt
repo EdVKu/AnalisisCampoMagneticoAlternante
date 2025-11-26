@@ -1,0 +1,41 @@
+
+Libros para Estudiar Singular Perturbation Theory
+-------------------------------------------------
+
+📘 Libros Introductorios y de Nivel Intermedio
+
+1. “Perturbation Methods” – Ali H. Nayfeh
+   Nivel: Intermedio
+   Descripción: Un clásico que cubre métodos de perturbación regular y singular, con aplicaciones en dinámica no lineal. Tiene una excelente exposición sobre capas límite y el método de emparejamiento asintótico.
+   Ideal para: Estudiantes de ingeniería, física y matemáticas aplicadas.
+
+2. “Advanced Mathematical Methods for Scientists and Engineers” – Carl M. Bender & Steven A. Orszag
+   Nivel: Intermedio a avanzado
+   Capítulos clave: 7 y 8 (dedicados a perturbaciones singulares y métodos asintóticos).
+   Ventaja: Presenta una gran cantidad de ejemplos y ejercicios que ayudan a afianzar conceptos.
+
+3. “Singular Perturbation Methods in Control: Analysis and Design” – Petar Kokotovic, Hassan K. Khalil, John O'Reilly
+   Nivel: Intermedio especializado en sistemas dinámicos y control
+   Enfoque: Aplicaciones de perturbaciones singulares a sistemas de control y sistemas lentos-rápidos.
+   Nota: Muy útil si te interesa la ingeniería de control.
+
+📗 Libros Avanzados o Especializados
+
+4. “Singular Perturbations and Boundary Layers” – Ferdinand Verhulst
+   Nivel: Avanzado
+   Contenido: Rigurosidad matemática en el análisis de ecuaciones diferenciales con capas límite, problemas de valores en la frontera, y problemas con múltiples escalas.
+   Enfocado en: Análisis asintótico y métodos matemáticos formales.
+
+5. “Multiple Scale and Singular Perturbation Methods” – J. Kevorkian & J.D. Cole
+   Nivel: Avanzado
+   Descripción: Enfocado en métodos de escalas múltiples y sus vínculos con perturbaciones singulares. Aborda tanto teoría como aplicaciones físicas.
+   Muy recomendado para: Quienes buscan una base sólida en técnicas modernas.
+
+6. “Matched Asymptotic Expansions in Reaction-Diffusion Problems” – Grzegorz Karch (capítulos seleccionados en compilaciones)
+   Nivel: Especializado
+   Uso típico: En matemáticas aplicadas y modelado de fenómenos físicos complejos (e.g., química, biología).
+
+📚 Sugerencias adicionales
+
+- Complementa con artículos clásicos en SIAM Review o Journal of Mathematical Analysis and Applications.
+- Si prefieres una introducción práctica, busca cursos en línea que usen Mathematica o MATLAB para ilustrar soluciones de capas límite y expansión de múltiples escalas.
