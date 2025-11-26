@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex 2025.11.24)  25 NOV 2025 21:38
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex 2025.11.24)  25 NOV 2025 22:29
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -488,9 +488,9 @@ Package babel Info: Making < an active character on input line 722.
 Package babel Info: Making > an active character on input line 722.
 ))
 LaTeX Encoding Info:    Redeclaring text command \guillemotleft (encoding OT1) 
-on input line 58.
+on input line 57.
 LaTeX Encoding Info:    Redeclaring text command \guillemotright (encoding OT1)
- on input line 58.
+ on input line 57.
 (/usr/local/texlive/2025/texmf-dist/tex/latex/pgf/frontendlayer/tikz.sty
 (/usr/local/texlive/2025/texmf-dist/tex/latex/pgf/basiclayer/pgf.sty
 (/usr/local/texlive/2025/texmf-dist/tex/latex/pgf/utilities/pgfrcs.sty
@@ -819,24 +819,24 @@ Package babel Info: 'spanish' activates 'spanish' shorthands.
 )
 \openout1 = `TesisUNAM.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 70.
-LaTeX Font Info:    ... okay on input line 70.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 70.
-LaTeX Font Info:    ... okay on input line 70.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 70.
-LaTeX Font Info:    ... okay on input line 70.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 70.
-LaTeX Font Info:    ... okay on input line 70.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 70.
-LaTeX Font Info:    ... okay on input line 70.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 70.
-LaTeX Font Info:    ... okay on input line 70.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 70.
-LaTeX Font Info:    ... okay on input line 70.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 70.
-LaTeX Font Info:    ... okay on input line 70.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 70.
-LaTeX Font Info:    ... okay on input line 70.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 69.
+LaTeX Font Info:    ... okay on input line 69.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 69.
+LaTeX Font Info:    ... okay on input line 69.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 69.
+LaTeX Font Info:    ... okay on input line 69.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 69.
+LaTeX Font Info:    ... okay on input line 69.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 69.
+LaTeX Font Info:    ... okay on input line 69.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 69.
+LaTeX Font Info:    ... okay on input line 69.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 69.
+LaTeX Font Info:    ... okay on input line 69.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 69.
+LaTeX Font Info:    ... okay on input line 69.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 69.
+LaTeX Font Info:    ... okay on input line 69.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -898,42 +898,42 @@ e
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: hyperref package is loaded.
 Package caption Info: End \AtBeginDocument code.
-Package hyperref Info: Link coloring OFF on input line 70.
+Package hyperref Info: Link coloring OFF on input line 69.
 
 (./TesisUNAM.out) (./TesisUNAM.out)
 \@outlinefile=\write4
 \openout4 = `TesisUNAM.out'.
 
-LaTeX Info: Redefining \. on input line 70.
-LaTeX Info: Redefining \% on input line 70.
+LaTeX Info: Redefining \. on input line 69.
+LaTeX Info: Redefining \% on input line 69.
 <Escudo-UNAM.pdf, id=264, 300.51309pt x 337.88977pt>
 File: Escudo-UNAM.pdf Graphic file (type pdf)
 <use Escudo-UNAM.pdf>
-Package pdftex.def Info: Escudo-UNAM.pdf  used on input line 77.
+Package pdftex.def Info: Escudo-UNAM.pdf  used on input line 76.
 (pdftex.def)             Requested size: 99.5823pt x 99.58382pt.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 79.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 78.
 
 
 (/usr/local/texlive/2025/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 79.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 78.
 
 
 (/usr/local/texlive/2025/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
-Overfull \hbox (20.23529pt too wide) in paragraph at lines 75--92
+Overfull \hbox (20.23529pt too wide) in paragraph at lines 74--91
 []$[]$ $[]$ 
  []
 
 <logo-ciencias.png, id=265, 405.6756pt x 451.6875pt>
 File: logo-ciencias.png Graphic file (type png)
 <use logo-ciencias.png>
-Package pdftex.def Info: logo-ciencias.png  used on input line 104.
+Package pdftex.def Info: logo-ciencias.png  used on input line 103.
 (pdftex.def)             Requested size: 102.21716pt x 113.81102pt.
 
-Overfull \hbox (20.23529pt too wide) in paragraph at lines 93--130
+Overfull \hbox (20.23529pt too wide) in paragraph at lines 92--129
 []$[]$ $[]$ 
  []
 
@@ -949,26 +949,18 @@ UNAM.pdf> <./logo-ciencias.png>] [1
 
 ] [3
 
-]
-
-LaTeX Warning: Citation `Moctezuma_2025' on page \es@scroman {iv} undefined on 
-input line 161.
-
-
-LaTeX Warning: Citation `PhysRevE.56.6613' on page \es@scroman {iv} undefined o
-n input line 168.
-
-[4
+] [4
 
 ]
-LaTeX Info: Redefining \. on input line 200.
-LaTeX Info: Redefining \% on input line 200.
+LaTeX Info: Redefining \. on input line 199.
+LaTeX Info: Redefining \% on input line 199.
 Package babel Info: 'spanish' activates 'spanish' shorthands.
-(babel)             Reported on input line 200.
+(babel)             Reported on input line 199.
  [5] (./TesisUNAM.toc
 LaTeX Info: Redefining \. on input line 1.
 LaTeX Info: Redefining \% on input line 1.
- [6]
+
+[6]
 LaTeX Info: Redefining \. on input line 48.
 LaTeX Info: Redefining \% on input line 48.
  [7])
@@ -983,8 +975,8 @@ LaTeX Info: Redefining \% on input line 1.
 \openout6 = `TesisUNAM.lof'.
 
  [8]
-LaTeX Info: Redefining \. on input line 206.
-LaTeX Info: Redefining \% on input line 206.
+LaTeX Info: Redefining \. on input line 205.
+LaTeX Info: Redefining \% on input line 205.
  [9]
 Cap\'{\i }tulo 1.
 
@@ -992,25 +984,25 @@ pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has
 been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.211 \subsection
+l.210 \subsection
                  {Ecuación exacta del péndulo} [1
 
 
 ]
-LaTeX Info: Redefining \. on input line 211.
-LaTeX Info: Redefining \% on input line 211.
+LaTeX Info: Redefining \. on input line 210.
+LaTeX Info: Redefining \% on input line 210.
  [2]
-LaTeX Info: Redefining \. on input line 216.
-LaTeX Info: Redefining \% on input line 216.
+LaTeX Info: Redefining \. on input line 215.
+LaTeX Info: Redefining \% on input line 215.
  [3]
-LaTeX Info: Redefining \. on input line 216.
-LaTeX Info: Redefining \% on input line 216.
+LaTeX Info: Redefining \. on input line 215.
+LaTeX Info: Redefining \% on input line 215.
  [4]
-LaTeX Info: Redefining \. on input line 222.
-LaTeX Info: Redefining \% on input line 222.
+LaTeX Info: Redefining \. on input line 221.
+LaTeX Info: Redefining \% on input line 221.
  [5]
-LaTeX Info: Redefining \. on input line 222.
-LaTeX Info: Redefining \% on input line 222.
+LaTeX Info: Redefining \. on input line 221.
+LaTeX Info: Redefining \% on input line 221.
  [6]
 LaTeX Info: Redefining \. on input line 228.
 LaTeX Info: Redefining \% on input line 228.
@@ -1047,45 +1039,9 @@ Package amsmath Warning: Cannot use `split' here;
 [12
 
 ]
-
-LaTeX Warning: Citation `magnitskii2012universality' on page 13 undefined on in
-put line 267.
-
-
-LaTeX Warning: Citation `feigenbaum1978quantitative' on page 13 undefined on in
-put line 267.
-
-
-LaTeX Warning: Citation `sharkovskii1964cycles' on page 13 undefined on input l
-ine 267.
-
-
-LaTeX Warning: Citation `magnitskii2006new' on page 13 undefined on input line 
-267.
-
-
-LaTeX Warning: Citation `magnitskii2007universal' on page 13 undefined on input
- line 267.
-
-
-LaTeX Warning: Citation `magnitskii2008new' on page 13 undefined on input line 
-267.
-
-
-LaTeX Warning: Citation `magnitskii2008universal' on page 13 undefined on input
- line 267.
-
-
-LaTeX Warning: Citation `magnitskii2010topological' on page 13 undefined on inp
-ut line 267.
-
-
-LaTeX Warning: Citation `magnitskii2012universality' on page 13 undefined on in
-put line 269.
-
 LaTeX Info: Redefining \. on input line 284.
 LaTeX Info: Redefining \% on input line 284.
-[13]
+ [13]
 LaTeX Info: Redefining \. on input line 284.
 LaTeX Info: Redefining \% on input line 284.
  [14]
@@ -1093,42 +1049,39 @@ Cap\'{\i }tulo 3.
 [15
 
 ]
-
-LaTeX Warning: Citation `rackauckas2017differentialequations' on page 16 undefi
-ned on input line 338.
-
-<betaneg_1.png, id=497, 602.25pt x 401.5pt>
+<betaneg_1.png, id=521, 602.25pt x 401.5pt>
 File: betaneg_1.png Graphic file (type png)
 <use betaneg_1.png>
 Package pdftex.def Info: betaneg_1.png  used on input line 344.
 (pdftex.def)             Requested size: 137.67587pt x 91.78555pt.
-<betaneg_0_5.png, id=498, 602.25pt x 401.5pt>
+<betaneg_0_5.png, id=522, 602.25pt x 401.5pt>
 File: betaneg_0_5.png Graphic file (type png)
 <use betaneg_0_5.png>
 Package pdftex.def Info: betaneg_0_5.png  used on input line 350.
 (pdftex.def)             Requested size: 137.67587pt x 91.78555pt.
-<betaneg_0_01.png, id=499, 602.25pt x 401.5pt>
+<betaneg_0_01.png, id=523, 602.25pt x 401.5pt>
 File: betaneg_0_01.png Graphic file (type png)
 <use betaneg_0_01.png>
 Package pdftex.def Info: betaneg_0_01.png  used on input line 356.
 (pdftex.def)             Requested size: 137.67587pt x 91.78555pt.
+
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
 LaTeX Info: Redefining \. on input line 365.
 LaTeX Info: Redefining \% on input line 365.
 [16]
-<betaneg_1_cota.png, id=508, 602.25pt x 401.5pt>
+<betaneg_1_cota.png, id=533, 602.25pt x 401.5pt>
 File: betaneg_1_cota.png Graphic file (type png)
 <use betaneg_1_cota.png>
 Package pdftex.def Info: betaneg_1_cota.png  used on input line 372.
 (pdftex.def)             Requested size: 137.67587pt x 91.78555pt.
-<betaneg_0_5_cota.png, id=509, 602.25pt x 401.5pt>
+<betaneg_0_5_cota.png, id=534, 602.25pt x 401.5pt>
 File: betaneg_0_5_cota.png Graphic file (type png)
 <use betaneg_0_5_cota.png>
 Package pdftex.def Info: betaneg_0_5_cota.png  used on input line 378.
 (pdftex.def)             Requested size: 137.67587pt x 91.78555pt.
-<betaneg_0_01_cota.png, id=510, 602.25pt x 401.5pt>
+<betaneg_0_01_cota.png, id=535, 602.25pt x 401.5pt>
 File: betaneg_0_01_cota.png Graphic file (type png)
 <use betaneg_0_01_cota.png>
 Package pdftex.def Info: betaneg_0_01_cota.png  used on input line 384.
@@ -1140,25 +1093,14 @@ ta.png> <./betaneg_0_5_cota.png> <./betaneg_0_01_cota.png>]
 LaTeX Info: Redefining \. on input line 395.
 LaTeX Info: Redefining \% on input line 395.
  [18]
-
-LaTeX Warning: Citation `chen2024nonlinear' on page 19 undefined on input line 
-395.
-
-
-LaTeX Warning: Citation `teschl2012ordinary' on page 19 undefined on input line
- 407.
-
 LaTeX Info: Redefining \. on input line 408.
 LaTeX Info: Redefining \% on input line 408.
-[19]
+ [19]
 LaTeX Info: Redefining \. on input line 414.
 LaTeX Info: Redefining \% on input line 414.
- [20]
+
+[20]
 Cap\'{\i }tulo 4.
-
-LaTeX Warning: Citation `rackauckas2017differentialequations' on page 21 undefi
-ned on input line 416.
-
 [21
 
 ]
@@ -1167,10 +1109,6 @@ Cap\'{\i }tulo 5.
 
 ]
 Ap\'{e}ndice A.
-
-LaTeX Warning: Citation `rackauckas2017differentialequations' on page 23 undefi
-ned on input line 427.
-
 [23
 
 ] (/usr/local/texlive/2025/texmf-dist/tex/latex/listings/lstlang1.sty
@@ -1198,11 +1136,15 @@ Overfull \hbox (20.37216pt too wide) in paragraph at lines 516--518
 
 LaTeX Info: Redefining \. on input line 528.
 LaTeX Info: Redefining \% on input line 528.
-[26]
-No file TesisUNAM.bbl.
-LaTeX Info: Redefining \. on input line 545.
-LaTeX Info: Redefining \% on input line 545.
-[27] (./TesisUNAM.aux
+[26] (./TesisUNAM.bbl
+LaTeX Info: Redefining \. on input line 1.
+LaTeX Info: Redefining \% on input line 1.
+ [27] [28
+
+])
+LaTeX Info: Redefining \. on input line 546.
+LaTeX Info: Redefining \% on input line 546.
+ [29] (./TesisUNAM.aux
 LaTeX Info: Redefining \. on input line 11.
 LaTeX Info: Redefining \% on input line 11.
 )
@@ -1210,25 +1152,18 @@ LaTeX Info: Redefining \% on input line 11.
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-11-06>
  ***********
-
-
-LaTeX Warning: There were undefined references.
-
-
-LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
-
 Package rerunfilecheck Info: File `TesisUNAM.out' has not changed.
 (rerunfilecheck)             Checksum: 4B45731DC9CFAD31258E553C4A7D0DD8;15499.
  )
 (\end occurred inside a group at level 1)
 
-### semi simple group (level 1) entered at line 144 (\begingroup)
+### semi simple group (level 1) entered at line 143 (\begingroup)
 ### bottom level 
 Here is how much of TeX's memory you used:
- 27211 strings out of 467538
- 492722 string characters out of 5419551
- 1175111 words of memory out of 5000000
- 55509 multiletter control sequences out of 15000+600000
+ 27248 strings out of 467538
+ 493573 string characters out of 5419551
+ 1175717 words of memory out of 5000000
+ 55526 multiletter control sequences out of 15000+600000
  649518 words of font info for 86 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  84i,15n,94p,877b,1381s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -1260,10 +1195,10 @@ e/2025/texmf-dist/fonts/type1/public/cm-super/sfrm1095.pfb></usr/local/texlive/
 exmf-dist/fonts/type1/public/cm-super/sfti1200.pfb></usr/local/texlive/2025/tex
 mf-dist/fonts/type1/public/cm-super/sftt1200.pfb></usr/local/texlive/2025/texmf
 -dist/fonts/type1/public/cm-super/sfxc1200.pfb>
-Output written on TesisUNAM.pdf (37 pages, 845055 bytes).
+Output written on TesisUNAM.pdf (39 pages, 853213 bytes).
 PDF statistics:
- 771 PDF objects out of 1000 (max. 8388607)
- 659 compressed objects within 7 object streams
- 168 named destinations out of 1000 (max. 500000)
+ 816 PDF objects out of 1000 (max. 8388607)
+ 701 compressed objects within 8 object streams
+ 185 named destinations out of 1000 (max. 500000)
  565 words of extra memory for PDF output out of 10000 (max. 10000000)
 
