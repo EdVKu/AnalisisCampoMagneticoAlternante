@@ -1,0 +1,521 @@
+\documentclass[letterpaper,12pt,oneside]{book}
+%\usepackage[a4paper,includeall,bindingoffset=0cm,margin=2cm,marginparsep=0cm,marginparwidth=0cm]{geometry}
+\usepackage[top=1in, left=0.9in, right=1.25in, bottom=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{subcaption}
+\usepackage{lipsum}
+\usepackage{bachelorstitlepageUNAM}
+\usepackage[utf8]{inputenc}
+\usepackage{mathtools, amsfonts}
+\usepackage{nccmath}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Comparto una plantilla para la PORTADA que us\'e en mi t\'esis
+% basada en el dise\~no gen\'erico que se usa en la Facultad de Ciencias
+% Para usarlo \'unicamente aseg\'urate de tener la l\'inea
+% \usepackage{bachelorstitlepageUNAM} y el archivo bachelorstitlepageUNAM.sty en el mismo directorio de trabajo.
+% y los campos (sin signo %) :
+%\author{Nombre del Alumno}
+%\title{T\'itulo de la tesis}
+%\faculty{Facultad}
+%\degree{Grado que obtienes}
+%\supervisor{ Tutor}
+%\cityandyear{Ciudad y anio}
+%\logouni{nombredelescudodelaunamsinespacios}
+%\logofac{NombreDeLaImagenDelEscudodeTuFacultadSinEspacios}
+% Para sugerencias y comentarios: DM en twitter.com/sglvgdor
+% Subir\'e mas adelante la plantilla para maestr\'ia
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%\author{Irving Yosafat Angel Camacho}
+%\title{Métodos Numéricos de la Hidrodinámica Relativista aplicados a problemas de acreción y eyección en %jets astrofísicos}
+%\faculty{Escuela Nacional de Estudios Superiores\\
+%            Unidad Morelia}
+%\degree{Licenciado en Geociencias}
+%\supervisor{Dr. Sergio Mendoza Ramos \\ 
+%Dr. Sinhué A. R. Haro Corzo}
+%\cityandyear{Morelia, Michoacán, 2019}
+%\logouni{Escudo-UNAM}
+%\logofac{logo-enes}
+%
+%-------------------------------
+
+
+
+
+
+%-----------------------__--------
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-nodecimaldot,es-tabla]{babel}
+\usepackage{graphicx}
+\usepackage{tikz} 
+\usepackage{tocloft}
+\graphicspath{{./figs/}}
+\usepackage{setspace}
+
+%\usepackage[round]{natbib}
+
+\renewcommand\cftsecpresnum{\S}
+\renewcommand\cftsubsecpresnum{\S}   
+
+
+\begin{document}
+%------------------------------
+
+    \begin{titlepage}
+        \thispagestyle{empty}
+        \begin{minipage}[c][0.17\textheight][c]{0.25\textwidth}
+            \begin{center}
+                \includegraphics[width=3.5cm, height=3.5cm]{Escudo-UNAM.pdf}
+            \end{center}
+        \end{minipage}
+        \begin{minipage}[c][0.195\textheight][t]{0.75\textwidth}
+            \begin{center}
+                \vspace{0.3cm}
+                \textsc{\large Universidad Nacional Aut\'onoma de M\'exico}\\[0.5cm]
+                \vspace{0.3cm}
+                \hrule height2.5pt
+                \vspace{.2cm}
+                \hrule height1pt
+                \vspace{.8cm}
+                \textsc{Facultad de Ciencias}\\[0.5cm] %
+            \end{center}
+        \end{minipage}
+
+        \begin{minipage}[c][0.81\textheight][t]{0.25\textwidth}
+            \vspace*{5mm}
+            \begin{center}
+                \hskip2.0mm
+                \vrule width1pt height13cm 
+                \vspace{5mm}
+                \hskip2pt
+                \vrule width2.5pt height13cm
+                \hskip2mm
+                \vrule width1pt height13cm \\
+                \vspace{5mm}
+                \includegraphics[height=4.0cm]{logo-ciencias.png}
+            \end{center}
+        \end{minipage}
+        \begin{minipage}[c][0.81\textheight][t]{0.75\textwidth}
+            \begin{center}
+                \vspace{1cm}
+
+                {\large\scshape Análisis de un modelo de propulsión de una partícula magnética en un campo magnético externo alternante}\\[.2in]
+
+                \vspace{2cm}            
+
+                \textsc{\LARGE T\hspace{1.5cm}E\hspace{1.5cm}S\hspace{1.5cm}I\hspace{1.5cm}S}\\[0.5cm]
+                \textsc{\large que para obtener el t\'itulo de:}\\[0.5cm]
+                \textsc{\large Licenciado en Física}\\[0.5cm]
+                \textsc{\large presenta:}\\[0.5cm]
+                \textsc{\large {Eduardo Vázquez Kuri}}\\[2cm]          
+
+                \vspace{0.5cm}
+
+                {\large\scshape Tutor:\\[0.3cm] {Dr. Francisco Javier Sevilla Pérez}}\\[.2in]
+
+                \vspace{0.5cm}
+
+                \large{Coyoacán, Ciudad de México,}{ }{2026}
+            \end{center}
+        \end{minipage}
+    \end{titlepage}
+
+
+
+%---------------------------------
+\frontmatter
+%\maketitle
+\chapter*{}
+\begin{flushright}%
+  \emph{Dedicatoria ...}
+  \thispagestyle{empty}
+\end{flushright}
+
+\chapter{Agradecimientos}
+\spacing{1.5}%\doublespacing
+
+\chapter{Notación}
+
+\begin{itemize}
+    \item $f^{(n)}$: La enésima aplicación de una función f en sí misma.
+    \item $\textbf{x}$: Vector en $\mathbb{R}^n$.
+    \item $\textbf{F}(\textbf{x},t)$: Campo vectorial dependiente del tiempo.
+    \item $\dot{x}$: La primera derivada de x respecto del tiempo.
+    \item $\ddot{x}$: La segunda derivada de x respecto del tiempo.
+    \item $\{x_1, x_2, \dots, x_n\}$: Secuencia o conjunto de n elementos, según sea el caso.
+\end{itemize}
+
+\chapter{Introducción}
+
+\section{Motivación}
+
+El trabajo realizado por Moctezuma y colaboradores \cite{Moctezuma_2025} consiste en un balín de metal ferromagnético posicionado en una mesa de vidrio, el cual es perturbado por un campo magnético oscilante inducido por un par de bobinas de Helmholz, y tiene una dinámica que puede ser modelada mediante la siguiente ecuación:
+
+\begin{equation}
+    \ddot{x} + \beta \dot{x} + \omega_o^2\sin(2\pi f t)\sin(x) = 0
+    \label{ec1}
+\end{equation}
+
+Modificada a partir de la ecuación \cite{PhysRevE.56.6613}:
+
+\begin{equation}
+    I \ddot{\theta} + b\dot{\theta} + m\left(B_{dc} + B_{ac}\sin(\omega t)\right)\sin(\theta) = 0
+    \label{ec2}
+\end{equation}
+Donde $B_{dc}$ es la amplitud del campo magnético formado por la componente DC, y $B_{ac}$ es la amplitud del componente AC del campo magnético. Debido a que solamente se utiliza el componente AC, de \ref{ec2} se puede obtener \ref{ec1}.
+
+La ecuación \ref{ec1} describe a $x = x(t)$, el ángulo polar formado entre el momento angular del balín y el eje z, usando los siguientes parámetros:
+
+\begin{enumerate}
+    \item f: La frecuencia a la que se modifica la intensidad y dirección del campo magnético, considerando que este está descrito por la función vectorial $\vec{B}(t) = B_o \sin(2\pi f t) \hat{k}$.
+    \item $\omega_o^2$: $\frac{mB_{ac}}{I f^2}$, con I el momento de inercia del objeto y m su masa.
+    \item $\beta$: Un parámetro de amortiguación.
+\end{enumerate}
+
+En primera instancia, es posible observar que la ecuación descrita es no lineal. Por tanto, la obtención de todas las posibles soluciones para x de manera analítica resulta prácticamente imposible. Sin embargo, es posible manipular los parámetros fijos de la ecuación para aproximarnos a problemas similares más simples que brinden más información sobre el comportamiento de las soluciones presentes para ciertos regímenes. En particular, con la frecuencia, se pudieron reconocer tres regímenes principales:
+
+\begin{enumerate}
+    \item El regimen de bajas frecuencias
+    \item El regimen de frecuencias medias
+    \item El regimen de frecuencias altas
+\end{enumerate}
+
+En el presente trabajo de tesis, la labor analítica se llevó a cabo en el regimen de bajas frecuencias, debido a que da pie a diversas simplificaciones altamente beneficiosas para llevar a cabo procesos de \textit{fine-tuning} a la ecuación, generando soluciones cuyo comportamiento sea predecible, y se conozca con suficiente precisión.
+
+\section{Objetivo General}
+Realizar, a partir de la ecuación \ref{ec1}, un análisis minucioso y detallado a sus parámetros fijos en distintos regímenes, que permitan obtener soluciones no caóticas, soluciones cerradas, y transiciones entre un tipo de solución y otro. En particular, para el régimen de baja frecuencia, se obtendrán, de manera analítica, estimaciones a los parámetros fijos que permitan soluciones cerradas en un periodo de tiempo dado.
+\section{Objetivos Particulares}
+\begin{itemize}
+    \item Obtener diagramas de bifurcación mediante métodos numéricos, basados en los distintos parámetros fijos de la ecuación, para así detectar comportamiento anómalo en las soluciones para la función y su primera derivada.
+    \item Utilizar métodos de promediado para inducir una familia de posibles valores para estos parámetros fijos, validando experimentalmente su comportamiento esperado, mediante los métodos numéricos antes descritos.
+\end{itemize}
+
+\tableofcontents
+\listoffigures
+
+    
+\mainmatter
+
+\chapter{Información importante sobre teoría del caos} 
+\section{¿Cómo se define al {caos} en el contexto de este trabajo?}
+
+El sistema a analizar en la presente tésis es un ejemplo de un sistema dinámico, definido como un sistema que evoluciona con el tiempo, el cual tiene la forma de una ecuación diferencial, cuyos componentes son aplicaciones del funtor \textit{derivada temporal}, de segundo orden, ya que existen términos donde este funtor se aplica hasta dos veces a la función que se busca analizar, no lineal, debido a que, para una variación $x + \delta x$ generada en un instante temporal $t + \delta t$, la ecuación obtiene la forma:
+
+\begin{equation}
+        \ddot{x} + \delta \ddot{x} + \beta\left(\dot{x} + \delta\dot{x} \right) + \omega_o^2 \sin(2\pi f t)\cos( 2\pi f \delta t) + \cos(2\pi f t)\sin(2\pi f \delta t)+\sin(x)\cos(\delta x) + \sin(\delta x)\cos(x)= 0 
+\end{equation}
+
+Notamos que, para deliberar linealidad, la ecuación debería de adquirir la forma
+
+\begin{equation}
+    \ddot{x} + \delta \ddot{x} + \beta\left(\dot{x} + \delta\dot{x} \right) + \omega_o^2 \left[\sin(2\pi f t) + \sin(2\pi f \delta t)\right] \left[\sin(x) + \sin(\delta x)\right] = 0
+\end{equation}
+
+Por tanto, la ecuación a analizar es no lineal. Finalmente, si reducimos el grado de la ecuación al generar el sistema de ecuaciones siguiente:
+
+\begin{equation}
+    \centering
+\left\{\begin{split}
+\dot{x}&=v \\
+\dot{v} &= -\left(\beta v + \omega_o^2 \sin(2\pi f t) \sin(x)\right) \\ 
+\end{split}\right.
+\label{espfase}
+\end{equation}
+
+este sistema de ecuaciones tiene la forma 
+
+\begin{equation}
+    \dot{\textbf{x}} = \textbf{F}(\textbf{x},t) 
+\end{equation}
+
+siendo $\textbf{x} = (v, x)$ el vector de estados, es posible deliberar que la ecuación es no autónoma. Las condiciones que se usarán en el presente trabajo de tesis para deliberar la posibilidad de soluciones caóticas fueron descritas por Magnitskii \cite{magnitskii2012universality}, basadas en trabajos hechos por Feigenbaum \cite{feigenbaum1978quantitative}, Sharkovskii \cite{sharkovskii1964cycles}, Magnitskii \& Sidorov \cite{magnitskii2006new}, y Magnitskii \cite{magnitskii2007universal}, \cite{magnitskii2008new}, \cite{magnitskii2008universal}, \cite{magnitskii2010topological}, y se explorarán en el resto del capítulo.
+
+En particular, se usan los criterios siguientes, obtenidos de \cite{magnitskii2012universality}:
+
+\begin{itemize}
+    \item La existencia de un ciclo, pero no un punto, singular es una condición necesaria para generar atractores singulares en sistemas autónomos de Ecuaciones Diferenciales Ordinarias
+    \item Los exponentes de Lyapunov de cualquier atractor singular de un sistema autónomo tridimensional deberían de satisfacer las condiciones $\lambda_1 < 0,\ \lambda_2 = 0,\ \lambda_3 = 0$
+    \item La dimensión fractal de cualquier atractor singular no es mayor a 2
+\end{itemize}
+
+La razón por la que se usaron estas condiciones es porque es posible aplicarlas a ecuaciones del mismo tipo que la ecuación \ref{ec1}. 
+
+\subsection{Teoría de bifurcaciones subharmónicas de ciclos estables para un periodo arbitrario hasta ciclos de periodo tres en mapeos de una dimensión}
+\subsection{Teoría de bifurcaciones homoclínicas y heteroclínicas de ciclos estables y toros en sistemas de ecuaciones diferenciales}
+\subsection{Teoría de puntos singulares de tipo rotor para sistemas de ecuaciones diferenciales bidimensionales no autónomas con coeficientes periódicos}
+\subsection{Teoría de Bifurcación Feigenbaum-Sharkovskii-Magnitskii (FSM)}
+
+\chapter{Análisis preliminar}
+    \section{Algunos resultados preliminares para el espacio fase}
+
+    La definición para la derivada temporal de la velocidad presente en \ref{espfase} está compuesta de dos funciones seno, por lo que se cumple que
+
+    \begin{align}
+        \omega_o\sin(2\pi f t) &\leq \omega_o\\
+        -\omega_o\sin(x) &\leq \omega_o
+    \end{align}
+
+    Por tanto, es posible obtener una cota superior para $\dot{v}$.
+    Esta es:
+
+    \begin{equation}
+        \dot{v} \leq \omega_o^2 -\beta v
+        \label{cotainfdotv}
+    \end{equation}
+
+    asumiendo $\omega_o^2 - \beta v >0 $. \ref{cotainfdotv} nos brinda una forma de definir la \textit{función cota} para v, una función cuyo valor sirve para acotar a v. Resolviendo \ref{cotainfdotv}, sabiendo que $v(0) = 0$, se obtiene:
+
+    \begin{align*}
+        \int_{v(0)}^{v(t)} \frac{dv}{\omega_o^2 -\beta v} &\leq t\\
+        \frac{-1}{\beta} \ln\left(\frac{\omega_o^2 -\beta v(t)}{\omega_o^2}\right) &\leq t
+    \end{align*}
+
+    Asumiendo que $\beta > 0$, esto nos indica que:
+
+    \begin{align*}
+        \ln\left(\frac{\omega_o^2 -\beta v(t)}{\omega_o^2}\right) &\geq- \beta t\\
+        \omega_o^2 - \beta v(t) &\geq \omega_o^2\exp\left(-\beta t\right)\\
+        \omega_o^2\left(1-\exp(-\beta t)\right) &\geq \beta v\\
+        v(t) &\leq
+        \frac{\omega_o^2}{\beta}\left(1-\exp(-\beta t)\right) 
+    \end{align*}
+
+    En $t = 0$, se cumple que $v(0) \leq 0$, lo cual concuerda con lo asumido. De igual manera, $\lim_{t \to \infty} v(t) \leq \frac{\omega_o^2}{\beta}$. Esto nos permite deliberar que la velocidad está acotada para valores grandes de t, para $\beta > 0$. Repitiendo el procedimiento para $\beta <0$ se obtiene:
+
+    \begin{equation}
+        v(t) \leq
+        \frac{\omega_o^2}{\beta}\left(1-\exp(-\beta t)\right)
+    \end{equation}
+
+    Notemos que $-\beta t>0$, por lo que esta cota superior para $v(t)$ diverge.
+
+Considerando ahora el caso donde $\omega_o^2 - \beta v < 0$, es posible obtener una cota \textit{inferior} para la solución de $v(t)$, la cual es simplemente:
+
+\begin{equation}
+        \frac{\omega_o^2}{\beta}\left(1-\exp(-\beta t )\right) \leq v(t)
+\end{equation}
+
+Estos cálculos nos permiten garantizar valores acotados superiormente para $v(t)$ considerando a $\omega_o^2$ en función de $v$. Considerando la ecuación \ref{ec2}, como $\omega_o^2 \equiv \frac{mB_{dc}}{I}$, entonces al modular el campo magnético en función de la frecuencia es posible acotar la velocidad, y que esta cota converga a un valor conocido en tiempos muy altos.
+    \subsubsection{Corroboración experimental}
+    \label{cap:exp}
+
+    Utilizando la biblioteca \textit{DifferentialEquations.jl} del lenguaje de programación Julia\cite{rackauckas2017differentialequations} se pudieron obtener los siguientes resultados para distintos valores de $\beta$ menores a cero:
+
+\begin{figure}[h!]
+    \centering
+    \begin{tabular}{ccc}
+        \begin{subfigure}{0.3\linewidth}
+            \includegraphics[width=\linewidth]{betaneg_1.png}
+            \caption{Resultados de $v(t)$ para $\beta = -1$}
+            \label{fig:beta1}
+        \end{subfigure}
+        &
+        \begin{subfigure}{0.3\linewidth}
+            \includegraphics[width=\linewidth]{betaneg_0_5.png}
+            \caption{Resultados de $v(t)$ para $\beta = -0.5$}
+            \label{fig:beta05}
+        \end{subfigure}
+        &
+        \begin{subfigure}{0.3\linewidth}
+            \includegraphics[width=\linewidth]{betaneg_0_01.png}
+            \caption{Resultados de $v(t)$ para $\beta = -0.01$}
+            \label{fig:beta001}
+        \end{subfigure}
+    \end{tabular}
+    \caption{Resultados para $v(t)$ en regiones temporales donde $\omega_o^2 - \beta v > 0$ para distintos valores de $\beta$}
+    \label{fig:all_betas}
+\end{figure}
+
+\newpage
+Los anteriores resultados permiten observar la presencia de divergencia en las soluciones donde $\beta < 0$. El tiempo de ejecución de la simulación sigue la condición $\omega_o^2 - \beta y >0$. Es posible garantizar que la condición $\omega_o^2 - \beta y >0$ se cumpla siempre y cuando $y>0$. De igual manera, notamos que al restarle el valor de velocidad obtenido numéricamente a la imagen de la función cota, obtenemos valores postivos, concordando esto con el hecho de que la función $h(t) \equiv \frac{\omega_o^2}{\beta}\left(1-\exp(-\beta t)\right)$ es una cota superior.
+
+\begin{figure}[h!]
+    \centering
+    \begin{tabular}{ccc}
+        \begin{subfigure}{0.3\linewidth}
+            \includegraphics[width=\linewidth]{betaneg_1_cota.png}
+            \caption{Resultados de $h(t)-v(t)$ para $\beta = -1$}
+            \label{fig:beta1c}
+        \end{subfigure}
+        &
+        \begin{subfigure}{0.3\linewidth}
+            \includegraphics[width=\linewidth]{betaneg_0_5_cota.png}
+            \caption{Resultados de $h(t)-v(t)$ para $\beta = -0.5$}
+            \label{fig:beta05c}
+        \end{subfigure}
+        &
+        \begin{subfigure}{0.3\linewidth}
+            \includegraphics[width=\linewidth]{betaneg_0_01_cota.png}
+            \caption{Resultados de $h(t)-v(t)$ para $\beta = -0.01$}
+            \label{fig:beta001c}
+        \end{subfigure}
+    \end{tabular}
+    \caption{Corroboración experimental de la función cota para diferentes valores negativos de $\beta$}
+    \label{fig:cotas_beta}
+\end{figure}
+
+    \subsection{Teorema de Grobman-Hartman}
+
+     \lipsum[]\cite{chen2024nonlinear}
+    
+    \subsection{Teorema de recurrencia de Poincaré}
+
+
+    \subsection{Método de \textit{Balance Armónico}}
+    \subsection{Método de \textit{Teoría de Perturbación singular}}
+    \subsection{Comparación de métodos}
+        \subsection{Tema 2.1}
+        \subsection{Tema 2.2}
+    \section{Implementación de técnicas exploratorias aplicadas a los parámetros fijos}
+        \subsection{Mapas de Poincaré}
+        \cite{teschl2012ordinary}
+        \subsection{Tema 2.5}
+    \section{Tema 3}
+
+
+
+    
+\chapter{Pruebas numéricas}
+
+        \cite{rackauckas2017differentialequations}
+    \section{Resultados}
+    
+\chapter{Conclusiones}  
+
+\appendix
+% Anexo A: Código de Simulación del Sistema Dinámico
+\chapter{Código de Simulación del Sistema Dinámico}
+\label{anexo:A}
+
+\section{Descripción General}
+Este anexo contiene el código completo utilizado para la simulación del sistema dinámico no lineal analizado en el Capítulo \ref{cap:exp}. El sistema está descrito por ecuaciones diferenciales en el espacio de fases y se resuelve numéricamente utilizando el método Tsit5, de la paquetería \textit{DifferentialEquations.jl} del lenguaje de programación \textit{Julia} \cite{rackauckas2017differentialequations}.
+
+\section{Parámetros y Configuración Inicial}
+
+\subsection{Configuración Temporal}
+\begin{align*}
+&t_{\text{inicio}} = 0 \\
+&t_{\text{final}} = 6000 \\
+&t_{\text{span}} = (t_{\text{inicio}}, t_{\text{final}})
+\end{align*}
+
+\subsection{Parámetros del Sistema}
+\begin{align*}
+&D = 900 \quad \text{(Dimensión del sistema)} \\
+&F = 800 \quad \text{(Número de frecuencias)} \\
+&\omega = 1 \quad \text{(Frecuencia natural)} \\
+&x_o \sim \mathcal{U}(0,\pi)^D \quad \text{(Condiciones iniciales aleatorias)} \\
+&y_o = 0 \quad \text{(Velocidad inicial)}
+\end{align*}
+
+\subsection{Rangos de Parámetros}
+\begin{align*}
+&\beta = [0.01, 0.7] \cdot \omega \quad \text{(Coeficiente de amortiguamiento)} \\
+&f = [0.1, 1.5] \cdot 2\pi \quad \text{(Frecuencias de excitación)}
+\end{align*}
+
+\section{Implementación del Sistema Dinámico}
+
+\subsection{Función del Espacio de Fases}
+\begin{lstlisting}[language=C++, caption={Implementación de las ecuaciones del espacio de fases}, label=code:phasespace]
+@inline function PhaseSpace!(du::Vector{Float64}, 
+                           u::Vector{Float64}, 
+                           Omega::Vector{Float64}, 
+                           t::Float64)
+    x, y = u
+    $beta, omega, phi = Omega$
+    du[1] = y
+    du[2] = -(beta*y + omega^2 * sin(phi*t) * sin(x))
+end
+\end{lstlisting}
+
+\section{Configuración de la Simulación}
+
+\subsection{Condiciones Específicas}
+\begin{lstlisting}[language=C++, caption={Configuración de parámetros para la simulación}, label=code:config]
+# Parametros para sistema con amortiguamiento negativo
+Omega1 = [-0.5, omega, f[10]]
+
+# Condicion inicial
+incond1 = [x_o[5], y_o]
+
+# Definicion del problema de valores iniciales
+prob1 = ODEProblem(PhaseSpace!, incond1, tspan, Omega1)
+\end{lstlisting}
+
+\subsection{Condición de Terminación}
+\begin{lstlisting}[language=C++, caption={Condición para terminar la simulación por divergencia}, label=code:termination]
+condition(u, t, integrator) = any(x -> abs(x) > 1e10, u)
+affect!(integrator) = terminate!(integrator)
+cb = DiscreteCallback(condition, affect!)
+\end{lstlisting}
+
+\section{Ejecución y Solución}
+
+\subsection{Resolución Numérica}
+\begin{lstlisting}[language=C++, caption={Solución del sistema diferencial}, label=code:solution]
+sol = solve(prob1, Tsit5(), callback = cb, 
+            reltol=1e-8, abstol=1e-8)
+\end{lstlisting}
+
+\subsection{Extracción de Resultados}
+\begin{lstlisting}[language=C++, caption={Procesamiento de la solución}, label=code:processing]
+# Extraer trayectorias
+y_ = [u[2] for u in sol.u]  # Velocidades
+x_ = [u[1] for u in sol.u]  # Posiciones
+t_ = sol.t                  # Tiempos
+
+# Calcular condicion para el grafico
+cond_plot = [w^2 - Omega1[1]*i for i in y_]
+\end{lstlisting}
+
+\section{Visualización de Resultados}
+
+\subsection{Generación del Gráfico}
+\begin{lstlisting}[language=C++, caption={Código para generar la figura de resultados}, label=code:plotting]
+plot(t_, y_, 
+     xlabel="tiempo (s)", 
+     ylabel="v(t)",
+     label="v(t)", 
+     title="Velocidad del sistema con beta negativo ($(Omega1[1]))")
+
+plot!(t_, cond_plot, 
+      label="omega_o^2 - betav")
+
+savefig("betaneg_0_1.png")
+\end{lstlisting}
+
+\section{Paquetes y Dependencias}
+\begin{itemize}
+\item \texttt{Random}: Generación de números aleatorios
+\item \texttt{Plots}: Visualización de resultados
+\item \texttt{FFTW}: Transformadas de Fourier
+\item \texttt{Statistics}: Análisis estadístico
+\item \texttt{DifferentialEquations}: Resolución de ecuaciones diferenciales
+\end{itemize}
+
+\section{Consideraciones Numéricas}
+\begin{itemize}
+\item Tolerancia relativa: $10^{-8}$
+\item Tolerancia absoluta: $10^{-8}$
+\item Método de integración: Tsit5 (método de Runge-Kutta de orden 5/4)
+\item Semilla aleatoria: 5678 (para reproducibilidad)
+\end{itemize}
+
+Este código genera los resultados presentados en la Sección \ref{cap:exp}, mostrando el comportamiento del sistema con coeficiente de amortiguamiento negativo.
+\bibliography{ref}
+\bibliographystyle{ieeetr}
+
+\backmatter%@sglvgdor
+
+
+\end{document}
