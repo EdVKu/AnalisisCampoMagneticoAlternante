@@ -206,7 +206,37 @@ Realizar, a partir de la ecuación \ref{ec1}, un análisis minucioso y detallado
 
 \chapter{Marco Teórico}
 \section{El péndulo simple y su ecuación completa}
-\lipsum
+
+El péndulo simple consiste en un sistema compuesto por un objeto masivo acoplado a un trozo de hilo u otro material que pueda mantener su longitud al someterse a la carga extra del objeto masivo, y que sea comparativamente mucho más ligero que la carga, para así poder ignorar su peso a la hora de obtener las ecuaciones de movimiento. Considerando estas simplificaciones y asumiendo que el movimiento es coplanar a algún plano $z = t$ con t  un valor constante, el sistema se rige por el Lagrangiano siguiente, descrito en coordenadas esféricas (r,$\theta$):
+
+\begin{equation}
+	\mathcal{L}(\theta, \dot{\theta}) = \frac{1}{2}m r^2\dot{\theta}^2 -  mgr(1-\cos(\theta)) 
+	\label{pendulo0}
+\end{equation} 
+
+Aplicando ecuaciones Euler Lagrange, uno obtiene:
+
+\begin{equation}
+	\ddot{\theta} + \frac{g}{r}\sin(\theta) = 0
+\end{equation}
+
+Si, por ejemplo, queremos agregar un término de fricción con el aire, proporcional a la velocidad angular, a la ecuación de movimiento, y un término de fuerza accionada proporcional a $\cos(\Omega t)$ obtenemos la ecuación:
+
+\begin{equation}
+	\ddot{\theta} + \kappa\dot{\theta} + \frac{g}{r}\sin(\theta) + \omega^2 \cos(\Omega t)= 0
+	\label{pendulo1}
+\end{equation}
+
+A la ecuación \ref{pendulo1} se le conoce como \textit{ecuación del péndulo amortiguada y accionada}.
+
+\subsubsection{Formas de solucionar algunos casos particulares de la ecuación \ref{pendulo1}}
+
+\begin{itemize}
+\item Caso $\omega^2 = 0$:
+
+Para este caso
+\end{itemize}
+
 \subsection{Ecuación exacta del péndulo}
 \subsection{Aproximación de ángulos pequeños vs régimen no lineal}
 \subsection{Energía y fases del péndulo no lineal}
