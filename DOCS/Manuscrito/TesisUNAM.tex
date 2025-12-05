@@ -53,18 +53,20 @@
 %-----------------------__--------
 
 \usepackage[T1]{fontenc}
-\usepackage[spanish,es-nodecimaldot,es-tabla]{babel}
+\usepackage[spanish]{babel}
 \usepackage{graphicx}
 \usepackage{tikz} 
 \usepackage{tocloft}
 \graphicspath{{./figs/}}
 \usepackage{setspace}
+\usepackage{amsthm}
 
 %\usepackage[round]{natbib}
 
 \renewcommand\cftsecpresnum{\S}
 \renewcommand\cftsubsecpresnum{\S}   
-
+\newtheorem{theorem}{Teorema}
+\newtheorem{defi}{Definicion}
 
 \begin{document}
 %------------------------------
@@ -449,7 +451,13 @@ Los anteriores resultados permiten observar la presencia de divergencia en las s
 
     \subsection{Teorema de Grobman-Hartman}
 
-     \lipsum[]\cite{chen2024nonlinear}
+     El \textit{Teorema de Grobman-Hartman} nos indica lo siguiente:
+     \begin{theorem}
+     Sea $\vec{x^{\ast}}$ un punto fijo hiperbólico del sistema no lineal, autónomo. Entonces, las propiedades dinámicas del sistema son cualitativamente las mismas que las de su versión linealizada en una vecindad pequeña de $\vec{x^{\ast}}$.
+     \end{theorem}
+     %pon la ecuacion.
+     
+      \cite{chen2024nonlinear}
     
     \subsection{Teorema de recurrencia de Poincaré}
 

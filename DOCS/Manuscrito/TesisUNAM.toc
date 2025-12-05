@@ -35,34 +35,34 @@
 \contentsline {section}{\numberline {3.1}Algunos resultados preliminares para el espacio fase}{15}{section.3.1}%
 \contentsline {subsubsection}{Corroboración experimental}{16}{section*.7}%
 \contentsline {subsection}{\numberline {3.1.1}Teorema de Grobman-Hartman}{17}{subsection.3.1.1}%
-\contentsline {subsection}{\numberline {3.1.2}Teorema de recurrencia de Poincaré}{20}{subsection.3.1.2}%
-\contentsline {subsection}{\numberline {3.1.3}Método de \textit {Balance Armónico}}{20}{subsection.3.1.3}%
-\contentsline {subsection}{\numberline {3.1.4}Método de \textit {Teoría de Perturbación singular}}{20}{subsection.3.1.4}%
-\contentsline {subsection}{\numberline {3.1.5}Comparación de métodos}{20}{subsection.3.1.5}%
-\contentsline {subsection}{\numberline {3.1.6}Tema 2.1}{20}{subsection.3.1.6}%
-\contentsline {subsection}{\numberline {3.1.7}Tema 2.2}{20}{subsection.3.1.7}%
-\contentsline {section}{\numberline {3.2}Implementación de técnicas exploratorias aplicadas a los parámetros fijos}{20}{section.3.2}%
-\contentsline {subsection}{\numberline {3.2.1}Mapas de Poincaré}{20}{subsection.3.2.1}%
-\contentsline {subsection}{\numberline {3.2.2}Tema 2.5}{20}{subsection.3.2.2}%
-\contentsline {section}{\numberline {3.3}Tema 3}{20}{section.3.3}%
-\contentsline {chapter}{\numberline {4}Pruebas numéricas}{21}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Resultados}{21}{section.4.1}%
-\contentsline {chapter}{\numberline {5}Conclusiones}{22}{chapter.5}%
-\contentsline {chapter}{\numberline {A}Código de Simulación del Sistema Dinámico}{23}{appendix.Alph1}%
-\contentsline {section}{\numberline {A.1}Descripción General}{23}{section.Alph1.1}%
-\contentsline {section}{\numberline {A.2}Parámetros y Configuración Inicial}{23}{section.Alph1.2}%
-\contentsline {subsection}{\numberline {A.2.1}Configuración Temporal}{23}{subsection.Alph1.2.1}%
-\contentsline {subsection}{\numberline {A.2.2}Parámetros del Sistema}{24}{subsection.Alph1.2.2}%
-\contentsline {subsection}{\numberline {A.2.3}Rangos de Parámetros}{24}{subsection.Alph1.2.3}%
-\contentsline {section}{\numberline {A.3}Implementación del Sistema Dinámico}{24}{section.Alph1.3}%
-\contentsline {subsection}{\numberline {A.3.1}Función del Espacio de Fases}{24}{subsection.Alph1.3.1}%
-\contentsline {section}{\numberline {A.4}Configuración de la Simulación}{25}{section.Alph1.4}%
-\contentsline {subsection}{\numberline {A.4.1}Condiciones Específicas}{25}{subsection.Alph1.4.1}%
-\contentsline {subsection}{\numberline {A.4.2}Condición de Terminación}{25}{subsection.Alph1.4.2}%
-\contentsline {section}{\numberline {A.5}Ejecución y Solución}{25}{section.Alph1.5}%
-\contentsline {subsection}{\numberline {A.5.1}Resolución Numérica}{25}{subsection.Alph1.5.1}%
-\contentsline {subsection}{\numberline {A.5.2}Extracción de Resultados}{26}{subsection.Alph1.5.2}%
-\contentsline {section}{\numberline {A.6}Visualización de Resultados}{26}{section.Alph1.6}%
-\contentsline {subsection}{\numberline {A.6.1}Generación del Gráfico}{26}{subsection.Alph1.6.1}%
-\contentsline {section}{\numberline {A.7}Paquetes y Dependencias}{26}{section.Alph1.7}%
-\contentsline {section}{\numberline {A.8}Consideraciones Numéricas}{27}{section.Alph1.8}%
+\contentsline {subsection}{\numberline {3.1.2}Teorema de recurrencia de Poincaré}{18}{subsection.3.1.2}%
+\contentsline {subsection}{\numberline {3.1.3}Método de \textit {Balance Armónico}}{18}{subsection.3.1.3}%
+\contentsline {subsection}{\numberline {3.1.4}Método de \textit {Teoría de Perturbación singular}}{18}{subsection.3.1.4}%
+\contentsline {subsection}{\numberline {3.1.5}Comparación de métodos}{18}{subsection.3.1.5}%
+\contentsline {subsection}{\numberline {3.1.6}Tema 2.1}{18}{subsection.3.1.6}%
+\contentsline {subsection}{\numberline {3.1.7}Tema 2.2}{18}{subsection.3.1.7}%
+\contentsline {section}{\numberline {3.2}Implementación de técnicas exploratorias aplicadas a los parámetros fijos}{18}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}Mapas de Poincaré}{18}{subsection.3.2.1}%
+\contentsline {subsection}{\numberline {3.2.2}Tema 2.5}{18}{subsection.3.2.2}%
+\contentsline {section}{\numberline {3.3}Tema 3}{18}{section.3.3}%
+\contentsline {chapter}{\numberline {4}Pruebas numéricas}{19}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Resultados}{19}{section.4.1}%
+\contentsline {chapter}{\numberline {5}Conclusiones}{20}{chapter.5}%
+\contentsline {chapter}{\numberline {A}Código de Simulación del Sistema Dinámico}{21}{appendix.Alph1}%
+\contentsline {section}{\numberline {A.1}Descripción General}{21}{section.Alph1.1}%
+\contentsline {section}{\numberline {A.2}Parámetros y Configuración Inicial}{21}{section.Alph1.2}%
+\contentsline {subsection}{\numberline {A.2.1}Configuración Temporal}{21}{subsection.Alph1.2.1}%
+\contentsline {subsection}{\numberline {A.2.2}Parámetros del Sistema}{22}{subsection.Alph1.2.2}%
+\contentsline {subsection}{\numberline {A.2.3}Rangos de Parámetros}{22}{subsection.Alph1.2.3}%
+\contentsline {section}{\numberline {A.3}Implementación del Sistema Dinámico}{22}{section.Alph1.3}%
+\contentsline {subsection}{\numberline {A.3.1}Función del Espacio de Fases}{22}{subsection.Alph1.3.1}%
+\contentsline {section}{\numberline {A.4}Configuración de la Simulación}{23}{section.Alph1.4}%
+\contentsline {subsection}{\numberline {A.4.1}Condiciones Específicas}{23}{subsection.Alph1.4.1}%
+\contentsline {subsection}{\numberline {A.4.2}Condición de Terminación}{23}{subsection.Alph1.4.2}%
+\contentsline {section}{\numberline {A.5}Ejecución y Solución}{23}{section.Alph1.5}%
+\contentsline {subsection}{\numberline {A.5.1}Resolución Numérica}{23}{subsection.Alph1.5.1}%
+\contentsline {subsection}{\numberline {A.5.2}Extracción de Resultados}{24}{subsection.Alph1.5.2}%
+\contentsline {section}{\numberline {A.6}Visualización de Resultados}{24}{section.Alph1.6}%
+\contentsline {subsection}{\numberline {A.6.1}Generación del Gráfico}{24}{subsection.Alph1.6.1}%
+\contentsline {section}{\numberline {A.7}Paquetes y Dependencias}{24}{section.Alph1.7}%
+\contentsline {section}{\numberline {A.8}Consideraciones Numéricas}{25}{section.Alph1.8}%
