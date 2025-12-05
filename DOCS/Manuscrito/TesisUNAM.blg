@@ -3,44 +3,46 @@ Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: TesisUNAM.aux
 The style file: ieeetr.bst
 Database file #1: ref.bib
-You've used 14 entries,
+Warning--empty journal in chasnov2022scientific
+You've used 15 entries,
             1876 wiz_defined-function locations,
-            567 strings with 5662 characters,
-and the built_in function-call counts, 3644 in all, are:
-= -- 399
-> -- 84
+            572 strings with 5730 characters,
+and the built_in function-call counts, 3899 in all, are:
+= -- 425
+> -- 88
 < -- 0
-+ -- 36
-- -- 22
-* -- 232
-:= -- 496
-add.period$ -- 18
-call.type$ -- 14
-change.case$ -- 10
++ -- 38
+- -- 23
+* -- 246
+:= -- 529
+add.period$ -- 19
+call.type$ -- 15
+change.case$ -- 11
 chr.to.int$ -- 0
-cite$ -- 14
-duplicate$ -- 198
-empty$ -- 358
-format.name$ -- 22
-if$ -- 910
+cite$ -- 16
+duplicate$ -- 213
+empty$ -- 385
+format.name$ -- 23
+if$ -- 976
 int.to.chr$ -- 0
-int.to.str$ -- 14
-missing$ -- 18
-newline$ -- 49
-num.names$ -- 14
-pop$ -- 36
+int.to.str$ -- 15
+missing$ -- 19
+newline$ -- 52
+num.names$ -- 15
+pop$ -- 41
 preamble$ -- 1
 purify$ -- 0
 quote$ -- 0
-skip$ -- 141
+skip$ -- 152
 stack$ -- 0
-substring$ -- 268
-swap$ -- 90
+substring$ -- 288
+swap$ -- 96
 text.length$ -- 0
 text.prefix$ -- 0
 top$ -- 0
 type$ -- 0
-warning$ -- 0
-while$ -- 39
-width$ -- 16
-write$ -- 145
+warning$ -- 1
+while$ -- 42
+width$ -- 17
+write$ -- 153
+(There was 1 warning)

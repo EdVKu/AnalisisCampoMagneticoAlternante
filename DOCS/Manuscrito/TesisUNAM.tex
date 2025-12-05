@@ -194,8 +194,9 @@ En el presente trabajo de tesis, la labor analítica se llevó a cabo en el regi
 Realizar, a partir de la ecuación \ref{ec1}, un análisis minucioso y detallado a sus parámetros fijos en distintos regímenes, que permitan obtener soluciones no caóticas, soluciones cerradas, y transiciones entre un tipo de solución y otro. En particular, para el régimen de baja frecuencia, se obtendrán, de manera analítica, estimaciones a los parámetros fijos que permitan soluciones cerradas en un periodo de tiempo dado.
 \section{Objetivos Particulares}
 \begin{itemize}
-    \item Obtener diagramas de bifurcación mediante métodos numéricos, basados en los distintos parámetros fijos de la ecuación, para así detectar comportamiento anómalo en las soluciones para la función y su primera derivada.
-    \item Utilizar métodos de promediado para inducir una familia de posibles valores para estos parámetros fijos, validando experimentalmente su comportamiento esperado, mediante los métodos numéricos antes descritos.
+    \item Obtener diagramas de bifurcación mediante métodos numéricos, basados en los distintos parámetros fijos de la ecuación, para así detectar comportamiento anómalo en las soluciones para la velocidad angular.
+    \item Utilizar métodos de pr experimentalmente su comportamiento esperado, mediante los métodos numéricos antes descritos.
+    % esto está en veremos, tengo que discutirlo con Sevilla
 \end{itemize}
 
 \tableofcontents
@@ -207,7 +208,7 @@ Realizar, a partir de la ecuación \ref{ec1}, un análisis minucioso y detallado
 \chapter{Marco Teórico}
 \section{El péndulo simple y su ecuación completa}
 
-El péndulo simple consiste en un sistema compuesto por un objeto masivo acoplado a un trozo de hilo u otro material que pueda mantener su longitud al someterse a la carga extra del objeto masivo, y que sea comparativamente mucho más ligero que la carga, para así poder ignorar su peso a la hora de obtener las ecuaciones de movimiento. Considerando estas simplificaciones y asumiendo que el movimiento es coplanar a algún plano $z = t$ con t  un valor constante, el sistema se rige por el Lagrangiano siguiente, descrito en coordenadas esféricas (r,$\theta$):
+El péndulo simple consiste en un sistema compuesto por un objeto masivo acoplado a un trozo de hilo u otro material que pueda mantener su longitud al someterse a la carga extra del objeto masivo, y que sea comparativamente mucho más ligero que la carga, para así poder ignorar su peso a la hora de obtener las ecuaciones de movimiento. Considerando estas simplificaciones y asumiendo que el movimiento es coplanar a algún plano $z = t$ con t un valor constante, y con la suposición de que $r = w$ con w un valor constante, el sistema se rige por el Lagrangiano siguiente, descrito en coordenadas esféricas (r,$\theta$):
 
 \begin{equation}
 	\mathcal{L}(\theta, \dot{\theta}) = \frac{1}{2}m r^2\dot{\theta}^2 -  mgr(1-\cos(\theta)) 
@@ -224,17 +225,43 @@ Si, por ejemplo, queremos agregar un término de fricción con el aire, proporci
 
 \begin{equation}
 	\ddot{\theta} + \kappa\dot{\theta} + \frac{g}{r}\sin(\theta) + \omega^2 \cos(\Omega t)= 0
-	\label{pendulo1}
+\label{pendulo01}
 \end{equation}
 
 A la ecuación \ref{pendulo1} se le conoce como \textit{ecuación del péndulo amortiguada y accionada}.
 
-\subsubsection{Formas de solucionar algunos casos particulares de la ecuación \ref{pendulo1}}
+\subsubsection{Formas de solucionar algunos casos particulares de la ecuación \ref{pendulo01}}
 
 \begin{itemize}
 \item Caso $\omega^2 = 0$:
 
-Para este caso
+Para este caso, huelga recordar la aproximación de ángulo corto $ \sin(\theta) \approx \theta$ (obtenida al truncar la serie de potencias hasta $\theta^3$), por lo que es posible resolver la ecuación \ref{pendulo01} al proponer la solución de la forma:
+
+\begin{equation}
+	\theta = A \exp(\lambda t) 
+\label{sol1}
+\end{equation}
+
+La anterior solución nos deja con las siguientes ecuaciones algebráicas:
+
+\begin{align}
+	\lambda^2 + \kappa \lambda + \frac{g}{r} &=0\\
+\end{align}
+
+La cual nos brinda las posibles soluciones para $\lambda$:
+
+\begin{align}
+	\lambda_+ &= \frac{1}{2}\left(-\kappa + \sqrt{\kappa^2 - \frac{4g}{r}}\right)\\
+	\lambda_- &= \frac{1}{2}\left(-\kappa - \sqrt{\kappa^2 - \frac{4g}{r}}\right)\\
+\end{align}
+Donde el signo del discriminante nos permite deliberar el tipo de solución a observar para casos donde $\theta$ sea pequeña. Para $\kappa^2 > \frac{4g}{r}$ tenemos que $\lambda \in \mathbb{R}$, y la ecuación \ref{sol1} es:
+
+\begin{equation}
+	\theta = A_+ \exp\left(-\frac{1}{2}\left(\kappa - \sqrt{\kappa^2 - \frac{4g}{r}}\right) t\right) + A_- \exp\left(-\frac{1}{2}\left(\kappa + \sqrt{\kappa^2 - \frac{4g}{r}}\right) t\right) 
+\end{equation}
+
+Al ser $g, r$ los valores de la longitud del péndulo y la gravedad (ambos positivos), se cumple que $\kappa^2-4\frac{g}{r}<\kappa^2$, y por consiguiente, que $\kappa - \sqrt{\kappa^2-\frac{g}{r}}>0$, por lo que, para esta ocasión, obtuvimos una solución amortiguada en algunas fuentes (vease \cite{chasnov2022scientific}) se le denomina la solución \textit{sobreamortiguada} del sistema.
+
 \end{itemize}
 
 \subsection{Ecuación exacta del péndulo}
