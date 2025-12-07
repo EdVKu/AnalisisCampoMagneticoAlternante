@@ -262,6 +262,7 @@ Donde el signo del discriminante nos permite deliberar el tipo de solución a ob
 	\theta = A_+ \exp\left(-\frac{1}{2}\left(\kappa - \sqrt{\kappa^2 - \frac{4g}{r}}\right) t\right) + A_- \exp\left(-\frac{1}{2}\left(\kappa + \sqrt{\kappa^2 - \frac{4g}{r}}\right) t\right) 
 \end{equation}
 
+
 Al ser $g, r$ los valores de la longitud del péndulo y la gravedad (ambos positivos), se cumple que $\kappa^2-4\frac{g}{r}<\kappa^2$, y por consiguiente, que $\kappa - \sqrt{\kappa^2-\frac{g}{r}}>0$, por lo que, para esta ocasión, obtuvimos una solución amortiguada que en algunas fuentes (vease \cite{chasnov2022scientific}) se le denomina la solución \textit{sobreamortiguada} del sistema.
 
 Cuando $\kappa^2 < \frac{4g}{r}$, $\lambda \in \mathbb{C}$, es decir, las soluciones son de la forma:
@@ -293,9 +294,45 @@ Lo que indica que el ángulo cambia de manera periódica si no existen fuerzas d
 \subsection{Energía y fases del péndulo no lineal}
 
 \section{Osciladores Paramétricos}
+Ahora, se evalua un péndulo sometido a un movimiento arbitrario generado por el pivote que lo sostiene. Esto es un ejemplo de una familia de sistemas conocidas como \textit{Péndulos paramétricos}, debido a que existe un movimiento regulado por parámetros dependientes del tiempo. 
+Considere que el movimiento descrito para el pivote genera un campo gravitacional de la forma
+
+\begin{equation}
+g(t) = g_0 + \beta(t)
+\end{equation}
+
+La aproximación de ángulos cortos para el caso de amortiguacón nula se vuelve
+
+\begin{equation}
+\ddot{\theta} + \frac{g(t)}{r}\theta = 0
+\label{ecparam}
+\end{equation}
+
+Al ser $g$ dependiente del tiempo, es extremadamente complicado el proceso para obtener una solución no trivial. Sin embargo, es posible reconocer al instante que el caso donde $\theta = \dot{\theta} = 0$ (cuando el sistema se encuentra en reposo) es una posible solución. Huelga revisar la estabilidad de dicha solución. 
+
+Analizaremos el caso particular donde
+
+\begin{equation}
+g(t) = g_0 + g_1\cos(2\pi\Omega t)
+\end{equation}
+
+Es decir, el movimiento del pivote es peroiódico. Sustituyendo en la ecuación \ref{ecparam} obtenemos
+
+\begin{equation}
+\ddot{\theta} + \frac{g}{r}\left(1 + h\cos(2\pi\Omega t)\right)\theta = 0
+\label{mathieu}
+\end{equation}
+
+definiendo a $g_0=g$ y $h = \frac{g_1}{g_0}>>0$. La ecuación \ref{mathieu} se le conoce como \textit{Ecuación de Mathieu} \cite{Rothman2006}.
+
+\cite{bender2013advanced}
+
+
+
+
 \lipsum
 \subsection{Definición de excitación paramétrica}
-\subsection{Ecuaciones clásicas de osciladores paramétricos}
+\subsection{Ecuaciones clásicas de osciladores paramétricos} 
 \subsection{Modulación de parámetros vs fuerza externa}
 \subsubsection{Ejemplo: Péndulo paramétrico, resonancia paramétrica}
 \section{Amortiguamiento en sistemas dinámicos}
@@ -305,7 +342,7 @@ Lo que indica que el ángulo cambia de manera periódica si no existen fuerzas d
 \subsection{Amortiguamiento en sistemas forzados y paramétricos}
 \section{Métodos analíticos y Métodos Numéricos}
 %Aqui va lo de Gitterman
-\cite{gitterman2010chaotic}
+\cite{gitterman2010chaotic} 
 \lipsum
 \section{Sistemas no lineales y Caos}
 \lipsum
