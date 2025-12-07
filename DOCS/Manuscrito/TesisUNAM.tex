@@ -319,18 +319,30 @@ g(t) = g_0 + g_1\cos(2\pi\Omega t)
 Es decir, el movimiento del pivote es peroiódico. Sustituyendo en la ecuación \ref{ecparam} obtenemos
 
 \begin{equation}
-\ddot{\theta} + \frac{g}{r}\left(1 + h\cos(2\pi\Omega t)\right)\theta = 0
+\ddot{\theta} + \frac{g}{r}\left(a + h\cos(2\pi\Omega t)\right)\theta = 0
 \label{mathieu}
 \end{equation}
 
-definiendo a $g_0=g$ y $h = \frac{g_1}{g_0}>>0$. La ecuación \ref{mathieu} se le conoce como \textit{Ecuación de Mathieu} \cite{Rothman2006}.
+definiendo a $g_0=ga$ y $h = \frac{g_1}{g_0}>{}>0$. La ecuación \ref{mathieu}, se le conoce como \textit{Ecuación de Mathieu} \cite{Rothman2006}.
 
-\cite{bender2013advanced}
+Es posible modular los parámetros $a, g_1$ de la ecuación \ref{mathieu} para generar tanto soluciones inestables como soluciones estables para todo t. Utilizando teoría de pertirbación es posible encontrar las fronteras para las regiones en el espacio de configuraciones $(a, g_1)$ para generar soluciones inestables para la ecuación \ref{mathieu} \cite{bender2013advanced}.
+
+La ecuación \ref{mathieu} tiene dos particularidades que se explotarán para trabajar con la estabilidad de sus soluciones:
+
+\begin{enumerate}
+	\item Es periódica (cualquier solución en $\theta(t)$ también es solución en $\theta(t + T)$), siendo $T = \frac{1}{\Omega}$
+	\item Es de segundo orden, y lineal
+\end{enumerate}
+
+El punto 2 nos indica que es posible encontrar una solución compuesta de una combinación lineal de dos términos, de la forma
+
+\begin{equation}
+	\theta(t) = A \theta_1(t) + B\theta_2(t)
+\end{equation}
+
+Donde $\theta_1, \theta_2$ son periódicas.
 
 
-
-
-\lipsum
 \subsection{Definición de excitación paramétrica}
 \subsection{Ecuaciones clásicas de osciladores paramétricos} 
 \subsection{Modulación de parámetros vs fuerza externa}
