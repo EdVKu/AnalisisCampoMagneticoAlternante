@@ -334,13 +334,64 @@ La ecuación \ref{mathieu} tiene dos particularidades que se explotarán para tr
 	\item Es de segundo orden, y lineal
 \end{enumerate}
 
-El punto 2 nos indica que es posible encontrar una solución compuesta de una combinación lineal de dos términos, de la forma
+El punto 2 nos indica que es posible encontrar una solución compuesta de una combinación lineal de dos funciones, de la forma
 
 \begin{equation}
 	\theta(t) = A \theta_1(t) + B\theta_2(t)
+	\label{decomp1}
 \end{equation}
 
-Donde $\theta_1, \theta_2$ son periódicas.
+Donde $\theta_1, \theta_2$ son periódicas. Por tanto, $\theta_1(t + T)$ y $\theta_2(t + T)$ son soluciones que pueden ser también descritas como combinaciones lineales de funciones siguiendo la misma estructura. Es decir, que
+
+\begin{equation}
+	\begin{cases}
+		\theta_1 (t + T) = \alpha\theta_1(t) + \beta\theta_2(t)\\
+		\theta_2(t + T) = \gamma\theta_1(t) + \delta\theta_2(t) 
+	\end{cases}
+	\label{decomp2}
+\end{equation}
+
+Las ecuaciones \ref{decomp1} y \ref{decomp2} nos permiten generar una descripción para $\theta(t + T)$, en términos de sus componentes $\theta_1(t), \theta_2(t)$
+
+\begin{equation}
+	\theta(t) = \left(A\alpha + B\gamma\right) \theta_1(t) + \left(A\beta + B\delta\right)  \theta_2(t)
+\end{equation}
+
+Definamos $X,\ Y$ como
+
+\begin{equation}
+	\begin{cases}
+		X = A\alpha + B\gamma\\
+		Y = A\beta + B\delta
+	\end{cases}
+	\label{decomp3}
+\end{equation}
+
+Esto nos permite describir el sistema presente en \ref{decomp3} como
+
+\begin{equation}
+ \begin{bmatrix} X \\ Y \end{bmatrix}
+ =
+  \begin{bmatrix}
+   \alpha & \gamma \\ 
+   \beta & \delta
+   \end{bmatrix}
+   \begin{bmatrix} A \\ B \end{bmatrix}
+   \label{matriz}
+\end{equation}
+
+La descripción presente en \ref{matriz} nos permite elegir a $(A, B)$ como vector propio de la matriz correspondiente, garantizando que $X = \tau A,\ Y = \tau B$, con $\tau$ uno de los valores propios de la matriz asociada al sistema \ref{matriz}.
+
+Así pues, se obtienen dos posibles valores para $\tau$:
+
+\begin{equation}
+\begin{cases}
+\tau_1 = \frac{}{}\\
+\tau_2 = \frac{}{}
+\end{cases}
+\end{equation}
+
+
 
 
 \subsection{Definición de excitación paramétrica}
