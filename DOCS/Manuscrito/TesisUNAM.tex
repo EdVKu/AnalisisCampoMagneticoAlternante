@@ -197,7 +197,7 @@ Realizar, a partir de la ecuación \ref{ec1}, un análisis minucioso y detallado
 \section{Objetivos Particulares}
 \begin{itemize}
     \item Obtener diagramas de bifurcación mediante métodos numéricos, basados en los distintos parámetros fijos de la ecuación, para así detectar comportamiento anómalo en las soluciones para la velocidad angular.
-    \item Utilizar métodos de pr experimentalmente su comportamiento esperado, mediante los métodos numéricos antes descritos.
+    \item Utilizar métodos de promediado para obtener datos nuevos, y corroborar numéricamente su comportamiento.
     % esto está en veremos, tengo que discutirlo con Sevilla
 \end{itemize}
 
@@ -213,7 +213,7 @@ Realizar, a partir de la ecuación \ref{ec1}, un análisis minucioso y detallado
 El péndulo simple consiste en un sistema compuesto por un objeto masivo acoplado a un trozo de hilo u otro material que pueda mantener su longitud al someterse a la carga extra del objeto masivo, y que sea comparativamente mucho más ligero que la carga, para así poder ignorar su peso a la hora de obtener las ecuaciones de movimiento. Considerando estas simplificaciones y asumiendo que el movimiento es coplanar a algún plano $z = t$ con t un valor constante, y con la suposición de que $r = w$ con w un valor constante, el sistema se rige por el Lagrangiano siguiente, descrito en coordenadas esféricas (r,$\theta$):
 
 \begin{equation}
-	\mathcal{L}(\theta, \dot{\theta}) = \frac{1}{2}m r^2\dot{\theta}^2 -  mgr(1-\cos(\theta)) 
+	\mathcal{L}(\theta, \dot{\theta}) = \frac{1}{2}m r^2\dot{\theta}^2 - mgr(1-\cos(\theta)) 
 	\label{pendulo0}
 \end{equation} 
 
@@ -244,7 +244,7 @@ Para este caso, huelga recordar la aproximación de ángulo corto $ \sin(\theta)
 \label{sol1}
 \end{equation}
 
-La anterior solución nos deja con las siguientes ecuaciones algebráicas:
+La anterior solución nos deja con la siguiente ecuación algebráica:
 
 \begin{align}
 	\lambda^2 + \kappa \lambda + \frac{g}{r} &=0\\
@@ -262,13 +262,36 @@ Donde el signo del discriminante nos permite deliberar el tipo de solución a ob
 	\theta = A_+ \exp\left(-\frac{1}{2}\left(\kappa - \sqrt{\kappa^2 - \frac{4g}{r}}\right) t\right) + A_- \exp\left(-\frac{1}{2}\left(\kappa + \sqrt{\kappa^2 - \frac{4g}{r}}\right) t\right) 
 \end{equation}
 
-Al ser $g, r$ los valores de la longitud del péndulo y la gravedad (ambos positivos), se cumple que $\kappa^2-4\frac{g}{r}<\kappa^2$, y por consiguiente, que $\kappa - \sqrt{\kappa^2-\frac{g}{r}}>0$, por lo que, para esta ocasión, obtuvimos una solución amortiguada en algunas fuentes (vease \cite{chasnov2022scientific}) se le denomina la solución \textit{sobreamortiguada} del sistema.
+Al ser $g, r$ los valores de la longitud del péndulo y la gravedad (ambos positivos), se cumple que $\kappa^2-4\frac{g}{r}<\kappa^2$, y por consiguiente, que $\kappa - \sqrt{\kappa^2-\frac{g}{r}}>0$, por lo que, para esta ocasión, obtuvimos una solución amortiguada que en algunas fuentes (vease \cite{chasnov2022scientific}) se le denomina la solución \textit{sobreamortiguada} del sistema.
+
+Cuando $\kappa^2 < \frac{4g}{r}$, $\lambda \in \mathbb{C}$, es decir, las soluciones son de la forma:
+
+\begin{equation}
+	\theta = A_+ \exp\left(-\frac{1}{2}\left(\kappa - i\sqrt{\frac{4g}{r} - \kappa^2}\right) t\right) + A_- \exp\left(-\frac{1}{2}\left(\kappa + i\sqrt{\frac{4g}{r} - \kappa^2}\right) t\right) 
+\end{equation}
+
+Donde $i \in \mathbb{C}$ es tal que $i^{4n+2} = -1\ \forall\ n \in \mathbb{Z}$. Ahora, si $\kappa  < 0$ la solución diverge, lo cual provoca que se invalide la aproximación de ángulos cortos necesaria para calcular la solución descrita para $\theta$, lo que permite concluir que $\kappa > 0$ para que la solución presente se mantenga en el rango requerido para validar la aproximación de ángulos cortos. Si $\kappa = 0$, la solución se reduce a:
+
+\begin{equation}
+	\theta = A_+ \exp\left(\frac{1}{2}\left(i\sqrt{\frac{4g}{r}}\right) t\right) + A_- \exp\left(-\frac{1}{2}\left(i\sqrt{\frac{4g}{r}}\right) t\right) 
+\end{equation}
+
+Lo que indica que el ángulo cambia de manera periódica si no existen fuerzas de fricción, lo cual concuerda con lo observado experimentalmente para ángulos cortos.
+
+\item Caso $\omega^2 \neq 0,\ \kappa = 0$:
+
+\item Caso$\omega^2 \neq 0,\ \kappa \neq 0$:
 
 \end{itemize}
 
 \subsection{Ecuación exacta del péndulo}
+
+
+
 \subsection{Aproximación de ángulos pequeños vs régimen no lineal}
+
 \subsection{Energía y fases del péndulo no lineal}
+
 \section{Osciladores Paramétricos}
 \lipsum
 \subsection{Definición de excitación paramétrica}
@@ -289,7 +312,6 @@ Al ser $g, r$ los valores de la longitud del péndulo y la gravedad (ambos posit
 \subsection{Sensibilidad a condiciones iniciales}
 \subsection{Mapas de Poincaré y caracterización cualitativa}
 \subsection{Transición a caos en sistemas paramétricos}
-
 
 \chapter{Información importante sobre teoría del caos} 
 \section{¿Cómo se define al {caos} en el contexto de este trabajo?}
@@ -334,11 +356,6 @@ En particular, se usan los criterios siguientes, obtenidos de \cite{magnitskii20
 \end{itemize}
 
 La razón por la que se usaron estas condiciones es porque es posible aplicarlas a ecuaciones del mismo tipo que la ecuación \ref{ec1}. 
-
-\subsection{Teoría de bifurcaciones subharmónicas de ciclos estables para un periodo arbitrario hasta ciclos de periodo tres en mapeos de una dimensión}
-\subsection{Teoría de bifurcaciones homoclínicas y heteroclínicas de ciclos estables y toros en sistemas de ecuaciones diferenciales}
-\subsection{Teoría de puntos singulares de tipo rotor para sistemas de ecuaciones diferenciales bidimensionales no autónomas con coeficientes periódicos}
-\subsection{Teoría de Bifurcación Feigenbaum-Sharkovskii-Magnitskii (FSM)}
 
 \chapter{Análisis preliminar}
     \section{Algunos resultados preliminares para el espacio fase}
