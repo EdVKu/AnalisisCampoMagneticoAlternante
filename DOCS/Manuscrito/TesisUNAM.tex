@@ -197,7 +197,7 @@ Realizar, a partir de la ecuación \ref{ec1}, un análisis minucioso y detallado
 \section{Objetivos Particulares}
 \begin{itemize}
     \item Obtener diagramas de bifurcación mediante métodos numéricos, basados en los distintos parámetros fijos de la ecuación, para así detectar comportamiento anómalo en las soluciones para la velocidad angular.
-    \item Utilizar métodos de pr experimentalmente su comportamiento esperado, mediante los métodos numéricos antes descritos.
+    \item Utilizar métodos de promediado para obtener datos nuevos, y corroborar numéricamente su comportamiento.
     % esto está en veremos, tengo que discutirlo con Sevilla
 \end{itemize}
 
@@ -213,7 +213,7 @@ Realizar, a partir de la ecuación \ref{ec1}, un análisis minucioso y detallado
 El péndulo simple consiste en un sistema compuesto por un objeto masivo acoplado a un trozo de hilo u otro material que pueda mantener su longitud al someterse a la carga extra del objeto masivo, y que sea comparativamente mucho más ligero que la carga, para así poder ignorar su peso a la hora de obtener las ecuaciones de movimiento. Considerando estas simplificaciones y asumiendo que el movimiento es coplanar a algún plano $z = t$ con t un valor constante, y con la suposición de que $r = w$ con w un valor constante, el sistema se rige por el Lagrangiano siguiente, descrito en coordenadas esféricas (r,$\theta$):
 
 \begin{equation}
-	\mathcal{L}(\theta, \dot{\theta}) = \frac{1}{2}m r^2\dot{\theta}^2 -  mgr(1-\cos(\theta)) 
+	\mathcal{L}(\theta, \dot{\theta}) = \frac{1}{2}m r^2\dot{\theta}^2 - mgr(1-\cos(\theta)) 
 	\label{pendulo0}
 \end{equation} 
 
@@ -244,7 +244,7 @@ Para este caso, huelga recordar la aproximación de ángulo corto $ \sin(\theta)
 \label{sol1}
 \end{equation}
 
-La anterior solución nos deja con las siguientes ecuaciones algebráicas:
+La anterior solución nos deja con la siguiente ecuación algebráica:
 
 \begin{align}
 	\lambda^2 + \kappa \lambda + \frac{g}{r} &=0\\
@@ -262,17 +262,153 @@ Donde el signo del discriminante nos permite deliberar el tipo de solución a ob
 	\theta = A_+ \exp\left(-\frac{1}{2}\left(\kappa - \sqrt{\kappa^2 - \frac{4g}{r}}\right) t\right) + A_- \exp\left(-\frac{1}{2}\left(\kappa + \sqrt{\kappa^2 - \frac{4g}{r}}\right) t\right) 
 \end{equation}
 
-Al ser $g, r$ los valores de la longitud del péndulo y la gravedad (ambos positivos), se cumple que $\kappa^2-4\frac{g}{r}<\kappa^2$, y por consiguiente, que $\kappa - \sqrt{\kappa^2-\frac{g}{r}}>0$, por lo que, para esta ocasión, obtuvimos una solución amortiguada en algunas fuentes (vease \cite{chasnov2022scientific}) se le denomina la solución \textit{sobreamortiguada} del sistema.
+
+Al ser $g, r$ los valores de la longitud del péndulo y la gravedad (ambos positivos), se cumple que $\kappa^2-4\frac{g}{r}<\kappa^2$, y por consiguiente, que $\kappa - \sqrt{\kappa^2-\frac{g}{r}}>0$, por lo que, para esta ocasión, obtuvimos una solución amortiguada que en algunas fuentes (vease \cite{chasnov2022scientific}) se le denomina la solución \textit{sobreamortiguada} del sistema.
+
+Cuando $\kappa^2 < \frac{4g}{r}$, $\lambda \in \mathbb{C}$, es decir, las soluciones son de la forma:
+
+\begin{equation}
+	\theta = A_+ \exp\left(-\frac{1}{2}\left(\kappa - i\sqrt{\frac{4g}{r} - \kappa^2}\right) t\right) + A_- \exp\left(-\frac{1}{2}\left(\kappa + i\sqrt{\frac{4g}{r} - \kappa^2}\right) t\right) 
+\end{equation}
+
+Donde $i \in \mathbb{C}$ es tal que $i^{4n+2} = -1\ \forall\ n \in \mathbb{Z}$. Ahora, si $\kappa  < 0$ la solución diverge, lo cual provoca que se invalide la aproximación de ángulos cortos necesaria para calcular la solución descrita para $\theta$, lo que permite concluir que $\kappa > 0$ para que la solución presente se mantenga en el rango requerido para validar la aproximación de ángulos cortos. Si $\kappa = 0$, la solución se reduce a:
+
+\begin{equation}
+	\theta = A_+ \exp\left(\frac{1}{2}\left(i\sqrt{\frac{4g}{r}}\right) t\right) + A_- \exp\left(-\frac{1}{2}\left(i\sqrt{\frac{4g}{r}}\right) t\right) 
+\end{equation}
+
+Lo que indica que el ángulo cambia de manera periódica si no existen fuerzas de fricción, lo cual concuerda con lo observado experimentalmente para ángulos cortos.
+
+\item Caso $\omega^2 \neq 0,\ \kappa = 0$:
+
+\item Caso$\omega^2 \neq 0,\ \kappa \neq 0$:
 
 \end{itemize}
 
 \subsection{Ecuación exacta del péndulo}
+
+
+
 \subsection{Aproximación de ángulos pequeños vs régimen no lineal}
+
 \subsection{Energía y fases del péndulo no lineal}
+
 \section{Osciladores Paramétricos}
-\lipsum
+Ahora, se evalua un péndulo sometido a un movimiento arbitrario generado por el pivote que lo sostiene. Esto es un ejemplo de una familia de sistemas conocidas como \textit{Péndulos paramétricos}, debido a que existe un movimiento regulado por parámetros dependientes del tiempo. 
+Considere que el movimiento descrito para el pivote genera un campo gravitacional de la forma
+
+\begin{equation}
+g(t) = g_0 + \beta(t)
+\end{equation}
+
+La aproximación de ángulos cortos para el caso de amortiguacón nula se vuelve
+
+\begin{equation}
+\ddot{\theta} + \frac{g(t)}{r}\theta = 0
+\label{ecparam}
+\end{equation}
+
+Al ser $g$ dependiente del tiempo, es extremadamente complicado el proceso para obtener una solución no trivial. Sin embargo, es posible reconocer al instante que el caso donde $\theta = \dot{\theta} = 0$ (cuando el sistema se encuentra en reposo) es una posible solución. Huelga revisar la estabilidad de dicha solución. 
+
+Analizaremos el caso particular donde
+
+\begin{equation}
+g(t) = g_0 + g_1\cos(2\pi\Omega t)
+\end{equation}
+
+Es decir, el movimiento del pivote es peroiódico. Sustituyendo en la ecuación \ref{ecparam} obtenemos
+
+\begin{equation}
+\ddot{\theta} + \frac{g}{r}\left(a + h\cos(2\pi\Omega t)\right)\theta = 0
+\label{mathieu}
+\end{equation}
+
+definiendo a $g_0=ga$ y $h = \frac{g_1}{g_0}>{}>0$. La ecuación \ref{mathieu}, se le conoce como \textit{Ecuación de Mathieu} \cite{Rothman2006}.
+
+Es posible modular los parámetros $a, g_1$ de la ecuación \ref{mathieu} para generar tanto soluciones inestables como soluciones estables para todo t. Utilizando teoría de pertirbación es posible encontrar las fronteras para las regiones en el espacio de configuraciones $(a, g_1)$ para generar soluciones inestables para la ecuación \ref{mathieu} \cite{bender2013advanced}.
+
+La ecuación \ref{mathieu} tiene dos particularidades que se explotarán para trabajar con la estabilidad de sus soluciones:
+
+\begin{enumerate}
+	\item Es periódica (cualquier solución en $\theta(t)$ también es solución en $\theta(t + T)$), siendo $T = \frac{1}{\Omega}$
+	\item Es de segundo orden, y lineal
+\end{enumerate}
+
+El punto 2 nos indica que es posible encontrar una solución compuesta de una combinación lineal de dos funciones, de la forma
+
+\begin{equation}
+	\theta(t) = A \theta_1(t) + B\theta_2(t)
+	\label{decomp1}
+\end{equation}
+
+Donde $\theta_1, \theta_2$ son periódicas. Por tanto, $\theta_1(t + T)$ y $\theta_2(t + T)$ son soluciones que pueden ser también descritas como combinaciones lineales de funciones siguiendo la misma estructura. Es decir, que
+
+\begin{equation}
+	\begin{cases}
+		\theta_1 (t + T) = \alpha\theta_1(t) + \beta\theta_2(t)\\
+		\theta_2(t + T) = \gamma\theta_1(t) + \delta\theta_2(t) 
+	\end{cases}
+	\label{decomp2}
+\end{equation}
+
+Las ecuaciones \ref{decomp1} y \ref{decomp2} nos permiten generar una descripción para $\theta(t + T)$, en términos de sus componentes $\theta_1(t), \theta_2(t)$
+
+\begin{equation}
+	\theta(t + T) = \left(A\alpha + B\gamma\right) \theta_1(t) + \left(A\beta + B\delta\right)  \theta_2(t)
+	\label{functheta0}
+\end{equation}
+
+Definamos $X,\ Y$ como
+
+\begin{equation}
+	\begin{cases}
+		X = A\alpha + B\gamma\\
+		Y = A\beta + B\delta
+	\end{cases}
+	\label{decomp3}
+\end{equation}
+
+Esto nos permite describir el sistema presente en \ref{decomp3} como
+
+\begin{equation}
+ \begin{bmatrix} X \\ Y \end{bmatrix}
+ =
+  \begin{bmatrix}
+   \alpha & \gamma \\ 
+   \beta & \delta
+   \end{bmatrix}
+   \begin{bmatrix} A \\ B \end{bmatrix}
+   \label{matriz}
+\end{equation}
+
+La descripción presente en \ref{matriz} nos permite elegir a $(A, B)$ como vector propio de la matriz correspondiente, garantizando que $X = \tau A,\ Y = \tau B$, con $\tau$ uno de los valores propios de la matriz asociada al sistema \ref{matriz}. Sustituyendo en la ecuación \ref{functheta0} se puede describir a $\theta(t + T)$ como:
+
+\begin{equation}
+	\theta(t + T) = \tau \theta(t)
+	\label{functheta1}
+\end{equation}
+
+Con los siguientes valores a elegir para $\tau$:
+
+\begin{equation}
+\begin{cases}
+\tau_1 = \frac{(\alpha + \delta) + \sqrt{(\alpha - \delta)^2 +4 \gamma\beta}}{2}\\
+\tau_2 = \frac{(\alpha + \delta) - \sqrt{(\alpha - \delta)^2 +4 \gamma\beta}}{2}
+\end{cases}
+\end{equation}
+
+La ecuación \ref{functheta1} nos permite describir a $\theta$ de la siguiente, manera, induciendo el parámetro $ 2 \pi \xi = \ln( \tau)$:
+
+\begin{equation}
+	\theta(t) = \exp(2\pi \xi) \psi(t)
+\end{equation}
+
+Con $\psi(t)$ una función periódica de periodo T. Notemos que la estabilidad de la solución depende del valor de $\Re(\xi)$. Cuando este  parámetro es positivo, la solución es \textit{inestable}, porque $\theta$ diverge en el límite $t \to \infty$, mientras que si no lo es, la solución es \textit{estable}, porque $\theta$ converge a cero en el límite $t \to \infty$.
+
+La ecuación \ref{mathieu} es muy particular, debido a que presenta simetría en la traslación $t \to -t$, por lo que sólo es posible garantizar la estabilidad cuando $\Re(\xi) = 0$. Esto nos garantiza que las soluciones sean periódicas, con amplitud constante respecto del tiempo. 
+
 \subsection{Definición de excitación paramétrica}
-\subsection{Ecuaciones clásicas de osciladores paramétricos}
+\subsection{Ecuaciones clásicas de osciladores paramétricos} 
 \subsection{Modulación de parámetros vs fuerza externa}
 \subsubsection{Ejemplo: Péndulo paramétrico, resonancia paramétrica}
 \section{Amortiguamiento en sistemas dinámicos}
@@ -282,14 +418,13 @@ Al ser $g, r$ los valores de la longitud del péndulo y la gravedad (ambos posit
 \subsection{Amortiguamiento en sistemas forzados y paramétricos}
 \section{Métodos analíticos y Métodos Numéricos}
 %Aqui va lo de Gitterman
-\cite{gitterman2010chaotic}
+\cite{gitterman2010chaotic} 
 \lipsum
 \section{Sistemas no lineales y Caos}
 \lipsum
 \subsection{Sensibilidad a condiciones iniciales}
 \subsection{Mapas de Poincaré y caracterización cualitativa}
 \subsection{Transición a caos en sistemas paramétricos}
-
 
 \chapter{Información importante sobre teoría del caos} 
 \section{¿Cómo se define al {caos} en el contexto de este trabajo?}
@@ -334,11 +469,6 @@ En particular, se usan los criterios siguientes, obtenidos de \cite{magnitskii20
 \end{itemize}
 
 La razón por la que se usaron estas condiciones es porque es posible aplicarlas a ecuaciones del mismo tipo que la ecuación \ref{ec1}. 
-
-\subsection{Teoría de bifurcaciones subharmónicas de ciclos estables para un periodo arbitrario hasta ciclos de periodo tres en mapeos de una dimensión}
-\subsection{Teoría de bifurcaciones homoclínicas y heteroclínicas de ciclos estables y toros en sistemas de ecuaciones diferenciales}
-\subsection{Teoría de puntos singulares de tipo rotor para sistemas de ecuaciones diferenciales bidimensionales no autónomas con coeficientes periódicos}
-\subsection{Teoría de Bifurcación Feigenbaum-Sharkovskii-Magnitskii (FSM)}
 
 \chapter{Análisis preliminar}
     \section{Algunos resultados preliminares para el espacio fase}

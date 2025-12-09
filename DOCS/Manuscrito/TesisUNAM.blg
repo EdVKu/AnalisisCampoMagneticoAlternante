@@ -1,0 +1,48 @@
+This is BibTeX, Version 0.99d (TeX Live 2026/dev/Arch Linux)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: TesisUNAM.aux
+The style file: ieeetr.bst
+Database file #1: ref.bib
+Warning--empty journal in chasnov2022scientific
+You've used 17 entries,
+            1876 wiz_defined-function locations,
+            586 strings with 6071 characters,
+and the built_in function-call counts, 4197 in all, are:
+= -- 453
+> -- 100
+< -- 0
++ -- 43
+- -- 26
+* -- 259
+:= -- 572
+add.period$ -- 23
+call.type$ -- 17
+change.case$ -- 12
+chr.to.int$ -- 0
+cite$ -- 18
+duplicate$ -- 226
+empty$ -- 423
+format.name$ -- 26
+if$ -- 1052
+int.to.chr$ -- 0
+int.to.str$ -- 17
+missing$ -- 21
+newline$ -- 60
+num.names$ -- 17
+pop$ -- 54
+preamble$ -- 1
+purify$ -- 0
+quote$ -- 0
+skip$ -- 157
+stack$ -- 0
+substring$ -- 288
+swap$ -- 97
+text.length$ -- 0
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 0
+warning$ -- 1
+while$ -- 44
+width$ -- 19
+write$ -- 171
+(There was 1 warning)
