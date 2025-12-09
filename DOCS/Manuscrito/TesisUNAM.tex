@@ -354,7 +354,8 @@ Donde $\theta_1, \theta_2$ son periódicas. Por tanto, $\theta_1(t + T)$ y $\the
 Las ecuaciones \ref{decomp1} y \ref{decomp2} nos permiten generar una descripción para $\theta(t + T)$, en términos de sus componentes $\theta_1(t), \theta_2(t)$
 
 \begin{equation}
-	\theta(t) = \left(A\alpha + B\gamma\right) \theta_1(t) + \left(A\beta + B\delta\right)  \theta_2(t)
+	\theta(t + T) = \left(A\alpha + B\gamma\right) \theta_1(t) + \left(A\beta + B\delta\right)  \theta_2(t)
+	\label{functheta0}
 \end{equation}
 
 Definamos $X,\ Y$ como
@@ -380,19 +381,31 @@ Esto nos permite describir el sistema presente en \ref{decomp3} como
    \label{matriz}
 \end{equation}
 
-La descripción presente en \ref{matriz} nos permite elegir a $(A, B)$ como vector propio de la matriz correspondiente, garantizando que $X = \tau A,\ Y = \tau B$, con $\tau$ uno de los valores propios de la matriz asociada al sistema \ref{matriz}.
+La descripción presente en \ref{matriz} nos permite elegir a $(A, B)$ como vector propio de la matriz correspondiente, garantizando que $X = \tau A,\ Y = \tau B$, con $\tau$ uno de los valores propios de la matriz asociada al sistema \ref{matriz}. Sustituyendo en la ecuación \ref{functheta0} se puede describir a $\theta(t + T)$ como:
 
-Así pues, se obtienen dos posibles valores para $\tau$:
+\begin{equation}
+	\theta(t + T) = \tau \theta(t)
+	\label{functheta1}
+\end{equation}
+
+Con los siguientes valores a elegir para $\tau$:
 
 \begin{equation}
 \begin{cases}
-\tau_1 = \frac{}{}\\
-\tau_2 = \frac{}{}
+\tau_1 = \frac{(\alpha + \delta) + \sqrt{(\alpha - \delta)^2 +4 \gamma\beta}}{2}\\
+\tau_2 = \frac{(\alpha + \delta) - \sqrt{(\alpha - \delta)^2 +4 \gamma\beta}}{2}
 \end{cases}
 \end{equation}
 
+La ecuación \ref{functheta1} nos permite describir a $\theta$ de la siguiente, manera, induciendo el parámetro $ 2 \pi \xi = \ln( \tau)$:
 
+\begin{equation}
+	\theta(t) = \exp(2\pi \xi) \psi(t)
+\end{equation}
 
+Con $\psi(t)$ una función periódica de periodo T. Notemos que la estabilidad de la solución depende del valor de $\Re(\xi)$. Cuando este  parámetro es positivo, la solución es \textit{inestable}, porque $\theta$ diverge en el límite $t \to \infty$, mientras que si no lo es, la solución es \textit{estable}, porque $\theta$ converge a cero en el límite $t \to \infty$.
+
+La ecuación \ref{mathieu} es muy particular, debido a que presenta simetría en la traslación $t \to -t$, por lo que sólo es posible garantizar la estabilidad cuando $\Re(\xi) = 0$. Esto nos garantiza que las soluciones sean periódicas, con amplitud constante respecto del tiempo. 
 
 \subsection{Definición de excitación paramétrica}
 \subsection{Ecuaciones clásicas de osciladores paramétricos} 

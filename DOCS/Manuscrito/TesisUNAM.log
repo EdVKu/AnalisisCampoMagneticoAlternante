@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2026/dev/Arch Linux) (preloaded format=pdflatex 2025.12.3)  7 DEC 2025 16:06
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2026/dev/Arch Linux) (preloaded format=pdflatex 2025.12.3)  8 DEC 2025 20:00
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -984,45 +984,45 @@ LaTeX Info: Redefining \. on input line 338.
 LaTeX Info: Redefining \% on input line 338.
 [4]
 
+LaTeX Info: Redefining \. on input line 398.
+LaTeX Info: Redefining \% on input line 398.
+[5]
+
 Package lipsum Warning: Unknown language 'latin'. Hyphenation patterns for
 (lipsum)                'spanish' will be used instead.
 
 
 
-LaTeX Info: Redefining \. on input line 391.
-LaTeX Info: Redefining \% on input line 391.
-[5]
-
-LaTeX Info: Redefining \. on input line 391.
-LaTeX Info: Redefining \% on input line 391.
+LaTeX Info: Redefining \. on input line 416.
+LaTeX Info: Redefining \% on input line 416.
 [6]
 
-LaTeX Info: Redefining \. on input line 391.
-LaTeX Info: Redefining \% on input line 391.
+LaTeX Info: Redefining \. on input line 416.
+LaTeX Info: Redefining \% on input line 416.
 [7]
 
-LaTeX Info: Redefining \. on input line 398.
-LaTeX Info: Redefining \% on input line 398.
+LaTeX Info: Redefining \. on input line 423.
+LaTeX Info: Redefining \% on input line 423.
 [8]
 
-LaTeX Info: Redefining \. on input line 398.
-LaTeX Info: Redefining \% on input line 398.
+LaTeX Info: Redefining \. on input line 423.
+LaTeX Info: Redefining \% on input line 423.
 [9]
 
-LaTeX Info: Redefining \. on input line 400.
-LaTeX Info: Redefining \% on input line 400.
+LaTeX Info: Redefining \. on input line 425.
+LaTeX Info: Redefining \% on input line 425.
 [10]
 
-LaTeX Info: Redefining \. on input line 400.
-LaTeX Info: Redefining \% on input line 400.
+LaTeX Info: Redefining \. on input line 425.
+LaTeX Info: Redefining \% on input line 425.
 [11]
 
-LaTeX Info: Redefining \. on input line 404.
-LaTeX Info: Redefining \% on input line 404.
+LaTeX Info: Redefining \. on input line 429.
+LaTeX Info: Redefining \% on input line 429.
 [12]
 Cap\'{\i }tulo 2.
 
-Overfull \hbox (51.23396pt too wide) detected at line 411
+Overfull \hbox (51.23396pt too wide) detected at line 436
 [][][][] \OT1/cmr/m/n/12 + \OML/cmm/m/it/12 ^^N[] \OT1/cmr/m/n/12 + \OML/cmm/m/
 it/12 ^^L [] \OT1/cmr/m/n/12 + \OML/cmm/m/it/12 ![] []\OT1/cmr/m/n/12 (2\OML/cm
 m/m/it/12 ^^Yft\OT1/cmr/m/n/12 ) [](2\OML/cmm/m/it/12 ^^Yf^^Nt\OT1/cmr/m/n/12 )
@@ -1034,7 +1034,7 @@ x\OT1/cmr/m/n/12 ) + [](\OML/cmm/m/it/12 ^^Nx\OT1/cmr/m/n/12 ) [](\OML/cmm/m/it
 
 
 Package amsmath Warning: Cannot use `split' here;
-(amsmath)                trying to recover with `aligned' on input line 426.
+(amsmath)                trying to recover with `aligned' on input line 451.
 
 
 
@@ -1042,8 +1042,8 @@ Package amsmath Warning: Cannot use `split' here;
 
 ]
 
-LaTeX Info: Redefining \. on input line 448.
-LaTeX Info: Redefining \% on input line 448.
+LaTeX Info: Redefining \. on input line 473.
+LaTeX Info: Redefining \% on input line 473.
 [14]
 Cap\'{\i }tulo 3.
 
@@ -1051,20 +1051,20 @@ Cap\'{\i }tulo 3.
 [15
 
 ]
-<betaneg_1.png, id=536, 602.25pt x 401.5pt>
+<betaneg_1.png, id=542, 602.25pt x 401.5pt>
 File: betaneg_1.png Graphic file (type png)
 <use betaneg_1.png>
-Package pdftex.def Info: betaneg_1.png  used on input line 508.
+Package pdftex.def Info: betaneg_1.png  used on input line 533.
 (pdftex.def)             Requested size: 137.67587pt x 91.78555pt.
-<betaneg_0_5.png, id=537, 602.25pt x 401.5pt>
+<betaneg_0_5.png, id=543, 602.25pt x 401.5pt>
 File: betaneg_0_5.png Graphic file (type png)
 <use betaneg_0_5.png>
-Package pdftex.def Info: betaneg_0_5.png  used on input line 514.
+Package pdftex.def Info: betaneg_0_5.png  used on input line 539.
 (pdftex.def)             Requested size: 137.67587pt x 91.78555pt.
-<betaneg_0_01.png, id=538, 602.25pt x 401.5pt>
+<betaneg_0_01.png, id=544, 602.25pt x 401.5pt>
 File: betaneg_0_01.png Graphic file (type png)
 <use betaneg_0_01.png>
-Package pdftex.def Info: betaneg_0_01.png  used on input line 520.
+Package pdftex.def Info: betaneg_0_01.png  used on input line 545.
 (pdftex.def)             Requested size: 137.67587pt x 91.78555pt.
 
 
@@ -1072,33 +1072,33 @@ LaTeX Warning: `!h' float specifier changed to `!ht'.
 
 
 
-LaTeX Info: Redefining \. on input line 529.
-LaTeX Info: Redefining \% on input line 529.
+LaTeX Info: Redefining \. on input line 554.
+LaTeX Info: Redefining \% on input line 554.
 [16]
-<betaneg_1_cota.png, id=548, 602.25pt x 401.5pt>
+<betaneg_1_cota.png, id=554, 602.25pt x 401.5pt>
 File: betaneg_1_cota.png Graphic file (type png)
 <use betaneg_1_cota.png>
-Package pdftex.def Info: betaneg_1_cota.png  used on input line 536.
+Package pdftex.def Info: betaneg_1_cota.png  used on input line 561.
 (pdftex.def)             Requested size: 137.67587pt x 91.78555pt.
-<betaneg_0_5_cota.png, id=549, 602.25pt x 401.5pt>
+<betaneg_0_5_cota.png, id=555, 602.25pt x 401.5pt>
 File: betaneg_0_5_cota.png Graphic file (type png)
 <use betaneg_0_5_cota.png>
-Package pdftex.def Info: betaneg_0_5_cota.png  used on input line 542.
+Package pdftex.def Info: betaneg_0_5_cota.png  used on input line 567.
 (pdftex.def)             Requested size: 137.67587pt x 91.78555pt.
-<betaneg_0_01_cota.png, id=550, 602.25pt x 401.5pt>
+<betaneg_0_01_cota.png, id=556, 602.25pt x 401.5pt>
 File: betaneg_0_01_cota.png Graphic file (type png)
 <use betaneg_0_01_cota.png>
-Package pdftex.def Info: betaneg_0_01_cota.png  used on input line 548.
+Package pdftex.def Info: betaneg_0_01_cota.png  used on input line 573.
 (pdftex.def)             Requested size: 137.67587pt x 91.78555pt.
 
 
-LaTeX Info: Redefining \. on input line 567.
-LaTeX Info: Redefining \% on input line 567.
+LaTeX Info: Redefining \. on input line 592.
+LaTeX Info: Redefining \% on input line 592.
 [17 <./betaneg_1.png> <./betaneg_0_5.png> <./betaneg_0_01.png> <./betaneg_1_cot
 a.png> <./betaneg_0_5_cota.png> <./betaneg_0_01_cota.png>]
 
-LaTeX Info: Redefining \. on input line 584.
-LaTeX Info: Redefining \% on input line 584.
+LaTeX Info: Redefining \. on input line 609.
+LaTeX Info: Redefining \% on input line 609.
 [18]
 Cap\'{\i }tulo 4.
 
@@ -1127,24 +1127,24 @@ File: lstlang1.sty 2024/09/23 1.10c listings language file
 File: lstmisc.sty 2024/09/23 1.10c (Carsten Heinz)
 )
 Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on i
-nput line 626.
+nput line 651.
 
 
-LaTeX Info: Redefining \. on input line 641.
-LaTeX Info: Redefining \% on input line 641.
+LaTeX Info: Redefining \. on input line 666.
+LaTeX Info: Redefining \% on input line 666.
 [22{/usr/share/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc}]
 
-LaTeX Info: Redefining \. on input line 668.
-LaTeX Info: Redefining \% on input line 668.
+LaTeX Info: Redefining \. on input line 693.
+LaTeX Info: Redefining \% on input line 693.
 [23]
-Overfull \hbox (20.37216pt too wide) in paragraph at lines 686--688
+Overfull \hbox (20.37216pt too wide) in paragraph at lines 711--713
 [][][][][][][][][][][][][][][][][][][][][][][][][][] 
  []
 
 
 
-LaTeX Info: Redefining \. on input line 698.
-LaTeX Info: Redefining \% on input line 698.
+LaTeX Info: Redefining \. on input line 723.
+LaTeX Info: Redefining \% on input line 723.
 [24] (./TesisUNAM.bbl
 
 LaTeX Info: Redefining \. on input line 1.
@@ -1155,8 +1155,8 @@ LaTeX Info: Redefining \% on input line 1.
 
 ])
 
-LaTeX Info: Redefining \. on input line 716.
-LaTeX Info: Redefining \% on input line 716.
+LaTeX Info: Redefining \. on input line 741.
+LaTeX Info: Redefining \% on input line 741.
 [27] (./TesisUNAM.aux
 LaTeX Info: Redefining \. on input line 11.
 LaTeX Info: Redefining \% on input line 11.
@@ -1177,10 +1177,10 @@ Package rerunfilecheck Info: File `TesisUNAM.out' has not changed.
 ### semi simple group (level 1) entered at line 145 (\begingroup)
 ### bottom level 
 Here is how much of TeX's memory you used:
- 27447 strings out of 475036
- 492768 string characters out of 5763855
- 1160345 words of memory out of 5000000
- 49803 multiletter control sequences out of 15000+600000
+ 27452 strings out of 475036
+ 492831 string characters out of 5763855
+ 1160455 words of memory out of 5000000
+ 49805 multiletter control sequences out of 15000+600000
  580634 words of font info for 82 fonts, out of 8000000 for 9000
  85 hyphenation exceptions out of 8191
  84i,15n,93p,682b,1389s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -1207,10 +1207,10 @@ m1095.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfrm1200.pfb></usr
 st/fonts/type1/public/cm-super/sfsl1200.pfb></usr/share/texmf-dist/fonts/type1/
 public/cm-super/sfti1200.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super
 /sftt1200.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfxc1200.pfb>
-Output written on TesisUNAM.pdf (36 pages, 868006 bytes).
+Output written on TesisUNAM.pdf (36 pages, 871770 bytes).
 PDF statistics:
- 825 PDF objects out of 1000 (max. 8388607)
- 713 compressed objects within 8 object streams
- 206 named destinations out of 1000 (max. 500000)
+ 831 PDF objects out of 1000 (max. 8388607)
+ 719 compressed objects within 8 object streams
+ 209 named destinations out of 1000 (max. 500000)
  533 words of extra memory for PDF output out of 10000 (max. 10000000)
 
