@@ -313,7 +313,7 @@ Al ser $g$ dependiente del tiempo, es extremadamente complicado el proceso para 
 Analizaremos el caso particular donde
 
 \begin{equation}
-g(t) = g_0 + g_1\cos(2\pi\Omega t)
+g(t) = g_0 + \varphi \cos(2\pi\Omega t)
 \end{equation}
 
 Es decir, el movimiento del pivote es peroiódico. Sustituyendo en la ecuación \ref{ecparam} obtenemos
@@ -323,9 +323,9 @@ Es decir, el movimiento del pivote es peroiódico. Sustituyendo en la ecuación 
 \label{mathieu}
 \end{equation}
 
-definiendo a $g_0=ga$ y $h = \frac{g_1}{g_0}>{}>0$. La ecuación \ref{mathieu}, se le conoce como \textit{Ecuación de Mathieu} \cite{Rothman2006}.
+definiendo a $g_0=ga$ y $h = \frac{\varphi}{g}>{}>0$. La ecuación \ref{mathieu}, se le conoce como \textit{Ecuación de Mathieu} \cite{Rothman2006}.
 
-Es posible modular los parámetros $a, g_1$ de la ecuación \ref{mathieu} para generar tanto soluciones inestables como soluciones estables para todo t. Utilizando teoría de pertirbación es posible encontrar las fronteras para las regiones en el espacio de configuraciones $(a, g_1)$ para generar soluciones inestables para la ecuación \ref{mathieu} \cite{bender2013advanced}.
+Es posible modular los parámetros $a, \varphi$ de la ecuación \ref{mathieu} para generar tanto soluciones inestables como soluciones estables para todo t. Utilizando teoría de pertirbación es posible encontrar las fronteras para las regiones en el espacio de configuraciones $(a, \varphi)$ para generar soluciones inestables para la ecuación \ref{mathieu} \cite{bender2013advanced}.
 
 La ecuación \ref{mathieu} tiene dos particularidades que se explotarán para trabajar con la estabilidad de sus soluciones:
 
@@ -408,6 +408,12 @@ Con $\psi(t)$ una función periódica de periodo T. Notemos que la estabilidad d
 La ecuación \ref{mathieu} es muy particular, debido a que presenta simetría en la traslación $t \to -t$, por lo que sólo es posible garantizar la estabilidad cuando $\Re(\xi) = 0$. Esto nos garantiza que las soluciones sean periódicas, con amplitud constante respecto del tiempo. 
 
 \subsubsection{Fronteras de estabilidad para la ecuación \ref{mathieu}}
+
+Buscaremos aproximaciones para obtener las regiones donde se transicionan las soluciones de estable a inestable en el plano $\left(a, \varphi \right)$, en adelante referidas como \textit{fronteras de estabilidad}. 
+
+\begin{enumerate}
+	\item \textit{Revisión perturbativa de soluciones estables}: Sea $a >  0,\ a \neq \frac{k^2}{4},\ k \in \{0,1,2,3,\dots\}$.
+\end{enumerate}
 
 \subsection{Definición de excitación paramétrica}
 \subsection{Ecuaciones clásicas de osciladores paramétricos} 
