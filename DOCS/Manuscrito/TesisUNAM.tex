@@ -412,7 +412,23 @@ La ecuación \ref{mathieu} es muy particular, debido a que presenta simetría en
 Buscaremos aproximaciones para obtener las regiones donde se transicionan las soluciones de estable a inestable en el plano $\left(a, \varphi \right)$, en adelante referidas como \textit{fronteras de estabilidad}. 
 
 \begin{enumerate}
-	\item \textit{Revisión perturbativa de soluciones estables}: Sea $a >  0,\ a \neq \frac{k^2}{4},\ k \in \{0,1,2,3,\dots\}$.
+	\item \textit{Revisión perturbativa de soluciones estables}: Sea $a >  0,\ a \neq \frac{k^2}{4},\ k \in \{0,1,2,3,\dots\}$. Consideremos una expansión perturbativa para $\theta$:
+	
+	\begin{equation}
+		\theta(t) = theta_0(t) + \varphi y_1(t) + \varphi^2 y_2(t) + \dots
+		\label{expansion}
+	\end{equation}
+	Sustituyendo \ref{expansion} en \ref{mathieu} se obtienen las ecuaciones:
+	\begin{equation}
+	\begin{cases}
+		\varphi^0:\\
+		\varphi^1:\\
+		\varphi^2:
+	\end{cases}
+	\label{ecsphi}
+	\end{equation}
+	hasta segundo orden. Existen más ecuaciones para orden mayor o igual a tres pero por motivos de conveniencia solamente se muestran las presentes en \ref{ecsphi}.
+	
 \end{enumerate}
 
 \subsection{Definición de excitación paramétrica}
