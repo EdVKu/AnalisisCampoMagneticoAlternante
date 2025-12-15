@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2025.12.5)  10 DEC 2025 22:56
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2025.12.5)  15 DEC 2025 10:20
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1043,33 +1043,33 @@ LaTeX Info: Redefining \% on input line 338.
 LaTeX Info: Redefining \. on input line 398.
 LaTeX Info: Redefining \% on input line 398.
  [5]
-LaTeX Info: Redefining \. on input line 431.
-LaTeX Info: Redefining \% on input line 431.
+LaTeX Info: Redefining \. on input line 430.
+LaTeX Info: Redefining \% on input line 430.
  [6]
-LaTeX Info: Redefining \. on input line 440.
-LaTeX Info: Redefining \% on input line 440.
+LaTeX Info: Redefining \. on input line 446.
+LaTeX Info: Redefining \% on input line 446.
  [7]
-LaTeX Info: Redefining \. on input line 440.
-LaTeX Info: Redefining \% on input line 440.
+LaTeX Info: Redefining \. on input line 446.
+LaTeX Info: Redefining \% on input line 446.
  [8]
-LaTeX Info: Redefining \. on input line 447.
-LaTeX Info: Redefining \% on input line 447.
- [9]
-LaTeX Info: Redefining \. on input line 447.
-LaTeX Info: Redefining \% on input line 447.
- [10]
-LaTeX Info: Redefining \. on input line 449.
-LaTeX Info: Redefining \% on input line 449.
- [11]
-LaTeX Info: Redefining \. on input line 449.
-LaTeX Info: Redefining \% on input line 449.
- [12]
 LaTeX Info: Redefining \. on input line 453.
 LaTeX Info: Redefining \% on input line 453.
+ [9]
+LaTeX Info: Redefining \. on input line 453.
+LaTeX Info: Redefining \% on input line 453.
+ [10]
+LaTeX Info: Redefining \. on input line 455.
+LaTeX Info: Redefining \% on input line 455.
+ [11]
+LaTeX Info: Redefining \. on input line 455.
+LaTeX Info: Redefining \% on input line 455.
+ [12]
+LaTeX Info: Redefining \. on input line 459.
+LaTeX Info: Redefining \% on input line 459.
  [13]
 Cap\'{\i }tulo 2.
 
-Overfull \hbox (51.23396pt too wide) detected at line 460
+Overfull \hbox (51.23396pt too wide) detected at line 466
 [][][][] \OT1/cmr/m/n/12 + \OML/cmm/m/it/12 ^^N[] \OT1/cmr/m/n/12 + \OML/cmm/m/
 it/12 ^^L [] \OT1/cmr/m/n/12 + \OML/cmm/m/it/12 ![] []\OT1/cmr/m/n/12 (2\OML/cm
 m/m/it/12 ^^Yft\OT1/cmr/m/n/12 ) [](2\OML/cmm/m/it/12 ^^Yf^^Nt\OT1/cmr/m/n/12 )
@@ -1081,13 +1081,13 @@ x\OT1/cmr/m/n/12 ) + [](\OML/cmm/m/it/12 ^^Nx\OT1/cmr/m/n/12 ) [](\OML/cmm/m/it
 
 
 Package amsmath Warning: Cannot use `split' here;
-(amsmath)                trying to recover with `aligned' on input line 475.
+(amsmath)                trying to recover with `aligned' on input line 481.
 
 [14
 
 ]
-LaTeX Info: Redefining \. on input line 497.
-LaTeX Info: Redefining \% on input line 497.
+LaTeX Info: Redefining \. on input line 503.
+LaTeX Info: Redefining \% on input line 503.
  [15]
 Cap\'{\i }tulo 3.
 [16
@@ -1096,46 +1096,46 @@ Cap\'{\i }tulo 3.
 <betaneg_1.png, id=551, 602.25pt x 401.5pt>
 File: betaneg_1.png Graphic file (type png)
 <use betaneg_1.png>
-Package pdftex.def Info: betaneg_1.png  used on input line 557.
+Package pdftex.def Info: betaneg_1.png  used on input line 563.
 (pdftex.def)             Requested size: 137.67587pt x 91.78555pt.
 <betaneg_0_5.png, id=552, 602.25pt x 401.5pt>
 File: betaneg_0_5.png Graphic file (type png)
 <use betaneg_0_5.png>
-Package pdftex.def Info: betaneg_0_5.png  used on input line 563.
+Package pdftex.def Info: betaneg_0_5.png  used on input line 569.
 (pdftex.def)             Requested size: 137.67587pt x 91.78555pt.
 <betaneg_0_01.png, id=553, 602.25pt x 401.5pt>
 File: betaneg_0_01.png Graphic file (type png)
 <use betaneg_0_01.png>
-Package pdftex.def Info: betaneg_0_01.png  used on input line 569.
+Package pdftex.def Info: betaneg_0_01.png  used on input line 575.
 (pdftex.def)             Requested size: 137.67587pt x 91.78555pt.
 
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-LaTeX Info: Redefining \. on input line 578.
-LaTeX Info: Redefining \% on input line 578.
+LaTeX Info: Redefining \. on input line 584.
+LaTeX Info: Redefining \% on input line 584.
 [17]
 <betaneg_1_cota.png, id=562, 602.25pt x 401.5pt>
 File: betaneg_1_cota.png Graphic file (type png)
 <use betaneg_1_cota.png>
-Package pdftex.def Info: betaneg_1_cota.png  used on input line 585.
+Package pdftex.def Info: betaneg_1_cota.png  used on input line 591.
 (pdftex.def)             Requested size: 137.67587pt x 91.78555pt.
 <betaneg_0_5_cota.png, id=563, 602.25pt x 401.5pt>
 File: betaneg_0_5_cota.png Graphic file (type png)
 <use betaneg_0_5_cota.png>
-Package pdftex.def Info: betaneg_0_5_cota.png  used on input line 591.
+Package pdftex.def Info: betaneg_0_5_cota.png  used on input line 597.
 (pdftex.def)             Requested size: 137.67587pt x 91.78555pt.
 <betaneg_0_01_cota.png, id=564, 602.25pt x 401.5pt>
 File: betaneg_0_01_cota.png Graphic file (type png)
 <use betaneg_0_01_cota.png>
-Package pdftex.def Info: betaneg_0_01_cota.png  used on input line 597.
+Package pdftex.def Info: betaneg_0_01_cota.png  used on input line 603.
 (pdftex.def)             Requested size: 137.67587pt x 91.78555pt.
-LaTeX Info: Redefining \. on input line 616.
-LaTeX Info: Redefining \% on input line 616.
+LaTeX Info: Redefining \. on input line 622.
+LaTeX Info: Redefining \% on input line 622.
  [18 <./betaneg_1.png> <./betaneg_0_5.png> <./betaneg_0_01.png> <./betaneg_1_co
 ta.png> <./betaneg_0_5_cota.png> <./betaneg_0_01_cota.png>]
-LaTeX Info: Redefining \. on input line 633.
-LaTeX Info: Redefining \% on input line 633.
+LaTeX Info: Redefining \. on input line 639.
+LaTeX Info: Redefining \% on input line 639.
  [19]
 Cap\'{\i }tulo 4.
 [20
@@ -1159,25 +1159,25 @@ File: lstlang1.sty 2023/02/27 1.9 listings language file
 File: lstmisc.sty 2023/02/27 1.9 (Carsten Heinz)
 )
 Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on i
-nput line 675.
-LaTeX Info: Redefining \. on input line 690.
-LaTeX Info: Redefining \% on input line 690.
+nput line 681.
+LaTeX Info: Redefining \. on input line 696.
+LaTeX Info: Redefining \% on input line 696.
 
 [23]
-LaTeX Info: Redefining \. on input line 717.
-LaTeX Info: Redefining \% on input line 717.
+LaTeX Info: Redefining \. on input line 723.
+LaTeX Info: Redefining \% on input line 723.
  [24]
-Overfull \hbox (20.37216pt too wide) in paragraph at lines 735--737
+Overfull \hbox (20.37216pt too wide) in paragraph at lines 741--743
 [][][][][][][][][][][][][][][][][][][][][][][][][][] 
  []
 
 LaTeX Font Info:    Trying to load font information for T1+cmtt on input line 7
-45.
+51.
 (C:\Users\lalit\AppData\Local\Programs\MiKTeX\tex/latex/base\t1cmtt.fd
 File: t1cmtt.fd 2023/04/13 v2.5m Standard LaTeX font definitions
 )
-LaTeX Info: Redefining \. on input line 747.
-LaTeX Info: Redefining \% on input line 747.
+LaTeX Info: Redefining \. on input line 753.
+LaTeX Info: Redefining \% on input line 753.
 
 [25] (TesisUNAM.bbl
 LaTeX Info: Redefining \. on input line 1.
@@ -1185,8 +1185,8 @@ LaTeX Info: Redefining \% on input line 1.
  [26] [27
 
 ])
-LaTeX Info: Redefining \. on input line 765.
-LaTeX Info: Redefining \% on input line 765.
+LaTeX Info: Redefining \. on input line 771.
+LaTeX Info: Redefining \% on input line 771.
  [28] (TesisUNAM.aux
 LaTeX Info: Redefining \. on input line 11.
 LaTeX Info: Redefining \% on input line 11.
@@ -1207,8 +1207,8 @@ Package rerunfilecheck Info: File `TesisUNAM.out' has not changed.
 ### semi simple group (level 1) entered at line 145 (\begingroup)
 ### bottom level 
 Here is how much of TeX's memory you used:
- 27392 strings out of 474486
- 501129 string characters out of 5743755
+ 27393 strings out of 474486
+ 501144 string characters out of 5743755
  1951542 words of memory out of 5000000
  49006 multiletter control sequences out of 15000+600000
  579866 words of font info for 82 fonts, out of 8000000 for 9000
@@ -1246,9 +1246,9 @@ ype1/public/amsfonts/cm/cmr8.pfb><C:/Users/lalit/AppData/Local/Programs/MiKTeX/
 fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/lalit/AppData/Local/Program
 s/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb><C:/Users/lalit/AppData/Local
 /Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on TesisUNAM.pdf (37 pages, 861667 bytes).
+Output written on TesisUNAM.pdf (37 pages, 862255 bytes).
 PDF statistics:
  1336 PDF objects out of 1440 (max. 8388607)
- 214 named destinations out of 1000 (max. 500000)
+ 215 named destinations out of 1000 (max. 500000)
  533 words of extra memory for PDF output out of 10000 (max. 10000000)
 

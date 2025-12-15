@@ -415,19 +415,26 @@ Buscaremos aproximaciones para obtener las regiones donde se transicionan las so
 	\item \textit{Revisión perturbativa de soluciones estables}: Sea $a >  0,\ a \neq \frac{k^2}{4},\ k \in \{0,1,2,3,\dots\}$. Consideremos una expansión perturbativa para $\theta$:
 	
 	\begin{equation}
-		\theta(t) = theta_0(t) + \varphi y_1(t) + \varphi^2 y_2(t) + \dots
+		\theta(t) = \theta_0(t) + \varphi \theta_1(t) + \varphi^2 \theta_2(t) + \dots
 		\label{expansion}
 	\end{equation}
 	Sustituyendo \ref{expansion} en \ref{mathieu} se obtienen las ecuaciones:
 	\begin{equation}
 	\begin{cases}
-		\varphi^0:\\
-		\varphi^1:\\
-		\varphi^2:
+		\varphi^0: \ddot{\theta_0} + \frac{g}{r} a \theta_0 = 0\\
+		\varphi^1:\ddot{\theta_1} + \frac{g}{r} a \theta_1 = -2 \frac{g}{r} \cos\left(2\pi\omega t\right)\theta_0\\
+		\varphi^2:\ddot{\theta_2} + \frac{g}{r}a \theta_2 = -2\frac{g}{r}\cos\left(2\pi \omega t\right)\theta_1\\
+		\dots
 	\end{cases}
 	\label{ecsphi}
 	\end{equation}
-	hasta segundo orden. Existen más ecuaciones para orden mayor o igual a tres pero por motivos de conveniencia solamente se muestran las presentes en \ref{ecsphi}.
+	
+	Observamos que la solución para $\theta$ diverge si $a \neq 0$, por lo que para $a > 0$, tenemos que:
+	
+	\begin{equation}
+	\theta_0(t) = A \exp\left( i \sqrt{a} t\right) + A \exp\left(-i\sqrt{a} t\right)
+	\end{equation}
+	
 	
 \end{enumerate}
 
