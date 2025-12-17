@@ -185,12 +185,12 @@ La ecuación \ref{ec1} describe a $x = x(t)$, el ángulo polar formado entre el 
 En primera instancia, es posible observar que la ecuación descrita es no lineal. Por tanto, la obtención de todas las posibles soluciones para x de manera analítica resulta prácticamente imposible. Sin embargo, es posible manipular los parámetros fijos de la ecuación para aproximarnos a problemas similares más simples que brinden más información sobre el comportamiento de las soluciones presentes para ciertos regímenes. En particular, con la frecuencia, se pudieron reconocer tres regímenes principales:
 
 \begin{enumerate}
-    \item El regimen de bajas frecuencias
-    \item El regimen de frecuencias medias
-    \item El regimen de frecuencias altas
+    \item El régimen de bajas frecuencias
+    \item El régimen de frecuencias medias
+    \item El régimen de frecuencias altas
 \end{enumerate}
 
-En el presente trabajo de tesis, la labor analítica se llevó a cabo en el regimen de bajas frecuencias, debido a que da pie a diversas simplificaciones altamente beneficiosas para llevar a cabo procesos de \textit{fine-tuning} a la ecuación, generando soluciones cuyo comportamiento sea predecible, y se conozca con suficiente precisión.
+En el presente trabajo de tesis, la labor analítica se llevó a cabo en el régimen de bajas frecuencias, debido a que da pie a diversas simplificaciones altamente beneficiosas para llevar a cabo procesos de \textit{fine-tuning} a la ecuación, generando soluciones cuyo comportamiento sea predecible, y se conozca con suficiente precisión.
 
 \section{Objetivo General}
 Realizar, a partir de la ecuación \ref{ec1}, un análisis minucioso y detallado a sus parámetros fijos en distintos regímenes, que permitan obtener soluciones no caóticas, soluciones cerradas, y transiciones entre un tipo de solución y otro. En particular, para el régimen de baja frecuencia, se obtendrán, de manera analítica, estimaciones a los parámetros fijos que permitan soluciones cerradas en un periodo de tiempo dado.
@@ -294,8 +294,10 @@ Lo que indica que el ángulo cambia de manera periódica si no existen fuerzas d
 \subsection{Energía y fases del péndulo no lineal}
 
 \section{Osciladores Paramétricos}
-Ahora, se evalua un péndulo sometido a un movimiento arbitrario generado por el pivote que lo sostiene. Esto es un ejemplo de una familia de sistemas conocidas como \textit{Péndulos paramétricos}, debido a que existe un movimiento regulado por parámetros dependientes del tiempo. 
-Considere que el movimiento descrito para el pivote genera un campo gravitacional de la forma
+
+\subsection{Definiciones y tipos de osciladores paramétricos}
+Ahora, se evalúa un péndulo sometido a un movimiento arbitrario generado por el pivote que lo sostiene. Esto es un ejemplo de una familia de sistemas conocidas como \textit{Péndulos paramétricos}, debido a que existe un movimiento regulado por parámetros dependientes del tiempo, y el movimiento al que se somete el pivote se le conoce como \textit{excitación paramétrica}. 
+Considere que la excitación paramétrica descrita para el pivote genera un campo gravitacional de la forma:
 
 \begin{equation}
 g(t) = g_0 + \beta(t)
@@ -308,15 +310,17 @@ La aproximación de ángulos cortos para el caso de amortiguacón nula se vuelve
 \label{ecparam}
 \end{equation}
 
-Al ser $g$ dependiente del tiempo, es extremadamente complicado el proceso para obtener una solución no trivial. Sin embargo, es posible reconocer al instante que el caso donde $\theta = \dot{\theta} = 0$ (cuando el sistema se encuentra en reposo) es una posible solución. Huelga revisar la estabilidad de dicha solución. 
+Al ser $g$ dependiente del tiempo, es extremadamente complicado el proceso para obtener una solución no trivial. Sin embargo, es posible reconocer al instante que el caso donde $\theta = \dot{\theta} = 0$ (cuando el sistema se encuentra en reposo) es una posible solución. Huelga revisar la estabilidad de dicha solución.
 
-Analizaremos el caso particular donde
+\subsection{Ecuaciones clásicas de osciladores paramétricos} 
+
+Analizaremos el caso particular donde:
 
 \begin{equation}
 g(t) = g_0 + \varphi \cos(2\pi\Omega t)
 \end{equation}
 
-Es decir, el movimiento del pivote es peroiódico. Sustituyendo en la ecuación \ref{ecparam} obtenemos
+Es decir, el movimiento del pivote es periódico. Sustituyendo en la ecuación \ref{ecparam} obtenemos
 
 \begin{equation}
 \ddot{\theta} + \frac{g}{r}\left(a + h\cos(2\pi\Omega t)\right)\theta = 0
@@ -433,16 +437,49 @@ Buscaremos aproximaciones para obtener las regiones donde se transicionan las so
 	
 	\begin{equation}
 	\theta_0(t) = A \exp\left( i \sqrt{a} t\right) + A \exp\left(-i\sqrt{a} t\right)
+	\label{soltheta0}
 	\end{equation}
 	
+	Utilizando la relación $2 \cos\left(at\right) = \exp\left(i a t\right) + \exp\left(- i at\right)$, es posible obtener una expresión para la ecuación inducida por $\varphi^2$:
+	\begin{equation}
+	\begin{aligned}
+	\ddot{\theta}_1 + \frac{g}{r} a \theta_1 = -2 \frac{Ag}{r} \Bigg[ 
+		&\exp\left(i (\sqrt{a} + 2\pi \omega) t\right) + 
+		\exp\left(-i (\sqrt{a} - 2\pi \omega) t\right) \\
+		&+ \exp\left(i (\sqrt{a} - 2\pi \omega) t\right) + 
+		\exp\left(-i (\sqrt{a} + 2\pi \omega) t\right) \Bigg]
+	\end{aligned}
+\label{soltheta1}
+	\end{equation}	
+	Notamos que, para que $\theta_1$ se convierta en una solución divergente (es decir, que sea posible recuperar la relación $2 \cos\left(at\right) = \exp\left(i a t\right) + \exp\left(- i at\right)$), se tiene que cumplir la condición $a = \left(\pi \omega\right)^2$. Este proceso puede ser repetido para órdenes de perturbación arbitrariamente grandes, dando como resultado que siempre es posible obtener soluciones divergentes para el enésimo orden de perturbación siempre y cuando se cumpla:
+	
+	\begin{equation}
+		a \in \left(n\pi \omega\right)^2\ \forall\ n \in \mathbb{N},\ n\geq 1
+	\end{equation}
+	
+	Esto nos indica que siempre y cuando, para la expansión peprturbativa de $\theta$, se cumpla que $a /not /in \left(n\pi \omega\right)^2$, es posible garantizar que la solución es inestable. Ahora, es necesario saber para qué otros valores de $a$ se mantiene la condición de inestabilidad, así como para qué valores de $a$ se presenta una transición entre estabilidad e inestabilidad.
+	\item{Revisión perturbativa para soluciones de $a$ cercanas a $\left(\pi \omega\right)^2$}:
+	Empezaremos asumiendo que $a$ es una serie de potencias en $\varphi$:
+	
+	\begin{equation}
+		a = a_0 + a_1 \varphi + a_2 \varphi^2 + \dots
+	\end{equation}
+	
+	Sustituyendo en \ref{mathieu} obtenemos:
+	
+	\begin{equation}
+		= 0
+	\end{equation}
 	
 \end{enumerate}
 
-\subsection{Definición de excitación paramétrica}
-\subsection{Ecuaciones clásicas de osciladores paramétricos} 
+%\subsection{Definición de excitación paramétrica}
+ 
 \subsection{Modulación de parámetros vs fuerza externa}
 \subsubsection{Ejemplo: Péndulo paramétrico, resonancia paramétrica}
 \section{Amortiguamiento en sistemas dinámicos}
+
+
 \lipsum
 \subsection{Formas de amortiguamiento viscoso}
 \subsection{Influencia en la estabilidad y la amplitud}

@@ -12,54 +12,54 @@
 \contentsline {subsection}{\numberline {1.1.2}Aproximación de ángulos pequeños vs régimen no lineal}{3}{subsection.1.1.2}%
 \contentsline {subsection}{\numberline {1.1.3}Energía y fases del péndulo no lineal}{3}{subsection.1.1.3}%
 \contentsline {section}{\numberline {1.2}Osciladores Paramétricos}{3}{section.1.2}%
+\contentsline {subsection}{\numberline {1.2.1}Definiciones y tipos de osciladores paramétricos}{3}{subsection.1.2.1}%
+\contentsline {subsection}{\numberline {1.2.2}Ecuaciones clásicas de osciladores paramétricos}{4}{subsection.1.2.2}%
 \contentsline {subsubsection}{Fronteras de estabilidad para la ecuación \ref {mathieu}}{6}{section*.6}%
-\contentsline {subsection}{\numberline {1.2.1}Definición de excitación paramétrica}{7}{subsection.1.2.1}%
-\contentsline {subsection}{\numberline {1.2.2}Ecuaciones clásicas de osciladores paramétricos}{7}{subsection.1.2.2}%
-\contentsline {subsection}{\numberline {1.2.3}Modulación de parámetros vs fuerza externa}{7}{subsection.1.2.3}%
-\contentsline {subsubsection}{Ejemplo: Péndulo paramétrico, resonancia paramétrica}{7}{section*.7}%
-\contentsline {section}{\numberline {1.3}Amortiguamiento en sistemas dinámicos}{7}{section.1.3}%
-\contentsline {subsection}{\numberline {1.3.1}Formas de amortiguamiento viscoso}{9}{subsection.1.3.1}%
-\contentsline {subsection}{\numberline {1.3.2}Influencia en la estabilidad y la amplitud}{9}{subsection.1.3.2}%
-\contentsline {subsection}{\numberline {1.3.3}Amortiguamiento en sistemas forzados y paramétricos}{9}{subsection.1.3.3}%
-\contentsline {section}{\numberline {1.4}Métodos analíticos y Métodos Numéricos}{9}{section.1.4}%
-\contentsline {section}{\numberline {1.5}Sistemas no lineales y Caos}{11}{section.1.5}%
-\contentsline {subsection}{\numberline {1.5.1}Sensibilidad a condiciones iniciales}{13}{subsection.1.5.1}%
-\contentsline {subsection}{\numberline {1.5.2}Mapas de Poincaré y caracterización cualitativa}{13}{subsection.1.5.2}%
-\contentsline {subsection}{\numberline {1.5.3}Transición a caos en sistemas paramétricos}{13}{subsection.1.5.3}%
-\contentsline {chapter}{\numberline {2}Información importante sobre teoría del caos}{14}{chapter.2}%
-\contentsline {section}{\numberline {2.1}¿Cómo se define al {caos} en el contexto de este trabajo?}{14}{section.2.1}%
-\contentsline {chapter}{\numberline {3}Análisis preliminar}{16}{chapter.3}%
-\contentsline {section}{\numberline {3.1}Algunos resultados preliminares para el espacio fase}{16}{section.3.1}%
-\contentsline {subsubsection}{Corroboración experimental}{17}{section*.8}%
-\contentsline {subsection}{\numberline {3.1.1}Teorema de Grobman-Hartman}{18}{subsection.3.1.1}%
-\contentsline {subsection}{\numberline {3.1.2}Teorema de recurrencia de Poincaré}{19}{subsection.3.1.2}%
-\contentsline {subsection}{\numberline {3.1.3}Método de \textit {Balance Armónico}}{19}{subsection.3.1.3}%
-\contentsline {subsection}{\numberline {3.1.4}Método de \textit {Teoría de Perturbación singular}}{19}{subsection.3.1.4}%
-\contentsline {subsection}{\numberline {3.1.5}Comparación de métodos}{19}{subsection.3.1.5}%
-\contentsline {subsection}{\numberline {3.1.6}Tema 2.1}{19}{subsection.3.1.6}%
-\contentsline {subsection}{\numberline {3.1.7}Tema 2.2}{19}{subsection.3.1.7}%
-\contentsline {section}{\numberline {3.2}Implementación de técnicas exploratorias aplicadas a los parámetros fijos}{19}{section.3.2}%
-\contentsline {subsection}{\numberline {3.2.1}Mapas de Poincaré}{19}{subsection.3.2.1}%
-\contentsline {subsection}{\numberline {3.2.2}Tema 2.5}{19}{subsection.3.2.2}%
-\contentsline {section}{\numberline {3.3}Tema 3}{19}{section.3.3}%
-\contentsline {chapter}{\numberline {4}Pruebas numéricas}{20}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Resultados}{20}{section.4.1}%
-\contentsline {chapter}{\numberline {5}Conclusiones}{21}{chapter.5}%
-\contentsline {chapter}{\numberline {A}Código de Simulación del Sistema Dinámico}{22}{appendix.Alph1}%
-\contentsline {section}{\numberline {A.1}Descripción General}{22}{section.Alph1.1}%
-\contentsline {section}{\numberline {A.2}Parámetros y Configuración Inicial}{22}{section.Alph1.2}%
-\contentsline {subsection}{\numberline {A.2.1}Configuración Temporal}{22}{subsection.Alph1.2.1}%
-\contentsline {subsection}{\numberline {A.2.2}Parámetros del Sistema}{23}{subsection.Alph1.2.2}%
-\contentsline {subsection}{\numberline {A.2.3}Rangos de Parámetros}{23}{subsection.Alph1.2.3}%
-\contentsline {section}{\numberline {A.3}Implementación del Sistema Dinámico}{23}{section.Alph1.3}%
-\contentsline {subsection}{\numberline {A.3.1}Función del Espacio de Fases}{23}{subsection.Alph1.3.1}%
-\contentsline {section}{\numberline {A.4}Configuración de la Simulación}{24}{section.Alph1.4}%
-\contentsline {subsection}{\numberline {A.4.1}Condiciones Específicas}{24}{subsection.Alph1.4.1}%
-\contentsline {subsection}{\numberline {A.4.2}Condición de Terminación}{24}{subsection.Alph1.4.2}%
-\contentsline {section}{\numberline {A.5}Ejecución y Solución}{24}{section.Alph1.5}%
-\contentsline {subsection}{\numberline {A.5.1}Resolución Numérica}{24}{subsection.Alph1.5.1}%
-\contentsline {subsection}{\numberline {A.5.2}Extracción de Resultados}{25}{subsection.Alph1.5.2}%
-\contentsline {section}{\numberline {A.6}Visualización de Resultados}{25}{section.Alph1.6}%
-\contentsline {subsection}{\numberline {A.6.1}Generación del Gráfico}{25}{subsection.Alph1.6.1}%
-\contentsline {section}{\numberline {A.7}Paquetes y Dependencias}{25}{section.Alph1.7}%
-\contentsline {section}{\numberline {A.8}Consideraciones Numéricas}{26}{section.Alph1.8}%
+\contentsline {subsection}{\numberline {1.2.3}Modulación de parámetros vs fuerza externa}{8}{subsection.1.2.3}%
+\contentsline {subsubsection}{Ejemplo: Péndulo paramétrico, resonancia paramétrica}{8}{section*.7}%
+\contentsline {section}{\numberline {1.3}Amortiguamiento en sistemas dinámicos}{8}{section.1.3}%
+\contentsline {subsection}{\numberline {1.3.1}Formas de amortiguamiento viscoso}{10}{subsection.1.3.1}%
+\contentsline {subsection}{\numberline {1.3.2}Influencia en la estabilidad y la amplitud}{10}{subsection.1.3.2}%
+\contentsline {subsection}{\numberline {1.3.3}Amortiguamiento en sistemas forzados y paramétricos}{10}{subsection.1.3.3}%
+\contentsline {section}{\numberline {1.4}Métodos analíticos y Métodos Numéricos}{10}{section.1.4}%
+\contentsline {section}{\numberline {1.5}Sistemas no lineales y Caos}{12}{section.1.5}%
+\contentsline {subsection}{\numberline {1.5.1}Sensibilidad a condiciones iniciales}{14}{subsection.1.5.1}%
+\contentsline {subsection}{\numberline {1.5.2}Mapas de Poincaré y caracterización cualitativa}{14}{subsection.1.5.2}%
+\contentsline {subsection}{\numberline {1.5.3}Transición a caos en sistemas paramétricos}{14}{subsection.1.5.3}%
+\contentsline {chapter}{\numberline {2}Información importante sobre teoría del caos}{15}{chapter.2}%
+\contentsline {section}{\numberline {2.1}¿Cómo se define al {caos} en el contexto de este trabajo?}{15}{section.2.1}%
+\contentsline {chapter}{\numberline {3}Análisis preliminar}{17}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Algunos resultados preliminares para el espacio fase}{17}{section.3.1}%
+\contentsline {subsubsection}{Corroboración experimental}{18}{section*.8}%
+\contentsline {subsection}{\numberline {3.1.1}Teorema de Grobman-Hartman}{19}{subsection.3.1.1}%
+\contentsline {subsection}{\numberline {3.1.2}Teorema de recurrencia de Poincaré}{20}{subsection.3.1.2}%
+\contentsline {subsection}{\numberline {3.1.3}Método de \textit {Balance Armónico}}{20}{subsection.3.1.3}%
+\contentsline {subsection}{\numberline {3.1.4}Método de \textit {Teoría de Perturbación singular}}{20}{subsection.3.1.4}%
+\contentsline {subsection}{\numberline {3.1.5}Comparación de métodos}{20}{subsection.3.1.5}%
+\contentsline {subsection}{\numberline {3.1.6}Tema 2.1}{20}{subsection.3.1.6}%
+\contentsline {subsection}{\numberline {3.1.7}Tema 2.2}{20}{subsection.3.1.7}%
+\contentsline {section}{\numberline {3.2}Implementación de técnicas exploratorias aplicadas a los parámetros fijos}{20}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}Mapas de Poincaré}{20}{subsection.3.2.1}%
+\contentsline {subsection}{\numberline {3.2.2}Tema 2.5}{20}{subsection.3.2.2}%
+\contentsline {section}{\numberline {3.3}Tema 3}{20}{section.3.3}%
+\contentsline {chapter}{\numberline {4}Pruebas numéricas}{21}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Resultados}{21}{section.4.1}%
+\contentsline {chapter}{\numberline {5}Conclusiones}{22}{chapter.5}%
+\contentsline {chapter}{\numberline {A}Código de Simulación del Sistema Dinámico}{23}{appendix.Alph1}%
+\contentsline {section}{\numberline {A.1}Descripción General}{23}{section.Alph1.1}%
+\contentsline {section}{\numberline {A.2}Parámetros y Configuración Inicial}{23}{section.Alph1.2}%
+\contentsline {subsection}{\numberline {A.2.1}Configuración Temporal}{23}{subsection.Alph1.2.1}%
+\contentsline {subsection}{\numberline {A.2.2}Parámetros del Sistema}{24}{subsection.Alph1.2.2}%
+\contentsline {subsection}{\numberline {A.2.3}Rangos de Parámetros}{24}{subsection.Alph1.2.3}%
+\contentsline {section}{\numberline {A.3}Implementación del Sistema Dinámico}{24}{section.Alph1.3}%
+\contentsline {subsection}{\numberline {A.3.1}Función del Espacio de Fases}{24}{subsection.Alph1.3.1}%
+\contentsline {section}{\numberline {A.4}Configuración de la Simulación}{25}{section.Alph1.4}%
+\contentsline {subsection}{\numberline {A.4.1}Condiciones Específicas}{25}{subsection.Alph1.4.1}%
+\contentsline {subsection}{\numberline {A.4.2}Condición de Terminación}{25}{subsection.Alph1.4.2}%
+\contentsline {section}{\numberline {A.5}Ejecución y Solución}{25}{section.Alph1.5}%
+\contentsline {subsection}{\numberline {A.5.1}Resolución Numérica}{25}{subsection.Alph1.5.1}%
+\contentsline {subsection}{\numberline {A.5.2}Extracción de Resultados}{26}{subsection.Alph1.5.2}%
+\contentsline {section}{\numberline {A.6}Visualización de Resultados}{26}{section.Alph1.6}%
+\contentsline {subsection}{\numberline {A.6.1}Generación del Gráfico}{26}{subsection.Alph1.6.1}%
+\contentsline {section}{\numberline {A.7}Paquetes y Dependencias}{26}{section.Alph1.7}%
+\contentsline {section}{\numberline {A.8}Consideraciones Numéricas}{27}{section.Alph1.8}%
