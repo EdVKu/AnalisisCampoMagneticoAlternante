@@ -303,7 +303,7 @@ Considere que la excitación paramétrica descrita para el pivote genera un camp
 g(t) = g_0 + \beta(t)
 \end{equation}
 
-La aproximación de ángulos cortos para el caso de amortiguacón nula se vuelve
+La aproximación de ángulos cortos para el caso de amortiguación nula se vuelve
 
 \begin{equation}
 \ddot{\theta} + \frac{g(t)}{r}\theta = 0
@@ -329,7 +329,7 @@ Es decir, el movimiento del pivote es periódico. Sustituyendo en la ecuación \
 
 definiendo a $g_0=ga$ y $h = \frac{\varphi}{g}>{}>0$. La ecuación \ref{mathieu}, se le conoce como \textit{Ecuación de Mathieu} \cite{Rothman2006}.
 
-Es posible modular los parámetros $a, \varphi$ de la ecuación \ref{mathieu} para generar tanto soluciones inestables como soluciones estables para todo t. Utilizando teoría de pertirbación es posible encontrar las fronteras para las regiones en el espacio de configuraciones $(a, \varphi)$ para generar soluciones inestables para la ecuación \ref{mathieu} \cite{bender2013advanced}.
+Es posible modular los parámetros $a, \varphi$ de la ecuación \ref{mathieu} para generar tanto soluciones inestables como soluciones estables para todo t. Utilizando teoría de perturbación es posible encontrar las fronteras para las regiones en el espacio de configuraciones $(a, \varphi)$ para generar soluciones inestables para la ecuación \ref{mathieu} \cite{bender2013advanced}.
 
 La ecuación \ref{mathieu} tiene dos particularidades que se explotarán para trabajar con la estabilidad de sus soluciones:
 
@@ -416,7 +416,7 @@ La ecuación \ref{mathieu} es muy particular, debido a que presenta simetría en
 Buscaremos aproximaciones para obtener las regiones donde se transicionan las soluciones de estable a inestable en el plano $\left(a, \varphi \right)$, en adelante referidas como \textit{fronteras de estabilidad}. 
 
 \begin{enumerate}
-	\item \textit{Revisión perturbativa de soluciones estables}: Sea $a >  0,\ a \neq \frac{k^2}{4},\ k \in \{0,1,2,3,\dots\}$. Consideremos una expansión perturbativa para $\theta$:
+	\item \textit{Revisión perturbativa de soluciones estables}: Sea $a > 0$. Consideremos una expansión perturbativa para $\theta$:
 	
 	\begin{equation}
 		\theta(t) = \theta_0(t) + \varphi \theta_1(t) + \varphi^2 \theta_2(t) + \dots
@@ -455,9 +455,12 @@ Buscaremos aproximaciones para obtener las regiones donde se transicionan las so
 	
 	\begin{equation}
 		a \in \left(n\pi \omega\right)^2\ \forall\ n \in \mathbb{N},\ n\geq 1
+		\label{reso}
 	\end{equation}
 	
-	Esto nos indica que siempre y cuando, para la expansión peprturbativa de $\theta$, se cumpla que $a \not \in \left(n\pi \omega\right)^2$, es posible garantizar que la solución es inestable. Ahora, es necesario saber para qué otros valores de $a$ se mantiene la condición de inestabilidad, así como para qué valores de $a$ se presenta una transición entre estabilidad e inestabilidad.
+	Es posible, mediante el cambio de variable $a = \omega_0^2$, $2 \pi \omega = \omega_p$, obtener que la condición descrita por \ref{reso} se puede reescribir como $\omega_p = \frac{2 \omega_0}{n},\ n \in \{1,2,3,\dots\}$. Esta condición da pie al fenómeno de \textit{resonancia paramétrica} \cite{goldstein19801}.
+	
+	Esto nos indica que siempre y cuando, para la expansión perturbativa de $\theta$, se cumpla que $a \not \in \left(n\pi \omega\right)^2$, es posible garantizar que la solución es inestable. Ahora, es necesario saber para qué otros valores de $a$ se mantiene la condición de inestabilidad, así como para qué valores de $a$ se presenta una transición entre estabilidad e inestabilidad.
 	\item{Revisión perturbativa para soluciones de $a$ cercanas a $\left(\pi \omega\right)^2$}:
 	Empezaremos asumiendo que $a$ es una serie de potencias en $\varphi$:
 	
@@ -540,12 +543,21 @@ para el término $\varphi^0$, la solución es $f_0 = F(\tau) \exp\left(i \pi \om
 \end{enumerate}
 Es posible continuar este proceso para órdenes mayores o iguales a $\varphi^2$, pero el análisis se va a truncar hasta este punto, por brevedad.
 
+
+
 % IDEAS
 % Expandir \omega_0^2 para generar una ecuacion de mathieu y aplicar lo aprendido para inducir soluciones estables al variar \omega_0^2
  
-\subsection{Modulación de parámetros vs fuerza externa}
-\subsubsection{Ejemplo: Péndulo paramétrico, resonancia paramétrica}
+%\subsection{Modulación de parámetros vs fuerza externa}
+
+
+
+%\subsubsection{Resonancia paramétrica}
+
+
+
 \section{Amortiguamiento en sistemas dinámicos}
+
 
 
 \lipsum
