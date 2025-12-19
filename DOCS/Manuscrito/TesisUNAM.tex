@@ -296,7 +296,7 @@ Lo que indica que el ángulo cambia de manera periódica si no existen fuerzas d
 \section{Osciladores Paramétricos}
 
 \subsection{Definiciones y tipos de osciladores paramétricos}
-Ahora, se evalúa un péndulo sometido a un movimiento arbitrario generado por el pivote que lo sostiene. Esto es un ejemplo de una familia de sistemas conocidas como \textit{Péndulos paramétricos}, debido a que existe un movimiento regulado por parámetros dependientes del tiempo, y el movimiento al que se somete el pivote se le conoce como \textit{excitación paramétrica}. 
+Considérese un péndulo sometido a un movimiento arbitrario generado por el pivote que lo sostiene. Este fenómeno forma parte de una familia de sistemas conocidos como \textit{Péndulos paramétricos}, debido a que existe un movimiento regulado por parámetros dependientes del tiempo, y el movimiento al que se somete el pivote se le conoce como \textit{excitación paramétrica}. 
 Considere que la excitación paramétrica descrita para el pivote genera un campo gravitacional de la forma:
 
 \begin{equation}
@@ -317,13 +317,13 @@ Al ser $g$ dependiente del tiempo, es extremadamente complicado el proceso para 
 Analizaremos el caso particular donde:
 
 \begin{equation}
-g(t) = g_0 + \varphi \cos(2\pi\Omega t)
+g(t) = g_0 + \varphi \cos\left(2\pi\Omega t\right)
 \end{equation}
 
 Es decir, el movimiento del pivote es periódico. Sustituyendo en la ecuación \ref{ecparam} obtenemos
 
 \begin{equation}
-\ddot{\theta} + \frac{g}{r}\left(a + h\cos(2\pi\Omega t)\right)\theta = 0
+\ddot{\theta} + \frac{g}{r}\left(a + h\cos\left(2\pi\Omega t\right)\right)\theta = 0
 \label{mathieu}
 \end{equation}
 
@@ -449,7 +449,7 @@ Buscaremos aproximaciones para obtener las regiones donde se transicionan las so
 		&+ \exp\left(i (\sqrt{a} - 2\pi \omega) t\right) + 
 		\exp\left(-i (\sqrt{a} + 2\pi \omega) t\right) \Bigg]
 	\end{aligned}
-\label{soltheta1}
+	\label{soltheta1}
 	\end{equation}	
 	Notamos que, para que $\theta_1$ se convierta en una solución divergente (es decir, que sea posible recuperar la relación $2 \cos\left(at\right) = \exp\left(i a t\right) + \exp\left(- i at\right)$), se tiene que cumplir la condición $a = \left(\pi \omega\right)^2$. Este proceso puede ser repetido para órdenes de perturbación arbitrariamente grandes, dando como resultado que siempre es posible obtener soluciones divergentes para el enésimo orden de perturbación siempre y cuando se cumpla:
 	
@@ -457,23 +457,91 @@ Buscaremos aproximaciones para obtener las regiones donde se transicionan las so
 		a \in \left(n\pi \omega\right)^2\ \forall\ n \in \mathbb{N},\ n\geq 1
 	\end{equation}
 	
-	Esto nos indica que siempre y cuando, para la expansión peprturbativa de $\theta$, se cumpla que $a /not /in \left(n\pi \omega\right)^2$, es posible garantizar que la solución es inestable. Ahora, es necesario saber para qué otros valores de $a$ se mantiene la condición de inestabilidad, así como para qué valores de $a$ se presenta una transición entre estabilidad e inestabilidad.
+	Esto nos indica que siempre y cuando, para la expansión peprturbativa de $\theta$, se cumpla que $a \not \in \left(n\pi \omega\right)^2$, es posible garantizar que la solución es inestable. Ahora, es necesario saber para qué otros valores de $a$ se mantiene la condición de inestabilidad, así como para qué valores de $a$ se presenta una transición entre estabilidad e inestabilidad.
 	\item{Revisión perturbativa para soluciones de $a$ cercanas a $\left(\pi \omega\right)^2$}:
 	Empezaremos asumiendo que $a$ es una serie de potencias en $\varphi$:
 	
 	\begin{equation}
-		a = a_0 + a_1 \varphi + a_2 \varphi^2 + \dots
+		a = \left(\pi \omega\right)^2 + a_1 \varphi + O(\varphi^2)
 	\end{equation}
 	
 	Sustituyendo en \ref{mathieu} obtenemos:
 	
 	\begin{equation}
-		= 0
+		\ddot{\theta} + \frac{g}{r}\left( \left(\pi \omega\right)^2 + \left(a_1 + \frac{\cos\left(2\pi\Omega t\right)}{g}\right) \varphi + a_2 \varphi^2 + \dots \right)\theta= 0
+		\label{frontera}
 	\end{equation}
 	
-\end{enumerate}
+	Ahora, aplicando una expansión de escala múltiple para $\theta$ para la ecuación \ref{frontera}, de la forma
+	
+	\begin{equation}
+		\theta(t) = f_0(t, \tau) + \varphi f_1(t, \tau) + \varphi^2 f_2(t, \tau) + \dots
+	\end{equation}
+	
+	Siendo $\tau = \varphi t$. Esto resulta en las siguientes ecuaciones para la expansión perturbativa en potencias de $\varphi$:
 
-%\subsection{Definición de excitación paramétrica}
+	\begin{equation}
+	\begin{cases}
+		\varphi^0: \frac{\partial^2 f_0}{\partial t^2} + f_0\left(\pi \omega\right)^2 = 0\\
+		\varphi^1: \frac{\partial^2 f_1}{\partial t^2} + f_1\left(\pi \omega\right)^2 = -\left(a_1 + 2\cos\left(2 \pi \omega t\right)\right) f_0 - 2 \frac{\partial^2 f_0}{\partial t \partial \tau}\\
+		\dots
+	\end{cases}
+	\label{ecsphi2}
+	\end{equation}	
+	
+para el término $\varphi^0$, la solución es $f_0 = F(\tau) \exp\left(i \pi \omega t\right) + F^{\ast}(\tau) \exp\left(-i \pi \omega t\right)$. Al sustituir en \ref{ecsphi2}, para el término proporcional a $\varphi^1$, se obtiene:
+	\begin{equation}
+	\begin{aligned}
+	\frac{\partial^2 f_1}{\partial t^2} + f_1 \left(\pi \omega\right)^2 = -\left[a_1 F + 2i\omega \pi F' + F^{\ast} \right] \exp\left(i \pi \omega t\right) - F\exp\left(i 3 \pi \omega t\right) \\
+	- \left(F + 2 i \pi \omega F^{\ast'} + F^{\ast} a_1\right) \exp\left(- i\pi\omega t\right) + F^{\ast}\exp\left(- i3\pi\omega t\right)
+	\end{aligned}
+	\end{equation}
+	
+	donde podemos concluir que la solución divergen cuando:
+	\begin{equation}
+	\begin{cases}
+		i F^{\ast '} = \frac{1}{2 \pi \omega} \left(F + F^{\ast} a_1\right)\\
+		i F' = -\frac{1}{2 \pi \omega} \left(Fa_1 + F^{\ast}\right)
+	\end{cases}	
+	\end{equation}
+	
+	Modificando el sistema al descomponer $F(\tau)$ en componentes real e imaginario de la forma:
+	\begin{equation}
+		F(\tau) = F_r(\tau) + i F_j(\tau)
+	\end{equation}
+	
+	Podemos concluir que la solución diverge cuando las ecuaciones para $F_r$ y $F_j$ son:
+	\begin{equation}
+	\begin{cases}
+		F_r'(\tau) = \frac{F_j}{2\pi \omega}\left(1-a_1\right)\\
+		F_j'(\tau) = \frac{F_r}{2\pi \omega}\left(1+a_1\right)
+	\end{cases}
+	\end{equation}
+	
+	Es posible concluir entonces que la parte real de F sigue la ecuación diferencial:
+	
+	\begin{equation}
+		F_r"(\tau) = \frac{F_r}{\left(2 \pi \omega\right)^2}\left(1-a_1^2\right)
+	\end{equation}
+	
+	Que nos indica entonces que:
+	
+	\begin{equation}
+		F_r(\tau) = F_o \exp\left(\pm \sqrt{1-a_1^2} \tau\right)
+	\end{equation}
+	
+	De esta manera, podemos concluir que las soluciones que inducen inestabilidad en la forma de crecimiento monotonico y no acotado ocurren para el caso donde  $a_1 \in (-1,1)$, mientras que para obtener soluciones estables, $a_1 \not \in [-1,1]$ concluyendo así que la frontera de estabilidad cercana a $\varphi$ existe cuando $a_1 = \pm 1$. Por tanto, la expansión en series de $a$ en la vecindad cercana a $\varphi = 0$ es:
+	
+	\begin{equation}
+		a = (\pi \omega)^2 \pm \varphi + O(\varphi^2)
+		\label{exporden2}
+	\end{equation}
+	Es decir, que para segundo orden la frontera de estabilidad consiste de dos rectas a $\pm \frac{\pi}{2}$ radianes del eje a en el espacio $(a, \varphi)$. 	
+\end{enumerate}
+Es posible continuar este proceso para órdenes mayores o iguales a $\varphi^2$, pero el análisis se va a truncar hasta este punto, por brevedad.
+
+% IDEAS
+% Expandir \omega_0^2 para generar una ecuacion de mathieu y aplicar lo aprendido para inducir soluciones estables al variar \omega_0^2
  
 \subsection{Modulación de parámetros vs fuerza externa}
 \subsubsection{Ejemplo: Péndulo paramétrico, resonancia paramétrica}
