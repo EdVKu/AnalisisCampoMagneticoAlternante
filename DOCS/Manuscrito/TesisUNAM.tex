@@ -227,7 +227,7 @@ Si, por ejemplo, queremos agregar un término de fricción con el aire, proporci
 
 \begin{equation}
 	\ddot{\theta} + \kappa\dot{\theta} + \frac{g}{r}\sin(\theta) + \omega^2 \cos(\Omega t)= 0
-\label{pendulo01}
+\label{pendulo1}
 \end{equation}
 
 A la ecuación \ref{pendulo1} se le conoce como \textit{ecuación del péndulo amortiguada y accionada}.
@@ -281,7 +281,30 @@ Lo que indica que el ángulo cambia de manera periódica si no existen fuerzas d
 
 \item Caso $\omega^2 \neq 0,\ \kappa = 0$:
 
-\item Caso$\omega^2 \neq 0,\ \kappa \neq 0$:
+Para la ecuacion:
+
+\begin{equation}
+	\ddot{\theta} + \frac{g}{r}\sin(\theta) + \omega^2 \cos(\Omega t)= 0
+\end{equation}
+
+\item Caso $\omega^2 \neq 0,\ \kappa \neq 0$:
+
+Para la ecuacion:
+
+\begin{equation}
+	\ddot{\theta} + \kappa\dot{\theta} + \frac{g}{r}\sin(\theta) + \omega^2 \cos(\Omega t)= 0
+\end{equation}
+
+es posible generar un cambio de variable
+
+\begin{equation}
+	\begin{cases}
+		\dot{\theta} = \beta \\
+		\dot{\beta} = - \left(\kappa \beta + \frac{g}{r}\sin(\theta) + \omega^2 \cos(\Omega t)\right)
+	\end{cases}
+\end{equation}
+
+Lo cual nos permite crear un espacio fase bidimensional, cuyas soluciones pueden ser resueltas numéricamente. 
 
 \end{itemize}
 
@@ -312,7 +335,7 @@ La aproximación de ángulos cortos para el caso de amortiguación nula se vuelv
 
 Al ser $g$ dependiente del tiempo, es extremadamente complicado el proceso para obtener una solución no trivial. Sin embargo, es posible reconocer al instante que el caso donde $\theta = \dot{\theta} = 0$ (cuando el sistema se encuentra en reposo) es una posible solución. Huelga revisar la estabilidad de dicha solución.
 
-\subsection{Ecuaciones clásicas de osciladores paramétricos} 
+\subsection{Ecuaciones clásicas de osciladores paramétricos: Ecuación de Mathieu} 
 
 Analizaremos el caso particular donde:
 
