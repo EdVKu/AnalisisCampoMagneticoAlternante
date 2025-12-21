@@ -1,0 +1,51 @@
+\chapter{Introducción}
+
+\section{Motivación}
+
+El trabajo realizado por Moctezuma y colaboradores \cite{Moctezuma_2025} consiste en un balín de metal ferromagnético posicionado en una mesa de vidrio, el cual es perturbado por un campo magnético oscilante inducido por un par de bobinas de Helmholz, y tiene una dinámica que puede ser modelada mediante la siguiente ecuación:
+
+\begin{equation}
+    \ddot{x} + \beta \dot{x} + \omega_o^2\sin(2\pi f t)\sin(x) = 0
+    \label{ec1}
+\end{equation}
+
+Modificada a partir de la ecuación \cite{PhysRevE.56.6613}:
+
+\begin{equation}
+    I \ddot{\theta} + b\dot{\theta} + m\left(B_{dc} + B_{ac}\sin(\omega t)\right)\sin(\theta) = 0
+    \label{ec2}
+\end{equation}
+Donde $B_{dc}$ es la amplitud del campo magnético formado por la componente DC, y $B_{ac}$ es la amplitud del componente AC del campo magnético. Debido a que solamente se utiliza el componente AC, de \ref{ec2} se puede obtener \ref{ec1}.
+
+La ecuación \ref{ec1} describe a $x = x(t)$, el ángulo polar formado entre el momento angular del balín y el eje z, usando los siguientes parámetros:
+
+\begin{enumerate}
+    \item f: La frecuencia a la que se modifica la intensidad y dirección del campo magnético, considerando que este está descrito por la función vectorial $\vec{B}(t) = B_o \sin(2\pi f t) \hat{k}$.
+    \item $\omega_o^2$: $\frac{mB_{ac}}{I f^2}$, con I el momento de inercia del objeto y m su masa.
+    \item $\beta$: Un parámetro de amortiguación.
+\end{enumerate}
+
+En primera instancia, es posible observar que la ecuación descrita es no lineal. Por tanto, la obtención de todas las posibles soluciones para x de manera analítica resulta prácticamente imposible. Sin embargo, es posible manipular los parámetros fijos de la ecuación para aproximarnos a problemas similares más simples que brinden más información sobre el comportamiento de las soluciones presentes para ciertos regímenes. En particular, con la frecuencia, se pudieron reconocer tres regímenes principales:
+
+\begin{enumerate}
+    \item El régimen de bajas frecuencias
+    \item El régimen de frecuencias medias
+    \item El régimen de frecuencias altas
+\end{enumerate}
+
+En el presente trabajo de tesis, la labor analítica se llevó a cabo en el régimen de bajas frecuencias, debido a que da pie a diversas simplificaciones altamente beneficiosas para llevar a cabo procesos de \textit{fine-tuning} a la ecuación, generando soluciones cuyo comportamiento sea predecible, y se conozca con suficiente precisión.
+
+\section{Objetivo General}
+Realizar, a partir de la ecuación \ref{ec1}, un análisis minucioso y detallado a sus parámetros fijos en distintos regímenes, que permitan obtener soluciones no caóticas, soluciones cerradas, y transiciones entre un tipo de solución y otro. En particular, para el régimen de baja frecuencia, se obtendrán, de manera analítica, estimaciones a los parámetros fijos que permitan soluciones cerradas en un periodo de tiempo dado.
+\section{Objetivos Particulares}
+\begin{itemize}
+    \item Obtener diagramas de bifurcación mediante métodos numéricos, basados en los distintos parámetros fijos de la ecuación, para así detectar comportamiento anómalo en las soluciones para la velocidad angular.
+    \item Utilizar métodos de promediado para obtener datos nuevos, y corroborar numéricamente su comportamiento.
+    % esto está en veremos, tengo que discutirlo con Sevilla
+\end{itemize}
+
+\tableofcontents
+\listoffigures
+
+    
+\mainmatter

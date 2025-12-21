@@ -1,0 +1,119 @@
+\chapter{Código de Simulación del Sistema Dinámico}
+\label{anexo:A}
+
+\section{Descripción General}
+Este anexo contiene el código completo utilizado para la simulación del sistema dinámico no lineal analizado en el Capítulo \ref{cap:exp}. El sistema está descrito por ecuaciones diferenciales en el espacio de fases y se resuelve numéricamente utilizando el método Tsit5, de la paquetería \textit{DifferentialEquations.jl} del lenguaje de programación \textit{Julia} \cite{rackauckas2017differentialequations}.
+
+\section{Parámetros y Configuración Inicial}
+
+\subsection{Configuración Temporal}
+\begin{align*}
+&t_{\text{inicio}} = 0 \\
+&t_{\text{final}} = 6000 \\
+&t_{\text{span}} = (t_{\text{inicio}}, t_{\text{final}})
+\end{align*}
+
+\subsection{Parámetros del Sistema}
+\begin{align*}
+&D = 900 \quad \text{(Dimensión del sistema)} \\
+&F = 800 \quad \text{(Número de frecuencias)} \\
+&\omega = 1 \quad \text{(Frecuencia natural)} \\
+&x_o \sim \mathcal{U}(0,\pi)^D \quad \text{(Condiciones iniciales aleatorias)} \\
+&y_o = 0 \quad \text{(Velocidad inicial)}
+\end{align*}
+
+\subsection{Rangos de Parámetros}
+\begin{align*}
+&\beta = [0.01, 0.7] \cdot \omega \quad \text{(Coeficiente de amortiguamiento)} \\
+&f = [0.1, 1.5] \cdot 2\pi \quad \text{(Frecuencias de excitación)}
+\end{align*}
+
+\section{Implementación del Sistema Dinámico}
+
+\subsection{Función del Espacio de Fases}
+\begin{lstlisting}[language=C++, caption={Implementación de las ecuaciones del espacio de fases}, label=code:phasespace]
+@inline function PhaseSpace!(du::Vector{Float64}, 
+                           u::Vector{Float64}, 
+                           Omega::Vector{Float64}, 
+                           t::Float64)
+    x, y = u
+    $beta, omega, phi = Omega$
+    du[1] = y
+    du[2] = -(beta*y + omega^2 * sin(phi*t) * sin(x))
+end
+\end{lstlisting}
+
+\section{Configuración de la Simulación}
+
+\subsection{Condiciones Específicas}
+\begin{lstlisting}[language=C++, caption={Configuración de parámetros para la simulación}, label=code:config]
+# Parametros para sistema con amortiguamiento negativo
+Omega1 = [-0.5, omega, f[10]]
+
+# Condicion inicial
+incond1 = [x_o[5], y_o]
+
+# Definicion del problema de valores iniciales
+prob1 = ODEProblem(PhaseSpace!, incond1, tspan, Omega1)
+\end{lstlisting}
+
+\subsection{Condición de Terminación}
+\begin{lstlisting}[language=C++, caption={Condición para terminar la simulación por divergencia}, label=code:termination]
+condition(u, t, integrator) = any(x -> abs(x) > 1e10, u)
+affect!(integrator) = terminate!(integrator)
+cb = DiscreteCallback(condition, affect!)
+\end{lstlisting}
+
+\section{Ejecución y Solución}
+
+\subsection{Resolución Numérica}
+\begin{lstlisting}[language=C++, caption={Solución del sistema diferencial}, label=code:solution]
+sol = solve(prob1, Tsit5(), callback = cb, 
+            reltol=1e-8, abstol=1e-8)
+\end{lstlisting}
+
+\subsection{Extracción de Resultados}
+\begin{lstlisting}[language=C++, caption={Procesamiento de la solución}, label=code:processing]
+# Extraer trayectorias
+y_ = [u[2] for u in sol.u]  # Velocidades
+x_ = [u[1] for u in sol.u]  # Posiciones
+t_ = sol.t                  # Tiempos
+
+# Calcular condicion para el grafico
+cond_plot = [w^2 - Omega1[1]*i for i in y_]
+\end{lstlisting}
+
+\section{Visualización de Resultados}
+
+\subsection{Generación del Gráfico}
+\begin{lstlisting}[language=C++, caption={Código para generar la figura de resultados}, label=code:plotting]
+plot(t_, y_, 
+     xlabel="tiempo (s)", 
+     ylabel="v(t)",
+     label="v(t)", 
+     title="Velocidad del sistema con beta negativo ($(Omega1[1]))")
+
+plot!(t_, cond_plot, 
+      label="omega_o^2 - betav")
+
+savefig("betaneg_0_1.png")
+\end{lstlisting}
+
+\section{Paquetes y Dependencias}
+\begin{itemize}
+\item \texttt{Random}: Generación de números aleatorios
+\item \texttt{Plots}: Visualización de resultados
+\item \texttt{FFTW}: Transformadas de Fourier
+\item \texttt{Statistics}: Análisis estadístico
+\item \texttt{DifferentialEquations}: Resolución de ecuaciones diferenciales
+\end{itemize}
+
+\section{Consideraciones Numéricas}
+\begin{itemize}
+\item Tolerancia relativa: $10^{-8}$
+\item Tolerancia absoluta: $10^{-8}$
+\item Método de integración: Tsit5 (método de Runge-Kutta de orden 5/4)
+\item Semilla aleatoria: 5678 (para reproducibilidad)
+\end{itemize}
+
+Este código genera los resultados presentados en la Sección \ref{cap:exp}, mostrando el comportamiento del sistema con coeficiente de amortiguamiento negativo.

@@ -1,0 +1,132 @@
+\chapter{Análisis preliminar}
+    \section{Algunos resultados preliminares para el espacio fase}
+
+    La definición para la derivada temporal de la velocidad presente en \ref{espfase} está compuesta de dos funciones seno, por lo que se cumple que
+
+    \begin{align}
+        \omega_o\sin(2\pi f t) &\leq \omega_o\\
+        -\omega_o\sin(x) &\leq \omega_o
+    \end{align}
+
+    Por tanto, es posible obtener una cota superior para $\dot{v}$.
+    Esta es:
+
+    \begin{equation}
+        \dot{v} \leq \omega_o^2 -\beta v
+        \label{cotainfdotv}
+    \end{equation}
+
+    asumiendo $\omega_o^2 - \beta v >0 $. \ref{cotainfdotv} nos brinda una forma de definir la \textit{función cota} para v, una función cuyo valor sirve para acotar a v. Resolviendo \ref{cotainfdotv}, sabiendo que $v(0) = 0$, se obtiene:
+
+    \begin{align*}
+        \int_{v(0)}^{v(t)} \frac{dv}{\omega_o^2 -\beta v} &\leq t\\
+        \frac{-1}{\beta} \ln\left(\frac{\omega_o^2 -\beta v(t)}{\omega_o^2}\right) &\leq t
+    \end{align*}
+
+    Asumiendo que $\beta > 0$, esto nos indica que:
+
+    \begin{align*}
+        \ln\left(\frac{\omega_o^2 -\beta v(t)}{\omega_o^2}\right) &\geq- \beta t\\
+        \omega_o^2 - \beta v(t) &\geq \omega_o^2\exp\left(-\beta t\right)\\
+        \omega_o^2\left(1-\exp(-\beta t)\right) &\geq \beta v\\
+        v(t) &\leq
+        \frac{\omega_o^2}{\beta}\left(1-\exp(-\beta t)\right) 
+    \end{align*}
+
+    En $t = 0$, se cumple que $v(0) \leq 0$, lo cual concuerda con lo asumido. De igual manera, $\lim_{t \to \infty} v(t) \leq \frac{\omega_o^2}{\beta}$. Esto nos permite deliberar que la velocidad está acotada para valores grandes de t, para $\beta > 0$. Repitiendo el procedimiento para $\beta <0$ se obtiene:
+
+    \begin{equation}
+        v(t) \leq
+        \frac{\omega_o^2}{\beta}\left(1-\exp(-\beta t)\right)
+    \end{equation}
+
+    Notemos que $-\beta t>0$, por lo que esta cota superior para $v(t)$ diverge.
+
+Considerando ahora el caso donde $\omega_o^2 - \beta v < 0$, es posible obtener una cota \textit{inferior} para la solución de $v(t)$, la cual es simplemente:
+
+\begin{equation}
+        \frac{\omega_o^2}{\beta}\left(1-\exp(-\beta t )\right) \leq v(t)
+\end{equation}
+
+Estos cálculos nos permiten garantizar valores acotados superiormente para $v(t)$ considerando a $\omega_o^2$ en función de $v$. Considerando la ecuación \ref{ec2}, como $\omega_o^2 \equiv \frac{mB_{dc}}{I}$, entonces al modular el campo magnético en función de la frecuencia es posible acotar la velocidad, y que esta cota converga a un valor conocido en tiempos muy altos.
+    \subsubsection{Corroboración experimental}
+    \label{cap:exp}
+
+    Utilizando la biblioteca \textit{DifferentialEquations.jl} del lenguaje de programación Julia\cite{rackauckas2017differentialequations} se pudieron obtener los siguientes resultados para distintos valores de $\beta$ menores a cero:
+
+\begin{figure}[h!]
+    \centering
+    \begin{tabular}{ccc}
+        \begin{subfigure}{0.3\linewidth}
+            \includegraphics[width=\linewidth]{betaneg_1.png}
+            \caption{Resultados de $v(t)$ para $\beta = -1$}
+            \label{fig:beta1}
+        \end{subfigure}
+        &
+        \begin{subfigure}{0.3\linewidth}
+            \includegraphics[width=\linewidth]{betaneg_0_5.png}
+            \caption{Resultados de $v(t)$ para $\beta = -0.5$}
+            \label{fig:beta05}
+        \end{subfigure}
+        &
+        \begin{subfigure}{0.3\linewidth}
+            \includegraphics[width=\linewidth]{betaneg_0_01.png}
+            \caption{Resultados de $v(t)$ para $\beta = -0.01$}
+            \label{fig:beta001}
+        \end{subfigure}
+    \end{tabular}
+    \caption{Resultados para $v(t)$ en regiones temporales donde $\omega_o^2 - \beta v > 0$ para distintos valores de $\beta$}
+    \label{fig:all_betas}
+\end{figure}
+
+\newpage
+Los anteriores resultados permiten observar la presencia de divergencia en las soluciones donde $\beta < 0$. El tiempo de ejecución de la simulación sigue la condición $\omega_o^2 - \beta y >0$. Es posible garantizar que la condición $\omega_o^2 - \beta y >0$ se cumpla siempre y cuando $y>0$. De igual manera, notamos que al restarle el valor de velocidad obtenido numéricamente a la imagen de la función cota, obtenemos valores postivos, concordando esto con el hecho de que la función $h(t) \equiv \frac{\omega_o^2}{\beta}\left(1-\exp(-\beta t)\right)$ es una cota superior.
+
+\begin{figure}[h!]
+    \centering
+    \begin{tabular}{ccc}
+        \begin{subfigure}{0.3\linewidth}
+            \includegraphics[width=\linewidth]{betaneg_1_cota.png}
+            \caption{Resultados de $h(t)-v(t)$ para $\beta = -1$}
+            \label{fig:beta1c}
+        \end{subfigure}
+        &
+        \begin{subfigure}{0.3\linewidth}
+            \includegraphics[width=\linewidth]{betaneg_0_5_cota.png}
+            \caption{Resultados de $h(t)-v(t)$ para $\beta = -0.5$}
+            \label{fig:beta05c}
+        \end{subfigure}
+        &
+        \begin{subfigure}{0.3\linewidth}
+            \includegraphics[width=\linewidth]{betaneg_0_01_cota.png}
+            \caption{Resultados de $h(t)-v(t)$ para $\beta = -0.01$}
+            \label{fig:beta001c}
+        \end{subfigure}
+    \end{tabular}
+    \caption{Corroboración experimental de la función cota para diferentes valores negativos de $\beta$}
+    \label{fig:cotas_beta}
+\end{figure}
+
+    \subsection{Teorema de Grobman-Hartman}
+
+     El \textit{Teorema de Grobman-Hartman} nos indica lo siguiente:
+     \begin{theorem}
+     Sea $\vec{x^{\ast}}$ un punto fijo hiperbólico del sistema no lineal, autónomo. Entonces, las propiedades dinámicas del sistema son cualitativamente las mismas que las de su versión linealizada en una vecindad pequeña de $\vec{x^{\ast}}$.
+     \end{theorem}
+     %pon la ecuacion.
+     
+      \cite{chen2024nonlinear}
+    
+    \subsection{Teorema de recurrencia de Poincaré}
+
+
+    \subsection{Método de \textit{Balance Armónico}}
+    \subsection{Método de \textit{Teoría de Perturbación singular}}
+    \subsection{Comparación de métodos}
+        \subsection{Tema 2.1}
+        \subsection{Tema 2.2}
+    \section{Implementación de técnicas exploratorias aplicadas a los parámetros fijos}
+        \subsection{Mapas de Poincaré}
+        \cite{teschl2012ordinary}
+        \subsection{Tema 2.5}
+    \section{Tema 3}
