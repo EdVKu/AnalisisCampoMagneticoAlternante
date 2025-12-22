@@ -23,8 +23,12 @@ C.~M. Bender and S.~A. Orszag, {\em Advanced mathematical methods for
 \newblock Springer Science \& Business Media, 2013.
 
 \bibitem{goldstein19801}
-H.~Goldstein, C.~Poole, J.~Safko, {\em et~al.}, ``1., classical mechanics,''
-  1980.
+H.~Goldstein, C.~Poole, J.~Safko, {\em et~al.}, {\em 1., Classical Mechanics}.
+\newblock Addison-Wesley, Reading, MA, 1980.
+
+\bibitem{atkins2013dictionary}
+A.~G. Atkins and M.~Escudier, {\em A dictionary of mechanical engineering}.
+\newblock Oxford University Press, USA, 2013.
 
 \bibitem{gitterman2010chaotic}
 M.~Gitterman, {\em The Chaotic Pendulum}.

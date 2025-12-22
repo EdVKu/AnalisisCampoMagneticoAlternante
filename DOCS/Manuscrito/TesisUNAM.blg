@@ -6,45 +6,45 @@ Reallocating 'name_of_file' (item size: 1) to 7 items.
 The style file: ieeetr.bst
 Database file #1: ref.bib
 Warning--empty journal in chasnov2022scientific
-You've used 18 entries,
+You've used 19 entries,
             1876 wiz_defined-function locations,
-            592 strings with 6195 characters,
-and the built_in function-call counts, 4361 in all, are:
-= -- 464
-> -- 114
+            596 strings with 6319 characters,
+and the built_in function-call counts, 4550 in all, are:
+= -- 483
+> -- 122
 < -- 0
-+ -- 48
-- -- 30
-* -- 269
-:= -- 598
-add.period$ -- 24
-call.type$ -- 18
-change.case$ -- 13
++ -- 51
+- -- 32
+* -- 277
+:= -- 626
+add.period$ -- 27
+call.type$ -- 19
+change.case$ -- 12
 chr.to.int$ -- 0
-cite$ -- 19
-duplicate$ -- 230
-empty$ -- 441
-format.name$ -- 30
-if$ -- 1091
+cite$ -- 20
+duplicate$ -- 244
+empty$ -- 463
+format.name$ -- 32
+if$ -- 1140
 int.to.chr$ -- 0
-int.to.str$ -- 18
-missing$ -- 21
-newline$ -- 63
-num.names$ -- 18
-pop$ -- 61
+int.to.str$ -- 19
+missing$ -- 25
+newline$ -- 68
+num.names$ -- 19
+pop$ -- 66
 preamble$ -- 1
 purify$ -- 0
 quote$ -- 0
-skip$ -- 161
+skip$ -- 160
 stack$ -- 0
 substring$ -- 288
-swap$ -- 97
+swap$ -- 99
 text.length$ -- 0
 text.prefix$ -- 0
 top$ -- 0
 type$ -- 0
 warning$ -- 1
-while$ -- 45
-width$ -- 20
-write$ -- 178
+while$ -- 46
+width$ -- 21
+write$ -- 189
 (There was 1 warning)

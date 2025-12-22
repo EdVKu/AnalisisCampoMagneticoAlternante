@@ -1,7 +1,7 @@
-\chapter{Marco Teórico}
-\section{El péndulo simple y su ecuación completa}
+\chapter{Marco Te\'orico}
+\section{El p\'endulo simple y su ecuaci\'on completa}
 
-El péndulo simple consiste en un sistema compuesto por un objeto masivo acoplado a un trozo de hilo u otro material que pueda mantener su longitud al someterse a la carga extra del objeto masivo, y que sea comparativamente mucho más ligero que la carga, para así poder ignorar su peso a la hora de obtener las ecuaciones de movimiento. Considerando estas simplificaciones y asumiendo que el movimiento es coplanar a algún plano $z = t$ con t un valor constante, y con la suposición de que $r$ tiene un valor constante, el sistema se rige por el Lagrangiano siguiente, descrito en coordenadas esféricas (r,$\theta$):
+El p\'endulo simple consiste en un sistema compuesto por un objeto masivo acoplado a un trozo de hilo u otro material que pueda mantener su longitud al someterse a la carga extra del objeto masivo, y que sea comparativamente mucho m\'as ligero que la carga, para as\'i poder ignorar su peso a la hora de obtener las ecuaciones de movimiento. Considerando estas simplificaciones y asumiendo que el movimiento es coplanar a alg\'un plano $z = t$ con t un valor constante, y con la suposici\'on de que $r$ tiene un valor constante, el sistema se rige por el Lagrangiano siguiente, descrito en coordenadas esf\'ericas (r,$\theta$):
 
 \begin{equation}
 	\mathcal{L}(\theta, \dot{\theta}) = \frac{1}{2}m r^2\dot{\theta}^2 - mgr(1-\cos(\theta)) 
@@ -14,28 +14,28 @@ Aplicando ecuaciones Euler Lagrange, uno obtiene:
 	\ddot{\theta} + \frac{g}{r}\sin(\theta) = 0
 \end{equation}
 
-Si, por ejemplo, queremos agregar un término de fricción con el aire, proporcional a la velocidad angular, a la ecuación de movimiento, y un término de fuerza accionada proporcional a $\cos(\Omega t)$ obtenemos la ecuación:
+Si, por ejemplo, queremos agregar un t\'ermino de fricci\'on con el aire, proporcional a la velocidad angular, a la ecuaci\'on de movimiento, y un t\'ermino de fuerza accionada proporcional a $\cos(\Omega t)$ obtenemos la ecuaci\'on:
 
 \begin{equation}
 	\ddot{\theta} + \kappa\dot{\theta} + \frac{g}{r}\sin(\theta) + \omega^2 \cos(\Omega t)= 0
 \label{pendulo1}
 \end{equation}
 
-A la ecuación \ref{pendulo1} se le conoce como \textit{ecuación del péndulo amortiguada y accionada}.
+A la ecuaci\'on \ref{pendulo1} se le conoce como \textit{ecuaci\'on del p\'endulo amortiguada y accionada}.
 
-\subsubsection{Formas de solucionar algunos casos particulares de la ecuación \ref{pendulo01}}
+\subsubsection{Formas de solucionar algunos casos particulares de la ecuaci\'on \ref{pendulo1}}
 
 \begin{itemize}
 \item Caso $\omega^2 = 0$:
 
-Para este caso, huelga recordar la aproximación de ángulo corto $ \sin(\theta) \approx \theta$ (obtenida al truncar la serie de potencias hasta $\theta^3$), por lo que es posible resolver la ecuación \ref{pendulo01} al proponer la solución de la forma:
+Para este caso, huelga recordar la aproximaci\'on de \'angulo corto $ \sin(\theta) \approx \theta$ (obtenida al truncar la serie de potencias hasta $\theta^3$), por lo que es posible resolver la ecuaci\'on \ref{pendulo1} al proponer la soluci\'on de la forma:
 
 \begin{equation}
 	\theta = A \exp(\lambda t) 
 \label{sol1}
 \end{equation}
 
-La anterior solución nos deja con la siguiente ecuación algebráica:
+La anterior soluci\'on nos deja con la siguiente ecuaci\'on algebr\'aica:
 
 \begin{align}
 	\lambda^2 + \kappa \lambda + \frac{g}{r} &=0\\
@@ -47,14 +47,14 @@ La cual nos brinda las posibles soluciones para $\lambda$:
 	\lambda_+ &= \frac{1}{2}\left(-\kappa + \sqrt{\kappa^2 - \frac{4g}{r}}\right)\\
 	\lambda_- &= \frac{1}{2}\left(-\kappa - \sqrt{\kappa^2 - \frac{4g}{r}}\right)\\
 \end{align}
-Donde el signo del discriminante nos permite deliberar el tipo de solución a observar para casos donde $\theta$ sea pequeña. Para $\kappa^2 > \frac{4g}{r}$ tenemos que $\lambda \in \mathbb{R}$, y la ecuación \ref{sol1} es:
+Donde el signo del discriminante nos permite deliberar el tipo de soluci\'on a observar para casos donde $\theta$ sea pequeña. Para $\kappa^2 > \frac{4g}{r}$ tenemos que $\lambda \in \mathbb{R}$, y la ecuaci\'on \ref{sol1} es:
 
 \begin{equation}
 	\theta = A_+ \exp\left(-\frac{1}{2}\left(\kappa - \sqrt{\kappa^2 - \frac{4g}{r}}\right) t\right) + A_- \exp\left(-\frac{1}{2}\left(\kappa + \sqrt{\kappa^2 - \frac{4g}{r}}\right) t\right) 
 \end{equation}
 
 
-Al ser $g, r$ los valores de la longitud del péndulo y la gravedad (ambos positivos), se cumple que $\kappa^2-4\frac{g}{r}<\kappa^2$, y por consiguiente, que $\kappa - \sqrt{\kappa^2-\frac{g}{r}}>0$, por lo que, para esta ocasión, obtuvimos una solución amortiguada que en algunas fuentes (vease \cite{chasnov2022scientific}) se le denomina la solución \textit{sobreamortiguada} del sistema.
+Al ser $g, r$ los valores de la longitud del p\'endulo y la gravedad (ambos positivos), se cumple que $\kappa^2-4\frac{g}{r}<\kappa^2$, y por consiguiente, que $\kappa - \sqrt{\kappa^2-\frac{g}{r}}>0$, por lo que, para esta ocasi\'on, obtuvimos una soluci\'on amortiguada que en algunas fuentes (vease \cite{chasnov2022scientific}) se le denomina la soluci\'on \textit{sobreamortiguada} del sistema.
 
 Cuando $\kappa^2 < \frac{4g}{r}$, $\lambda \in \mathbb{C}$, es decir, las soluciones son de la forma:
 
@@ -62,25 +62,25 @@ Cuando $\kappa^2 < \frac{4g}{r}$, $\lambda \in \mathbb{C}$, es decir, las soluci
 	\theta = A_+ \exp\left(-\frac{1}{2}\left(\kappa - i\sqrt{\frac{4g}{r} - \kappa^2}\right) t\right) + A_- \exp\left(-\frac{1}{2}\left(\kappa + i\sqrt{\frac{4g}{r} - \kappa^2}\right) t\right) 
 \end{equation}
 
-Donde $i \in \mathbb{C}$ es tal que $i^{4n+2} = -1\ \forall\ n \in \mathbb{Z}$. Ahora, si $\kappa  < 0$ la solución diverge, lo cual provoca que se invalide la aproximación de ángulos cortos necesaria para calcular la solución descrita para $\theta$, lo que permite concluir que $\kappa > 0$ para que la solución presente se mantenga en el rango requerido para validar la aproximación de ángulos cortos. Si $\kappa = 0$, la solución se reduce a:
+Donde $i \in \mathbb{C}$ es tal que $i^{4n+2} = -1\ \forall\ n \in \mathbb{Z}$. Ahora, si $\kappa  < 0$ la soluci\'on diverge, lo cual provoca que se invalide la aproximaci\'on de \'angulos cortos necesaria para calcular la soluci\'on descrita para $\theta$, lo que permite concluir que $\kappa > 0$ para que la soluci\'on presente se mantenga en el rango requerido para validar la aproximaci\'on de \'angulos cortos. Si $\kappa = 0$, la soluci\'on se reduce a:
 
 \begin{equation}
 	\theta = A_+ \exp\left(\frac{1}{2}\left(i\sqrt{\frac{4g}{r}}\right) t\right) + A_- \exp\left(-\frac{1}{2}\left(i\sqrt{\frac{4g}{r}}\right) t\right) 
 \end{equation}
 
-Lo que indica que el ángulo cambia de manera periódica si no existen fuerzas de fricción, lo cual concuerda con lo observado experimentalmente para ángulos cortos.
+Lo que indica que el \'angulo cambia de manera peri\'odica si no existen fuerzas de fricci\'on, lo cual concuerda con lo observado experimentalmente para \'angulos cortos.
 
-\item Caso $\omega^2 \neq 0,\ \kappa = 0$:
+%\item Caso $\omega^2 \neq 0,\ \kappa = 0$:
 
-Para la ecuacion:
+%Para la ecuacion:
 
-\begin{equation}
-	\ddot{\theta} + \frac{g}{r}\sin(\theta) + \omega^2 \cos(\Omega t)= 0
-\end{equation}
+%\begin{equation}
+%	\ddot{\theta} + \frac{g}{r}\sin(\theta) + \omega^2 \cos(\Omega t)= 0
+%\end{equation}
 
 \item Caso $\omega^2 \neq 0,\ \kappa \neq 0$:
 
-Para la ecuacion:
+Para la ecuaci\'on:
 
 \begin{equation}
 	\ddot{\theta} + \kappa\dot{\theta} + \frac{g}{r}\sin(\theta) + \omega^2 \cos(\Omega t)= 0
@@ -95,38 +95,40 @@ es posible generar un cambio de variable
 	\end{cases}
 \end{equation}
 
-Lo cual nos permite crear un espacio fase bidimensional, cuyas soluciones pueden ser resueltas numéricamente. 
+Lo cual nos permite crear un espacio fase bidimensional, cuyas soluciones pueden ser resueltas num\'ericamente. 
 
 \end{itemize}
 
-\subsection{Ecuación exacta del péndulo}
+\subsection{Ecuaci\'on exacta del p\'endulo}
 
 
 
-\subsection{Aproximación de ángulos pequeños vs régimen no lineal}
+\subsection{Aproximaci\'on de \'angulos pequeños vs r\'egimen no lineal}
 
-\subsection{Energía y fases del péndulo no lineal}
+\subsection{Energ\'ia y fases del p\'endulo no lineal}
 
-\section{Osciladores Paramétricos}
+La aproximaci\'on de \'angulos cortos puede ser interpretada como una familia de soluciones a la ecuaci\'on \ref{pendulo1} para bajas energ\'ias. es posible desarrollar aproximaciones similares para distintos rangos de valores iniciales, generando familias de soluciones para distintos reg\'imenes energ\'eticos. A continuaci\'on se presentan algunos de estos reg\'imenes, tambi\'en expresables como \textit{fases}, para el p\'endulo no lineal:
 
-\subsection{Definiciones y tipos de osciladores paramétricos}
-Considérese un péndulo sometido a un movimiento arbitrario generado por el pivote que lo sostiene. Este fenómeno forma parte de una familia de sistemas conocidos como \textit{Péndulos paramétricos}, debido a que existe un movimiento regulado por parámetros dependientes del tiempo, y el movimiento al que se somete el pivote se le conoce como \textit{excitación paramétrica}. 
-Considere que la excitación paramétrica descrita para el pivote genera un campo gravitacional de la forma:
+\section{Osciladores Param\'etricos}
+
+\subsection{Definiciones y tipos de osciladores param\'etricos}
+Consid\'erese un p\'endulo sometido a un movimiento arbitrario generado por el pivote que lo sostiene. Este fen\'omeno forma parte de una familia de sistemas conocidos como \textit{P\'endulos param\'etricos}, debido a que existe un movimiento regulado por par\'ametros dependientes del tiempo, y el movimiento al que se somete el pivote se le conoce como \textit{excitaci\'on param\'etrica}. 
+Considere que la excitaci\'on param\'etrica descrita para el pivote genera un campo gravitacional de la forma:
 
 \begin{equation}
 g(t) = g_0 + \beta(t)
 \end{equation}
 
-La aproximación de ángulos cortos para el caso de amortiguación nula se vuelve
+La aproximaci\'on de \'angulos cortos para el caso de amortiguaci\'on nula se vuelve
 
 \begin{equation}
 \ddot{\theta} + \frac{g(t)}{r}\theta = 0
 \label{ecparam}
 \end{equation}
 
-Al ser $g$ dependiente del tiempo, es extremadamente complicado el proceso para obtener una solución no trivial. Sin embargo, es posible reconocer al instante que el caso donde $\theta = \dot{\theta} = 0$ (cuando el sistema se encuentra en reposo) es una posible solución. Huelga revisar la estabilidad de dicha solución.
+Al ser $g$ dependiente del tiempo, es extremadamente complicado el proceso para obtener una soluci\'on no trivial. Sin embargo, es posible reconocer al instante que el caso donde $\theta = \dot{\theta} = 0$ (cuando el sistema se encuentra en reposo) es una posible soluci\'on. Huelga revisar la estabilidad de dicha soluci\'on.
 
-\subsection{Ecuaciones clásicas de osciladores paramétricos: Ecuación de Mathieu} 
+\subsection{Ecuaciones cl\'asicas de osciladores param\'etricos: Ecuaci\'on de Mathieu} 
 
 Analizaremos el caso particular donde:
 
@@ -134,32 +136,32 @@ Analizaremos el caso particular donde:
 g(t) = g_0 + \varphi \cos\left(2\pi\Omega t\right)
 \end{equation}
 
-Es decir, el movimiento del pivote es periódico. Sustituyendo en la ecuación \ref{ecparam} obtenemos
+Es decir, el movimiento del pivote es peri\'odico. Sustituyendo en la ecuaci\'on \ref{ecparam} obtenemos
 
 \begin{equation}
 \ddot{\theta} + \frac{g}{r}\left(a + h\cos\left(2\pi\Omega t\right)\right)\theta = 0
 \label{mathieu}
 \end{equation}
 
-definiendo a $g_0=ga$ y $h = \frac{\varphi}{g}>{}>0$. La ecuación \ref{mathieu}, se le conoce como \textit{Ecuación de Mathieu} \cite{Rothman2006}.
+definiendo a $g_0=ga$ y $h = \frac{\varphi}{g}>{}>0$. La ecuaci\'on \ref{mathieu}, se le conoce como \textit{Ecuaci\'on de Mathieu} \cite{Rothman2006}.
 
-Es posible modular los parámetros $a, \varphi$ de la ecuación \ref{mathieu} para generar tanto soluciones inestables como soluciones estables para todo t. Utilizando teoría de perturbación es posible encontrar las fronteras para las regiones en el espacio de configuraciones $(a, \varphi)$ para generar soluciones inestables para la ecuación \ref{mathieu} \cite{bender2013advanced}.
+Es posible modular los par\'ametros $a, \varphi$ de la ecuaci\'on \ref{mathieu} para generar tanto soluciones inestables como soluciones estables para todo t. Utilizando teor\'ia de perturbaci\'on es posible encontrar las fronteras para las regiones en el espacio de configuraciones $(a, \varphi)$ para generar soluciones inestables para la ecuaci\'on \ref{mathieu} \cite{bender2013advanced}.
 
-La ecuación \ref{mathieu} tiene dos particularidades que se explotarán para trabajar con la estabilidad de sus soluciones:
+La ecuaci\'on \ref{mathieu} tiene dos particularidades que se explotar\'an para trabajar con la estabilidad de sus soluciones:
 
 \begin{enumerate}
-	\item Es periódica (cualquier solución en $\theta(t)$ también es solución en $\theta(t + T)$), siendo $T = \frac{1}{\Omega}$
+	\item Es peri\'odica (cualquier soluci\'on en $\theta(t)$ tambi\'en es soluci\'on en $\theta(t + T)$), siendo $T = \frac{1}{\Omega}$
 	\item Es de segundo orden, y lineal
 \end{enumerate}
 
-El punto 2 nos indica que es posible encontrar una solución compuesta de una combinación lineal de dos funciones, de la forma
+El punto 2 nos indica que es posible encontrar una soluci\'on compuesta de una combinaci\'on lineal de dos funciones, de la forma
 
 \begin{equation}
 	\theta(t) = A \theta_1(t) + B\theta_2(t)
 	\label{decomp1}
 \end{equation}
 
-Donde $\theta_1, \theta_2$ son periódicas. Por tanto, $\theta_1(t + T)$ y $\theta_2(t + T)$ son soluciones que pueden ser también descritas como combinaciones lineales de funciones siguiendo la misma estructura. Es decir, que
+Donde $\theta_1, \theta_2$ son peri\'odicas. Por tanto, $\theta_1(t + T)$ y $\theta_2(t + T)$ son soluciones que pueden ser tambi\'en descritas como combinaciones lineales de funciones siguiendo la misma estructura. Es decir, que
 
 \begin{equation}
 	\begin{cases}
@@ -169,7 +171,7 @@ Donde $\theta_1, \theta_2$ son periódicas. Por tanto, $\theta_1(t + T)$ y $\the
 	\label{decomp2}
 \end{equation}
 
-Las ecuaciones \ref{decomp1} y \ref{decomp2} nos permiten generar una descripción para $\theta(t + T)$, en términos de sus componentes $\theta_1(t), \theta_2(t)$
+Las ecuaciones \ref{decomp1} y \ref{decomp2} nos permiten generar una descripci\'on para $\theta(t + T)$, en t\'erminos de sus componentes $\theta_1(t), \theta_2(t)$
 
 \begin{equation}
 	\theta(t + T) = \left(A\alpha + B\gamma\right) \theta_1(t) + \left(A\beta + B\delta\right)  \theta_2(t)
@@ -199,7 +201,7 @@ Esto nos permite describir el sistema presente en \ref{decomp3} como
    \label{matriz}
 \end{equation}
 
-La descripción presente en \ref{matriz} nos permite elegir a $(A, B)$ como vector propio de la matriz correspondiente, garantizando que $X = \tau A,\ Y = \tau B$, con $\tau$ uno de los valores propios de la matriz asociada al sistema \ref{matriz}. Sustituyendo en la ecuación \ref{functheta0} se puede describir a $\theta(t + T)$ como:
+La descripci\'on presente en \ref{matriz} nos permite elegir a $(A, B)$ como vector propio de la matriz correspondiente, garantizando que $X = \tau A,\ Y = \tau B$, con $\tau$ uno de los valores propios de la matriz asociada al sistema \ref{matriz}. Sustituyendo en la ecuaci\'on \ref{functheta0} se puede describir a $\theta(t + T)$ como:
 
 \begin{equation}
 	\theta(t + T) = \tau \theta(t)
@@ -215,22 +217,22 @@ Con los siguientes valores a elegir para $\tau$:
 \end{cases}
 \end{equation}
 
-La ecuación \ref{functheta1} nos permite describir a $\theta$ de la siguiente, manera, induciendo el parámetro $ 2 \pi \xi = \ln( \tau)$:
+La ecuaci\'on \ref{functheta1} nos permite describir a $\theta$ de la siguiente, manera, induciendo el par\'ametro $ 2 \pi \xi = \ln( \tau)$:
 
 \begin{equation}
 	\theta(t) = \exp(2\pi \xi) \psi(t)
 \end{equation}
 
-Con $\psi(t)$ una función periódica de periodo T. Notemos que la estabilidad de la solución depende del valor de $\Re(\xi)$. Cuando este  parámetro es positivo, la solución es \textit{inestable}, porque $\theta$ diverge en el límite $t \to \infty$, mientras que si no lo es, la solución es \textit{estable}, porque $\theta$ converge a cero en el límite $t \to \infty$.
+Con $\psi(t)$ una funci\'on peri\'odica de periodo T. Notemos que la estabilidad de la soluci\'on depende del valor de $\Re(\xi)$. Cuando este  par\'ametro es positivo, la soluci\'on es \textit{inestable}, porque $\theta$ diverge en el l\'imite $t \to \infty$, mientras que si no lo es, la soluci\'on es \textit{estable}, porque $\theta$ converge a cero en el l\'imite $t \to \infty$.
 
-La ecuación \ref{mathieu} es muy particular, debido a que presenta simetría en la traslación $t \to -t$, por lo que sólo es posible garantizar la estabilidad cuando $\Re(\xi) = 0$. Esto nos garantiza que las soluciones sean periódicas, con amplitud constante respecto del tiempo. 
+La ecuaci\'on \ref{mathieu} es muy particular, debido a que presenta simetr\'ia en la traslaci\'on $t \to -t$, por lo que s\'olo es posible garantizar la estabilidad cuando $\Re(\xi) = 0$. Esto nos garantiza que las soluciones sean peri\'odicas, con amplitud constante respecto del tiempo. 
 
-\subsubsection{Fronteras de estabilidad para la ecuación \ref{mathieu}}
+\subsubsection{Fronteras de estabilidad para la ecuaci\'on \ref{mathieu}}
 
 Buscaremos aproximaciones para obtener las regiones donde se transicionan las soluciones de estable a inestable en el plano $\left(a, \varphi \right)$, en adelante referidas como \textit{fronteras de estabilidad}. 
 
 \begin{enumerate}
-	\item \textit{Revisión perturbativa de soluciones estables}: Sea $a > 0$. Consideremos una expansión perturbativa para $\theta$:
+	\item \textit{Revisi\'on perturbativa de soluciones estables}: Sea $a > 0$. Consideremos una expansi\'on perturbativa para $\theta$:
 	
 	\begin{equation}
 		\theta(t) = \theta_0(t) + \varphi \theta_1(t) + \varphi^2 \theta_2(t) + \dots
@@ -247,14 +249,14 @@ Buscaremos aproximaciones para obtener las regiones donde se transicionan las so
 	\label{ecsphi}
 	\end{equation}
 	
-	Observamos que la solución para $\theta$ diverge si $a \neq 0$, por lo que para $a > 0$, tenemos que:
+	Observamos que la soluci\'on para $\theta$ diverge si $a \neq 0$, por lo que para $a > 0$, tenemos que:
 	
 	\begin{equation}
 	\theta_0(t) = A \exp\left( i \sqrt{a} t\right) + A \exp\left(-i\sqrt{a} t\right)
 	\label{soltheta0}
 	\end{equation}
 	
-	Utilizando la relación $2 \cos\left(at\right) = \exp\left(i a t\right) + \exp\left(- i at\right)$, es posible obtener una expresión para la ecuación inducida por $\varphi^2$:
+	Utilizando la relaci\'on $2 \cos\left(at\right) = \exp\left(i a t\right) + \exp\left(- i at\right)$, es posible obtener una expresi\'on para la ecuaci\'on inducida por $\varphi^2$:
 	\begin{equation}
 	\begin{aligned}
 	\ddot{\theta}_1 + \frac{g}{r} a \theta_1 = -2 \frac{Ag}{r} \Bigg[ 
@@ -265,17 +267,17 @@ Buscaremos aproximaciones para obtener las regiones donde se transicionan las so
 	\end{aligned}
 	\label{soltheta1}
 	\end{equation}	
-	Notamos que, para que $\theta_1$ se convierta en una solución divergente (es decir, que sea posible recuperar la relación $2 \cos\left(at\right) = \exp\left(i a t\right) + \exp\left(- i at\right)$), se tiene que cumplir la condición $a = \left(\pi \omega\right)^2$. Este proceso puede ser repetido para órdenes de perturbación arbitrariamente grandes, dando como resultado que siempre es posible obtener soluciones divergentes para el enésimo orden de perturbación siempre y cuando se cumpla:
+	Notamos que, para que $\theta_1$ se convierta en una soluci\'on divergente (es decir, que sea posible recuperar la relaci\'on $2 \cos\left(at\right) = \exp\left(i a t\right) + \exp\left(- i at\right)$), se tiene que cumplir la condici\'on $a = \left(\pi \omega\right)^2$. Este proceso puede ser repetido para \'ordenes de perturbaci\'on arbitrariamente grandes, dando como resultado que siempre es posible obtener soluciones divergentes para el en\'esimo orden de perturbaci\'on siempre y cuando se cumpla:
 	
 	\begin{equation}
 		a \in \left(n\pi \omega\right)^2\ \forall\ n \in \mathbb{N},\ n\geq 1
 		\label{reso}
 	\end{equation}
 	
-	Es posible, mediante el cambio de variable $a = \omega_0^2$, $2 \pi \omega = \omega_p$, obtener que la condición descrita por \ref{reso} se puede reescribir como $\omega_p = \frac{2 \omega_0}{n},\ n \in \{1,2,3,\dots\}$. Esta condición da pie al fenómeno de \textit{resonancia paramétrica} \cite{goldstein19801}.
+	Es posible, mediante el cambio de variable $a = \omega_0^2$, $2 \pi \omega = \omega_p$, obtener que la condici\'on descrita por \ref{reso} se puede reescribir como $\omega_p = \frac{2 \omega_0}{n},\ n \in \{1,2,3,\dots\}$. Esta condici\'on da pie al fen\'omeno de \textit{resonancia param\'etrica} \cite{goldstein19801}.
 	
-	Esto nos indica que siempre y cuando, para la expansión perturbativa de $\theta$, se cumpla que $a \not \in \left(n\pi \omega\right)^2$, es posible garantizar que la solución es inestable. Ahora, es necesario saber para qué otros valores de $a$ se mantiene la condición de inestabilidad, así como para qué valores de $a$ se presenta una transición entre estabilidad e inestabilidad.
-	\item{Revisión perturbativa para soluciones de $a$ cercanas a $\left(\pi \omega\right)^2$}:
+	Esto nos indica que siempre y cuando, para la expansi\'on perturbativa de $\theta$, se cumpla que $a \not \in \left(n\pi \omega\right)^2$, es posible garantizar que la soluci\'on es inestable. Ahora, es necesario saber para qu\'e otros valores de $a$ se mantiene la condici\'on de inestabilidad, as\'i como para qu\'e valores de $a$ se presenta una transici\'on entre estabilidad e inestabilidad.
+	\item{Revisi\'on perturbativa para soluciones de $a$ cercanas a $\left(\pi \omega\right)^2$}:
 	Empezaremos asumiendo que $a$ es una serie de potencias en $\varphi$:
 	
 	\begin{equation}
@@ -289,13 +291,13 @@ Buscaremos aproximaciones para obtener las regiones donde se transicionan las so
 		\label{frontera}
 	\end{equation}
 	
-	Ahora, aplicando una expansión de escala múltiple para $\theta$ para la ecuación \ref{frontera}, de la forma
+	Ahora, aplicando una expansi\'on de escala m\'ultiple para $\theta$ para la ecuaci\'on \ref{frontera}, de la forma
 	
 	\begin{equation}
 		\theta(t) = f_0(t, \tau) + \varphi f_1(t, \tau) + \varphi^2 f_2(t, \tau) + \dots
 	\end{equation}
 	
-	Siendo $\tau = \varphi t$. Esto resulta en las siguientes ecuaciones para la expansión perturbativa en potencias de $\varphi$:
+	Siendo $\tau = \varphi t$. Esto resulta en las siguientes ecuaciones para la expansi\'on perturbativa en potencias de $\varphi$:
 
 	\begin{equation}
 	\begin{cases}
@@ -306,7 +308,7 @@ Buscaremos aproximaciones para obtener las regiones donde se transicionan las so
 	\label{ecsphi2}
 	\end{equation}	
 	
-para el término $\varphi^0$, la solución es $f_0 = F(\tau) \exp\left(i \pi \omega t\right) + F^{\ast}(\tau) \exp\left(-i \pi \omega t\right)$. Al sustituir en \ref{ecsphi2}, para el término proporcional a $\varphi^1$, se obtiene:
+para el t\'ermino $\varphi^0$, la soluci\'on es $f_0 = F(\tau) \exp\left(i \pi \omega t\right) + F^{\ast}(\tau) \exp\left(-i \pi \omega t\right)$. Al sustituir en \ref{ecsphi2}, para el t\'ermino proporcional a $\varphi^1$, se obtiene:
 	\begin{equation}
 	\begin{aligned}
 	\frac{\partial^2 f_1}{\partial t^2} + f_1 \left(\pi \omega\right)^2 = -\left[a_1 F + 2i\omega \pi F' + F^{\ast} \right] \exp\left(i \pi \omega t\right) - F\exp\left(i 3 \pi \omega t\right) \\
@@ -314,7 +316,7 @@ para el término $\varphi^0$, la solución es $f_0 = F(\tau) \exp\left(i \pi \om
 	\end{aligned}
 	\end{equation}
 	
-	donde podemos concluir que la solución divergen cuando:
+	donde podemos concluir que la soluci\'on divergen cuando:
 	\begin{equation}
 	\begin{cases}
 		i F^{\ast '} = \frac{1}{2 \pi \omega} \left(F + F^{\ast} a_1\right)\\
@@ -327,7 +329,7 @@ para el término $\varphi^0$, la solución es $f_0 = F(\tau) \exp\left(i \pi \om
 		F(\tau) = F_r(\tau) + i F_j(\tau)
 	\end{equation}
 	
-	Podemos concluir que la solución diverge cuando las ecuaciones para $F_r$ y $F_j$ son:
+	Podemos concluir que la soluci\'on diverge cuando las ecuaciones para $F_r$ y $F_j$ son:
 	\begin{equation}
 	\begin{cases}
 		F_r'(\tau) = \frac{F_j}{2\pi \omega}\left(1-a_1\right)\\
@@ -335,7 +337,7 @@ para el término $\varphi^0$, la solución es $f_0 = F(\tau) \exp\left(i \pi \om
 	\end{cases}
 	\end{equation}
 	
-	Es posible concluir entonces que la parte real de F sigue la ecuación diferencial:
+	Es posible concluir entonces que la parte real de F sigue la ecuaci\'on diferencial:
 	
 	\begin{equation}
 		F_r"(\tau) = \frac{F_r}{\left(2 \pi \omega\right)^2}\left(1-a_1^2\right)
@@ -347,7 +349,7 @@ para el término $\varphi^0$, la solución es $f_0 = F(\tau) \exp\left(i \pi \om
 		F_r(\tau) = F_o \exp\left(\pm \frac{\sqrt{1-a_1^2}}{\left(2 \pi \omega\right)} \tau\right)
 	\end{equation}
 	
-	De esta manera, podemos concluir que las soluciones que inducen inestabilidad en la forma de crecimiento monotonico y no acotado ocurren para el caso donde  $a_1 \in (-1,1)$, mientras que para obtener soluciones estables, $a_1 \not \in [-1,1]$ concluyendo así que la frontera de estabilidad cercana a $\varphi$ existe cuando $a_1 = \pm 1$. Por tanto, la expansión en series de $a$ en la vecindad cercana a $\varphi = 0$ es:
+	De esta manera, podemos concluir que las soluciones que inducen inestabilidad en la forma de crecimiento monotonico y no acotado ocurren para el caso donde  $a_1 \in (-1,1)$, mientras que para obtener soluciones estables, $a_1 \not \in [-1,1]$ concluyendo as\'i que la frontera de estabilidad cercana a $\varphi$ existe cuando $a_1 = \pm 1$. Por tanto, la expansi\'on en series de $a$ en la vecindad cercana a $\varphi = 0$ es:
 	
 	\begin{equation}
 		a = (\pi \omega)^2 \pm \varphi + O(\varphi^2)
@@ -355,7 +357,7 @@ para el término $\varphi^0$, la solución es $f_0 = F(\tau) \exp\left(i \pi \om
 	\end{equation}
 	Es decir, que para segundo orden la frontera de estabilidad consiste de dos rectas a $\pm \frac{\pi}{2}$ radianes del eje a en el espacio $(a, \varphi)$. 	
 \end{enumerate}
-Es posible continuar este proceso para órdenes mayores o iguales a $\varphi^2$, pero el análisis se va a truncar hasta este punto, por brevedad.
+Es posible continuar este proceso para \'ordenes mayores o iguales a $\varphi^2$, pero el an\'alisis se va a truncar hasta este punto, por brevedad.
 
 
 
@@ -364,28 +366,27 @@ Es posible continuar este proceso para órdenes mayores o iguales a $\varphi^2$,
 
 
 
-%\subsubsection{Resonancia paramétrica}
+%\subsubsection{Resonancia param\'etrica}
  
-\subsection{Modulación de parámetros vs fuerza externa}
+\subsection{Modulaci\'on de par\'ametros vs fuerza externa}
 
 
 
-\section{Amortiguamiento en sistemas dinámicos}
+\section{Amortiguamiento en sistemas din\'amicos}
 
+Seg\'un \cite{atkins2013dictionary}, el amortiguamiento se define como la perdida de energ\'ia en un sistema din\'amico generada mediante disipaci\'on. 
 
-
-
-\lipsum
 \subsection{Formas de amortiguamiento viscoso}
+
 \subsection{Influencia en la estabilidad y la amplitud}
-\subsection{Amortiguamiento en sistemas forzados y paramétricos}
-\section{Métodos analíticos y Métodos Numéricos}
-%Aqui va lo de Gitterman
-\cite{gitterman2010chaotic} 
+\subsection{Amortiguamiento en sistemas forzados y param\'etricos}
+\section{M\'etodos anal\'iticos y M\'etodos Num\'ericos}
+
+El estudio de soluciones ca\'oticas a sistemas regidos por din\'amica oscilatoria se ha estudiado en trabajos como el expuesto por Gitterman \cite{gitterman2010chaotic}. En \'el, el autor presenta algunos resultados que permiten brindar cimientos para el estudio sistematico del sistema generado por la ecuaci\'on \ref{ec1}.
 \lipsum
 \section{Sistemas no lineales y Caos}
 \lipsum
 \subsection{Sensibilidad a condiciones iniciales}
-\subsection{Mapas de Poincaré y caracterización cualitativa}
-\subsection{Transición a caos en sistemas paramétricos}
+\subsection{Mapas de Poincar\'e y caracterizaci\'on cualitativa}
+\subsection{Transici\'on a caos en sistemas param\'etricos}
 

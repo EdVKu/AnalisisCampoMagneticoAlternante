@@ -1,19 +1,19 @@
 \chapter{Información importante sobre teoría del caos} 
 \section{¿Cómo se define al {caos} en el contexto de este trabajo?}
 
-El sistema a analizar en la presente tésis es un ejemplo de un sistema dinámico, definido como un sistema que evoluciona con el tiempo, el cual tiene la forma de una ecuación diferencial, cuyos componentes son aplicaciones del funtor \textit{derivada temporal}, de segundo orden, ya que existen términos donde este funtor se aplica hasta dos veces a la función que se busca analizar, no lineal, debido a que, para una variación $x + \delta x$ generada en un instante temporal $t + \delta t$, la ecuación obtiene la forma:
+El sistema a analizar en la presente tésis es un ejemplo de un sistema dinámico, definido como un sistema que evoluciona con el tiempo, el cual tiene la forma de una ecuación diferencial, cuyos componentes son aplicaciones del funtor \textit{derivada temporal}, de segundo orden, ya que existen términos donde este funtor se aplica hasta dos veces a la función que se busca analizar, no lineal, debido a que uno de sus sumandos es producto de dos funciones no lineales. Podemos notar la presencia de no linealidad si reducimos el grado de la ecuación al generar el sistema de ecuaciones siguiente:
 
-\begin{equation}
-        \ddot{x} + \delta \ddot{x} + \beta\left(\dot{x} + \delta\dot{x} \right) + \omega_o^2 \sin(2\pi f t)\cos( 2\pi f \delta t) + \cos(2\pi f t)\sin(2\pi f \delta t)+\sin(x)\cos(\delta x) + \sin(\delta x)\cos(x)= 0 
-\end{equation}
+%\begin{equation}
+%        \ddot{x} + \delta \ddot{x} + \beta\left(\dot{x} + \delta\dot{x} \right) + \omega_o^2 \sin(2\pi f t)\cos( 2\pi f \delta t) + \cos(2\pi f t)\sin(2\pi f \delta t)+\sin(x)\cos(\delta x) + \sin(\delta x)\cos(x)= 0 
+%\end{equation}
 
-Notamos que, para deliberar linealidad, la ecuación debería de adquirir la forma
+%Notamos que, para deliberar linealidad, la ecuación debería de adquirir la forma
 
-\begin{equation}
-    \ddot{x} + \delta \ddot{x} + \beta\left(\dot{x} + \delta\dot{x} \right) + \omega_o^2 \left[\sin(2\pi f t) + \sin(2\pi f \delta t)\right] \left[\sin(x) + \sin(\delta x)\right] = 0
-\end{equation}
+%\begin{equation}
+%    \ddot{x} + \delta \ddot{x} + \beta\left(\dot{x} + \delta\dot{x} \right) + \omega_o^2 \left[\sin(2\pi f t) + \sin(2\pi f \delta t)\right] \left[\sin(x) + \sin(\delta x)\right] = 0
+%\end{equation}
 
-Por tanto, la ecuación a analizar es no lineal. Finalmente, si reducimos el grado de la ecuación al generar el sistema de ecuaciones siguiente:
+%Por tanto, la ecuación a analizar es no lineal.
 
 \begin{equation}
     \centering
@@ -24,7 +24,7 @@ Por tanto, la ecuación a analizar es no lineal. Finalmente, si reducimos el gra
 \label{espfase}
 \end{equation}
 
-este sistema de ecuaciones tiene la forma 
+Así, en la definici\'on de $\dot{v}$ en la ecuaci\'on \ref{espfase} observamos la presencia de t\'erminos no lineales. Es posible observar que el sistema de ecuaciones tiene la forma:
 
 \begin{equation}
     \dot{\textbf{x}} = \textbf{F}(\textbf{x},t) 
