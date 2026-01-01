@@ -349,7 +349,7 @@ para el t\'ermino $\varphi^0$, la soluci\'on es $f_0 = F(\tau) \exp\left(i \pi \
 		F_r(\tau) = F_o \exp\left(\pm \frac{\sqrt{1-a_1^2}}{\left(2 \pi \omega\right)} \tau\right)
 	\end{equation}
 	
-	De esta manera, podemos concluir que las soluciones que inducen inestabilidad en la forma de crecimiento monotonico y no acotado ocurren para el caso donde  $a_1 \in (-1,1)$, mientras que para obtener soluciones estables, $a_1 \not \in [-1,1]$ concluyendo as\'i que la frontera de estabilidad cercana a $\varphi$ existe cuando $a_1 = \pm 1$. Por tanto, la expansi\'on en series de $a$ en la vecindad cercana a $\varphi = 0$ es:
+	De esta manera, podemos concluir que las soluciones que inducen inestabilidad en la forma de crecimiento monotonico y no acotado ocurren para el caso donde  $a_1 \in (-1,1)$, mientras que para obtener soluciones estables, $a_1 \not \in [-1,1]$ concluyendo as\'i que la frontera de estabilidad cercana a $\varphi = 0$ existe cuando $a_1 = \pm 1$. Por tanto, la expansi\'on en series de $a$ en la vecindad cercana a $\varphi = 0$ es:
 	
 	\begin{equation}
 		a = (\pi \omega)^2 \pm \varphi + O(\varphi^2)
@@ -368,15 +368,44 @@ Es posible continuar este proceso para \'ordenes mayores o iguales a $\varphi^2$
 
 %\subsubsection{Resonancia param\'etrica}
  
-\subsection{Modulaci\'on de par\'ametros vs fuerza externa}
+%\subsection{Modulaci\'on de par\'ametros vs fuerza externa}
 
 
 
 \section{Amortiguamiento en sistemas din\'amicos}
 
-Seg\'un \cite{atkins2013dictionary}, el amortiguamiento se define como la perdida de energ\'ia en un sistema din\'amico generada mediante disipaci\'on. 
+Seg\'un \cite{atkins2013dictionary}, el amortiguamiento se define como la perdida de energ\'ia en un sistema din\'amico generada mediante disipaci\'on.  La disipaci\'on, como es descrita en \cite{strogatz2024nonlinear}, es visible mediante los cambios de volumen del espacio fase del sistema a modelar. Las secciones que le siguen a esta introducci\'on servir\'an para brindar detalles y derivaciones importantes que permiten entender mejor la conexi\'on entre el comportamiento disipativo de un sistema y la geometr\'ia de su espacio fase.
+
+Consid\'erese que todas las posibles condiciones iniciales de posici\'on y velocidad para un sistema din\'amico generan una variedad n-dimensional. Al evaluar los cambios en su volumen respecto del tiempo, $\dot{V}$, es posible deliberar la forma en la que este sistema puede evolucionar revisando un conjunto dado de condiciones iniciales de manera simult\'anea, de manera que si $\dot{V} < 0$, el sistema sufre disipaci\'on. 
+
+\subsection{Descripci\'on geom\'etrica de la disipaci\'on}
+
+Consideremos un volumen $\Theta(t)$ perteneciente a la imagen del espacio fase de alg\'un sistema $\dot{\vec{x}}(t) = \vec{f}\left(\vec{x}(t)\right)$, acotado por una superficie cerrada $\Sigma(t)$. Luego de un periodo de tiempo de longitud infinitesimal $dt$, $\Sigma(t)$ se convierte en $\Sigma(t + dt)$, mientras que el cambio de volumen $\Theta$ en $t + dt$ depende tambi\'en de la funci\'on de velocidad de los puntos contenedores de $\Theta$, sea esta $\vec{f}$, en particular, de la integral de la proyecci\'on de $\vec{f}$ sobre una regi\'on infinitesimal de \'area $dA$, orientada por el vector normal $\vec{n}$, a lo largo de $\Sigma$. Es decir:
+
+\begin{equation}
+\Theta(t + dt) = \Theta(t) + \int_{\Sigma} \vec{f}\cdot \vec{n} dt dA
+\label{cambioVol}
+\end{equation} 
+
+Reordenando los t\'erminos de la ecuaci\'on \ref{cambioVol}, es posible obtener:
+
+\begin{equation}
+\dot{\Theta} = \int_{\Sigma} \vec{f}\cdot \vec{n} dA
+\label{cambioVol2}
+\end{equation}
+
+Aplicando el teorema de la divergencia en la ecuaci\'on \ref{cambioVol2} obtenemos:
+
+\begin{equation}
+\dot{\Theta} = \int_{\Theta} \nabla \cdot \vec{f} dV
+\label{cambioVol3}
+\end{equation}
+
+La ecuaci\'on \ref{cambioVol3} nos permite evaluar los efectos disipativos cualitativamente, ya que, si $\int_{\Theta} \nabla \cdot \vec{f} dV<0$, el sistema es disipativo. 
 
 \subsection{Formas de amortiguamiento viscoso}
+
+
 
 \subsection{Influencia en la estabilidad y la amplitud}
 \subsection{Amortiguamiento en sistemas forzados y param\'etricos}
@@ -384,7 +413,54 @@ Seg\'un \cite{atkins2013dictionary}, el amortiguamiento se define como la perdid
 
 El estudio de soluciones ca\'oticas a sistemas regidos por din\'amica oscilatoria se ha estudiado en trabajos como el expuesto por Gitterman \cite{gitterman2010chaotic}. En \'el, el autor presenta algunos resultados que permiten brindar cimientos para el estudio sistematico del sistema generado por la ecuaci\'on \ref{ec1}.
 
- 
+Consideremos la ecuaci\'on:
+
+\begin{equation}
+	\ddot{x} + \alpha \dot{x} + \sin(x) = f \sin(\Omega t)
+	\label{gitterman1}
+\end{equation}
+
+Donde la frecuencia $\Omega$ est\'a normalizada respecto a la frecuencia linealizada $\omega_o$, y el tiempo $t$ est\'a normalizado respecto a $\omega_o^{-1}$. Observamos que la ecuaci\'on \ref{gitterman1} tiene tres par\'ametros:
+
+\begin{enumerate}
+\item La fuerza de amortiguamiento $\alpha$
+\item La amplitud del campo externo $f$
+\item La frecuencia del campo externo $\Omega$
+\end{enumerate}
+
+Gitterman describe dos condiciones para la existencia de caos, la no linealidad de la ecuaci\'on y la presencia de por lo menos tres par\'ametros, ambas condiciones se cumplen en \ref{gitterman1}, observando que es posible descomponerla en tres ecuaciones de primer orden:
+
+\begin{equation}
+	\begin{cases}
+	\dot{x} = w\\
+	\dot{\theta} = \Omega\\
+	\dot{w} = -\left( \alpha w + \sin(x) - f \sin(\theta)\right)
+	\end{cases}
+\end{equation}
+
+Tomando a $\theta = \Omega t$. 
+
+\subsubsection{Impacto en soluciones ca\'oticas de los par\'ametros fijos}
+
+Por lo anteriormente explicado, la existencia de soluciones ca\'oticas en el sistema descrito por \ref{gitterman1} depende de la magnitud de $f$ y $\alpha$. Para un valor de $\alpha$ lo suficientemente alto o un valor de $f$ lo suficientemente bajo, las soluciones converge nde distintas maneras. Para la primera situaci\'on, la dimensionalidad del sistema pasa a ser de orden 2, mientras que para la segunda, se presentan oscilaciones donde sea posible aproximar linealmente el t\'ermino sinusoidal.
+
+\subsubsection{Caso particular: presencia de dos campos peri\'odicos}
+
+\subsubsection{Dependencia de frecuencia $\Omega$ para el control de soluciones ca\'oticas}
+
+\subsubsection{Dependencia de par\'ametro de atenuaci\'on $\alpha$ para el control de soluciones ca\'oticas}
+
+\subsubsection{Rol de las simetr\'ias del sistema \ref{gitterman1} para la presencia de caos}
+
+\subsubsection{Rol de la difusi\'on en p\'endulos ca\'oticos}
+
+\subsection{M\'etodos anal\'iticos}
+
+No se han logrado descubrir m\'etodos anal\'iticos para obtener de manera expl\'icita las soluciones a las ecuaciones del p\'endulo descritas en esta secci\'on. Todo lo que se ha podido concluir sobre el c\'omo se ven estas soluciones ha surgido a partir de m\'etodos num\'ericos. No obstante, Feigenbaum y Melinkov describen dos m\'etodos anal\'iticos para entender el comportamiento de estas soluciones, sin llegar necesariamente a una descripci\'on cualitativa de estas.
+
+\subsubsection{Bifurcaciones que duplican periodos}
+
+\subsubsection{M\'etodo de Melinkov}
 
 \section{Sistemas no lineales y Caos}
 \lipsum

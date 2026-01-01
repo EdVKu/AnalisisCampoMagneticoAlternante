@@ -15,50 +15,59 @@
 \contentsline {subsection}{\numberline {1.2.1}Definiciones y tipos de osciladores param\'etricos}{4}{subsection.1.2.1}%
 \contentsline {subsection}{\numberline {1.2.2}Ecuaciones cl\'asicas de osciladores param\'etricos: Ecuaci\'on de Mathieu}{5}{subsection.1.2.2}%
 \contentsline {subsubsection}{Fronteras de estabilidad para la ecuaci\'on \ref {mathieu}}{7}{section*.6}%
-\contentsline {subsection}{\numberline {1.2.3}Modulaci\'on de par\'ametros vs fuerza externa}{10}{subsection.1.2.3}%
 \contentsline {section}{\numberline {1.3}Amortiguamiento en sistemas din\'amicos}{10}{section.1.3}%
-\contentsline {subsection}{\numberline {1.3.1}Formas de amortiguamiento viscoso}{11}{subsection.1.3.1}%
-\contentsline {subsection}{\numberline {1.3.2}Influencia en la estabilidad y la amplitud}{11}{subsection.1.3.2}%
-\contentsline {subsection}{\numberline {1.3.3}Amortiguamiento en sistemas forzados y param\'etricos}{11}{subsection.1.3.3}%
-\contentsline {section}{\numberline {1.4}M\'etodos anal\'iticos y M\'etodos Num\'ericos}{11}{section.1.4}%
-\contentsline {section}{\numberline {1.5}Sistemas no lineales y Caos}{11}{section.1.5}%
-\contentsline {subsection}{\numberline {1.5.1}Sensibilidad a condiciones iniciales}{13}{subsection.1.5.1}%
-\contentsline {subsection}{\numberline {1.5.2}Mapas de Poincar\'e y caracterizaci\'on cualitativa}{13}{subsection.1.5.2}%
-\contentsline {subsection}{\numberline {1.5.3}Transici\'on a caos en sistemas param\'etricos}{13}{subsection.1.5.3}%
-\contentsline {chapter}{\numberline {2}Información importante sobre teoría del caos}{14}{chapter.2}%
-\contentsline {section}{\numberline {2.1}¿Cómo se define al {caos} en el contexto de este trabajo?}{14}{section.2.1}%
-\contentsline {chapter}{\numberline {3}Análisis preliminar}{16}{chapter.3}%
-\contentsline {section}{\numberline {3.1}Algunos resultados preliminares para el espacio fase}{16}{section.3.1}%
-\contentsline {subsubsection}{Corroboración experimental}{17}{section*.7}%
-\contentsline {subsection}{\numberline {3.1.1}Teorema de Grobman-Hartman}{18}{subsection.3.1.1}%
-\contentsline {subsection}{\numberline {3.1.2}Teorema de recurrencia de Poincaré}{19}{subsection.3.1.2}%
-\contentsline {subsection}{\numberline {3.1.3}Método de \textit {Balance Armónico}}{19}{subsection.3.1.3}%
-\contentsline {subsection}{\numberline {3.1.4}Método de \textit {Teoría de Perturbación singular}}{19}{subsection.3.1.4}%
-\contentsline {subsection}{\numberline {3.1.5}Comparación de métodos}{19}{subsection.3.1.5}%
-\contentsline {subsection}{\numberline {3.1.6}Tema 2.1}{19}{subsection.3.1.6}%
-\contentsline {subsection}{\numberline {3.1.7}Tema 2.2}{19}{subsection.3.1.7}%
-\contentsline {section}{\numberline {3.2}Implementación de técnicas exploratorias aplicadas a los parámetros fijos}{19}{section.3.2}%
-\contentsline {subsection}{\numberline {3.2.1}Mapas de Poincaré}{19}{subsection.3.2.1}%
-\contentsline {subsection}{\numberline {3.2.2}Tema 2.5}{19}{subsection.3.2.2}%
-\contentsline {section}{\numberline {3.3}Tema 3}{19}{section.3.3}%
-\contentsline {chapter}{\numberline {4}Resultados}{20}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Pruebas numéricas}{20}{section.4.1}%
-\contentsline {chapter}{\numberline {5}Conclusiones}{21}{chapter.5}%
-\contentsline {chapter}{\numberline {6}Código de Simulación del Sistema Dinámico}{22}{chapter.6}%
-\contentsline {section}{\numberline {6.1}Descripción General}{22}{section.6.1}%
-\contentsline {section}{\numberline {6.2}Parámetros y Configuración Inicial}{22}{section.6.2}%
-\contentsline {subsection}{\numberline {6.2.1}Configuración Temporal}{22}{subsection.6.2.1}%
-\contentsline {subsection}{\numberline {6.2.2}Parámetros del Sistema}{23}{subsection.6.2.2}%
-\contentsline {subsection}{\numberline {6.2.3}Rangos de Parámetros}{23}{subsection.6.2.3}%
-\contentsline {section}{\numberline {6.3}Implementación del Sistema Dinámico}{23}{section.6.3}%
-\contentsline {subsection}{\numberline {6.3.1}Función del Espacio de Fases}{23}{subsection.6.3.1}%
-\contentsline {section}{\numberline {6.4}Configuración de la Simulación}{24}{section.6.4}%
-\contentsline {subsection}{\numberline {6.4.1}Condiciones Específicas}{24}{subsection.6.4.1}%
-\contentsline {subsection}{\numberline {6.4.2}Condición de Terminación}{24}{subsection.6.4.2}%
-\contentsline {section}{\numberline {6.5}Ejecución y Solución}{24}{section.6.5}%
-\contentsline {subsection}{\numberline {6.5.1}Resolución Numérica}{24}{subsection.6.5.1}%
-\contentsline {subsection}{\numberline {6.5.2}Extracción de Resultados}{25}{subsection.6.5.2}%
-\contentsline {section}{\numberline {6.6}Visualización de Resultados}{25}{section.6.6}%
-\contentsline {subsection}{\numberline {6.6.1}Generación del Gráfico}{25}{subsection.6.6.1}%
-\contentsline {section}{\numberline {6.7}Paquetes y Dependencias}{25}{section.6.7}%
-\contentsline {section}{\numberline {6.8}Consideraciones Numéricas}{26}{section.6.8}%
+\contentsline {subsection}{\numberline {1.3.1}Descripci\'on geom\'etrica de la disipaci\'on}{11}{subsection.1.3.1}%
+\contentsline {subsection}{\numberline {1.3.2}Formas de amortiguamiento viscoso}{12}{subsection.1.3.2}%
+\contentsline {subsection}{\numberline {1.3.3}Influencia en la estabilidad y la amplitud}{12}{subsection.1.3.3}%
+\contentsline {subsection}{\numberline {1.3.4}Amortiguamiento en sistemas forzados y param\'etricos}{12}{subsection.1.3.4}%
+\contentsline {section}{\numberline {1.4}M\'etodos anal\'iticos y M\'etodos Num\'ericos}{12}{section.1.4}%
+\contentsline {subsubsection}{Impacto en soluciones ca\'oticas de los par\'ametros fijos}{13}{section*.7}%
+\contentsline {subsubsection}{Caso particular: presencia de dos campos peri\'odicos}{13}{section*.8}%
+\contentsline {subsubsection}{Dependencia de frecuencia $\Omega $ para el control de soluciones ca\'oticas}{13}{section*.9}%
+\contentsline {subsubsection}{Dependencia de par\'ametro de atenuaci\'on $\alpha $ para el control de soluciones ca\'oticas}{13}{section*.10}%
+\contentsline {subsubsection}{Rol de las simetr\'ias del sistema \ref {gitterman1} para la presencia de caos}{13}{section*.11}%
+\contentsline {subsubsection}{Rol de la difusi\'on en p\'endulos ca\'oticos}{13}{section*.12}%
+\contentsline {subsection}{\numberline {1.4.1}M\'etodos anal\'iticos}{13}{subsection.1.4.1}%
+\contentsline {subsubsection}{Bifurcaciones que duplican periodos}{14}{section*.13}%
+\contentsline {subsubsection}{M\'etodo de Melinkov}{14}{section*.14}%
+\contentsline {section}{\numberline {1.5}Sistemas no lineales y Caos}{14}{section.1.5}%
+\contentsline {subsection}{\numberline {1.5.1}Sensibilidad a condiciones iniciales}{16}{subsection.1.5.1}%
+\contentsline {subsection}{\numberline {1.5.2}Mapas de Poincar\'e y caracterizaci\'on cualitativa}{16}{subsection.1.5.2}%
+\contentsline {subsection}{\numberline {1.5.3}Transici\'on a caos en sistemas param\'etricos}{16}{subsection.1.5.3}%
+\contentsline {chapter}{\numberline {2}Información importante sobre teoría del caos}{17}{chapter.2}%
+\contentsline {section}{\numberline {2.1}¿Cómo se define al {caos} en el contexto de este trabajo?}{17}{section.2.1}%
+\contentsline {chapter}{\numberline {3}Análisis preliminar}{19}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Algunos resultados preliminares para el espacio fase}{19}{section.3.1}%
+\contentsline {subsubsection}{Corroboración experimental}{20}{section*.15}%
+\contentsline {subsection}{\numberline {3.1.1}Teorema de Grobman-Hartman}{21}{subsection.3.1.1}%
+\contentsline {subsection}{\numberline {3.1.2}Teorema de recurrencia de Poincaré}{22}{subsection.3.1.2}%
+\contentsline {subsection}{\numberline {3.1.3}Método de \textit {Balance Armónico}}{22}{subsection.3.1.3}%
+\contentsline {subsection}{\numberline {3.1.4}Método de \textit {Teoría de Perturbación singular}}{22}{subsection.3.1.4}%
+\contentsline {subsection}{\numberline {3.1.5}Comparación de métodos}{22}{subsection.3.1.5}%
+\contentsline {subsection}{\numberline {3.1.6}Tema 2.1}{22}{subsection.3.1.6}%
+\contentsline {subsection}{\numberline {3.1.7}Tema 2.2}{22}{subsection.3.1.7}%
+\contentsline {section}{\numberline {3.2}Implementación de técnicas exploratorias aplicadas a los parámetros fijos}{22}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}Mapas de Poincaré}{22}{subsection.3.2.1}%
+\contentsline {subsection}{\numberline {3.2.2}Tema 2.5}{22}{subsection.3.2.2}%
+\contentsline {section}{\numberline {3.3}Tema 3}{22}{section.3.3}%
+\contentsline {chapter}{\numberline {4}Resultados}{23}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Pruebas numéricas}{23}{section.4.1}%
+\contentsline {chapter}{\numberline {5}Conclusiones}{24}{chapter.5}%
+\contentsline {chapter}{\numberline {6}Código de Simulación del Sistema Dinámico}{25}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Descripción General}{25}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Parámetros y Configuración Inicial}{25}{section.6.2}%
+\contentsline {subsection}{\numberline {6.2.1}Configuración Temporal}{25}{subsection.6.2.1}%
+\contentsline {subsection}{\numberline {6.2.2}Parámetros del Sistema}{26}{subsection.6.2.2}%
+\contentsline {subsection}{\numberline {6.2.3}Rangos de Parámetros}{26}{subsection.6.2.3}%
+\contentsline {section}{\numberline {6.3}Implementación del Sistema Dinámico}{26}{section.6.3}%
+\contentsline {subsection}{\numberline {6.3.1}Función del Espacio de Fases}{26}{subsection.6.3.1}%
+\contentsline {section}{\numberline {6.4}Configuración de la Simulación}{27}{section.6.4}%
+\contentsline {subsection}{\numberline {6.4.1}Condiciones Específicas}{27}{subsection.6.4.1}%
+\contentsline {subsection}{\numberline {6.4.2}Condición de Terminación}{27}{subsection.6.4.2}%
+\contentsline {section}{\numberline {6.5}Ejecución y Solución}{27}{section.6.5}%
+\contentsline {subsection}{\numberline {6.5.1}Resolución Numérica}{27}{subsection.6.5.1}%
+\contentsline {subsection}{\numberline {6.5.2}Extracción de Resultados}{28}{subsection.6.5.2}%
+\contentsline {section}{\numberline {6.6}Visualización de Resultados}{28}{section.6.6}%
+\contentsline {subsection}{\numberline {6.6.1}Generación del Gráfico}{28}{subsection.6.6.1}%
+\contentsline {section}{\numberline {6.7}Paquetes y Dependencias}{28}{section.6.7}%
+\contentsline {section}{\numberline {6.8}Consideraciones Numéricas}{29}{section.6.8}%
