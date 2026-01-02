@@ -107,7 +107,7 @@ Lo cual nos permite crear un espacio fase bidimensional, cuyas soluciones pueden
 
 \subsection{Energ\'ia y fases del p\'endulo no lineal}
 
-La aproximaci\'on de \'angulos cortos puede ser interpretada como una familia de soluciones a la ecuaci\'on \ref{pendulo1} para bajas energ\'ias. es posible desarrollar aproximaciones similares para distintos rangos de valores iniciales, generando familias de soluciones para distintos reg\'imenes energ\'eticos. A continuaci\'on se presentan algunos de estos reg\'imenes, tambi\'en expresables como \textit{fases}, para el p\'endulo no lineal:
+La aproximaci\'on de \'angulos cortos puede ser interpretada como una familia de soluciones a la ecuaci\'on \ref{pendulo1} para bajas energ\'ias. es posible desarrollar aproximaciones similares para distintos rangos de valores iniciales, generando familias de soluciones para distintos reg\'imenes energ\'eticos. A continuaci\'on se presentan otros de estos reg\'imenes, tambi\'en expresables como \textit{fases}, para el p\'endulo no lineal:
 
 \section{Osciladores Param\'etricos}
 
@@ -380,28 +380,30 @@ Consid\'erese que todas las posibles condiciones iniciales de posici\'on y veloc
 
 \subsection{Descripci\'on geom\'etrica de la disipaci\'on}
 
-Consideremos un volumen $\Theta(t)$ perteneciente a la imagen del espacio fase de alg\'un sistema $\dot{\vec{x}}(t) = \vec{f}\left(\vec{x}(t)\right)$, acotado por una superficie cerrada $\Sigma(t)$. Luego de un periodo de tiempo de longitud infinitesimal $dt$, $\Sigma(t)$ se convierte en $\Sigma(t + dt)$, mientras que el cambio de volumen $\Theta$ en $t + dt$ depende tambi\'en de la funci\'on de velocidad de los puntos contenedores de $\Theta$, sea esta $\vec{f}$, en particular, de la integral de la proyecci\'on de $\vec{f}$ sobre una regi\'on infinitesimal de \'area $dA$, orientada por el vector normal $\vec{n}$, a lo largo de $\Sigma$. Es decir:
+Consideremos un volumen $\Theta(t)$ perteneciente a la imagen del espacio fase de alg\'un sistema $\dot{\textbf{x}}(t) = \textbf{f}\left(\textbf{x}(t)\right)$, acotado por una superficie cerrada $\Sigma(t)$. Luego de un periodo de tiempo de longitud infinitesimal $dt$, $\Sigma(t)$ se convierte en $\Sigma(t + dt)$, mientras que el cambio de volumen $\Theta$ en $t + dt$ depende tambi\'en de la funci\'on de velocidad de los puntos contenedores de $\Theta$, sea esta $\textbf{f}$, en particular, de la integral de la proyecci\'on de $\textbf{f}$ sobre una regi\'on infinitesimal de \'area $dA$, orientada por el vector normal $\textbf{n}$, a lo largo de $\Sigma$. Es decir:
 
 \begin{equation}
-\Theta(t + dt) = \Theta(t) + \int_{\Sigma} \vec{f}\cdot \vec{n} dt dA
+\Theta(t + dt) = \Theta(t) + \int_{\Sigma} \textbf{f}\cdot \textbf{n}\ dt\ dA
 \label{cambioVol}
 \end{equation} 
 
 Reordenando los t\'erminos de la ecuaci\'on \ref{cambioVol}, es posible obtener:
 
 \begin{equation}
-\dot{\Theta} = \int_{\Sigma} \vec{f}\cdot \vec{n} dA
+\dot{\Theta} = \int_{\Sigma} \textbf{f}\cdot \textbf{n}\ dA
 \label{cambioVol2}
 \end{equation}
 
 Aplicando el teorema de la divergencia en la ecuaci\'on \ref{cambioVol2} obtenemos:
 
 \begin{equation}
-\dot{\Theta} = \int_{\Theta} \nabla \cdot \vec{f} dV
+\dot{\Theta} = \int_{\Theta} \nabla \cdot \textbf{f}\ dV
 \label{cambioVol3}
 \end{equation}
 
-La ecuaci\'on \ref{cambioVol3} nos permite evaluar los efectos disipativos cualitativamente, ya que, si $\int_{\Theta} \nabla \cdot \vec{f} dV<0$, el sistema es disipativo. 
+La ecuaci\'on \ref{cambioVol3} nos permite evaluar los efectos disipativos cualitativamente, ya que, si $\int_{\Theta} \nabla \cdot \textbf{f}\ dV<0$, el sistema es disipativo. 
+
+
 
 \subsection{Formas de amortiguamiento viscoso}
 

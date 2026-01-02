@@ -1,54 +1,12 @@
 \chapter{Análisis preliminar}
     \section{Algunos resultados preliminares para el espacio fase}
-
-    La definición para la derivada temporal de la velocidad presente en \ref{espfase} está compuesta de dos funciones seno, por lo que se cumple que
-
-    \begin{align}
-        \omega_o\sin(2\pi f t) &\leq \omega_o\\
-        -\omega_o\sin(x) &\leq \omega_o
-    \end{align}
-
-    Por tanto, es posible obtener una cota superior para $\dot{v}$.
-    Esta es:
-
+    
+    Tenemos el espacio fase del sistema de ecuaciones \ref{espfase}, integrando seg\'un lo obtenido en \ref{cambioVol3} para deliberar las condiciones que generan amortiguaci\'on, obtenemos que:
+    
     \begin{equation}
-        \dot{v} \leq \omega_o^2 -\beta v
-        \label{cotainfdotv}
+    		\dot{\Theta} = -\beta \Theta
     \end{equation}
-
-    asumiendo $\omega_o^2 - \beta v >0 $. \ref{cotainfdotv} nos brinda una forma de definir la \textit{función cota} para v, una función cuyo valor sirve para acotar a v. Resolviendo \ref{cotainfdotv}, sabiendo que $v(0) = 0$, se obtiene:
-
-    \begin{align*}
-        \int_{v(0)}^{v(t)} \frac{dv}{\omega_o^2 -\beta v} &\leq t\\
-        \frac{-1}{\beta} \ln\left(\frac{\omega_o^2 -\beta v(t)}{\omega_o^2}\right) &\leq t
-    \end{align*}
-
-    Asumiendo que $\beta > 0$, esto nos indica que:
-
-    \begin{align*}
-        \ln\left(\frac{\omega_o^2 -\beta v(t)}{\omega_o^2}\right) &\geq- \beta t\\
-        \omega_o^2 - \beta v(t) &\geq \omega_o^2\exp\left(-\beta t\right)\\
-        \omega_o^2\left(1-\exp(-\beta t)\right) &\geq \beta v\\
-        v(t) &\leq
-        \frac{\omega_o^2}{\beta}\left(1-\exp(-\beta t)\right) 
-    \end{align*}
-
-    En $t = 0$, se cumple que $v(0) \leq 0$, lo cual concuerda con lo asumido. De igual manera, $\lim_{t \to \infty} v(t) \leq \frac{\omega_o^2}{\beta}$. Esto nos permite deliberar que la velocidad está acotada para valores grandes de t, para $\beta > 0$. Repitiendo el procedimiento para $\beta <0$ se obtiene:
-
-    \begin{equation}
-        v(t) \leq
-        \frac{\omega_o^2}{\beta}\left(1-\exp(-\beta t)\right)
-    \end{equation}
-
-    Notemos que $-\beta t>0$, por lo que esta cota superior para $v(t)$ diverge.
-
-Considerando ahora el caso donde $\omega_o^2 - \beta v < 0$, es posible obtener una cota \textit{inferior} para la solución de $v(t)$, la cual es simplemente:
-
-\begin{equation}
-        \frac{\omega_o^2}{\beta}\left(1-\exp(-\beta t )\right) \leq v(t)
-\end{equation}
-
-Estos cálculos nos permiten garantizar valores acotados superiormente para $v(t)$ considerando a $\omega_o^2$ en función de $v$. Considerando la ecuación \ref{ec2}, como $\omega_o^2 \equiv \frac{mB_{dc}}{I}$, entonces al modular el campo magnético en función de la frecuencia es posible acotar la velocidad, y que esta cota converga a un valor conocido en tiempos muy altos.
+    Cuya soluci\'on es $\Theta(t) = \Theta(0)\exp(-\beta t)$. Podemos notar que si $\beta>0$, el t\'ermino proporcional a $v$ es de amortiguaci\'on (las condiciones iniciales pertenecientes a $\Theta$ convergen a un punto), mientras que, si $\beta < 0$, el volumen diverge (las condiciones iniciales en $\Theta$ se alejan entre s\'i conforme $t\to \infty$). Podemos igualmente observar que la amortiguaci\'on est\'a regulada exclusivamente por $\beta$.
     \subsubsection{Corroboración experimental}
     \label{cap:exp}
 

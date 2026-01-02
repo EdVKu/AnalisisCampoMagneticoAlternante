@@ -19,7 +19,8 @@ El sistema a analizar en la presente tésis es un ejemplo de un sistema dinámic
     \centering
 \left\{\begin{split}
 \dot{x}&=v \\
-\dot{v} &= -\left(\beta v + \omega_o^2 \sin(2\pi f t) \sin(x)\right) \\ 
+\dot{v} &= -\left(\beta v + \omega_o^2 \sin(\tau) \sin(x)\right) \\ 
+\dot{\tau} &= 2 \pi f
 \end{split}\right.
 \label{espfase}
 \end{equation}
@@ -27,7 +28,7 @@ El sistema a analizar en la presente tésis es un ejemplo de un sistema dinámic
 Así, en la definici\'on de $\dot{v}$ en la ecuaci\'on \ref{espfase} observamos la presencia de t\'erminos no lineales. Es posible observar que el sistema de ecuaciones tiene la forma:
 
 \begin{equation}
-    \dot{\textbf{x}} = \textbf{F}(\textbf{x},t) 
+    \dot{\textbf{x}} = \textbf{F}(\textbf{x}) 
 \end{equation}
 
 siendo $\textbf{x} = (v, x)$ el vector de estados, es posible deliberar que la ecuación es no autónoma. Las condiciones que se usarán en el presente trabajo de tesis para deliberar la posibilidad de soluciones caóticas fueron descritas por Magnitskii \cite{magnitskii2012universality}, basadas en trabajos hechos por Feigenbaum \cite{feigenbaum1978quantitative}, Sharkovskii \cite{sharkovskii1964cycles}, Magnitskii \& Sidorov \cite{magnitskii2006new}, y Magnitskii \cite{magnitskii2007universal}, \cite{magnitskii2008new}, \cite{magnitskii2008universal}, \cite{magnitskii2010topological}, y se explorarán en el resto del capítulo.
