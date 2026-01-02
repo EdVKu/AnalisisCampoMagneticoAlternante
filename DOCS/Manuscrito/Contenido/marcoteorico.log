@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2025.12.5)  31 DEC 2025 16:34
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2025.12.5)  2 JAN 2026 14:58
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -3589,11 +3589,9 @@ Missing character: There is no n in font nullfont!
 Missing character: There is no t in font nullfont!
 Missing character: There is no a in font nullfont!
 Missing character: There is no n in font nullfont!
-Missing character: There is no a in font nullfont!
-Missing character: There is no l in font nullfont!
-Missing character: There is no g in font nullfont!
-Missing character: There is no u in font nullfont!
-Missing character: There is no n in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no t in font nullfont!
+Missing character: There is no r in font nullfont!
 Missing character: There is no o in font nullfont!
 Missing character: There is no s in font nullfont!
 Missing character: There is no d in font nullfont!
@@ -10558,60 +10556,6 @@ Overfull \hbox (5.00002pt too wide) in paragraph at lines 360--361
  []
 
 ! Undefined control sequence.
-l.371 \subsection
-                 {Modulaci\'on de par\'ametros vs fuerza externa}
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-
-Missing character: There is no M in font nullfont!
-Missing character: There is no o in font nullfont!
-Missing character: There is no d in font nullfont!
-Missing character: There is no u in font nullfont!
-Missing character: There is no l in font nullfont!
-Missing character: There is no a in font nullfont!
-Missing character: There is no c in font nullfont!
-Missing character: There is no i in font nullfont!
-Missing character: There is no n in font nullfont!
-Missing character: There is no d in font nullfont!
-Missing character: There is no e in font nullfont!
-Missing character: There is no p in font nullfont!
-Missing character: There is no a in font nullfont!
-Missing character: There is no r in font nullfont!
-Missing character: There is no m in font nullfont!
-Missing character: There is no e in font nullfont!
-Missing character: There is no t in font nullfont!
-Missing character: There is no r in font nullfont!
-Missing character: There is no o in font nullfont!
-Missing character: There is no s in font nullfont!
-Missing character: There is no v in font nullfont!
-Missing character: There is no s in font nullfont!
-Missing character: There is no f in font nullfont!
-Missing character: There is no u in font nullfont!
-Missing character: There is no e in font nullfont!
-Missing character: There is no r in font nullfont!
-Missing character: There is no z in font nullfont!
-Missing character: There is no a in font nullfont!
-Missing character: There is no e in font nullfont!
-Missing character: There is no x in font nullfont!
-Missing character: There is no t in font nullfont!
-Missing character: There is no e in font nullfont!
-Missing character: There is no r in font nullfont!
-Missing character: There is no n in font nullfont!
-Missing character: There is no a in font nullfont!
-
-Overfull \hbox (25.00002pt too wide) in paragraph at lines 371--372
-[]\/cmr/m/n/10 ^^So
- []
-
-
-Overfull \hbox (5.00002pt too wide) in paragraph at lines 371--372
-\/cmr/m/n/10 ^^Sa
- []
-
-! Undefined control sequence.
 l.375 \section
               {Amortiguamiento en sistemas din\'amicos}
 The control sequence at the end of the top line
@@ -10852,9 +10796,13 @@ Missing character: There is no o in font nullfont!
 Missing character: There is no s in font nullfont!
 Missing character: There is no d in font nullfont!
 Missing character: There is no e in font nullfont!
-Missing character: There is no r in font nullfont!
+Missing character: There is no v in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no l in font nullfont!
+Missing character: There is no u in font nullfont!
+Missing character: There is no m in font nullfont!
 Missing character: There is no e in font nullfont!
-Missing character: There is no a in font nullfont!
+Missing character: There is no n in font nullfont!
 Missing character: There is no d in font nullfont!
 Missing character: There is no e in font nullfont!
 Missing character: There is no l in font nullfont!
@@ -11078,7 +11026,7 @@ Missing character: There is no f in font nullfont!
 Missing character: There is no a in font nullfont!
 Missing character: There is no s in font nullfont!
 Missing character: There is no e in font nullfont!
-Missing character: There is no : in font nullfont!
+Missing character: There is no . in font nullfont!
 
 Overfull \hbox (25.55557pt too wide) in paragraph at lines 377--378
 []\/cmr/m/n/10 ^^Su
@@ -11116,11 +11064,6 @@ Overfull \hbox (5.43053pt too wide) in paragraph at lines 377--378
 
 
 Overfull \hbox (5.00002pt too wide) in paragraph at lines 377--378
-\/cmr/m/n/10 ^^Sa
- []
-
-
-Overfull \hbox (5.00002pt too wide) in paragraph at lines 377--378
 \/cmr/m/n/10 ^^So
  []
 
@@ -11139,31 +11082,422 @@ Overfull \hbox (2.77779pt too wide) in paragraph at lines 377--378
 []\/cmr/m/n/10 i
  []
 
-! Undefined control sequence.
-l.379 \subsection
-                 {Evoluci\'on temporal del espacio fase}
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-
-Missing character: There is no E in font nullfont!
+Missing character: There is no C in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no d in font nullfont!
+Missing character: There is no r in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no q in font nullfont!
+Missing character: There is no u in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no t in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no d in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no l in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no p in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no b in font nullfont!
+Missing character: There is no l in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no c in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no d in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no c in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no c in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no l in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no d in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no p in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no c in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no y in font nullfont!
+Missing character: There is no v in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no l in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no c in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no d in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no d in font nullfont!
+Missing character: There is no p in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no r in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no u in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no t in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no m in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no d in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no m in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no c in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no g in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no r in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no u in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no v in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no r in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no d in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no d in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no - in font nullfont!
+Missing character: There is no d in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no m in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no l in font nullfont!
+Missing character: There is no . in font nullfont!
+Missing character: There is no A in font nullfont!
+Missing character: There is no l in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no v in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no l in font nullfont!
+Missing character: There is no u in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no r in font nullfont!
+Missing character: There is no l in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no c in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no m in font nullfont!
+Missing character: There is no b in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no u in font nullfont!
+Missing character: There is no v in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no l in font nullfont!
+Missing character: There is no u in font nullfont!
+Missing character: There is no m in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no r in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no p in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no c in font nullfont!
+Missing character: There is no t in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no d in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no l in font nullfont!
+Missing character: There is no t in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no m in font nullfont!
+Missing character: There is no p in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no , in font nullfont!
+Missing character: There is no , in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no p in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no b in font nullfont!
+Missing character: There is no l in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no d in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no l in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no b in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no r in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no r in font nullfont!
+Missing character: There is no l in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no f in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no r in font nullfont!
+Missing character: There is no m in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no l in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no q in font nullfont!
+Missing character: There is no u in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no t in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no t in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no m in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no p in font nullfont!
+Missing character: There is no u in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no d in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no e in font nullfont!
 Missing character: There is no v in font nullfont!
 Missing character: There is no o in font nullfont!
 Missing character: There is no l in font nullfont!
 Missing character: There is no u in font nullfont!
 Missing character: There is no c in font nullfont!
 Missing character: There is no i in font nullfont!
+Missing character: There is no o in font nullfont!
 Missing character: There is no n in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no r in font nullfont!
+Missing character: There is no r in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no v in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no d in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no u in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no c in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no j in font nullfont!
+Missing character: There is no u in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no t in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no d in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no d in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no d in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no c in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no d in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no c in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no c in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no l in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no d in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no m in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no r in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no m in font nullfont!
+Missing character: There is no u in font nullfont!
+Missing character: There is no l in font nullfont!
+Missing character: There is no t in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no , in font nullfont!
+Missing character: There is no d in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no m in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no r in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no q in font nullfont!
+Missing character: There is no u in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no , in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no l in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no s in font nullfont!
 Missing character: There is no t in font nullfont!
 Missing character: There is no e in font nullfont!
 Missing character: There is no m in font nullfont!
-Missing character: There is no p in font nullfont!
-Missing character: There is no o in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no u in font nullfont!
+Missing character: There is no f in font nullfont!
 Missing character: There is no r in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no d in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no p in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no c in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no . in font nullfont!
+
+Overfull \hbox (24.44444pt too wide) in paragraph at lines 379--380
+[]\/cmr/m/n/10 ^^Se
+ []
+
+
+Overfull \hbox (5.00002pt too wide) in paragraph at lines 379--380
+\/cmr/m/n/10 ^^So
+ []
+
+
+Overfull \hbox (5.00002pt too wide) in paragraph at lines 379--380
+\/cmr/m/n/10 ^^Sa
+ []
+
+
+Overfull \hbox (8.05556pt too wide) in paragraph at lines 379--380
+[]$
+ []
+
+
+Overfull \hbox (5.00002pt too wide) in paragraph at lines 379--380
+\/cmr/m/n/10 ^^Sa
+ []
+
+
+Overfull \hbox (18.61107pt too wide) in paragraph at lines 379--380
+[] \OML/cmm/m/it/10 <
+ []
+
+
+Overfull \hbox (5.00002pt too wide) in paragraph at lines 379--380
+\/cmr/m/n/10 0$
+ []
+
+
+Overfull \hbox (5.00002pt too wide) in paragraph at lines 379--380
+\/cmr/m/n/10 ^^So 
+ []
+
+
+! LaTeX Error: Environment theorem undefined.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.381 \begin{theorem}
+                     
+Your command was ignored.
+Type  I <command> <return>  to replace it with another command,
+or  <return>  to continue without it.
+
+Missing character: There is no U in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no t in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no m in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no d in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no p in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no t in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no v in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no n in font nullfont!
 Missing character: There is no a in font nullfont!
 Missing character: There is no l in font nullfont!
+Missing character: There is no g in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no v in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no l in font nullfont!
+Missing character: There is no u in font nullfont!
+Missing character: There is no m in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no n in font nullfont!
 Missing character: There is no d in font nullfont!
 Missing character: There is no e in font nullfont!
 Missing character: There is no l in font nullfont!
@@ -11178,10 +11512,122 @@ Missing character: There is no f in font nullfont!
 Missing character: There is no a in font nullfont!
 Missing character: There is no s in font nullfont!
 Missing character: There is no e in font nullfont!
+Missing character: There is no , in font nullfont!
+Missing character: There is no d in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no p in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no r in font nullfont!
+Missing character: There is no t in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no c in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no m in font nullfont!
+Missing character: There is no p in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no c in font nullfont!
+Missing character: There is no t in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no , in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no l in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no t in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no g in font nullfont!
+Missing character: There is no r in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no l in font nullfont!
+Missing character: There is no d in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no l in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no d in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no v in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no r in font nullfont!
+Missing character: There is no g in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no c in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no d in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no t in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no p in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no c in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no f in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no g in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no t in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no v in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no b in font nullfont!
+Missing character: There is no r in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no d in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no c in font nullfont!
+Missing character: There is no h in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no v in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no l in font nullfont!
+Missing character: There is no u in font nullfont!
+Missing character: There is no m in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no . in font nullfont!
 
-Overfull \hbox (25.00002pt too wide) in paragraph at lines 379--380
-[]\/cmr/m/n/10 ^^So
- []
+! LaTeX Error: \begin{document} ended by \end{theorem}.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.383 \end{theorem}
+                   
+Your command was ignored.
+Type  I <command> <return>  to replace it with another command,
+or  <return>  to continue without it.
+
+
+! LaTeX Error: Environment proof undefined.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.384 \begin{proof}
+                   
+Your command was ignored.
+Type  I <command> <return>  to replace it with another command,
+or  <return>  to continue without it.
 
 Missing character: There is no C in font nullfont!
 Missing character: There is no o in font nullfont!
@@ -11253,20 +11699,6 @@ Missing character: There is no t in font nullfont!
 Missing character: There is no e in font nullfont!
 Missing character: There is no m in font nullfont!
 Missing character: There is no a in font nullfont!
-Missing character: There is no t in font nullfont!
-Missing character: There is no r in font nullfont!
-Missing character: There is no i in font nullfont!
-Missing character: There is no d in font nullfont!
-Missing character: There is no i in font nullfont!
-Missing character: There is no m in font nullfont!
-Missing character: There is no e in font nullfont!
-Missing character: There is no n in font nullfont!
-Missing character: There is no s in font nullfont!
-Missing character: There is no i in font nullfont!
-Missing character: There is no o in font nullfont!
-Missing character: There is no n in font nullfont!
-Missing character: There is no a in font nullfont!
-Missing character: There is no l in font nullfont!
 Missing character: There is no , in font nullfont!
 Missing character: There is no a in font nullfont!
 Missing character: There is no c in font nullfont!
@@ -11398,6 +11830,12 @@ Missing character: There is no e in font nullfont!
 Missing character: There is no n in font nullfont!
 Missing character: There is no d in font nullfont!
 Missing character: There is no e in font nullfont!
+Missing character: There is no t in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no m in font nullfont!
+Missing character: There is no b in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no n in font nullfont!
 Missing character: There is no d in font nullfont!
 Missing character: There is no e in font nullfont!
 Missing character: There is no l in font nullfont!
@@ -11552,10 +11990,15 @@ Missing character: There is no m in font nullfont!
 Missing character: There is no a in font nullfont!
 Missing character: There is no l in font nullfont!
 Missing character: There is no , in font nullfont!
-Missing character: There is no s in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no l in font nullfont!
 Missing character: There is no o in font nullfont!
-Missing character: There is no b in font nullfont!
+Missing character: There is no l in font nullfont!
+Missing character: There is no a in font nullfont!
 Missing character: There is no r in font nullfont!
+Missing character: There is no g in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no d in font nullfont!
 Missing character: There is no e in font nullfont!
 Missing character: There is no . in font nullfont!
 Missing character: There is no E in font nullfont!
@@ -11567,134 +12010,483 @@ Missing character: There is no i in font nullfont!
 Missing character: There is no r in font nullfont!
 Missing character: There is no : in font nullfont!
 
-Overfull \hbox (20.0pt too wide) in paragraph at lines 381--382
+Overfull \hbox (20.0pt too wide) in paragraph at lines 382--386
 []
  []
 
 
-Overfull \hbox (19.16672pt too wide) in paragraph at lines 381--382
-\/cmr/m/n/10 ^^B(\OML/cmm/m/it/10 t\/cmr/m/n/10 )$
- []
-
-
-Overfull \hbox (5.55557pt too wide) in paragraph at lines 381--382
+Overfull \hbox (5.55557pt too wide) in paragraph at lines 382--386
 \/cmr/m/n/10 ^^Su
  []
 
 
-Overfull \hbox (16.27078pt too wide) in paragraph at lines 381--382
-[] \/cmr/m/n/10 =
+Overfull \hbox (19.16672pt too wide) in paragraph at lines 382--386
+\/cmr/m/n/10 ^^B(\OML/cmm/m/it/10 t\/cmr/m/n/10 )$
  []
 
 
-Overfull \hbox (21.13196pt too wide) in paragraph at lines 381--382
+Overfull \hbox (5.55557pt too wide) in paragraph at lines 382--386
+\/cmr/m/n/10 ^^Su
+ []
+
+
+Overfull \hbox (28.01384pt too wide) in paragraph at lines 382--386
+[]\/cmr/m/n/10 (\OML/cmm/m/it/10 t\/cmr/m/n/10 ) =
+ []
+
+
+Overfull \hbox (30.41663pt too wide) in paragraph at lines 382--386
 [] []$
  []
 
 
-Overfull \hbox (18.61115pt too wide) in paragraph at lines 381--382
+Overfull \hbox (18.61115pt too wide) in paragraph at lines 382--386
 \/cmr/m/n/10 ^^F(\OML/cmm/m/it/10 t\/cmr/m/n/10 )$
  []
 
 
-Overfull \hbox (8.81598pt too wide) in paragraph at lines 381--382
+Overfull \hbox (8.81598pt too wide) in paragraph at lines 382--386
 \OML/cmm/m/it/10 dt$
  []
 
 
-Overfull \hbox (18.61115pt too wide) in paragraph at lines 381--382
+Overfull \hbox (18.61115pt too wide) in paragraph at lines 382--386
 \/cmr/m/n/10 ^^F(\OML/cmm/m/it/10 t\/cmr/m/n/10 )$
  []
 
 
-Overfull \hbox (22.50005pt too wide) in paragraph at lines 381--382
+Overfull \hbox (22.50005pt too wide) in paragraph at lines 382--386
 \/cmr/m/n/10 ^^F(\OML/cmm/m/it/10 t \/cmr/m/n/10 +
  []
 
 
-Overfull \hbox (12.70488pt too wide) in paragraph at lines 381--382
+Overfull \hbox (12.70488pt too wide) in paragraph at lines 382--386
 \OML/cmm/m/it/10 dt\/cmr/m/n/10 )$
  []
 
 
-Overfull \hbox (7.7778pt too wide) in paragraph at lines 381--382
+Overfull \hbox (7.7778pt too wide) in paragraph at lines 382--386
 \/cmr/m/n/10 ^^B$
  []
 
 
-Overfull \hbox (11.38892pt too wide) in paragraph at lines 381--382
+Overfull \hbox (11.38892pt too wide) in paragraph at lines 382--386
 \OML/cmm/m/it/10 t \/cmr/m/n/10 +
  []
 
 
-Overfull \hbox (8.81598pt too wide) in paragraph at lines 381--382
+Overfull \hbox (8.81598pt too wide) in paragraph at lines 382--386
 \OML/cmm/m/it/10 dt$
  []
 
 
-Overfull \hbox (5.00002pt too wide) in paragraph at lines 381--382
+Overfull \hbox (4.44444pt too wide) in paragraph at lines 382--386
+\/cmr/m/n/10 ^^Se
+ []
+
+
+Overfull \hbox (5.00002pt too wide) in paragraph at lines 382--386
 \/cmr/m/n/10 ^^So
  []
 
 
-Overfull \hbox (7.7778pt too wide) in paragraph at lines 381--382
+Overfull \hbox (7.7778pt too wide) in paragraph at lines 382--386
 \/cmr/m/n/10 ^^B$
  []
 
 
-Overfull \hbox (5.97226pt too wide) in paragraph at lines 381--382
+Overfull \hbox (3.51387pt too wide) in paragraph at lines 382--386
 []$
  []
 
 
-Overfull \hbox (5.00002pt too wide) in paragraph at lines 381--382
+Overfull \hbox (5.00002pt too wide) in paragraph at lines 382--386
 \/cmr/m/n/10 ^^So
  []
 
 
-Overfull \hbox (5.97226pt too wide) in paragraph at lines 381--382
+Overfull \hbox (3.51387pt too wide) in paragraph at lines 382--386
 []$
  []
 
 
-Overfull \hbox (5.00002pt too wide) in paragraph at lines 381--382
+Overfull \hbox (5.00002pt too wide) in paragraph at lines 382--386
 \/cmr/m/n/10 ^^So
  []
 
 
-Overfull \hbox (5.00002pt too wide) in paragraph at lines 381--382
+Overfull \hbox (5.00002pt too wide) in paragraph at lines 382--386
 \/cmr/m/n/10 ^^Sa
  []
 
 
-Overfull \hbox (12.70488pt too wide) in paragraph at lines 381--382
+Overfull \hbox (12.70488pt too wide) in paragraph at lines 382--386
 \OML/cmm/m/it/10 dA$
  []
 
 
-Overfull \hbox (6.00235pt too wide) in paragraph at lines 381--382
+Overfull \hbox (6.38885pt too wide) in paragraph at lines 382--386
 []$
  []
 
 
-Overfull \hbox (7.22223pt too wide) in paragraph at lines 381--382
+Overfull \hbox (7.22223pt too wide) in paragraph at lines 382--386
 \/cmr/m/n/10 ^^F$
  []
 
 
-Overfull \hbox (20.0pt too wide) in paragraph at lines 383--383
+Overfull \hbox (20.0pt too wide) in paragraph at lines 387--387
 [] 
  []
 
 
-Overfull \hbox (116.92607pt too wide) detected at line 385
+Overfull \hbox (123.67017pt too wide) detected at line 390
 \/cmr/m/n/10 ^^B(\OML/cmm/m/it/10 t \/cmr/m/n/10 + \OML/cmm/m/it/10 dt\/cmr/m/n
-/10 ) = ^^B(\OML/cmm/m/it/10 t\/cmr/m/n/10 ) + [][] [] \OMS/cmsy/m/n/10 ^^A []\
-OML/cmm/m/it/10 dA
+/10 ) = ^^B(\OML/cmm/m/it/10 t\/cmr/m/n/10 ) + [][] [] \OMS/cmsy/m/n/10 ^^A [] 
+\OML/cmm/m/it/10 dt dA[]
  []
 
+Missing character: There is no R in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no r in font nullfont!
+Missing character: There is no d in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no d in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no l in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no t in font nullfont!
+Missing character: There is no r in font nullfont!
+Missing character: There is no m in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no d in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no l in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no c in font nullfont!
+Missing character: There is no u in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no c in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no n in font nullfont!
 ! Undefined control sequence.
-l.387 \subsection
+<write> ...Reference `cambioVol' on page \thepage 
+                                                  \space undefined\on@line .
+l.392 ...'erminos de la ecuaci\'on \ref{cambioVol}
+                                                  , es posible obtener:
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+
+LaTeX Warning: Reference `cambioVol' on page  undefined on input line 392.
+
+Missing character: There is no , in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no p in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no b in font nullfont!
+Missing character: There is no l in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no b in font nullfont!
+Missing character: There is no t in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no r in font nullfont!
+Missing character: There is no : in font nullfont!
+
+Overfull \hbox (20.0pt too wide) in paragraph at lines 392--393
+[]
+ []
+
+
+Overfull \hbox (4.44444pt too wide) in paragraph at lines 392--393
+\/cmr/m/n/10 ^^Se
+ []
+
+
+Overfull \hbox (5.00002pt too wide) in paragraph at lines 392--393
+\/cmr/m/n/10 ^^So
+ []
+
+
+Overfull \hbox (10.86105pt too wide) in paragraph at lines 392--393
+[]
+ []
+
+
+Overfull \hbox (20.0pt too wide) in paragraph at lines 394--394
+[] 
+ []
+
+
+Overfull \hbox (59.92697pt too wide) detected at line 397
+[] \/cmr/m/n/10 = [][] [] \OMS/cmsy/m/n/10 ^^A [] \OML/cmm/m/it/10 dA[]
+ []
+
+Missing character: There is no A in font nullfont!
+Missing character: There is no p in font nullfont!
+Missing character: There is no l in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no c in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no d in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no l in font nullfont!
+Missing character: There is no t in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no r in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no m in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no d in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no l in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no d in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no v in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no r in font nullfont!
+Missing character: There is no g in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no c in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no l in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no c in font nullfont!
+Missing character: There is no u in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no c in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no n in font nullfont!
+! Undefined control sequence.
+<write> ...eference `cambioVol2' on page \thepage 
+                                                  \space undefined\on@line .
+l.399 ...rgencia en la ecuaci\'on \ref{cambioVol2}
+                                                   obtenemos:
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+
+LaTeX Warning: Reference `cambioVol2' on page  undefined on input line 399.
+
+Missing character: There is no o in font nullfont!
+Missing character: There is no b in font nullfont!
+Missing character: There is no t in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no m in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no : in font nullfont!
+
+Overfull \hbox (20.0pt too wide) in paragraph at lines 399--400
+[]
+ []
+
+
+Overfull \hbox (5.00002pt too wide) in paragraph at lines 399--400
+\/cmr/m/n/10 ^^So
+ []
+
+
+Overfull \hbox (10.86105pt too wide) in paragraph at lines 399--400
+[]
+ []
+
+
+Overfull \hbox (20.0pt too wide) in paragraph at lines 401--401
+[] 
+ []
+
+
+Overfull \hbox (62.85757pt too wide) detected at line 404
+[] \/cmr/m/n/10 = [][] \OMS/cmsy/m/n/10 r ^^A [] \OML/cmm/m/it/10 dV[]
+ []
+
+Missing character: There is no L in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no c in font nullfont!
+Missing character: There is no u in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no c in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no n in font nullfont!
+! Undefined control sequence.
+<write> ...eference `cambioVol3' on page \thepage 
+                                                  \space undefined\on@line .
+l.406 La ecuaci\'on \ref{cambioVol3}
+                                     nos permite evaluar los efectos disipat...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+
+LaTeX Warning: Reference `cambioVol3' on page  undefined on input line 406.
+
+Missing character: There is no n in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no p in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no r in font nullfont!
+Missing character: There is no m in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no t in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no v in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no l in font nullfont!
+Missing character: There is no u in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no r in font nullfont!
+Missing character: There is no l in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no f in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no c in font nullfont!
+Missing character: There is no t in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no d in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no p in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no t in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no v in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no c in font nullfont!
+Missing character: There is no u in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no l in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no t in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no t in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no v in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no m in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no t in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no , in font nullfont!
+Missing character: There is no y in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no q in font nullfont!
+Missing character: There is no u in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no , in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no , in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no l in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no t in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no m in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no d in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no p in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no t in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no v in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no . in font nullfont!
+
+Overfull \hbox (20.0pt too wide) in paragraph at lines 406--407
+[]
+ []
+
+
+Overfull \hbox (5.00002pt too wide) in paragraph at lines 406--407
+\/cmr/m/n/10 ^^So
+ []
+
+
+Overfull \hbox (10.86105pt too wide) in paragraph at lines 406--407
+[]
+ []
+
+
+Overfull \hbox (24.13892pt too wide) in paragraph at lines 406--407
+[][] \OMS/cmsy/m/n/10 r ^^A
+ []
+
+
+Overfull \hbox (27.3298pt too wide) in paragraph at lines 406--407
+[] \OML/cmm/m/it/10 dV <
+ []
+
+
+Overfull \hbox (5.00002pt too wide) in paragraph at lines 406--407
+\/cmr/m/n/10 0$
+ []
+
+
+! LaTeX Error: \begin{document} ended by \end{proof}.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.408 \end{proof}
+                 
+Your command was ignored.
+Type  I <command> <return>  to replace it with another command,
+or  <return>  to continue without it.
+
+! Undefined control sequence.
+l.410 \subsection
                  {Formas de amortiguamiento viscoso}
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -11733,12 +12525,12 @@ Missing character: There is no o in font nullfont!
 Missing character: There is no s in font nullfont!
 Missing character: There is no o in font nullfont!
 
-Overfull \hbox (20.0pt too wide) in paragraph at lines 387--388
+Overfull \hbox (20.0pt too wide) in paragraph at lines 410--411
 []
  []
 
 ! Undefined control sequence.
-l.391 \subsection
+l.414 \subsection
                  {Influencia en la estabilidad y la amplitud}
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -11782,8 +12574,273 @@ Missing character: There is no i in font nullfont!
 Missing character: There is no t in font nullfont!
 Missing character: There is no u in font nullfont!
 Missing character: There is no d in font nullfont!
+
+Overfull \hbox (20.0pt too wide) in paragraph at lines 414--415
+[]
+ []
+
+Missing character: There is no E in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no t in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no c in font nullfont!
+Missing character: There is no c in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no d in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no m in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no t in font nullfont!
+Missing character: There is no r in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no r in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no l in font nullfont!
+Missing character: There is no g in font nullfont!
+Missing character: There is no u in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no r in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no u in font nullfont!
+Missing character: There is no l in font nullfont!
+Missing character: There is no t in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no d in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no q in font nullfont!
+Missing character: There is no u in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no p in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no r in font nullfont!
+Missing character: There is no m in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no t in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no g in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no r in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no r in font nullfont!
+Missing character: There is no u in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no x in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no t in font nullfont!
+Missing character: There is no r in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no l in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no p in font nullfont!
+Missing character: There is no r in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no c in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no ( in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no u in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no c in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no ) in font nullfont!
+Missing character: There is no d in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no m in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no r in font nullfont!
+Missing character: There is no t in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no g in font nullfont!
+Missing character: There is no u in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no m in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no t in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no y in font nullfont!
+Missing character: There is no l in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no t in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no b in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no l in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no d in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no d in font nullfont!
+Missing character: There is no d in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no l in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no l in font nullfont!
+Missing character: There is no u in font nullfont!
+Missing character: There is no c in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no g in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no r in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no d in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no p in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no r in font nullfont!
+Missing character: There is no d in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no c in font nullfont!
+Missing character: There is no h in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no m in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no r in font nullfont!
+Missing character: There is no t in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no g in font nullfont!
+Missing character: There is no u in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no m in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no t in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no . in font nullfont!
+
+Overfull \hbox (20.0pt too wide) in paragraph at lines 416--417
+[]
+ []
+
+
+Overfull \hbox (5.00002pt too wide) in paragraph at lines 416--417
+\/cmr/m/n/10 ^^So
+ []
+
+
+Overfull \hbox (5.00002pt too wide) in paragraph at lines 416--417
+\/cmr/m/n/10 ^^Sa
+ []
+
+
+! LaTeX Error: Environment theorem undefined.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.418 \begin{theorem}
+                     
+Your command was ignored.
+Type  I <command> <return>  to replace it with another command,
+or  <return>  to continue without it.
+
+Missing character: There is no l in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no p in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no u in font nullfont!
+Missing character: There is no m in font nullfont!
+
+! LaTeX Error: \begin{document} ended by \end{theorem}.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.420 \end{theorem}
+                   
+Your command was ignored.
+Type  I <command> <return>  to replace it with another command,
+or  <return>  to continue without it.
+
+
+Overfull \hbox (20.0pt too wide) in paragraph at lines 419--421
+[]
+ []
+
+
+! LaTeX Error: Environment proof undefined.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.422 \begin{proof}
+                   
+Your command was ignored.
+Type  I <command> <return>  to replace it with another command,
+or  <return>  to continue without it.
+
+Missing character: There is no l in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no p in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no u in font nullfont!
+Missing character: There is no m in font nullfont!
+
+! LaTeX Error: \begin{document} ended by \end{proof}.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.424 \end{proof}
+                 
+Your command was ignored.
+Type  I <command> <return>  to replace it with another command,
+or  <return>  to continue without it.
+
+
+Overfull \hbox (20.0pt too wide) in paragraph at lines 423--425
+[]
+ []
+
 ! Undefined control sequence.
-l.392 \subsection
+l.427 \subsection
                  {Amortiguamiento en sistemas forzados y param\'etricos}
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -11837,7 +12894,7 @@ Missing character: There is no c in font nullfont!
 Missing character: There is no o in font nullfont!
 Missing character: There is no s in font nullfont!
 ! Undefined control sequence.
-l.393 \section
+l.428 \section
               {M\'etodos anal\'iticos y M\'etodos Num\'ericos}
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -11876,32 +12933,32 @@ Missing character: There is no c in font nullfont!
 Missing character: There is no o in font nullfont!
 Missing character: There is no s in font nullfont!
 
-Overfull \hbox (20.0pt too wide) in paragraph at lines 391--394
+Overfull \hbox (20.0pt too wide) in paragraph at lines 427--429
 []
  []
 
 
-Overfull \hbox (4.44444pt too wide) in paragraph at lines 391--394
+Overfull \hbox (4.44444pt too wide) in paragraph at lines 427--429
 \/cmr/m/n/10 ^^Se
  []
 
 
-Overfull \hbox (4.44444pt too wide) in paragraph at lines 391--394
+Overfull \hbox (4.44444pt too wide) in paragraph at lines 427--429
 \/cmr/m/n/10 ^^Se
  []
 
 
-Overfull \hbox (2.77779pt too wide) in paragraph at lines 391--394
+Overfull \hbox (2.77779pt too wide) in paragraph at lines 427--429
 []\/cmr/m/n/10 i
  []
 
 
-Overfull \hbox (4.44444pt too wide) in paragraph at lines 391--394
+Overfull \hbox (4.44444pt too wide) in paragraph at lines 427--429
 \/cmr/m/n/10 ^^Se
  []
 
 
-Overfull \hbox (4.44444pt too wide) in paragraph at lines 391--394
+Overfull \hbox (4.44444pt too wide) in paragraph at lines 427--429
 \/cmr/m/n/10 ^^Se 
  []
 
@@ -12024,7 +13081,7 @@ Missing character: There is no [ in font nullfont!
 ! Undefined control sequence.
 <write> ...: Citation `\@citeb ' on page \thepage 
                                                   \space undefined\on@line .
-l.395 ...por Gitterman \cite{gitterman2010chaotic}
+l.430 ...por Gitterman \cite{gitterman2010chaotic}
                                                   . En \'el, el autor presen...
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -12034,7 +13091,7 @@ and I'll forget about whatever was undefined.
 
 
 LaTeX Warning: Citation `gitterman2010chaotic' on page  undefined on input line
- 395.
+ 430.
 
 Missing character: There is no ] in font nullfont!
 Missing character: There is no . in font nullfont!
@@ -12158,7 +13215,7 @@ Missing character: There is no n in font nullfont!
 ! Undefined control sequence.
 <write> ...ning: Reference `ec1' on page \thepage 
                                                   \space undefined\on@line .
-l.395 ...tema generado por la ecuaci\'on \ref{ec1}
+l.430 ...tema generado por la ecuaci\'on \ref{ec1}
                                                   .
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -12167,41 +13224,41 @@ spelling (e.g., `I\hbox'). Otherwise just continue,
 and I'll forget about whatever was undefined.
 
 
-LaTeX Warning: Reference `ec1' on page  undefined on input line 395.
+LaTeX Warning: Reference `ec1' on page  undefined on input line 430.
 
 Missing character: There is no . in font nullfont!
 
-Overfull \hbox (20.0pt too wide) in paragraph at lines 395--396
+Overfull \hbox (20.0pt too wide) in paragraph at lines 430--431
 []
  []
 
 
-Overfull \hbox (5.00002pt too wide) in paragraph at lines 395--396
+Overfull \hbox (5.00002pt too wide) in paragraph at lines 430--431
 \/cmr/m/n/10 ^^So
  []
 
 
-Overfull \hbox (5.00002pt too wide) in paragraph at lines 395--396
+Overfull \hbox (5.00002pt too wide) in paragraph at lines 430--431
 \/cmr/m/n/10 ^^Sa
  []
 
 
-Overfull \hbox (5.43053pt too wide) in paragraph at lines 395--396
+Overfull \hbox (5.43053pt too wide) in paragraph at lines 430--431
 []
  []
 
 
-Overfull \hbox (4.44444pt too wide) in paragraph at lines 395--396
+Overfull \hbox (4.44444pt too wide) in paragraph at lines 430--431
 \/cmr/m/n/10 ^^Se
  []
 
 
-Overfull \hbox (5.00002pt too wide) in paragraph at lines 395--396
+Overfull \hbox (5.00002pt too wide) in paragraph at lines 430--431
 \/cmr/m/n/10 ^^So
  []
 
 
-Overfull \hbox (10.86105pt too wide) in paragraph at lines 395--396
+Overfull \hbox (10.86105pt too wide) in paragraph at lines 430--431
 [] 
  []
 
@@ -12228,22 +13285,22 @@ Missing character: There is no i in font nullfont!
 Missing character: There is no n in font nullfont!
 Missing character: There is no : in font nullfont!
 
-Overfull \hbox (20.0pt too wide) in paragraph at lines 397--398
+Overfull \hbox (20.0pt too wide) in paragraph at lines 432--433
 []
  []
 
 
-Overfull \hbox (5.00002pt too wide) in paragraph at lines 397--398
+Overfull \hbox (5.00002pt too wide) in paragraph at lines 432--433
 \/cmr/m/n/10 ^^So 
  []
 
 
-Overfull \hbox (20.0pt too wide) in paragraph at lines 399--399
+Overfull \hbox (20.0pt too wide) in paragraph at lines 434--434
 [] 
  []
 
 
-Overfull \hbox (111.05211pt too wide) detected at line 402
+Overfull \hbox (111.05211pt too wide) detected at line 437
 [] \/cmr/m/n/10 + \OML/cmm/m/it/10 [] \/cmr/m/n/10 + [](\OML/cmm/m/it/10 x\/cm
 r/m/n/10 ) = \OML/cmm/m/it/10 f []\/cmr/m/n/10 (
 \OML/cmm/m/it/10 t\/cmr/m/n/10 )[]
@@ -12371,7 +13428,7 @@ Missing character: There is no n in font nullfont!
 ! Undefined control sequence.
 <write> ...eference `gitterman1' on page \thepage 
                                                   \space undefined\on@line .
-l.404 ...rvamos que la ecuaci\'on \ref{gitterman1}
+l.439 ...rvamos que la ecuaci\'on \ref{gitterman1}
                                                    tiene tres par\'ametros:
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -12380,7 +13437,7 @@ spelling (e.g., `I\hbox'). Otherwise just continue,
 and I'll forget about whatever was undefined.
 
 
-LaTeX Warning: Reference `gitterman1' on page  undefined on input line 404.
+LaTeX Warning: Reference `gitterman1' on page  undefined on input line 439.
 
 Missing character: There is no t in font nullfont!
 Missing character: There is no i in font nullfont!
@@ -12402,58 +13459,58 @@ Missing character: There is no o in font nullfont!
 Missing character: There is no s in font nullfont!
 Missing character: There is no : in font nullfont!
 
-Overfull \hbox (20.0pt too wide) in paragraph at lines 404--405
+Overfull \hbox (20.0pt too wide) in paragraph at lines 439--440
 []
  []
 
 
-Overfull \hbox (7.22223pt too wide) in paragraph at lines 404--405
+Overfull \hbox (7.22223pt too wide) in paragraph at lines 439--440
 \/cmr/m/n/10 
 $
  []
 
 
-Overfull \hbox (5.00002pt too wide) in paragraph at lines 404--405
+Overfull \hbox (5.00002pt too wide) in paragraph at lines 439--440
 \/cmr/m/n/10 ^^Sa
  []
 
 
-Overfull \hbox (10.67175pt too wide) in paragraph at lines 404--405
+Overfull \hbox (10.67175pt too wide) in paragraph at lines 439--440
 \OML/cmm/m/it/10 ![]$
  []
 
 
-Overfull \hbox (3.61111pt too wide) in paragraph at lines 404--405
+Overfull \hbox (3.61111pt too wide) in paragraph at lines 439--440
 \OML/cmm/m/it/10 t$
  []
 
 
-Overfull \hbox (5.00002pt too wide) in paragraph at lines 404--405
+Overfull \hbox (5.00002pt too wide) in paragraph at lines 439--440
 \/cmr/m/n/10 ^^Sa
  []
 
 
-Overfull \hbox (17.31946pt too wide) in paragraph at lines 404--405
+Overfull \hbox (17.31946pt too wide) in paragraph at lines 439--440
 \OML/cmm/m/it/10 ![]$
  []
 
 
-Overfull \hbox (5.00002pt too wide) in paragraph at lines 404--405
+Overfull \hbox (5.00002pt too wide) in paragraph at lines 439--440
 \/cmr/m/n/10 ^^So
  []
 
 
-Overfull \hbox (10.86105pt too wide) in paragraph at lines 404--405
+Overfull \hbox (10.86105pt too wide) in paragraph at lines 439--440
 []
  []
 
 
-Overfull \hbox (5.00002pt too wide) in paragraph at lines 404--405
+Overfull \hbox (5.00002pt too wide) in paragraph at lines 439--440
 \/cmr/m/n/10 ^^Sa 
  []
 
 
-Overfull \hbox (20.0pt too wide) in paragraph at lines 406--406
+Overfull \hbox (20.0pt too wide) in paragraph at lines 441--441
 [] 
  []
 
@@ -12483,7 +13540,7 @@ Missing character: There is no n in font nullfont!
 Missing character: There is no t in font nullfont!
 Missing character: There is no o in font nullfont!
 
-Overfull \hbox (6.43404pt too wide) in paragraph at lines 407--408
+Overfull \hbox (6.43404pt too wide) in paragraph at lines 442--443
 \OML/cmm/m/it/10 $ 
  []
 
@@ -12513,7 +13570,7 @@ Missing character: There is no r in font nullfont!
 Missing character: There is no n in font nullfont!
 Missing character: There is no o in font nullfont!
 
-Overfull \hbox (5.97226pt too wide) in paragraph at lines 408--409
+Overfull \hbox (5.97226pt too wide) in paragraph at lines 443--444
 \OML/cmm/m/it/10 f$ 
  []
 
@@ -12545,7 +13602,7 @@ Missing character: There is no r in font nullfont!
 Missing character: There is no n in font nullfont!
 Missing character: There is no o in font nullfont!
 
-Overfull \hbox (7.22223pt too wide) in paragraph at lines 409--410
+Overfull \hbox (7.22223pt too wide) in paragraph at lines 444--445
 \/cmr/m/n/10 
 $ 
  []
@@ -12697,7 +13754,7 @@ Missing character: There is no n in font nullfont!
 ! Undefined control sequence.
 <write> ...eference `gitterman1' on page \thepage 
                                                   \space undefined\on@line .
-l.412 ...ondiciones se cumplen en \ref{gitterman1}
+l.447 ...ondiciones se cumplen en \ref{gitterman1}
                                                   , observando que es posibl...
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -12706,7 +13763,7 @@ spelling (e.g., `I\hbox'). Otherwise just continue,
 and I'll forget about whatever was undefined.
 
 
-LaTeX Warning: Reference `gitterman1' on page  undefined on input line 412.
+LaTeX Warning: Reference `gitterman1' on page  undefined on input line 447.
 
 Missing character: There is no , in font nullfont!
 Missing character: There is no o in font nullfont!
@@ -12775,34 +13832,34 @@ Missing character: There is no e in font nullfont!
 Missing character: There is no n in font nullfont!
 Missing character: There is no : in font nullfont!
 
-Overfull \hbox (20.0pt too wide) in paragraph at lines 412--413
+Overfull \hbox (20.0pt too wide) in paragraph at lines 447--448
 []
  []
 
 
-Overfull \hbox (5.00002pt too wide) in paragraph at lines 412--413
+Overfull \hbox (5.00002pt too wide) in paragraph at lines 447--448
 \/cmr/m/n/10 ^^So
  []
 
 
-Overfull \hbox (5.00002pt too wide) in paragraph at lines 412--413
+Overfull \hbox (5.00002pt too wide) in paragraph at lines 447--448
 \/cmr/m/n/10 ^^Sa
  []
 
 
-Overfull \hbox (10.86105pt too wide) in paragraph at lines 412--413
+Overfull \hbox (10.86105pt too wide) in paragraph at lines 447--448
 []
  []
 
 
-Overfull \hbox (20.0pt too wide) in paragraph at lines 414--414
+Overfull \hbox (20.0pt too wide) in paragraph at lines 449--449
 [] 
  []
 
 ! Missing { inserted.
 <to be read again> 
                    \hfil 
-l.416 	\dot
+l.451 	\dot
            {x} = w\\
 A left brace was mandatory here, so I've put one in.
 You might want to delete and/or insert some corrections
@@ -12812,7 +13869,7 @@ so that I will find a matching right brace soon.
 ! Missing } inserted.
 <inserted text> 
                 }
-l.416 	\dot
+l.451 	\dot
            {x} = w\\
 I've inserted something that you may have forgotten.
 (See the <inserted text> above.)
@@ -12821,7 +13878,7 @@ really didn't forget anything, try typing `2' now; then
 my insertion and my current dilemma will both disappear.
 
 
-Overfull \hbox (196.26555pt too wide) detected at line 420
+Overfull \hbox (196.26555pt too wide) detected at line 455
 [] \OML/cmm/m/it/10 x \/cmr/m/n/10 = \OML/cmm/m/it/10 w[] [] \/cmr/m/n/10 = 
 [] [] = \OMS/cmsy/m/n/10 ^^@ []
  []
@@ -12836,23 +13893,23 @@ Missing character: There is no o in font nullfont!
 Missing character: There is no a in font nullfont!
 Missing character: There is no . in font nullfont!
 
-Overfull \hbox (20.0pt too wide) in paragraph at lines 422--423
+Overfull \hbox (20.0pt too wide) in paragraph at lines 457--458
 []
  []
 
 
-Overfull \hbox (15.52774pt too wide) in paragraph at lines 422--423
+Overfull \hbox (15.52774pt too wide) in paragraph at lines 457--458
 \OML/cmm/m/it/10 ^^R \/cmr/m/n/10 =
  []
 
 
-Overfull \hbox (10.83334pt too wide) in paragraph at lines 422--423
+Overfull \hbox (10.83334pt too wide) in paragraph at lines 457--458
 \/cmr/m/n/10 
 \OML/cmm/m/it/10 t$ 
  []
 
 ! Undefined control sequence.
-l.424 \subsubsection
+l.459 \subsubsection
                     {Impacto en soluciones ca\'oticas de los par\'ametros fi...
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -12906,17 +13963,17 @@ Missing character: There is no j in font nullfont!
 Missing character: There is no o in font nullfont!
 Missing character: There is no s in font nullfont!
 
-Overfull \hbox (20.0pt too wide) in paragraph at lines 424--425
+Overfull \hbox (20.0pt too wide) in paragraph at lines 459--460
 []
  []
 
 
-Overfull \hbox (5.00002pt too wide) in paragraph at lines 424--425
+Overfull \hbox (5.00002pt too wide) in paragraph at lines 459--460
 \/cmr/m/n/10 ^^So
  []
 
 
-Overfull \hbox (5.00002pt too wide) in paragraph at lines 424--425
+Overfull \hbox (5.00002pt too wide) in paragraph at lines 459--460
 \/cmr/m/n/10 ^^Sa
  []
 
@@ -13004,7 +14061,7 @@ Missing character: There is no r in font nullfont!
 ! Undefined control sequence.
 <write> ...eference `gitterman1' on page \thepage 
                                                   \space undefined\on@line .
-l.426 ... el sistema descrito por \ref{gitterman1}
+l.461 ... el sistema descrito por \ref{gitterman1}
                                                    depende de la magnitud de...
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -13013,7 +14070,7 @@ spelling (e.g., `I\hbox'). Otherwise just continue,
 and I'll forget about whatever was undefined.
 
 
-LaTeX Warning: Reference `gitterman1' on page  undefined on input line 426.
+LaTeX Warning: Reference `gitterman1' on page  undefined on input line 461.
 
 Missing character: There is no d in font nullfont!
 Missing character: There is no e in font nullfont!
@@ -13314,52 +14371,52 @@ Missing character: There is no a in font nullfont!
 Missing character: There is no l in font nullfont!
 Missing character: There is no . in font nullfont!
 
-Overfull \hbox (20.0pt too wide) in paragraph at lines 426--427
+Overfull \hbox (20.0pt too wide) in paragraph at lines 461--462
 []
  []
 
 
-Overfull \hbox (5.00002pt too wide) in paragraph at lines 426--427
+Overfull \hbox (5.00002pt too wide) in paragraph at lines 461--462
 \/cmr/m/n/10 ^^So
  []
 
 
-Overfull \hbox (10.86105pt too wide) in paragraph at lines 426--427
+Overfull \hbox (10.86105pt too wide) in paragraph at lines 461--462
 []
  []
 
 
-Overfull \hbox (5.97226pt too wide) in paragraph at lines 426--427
+Overfull \hbox (5.97226pt too wide) in paragraph at lines 461--462
 \OML/cmm/m/it/10 f$
  []
 
 
-Overfull \hbox (6.43404pt too wide) in paragraph at lines 426--427
+Overfull \hbox (6.43404pt too wide) in paragraph at lines 461--462
 \OML/cmm/m/it/10 $
  []
 
 
-Overfull \hbox (6.43404pt too wide) in paragraph at lines 426--427
+Overfull \hbox (6.43404pt too wide) in paragraph at lines 461--462
 \OML/cmm/m/it/10 $
  []
 
 
-Overfull \hbox (5.97226pt too wide) in paragraph at lines 426--427
+Overfull \hbox (5.97226pt too wide) in paragraph at lines 461--462
 \OML/cmm/m/it/10 f$
  []
 
 
-Overfull \hbox (5.00002pt too wide) in paragraph at lines 426--427
+Overfull \hbox (5.00002pt too wide) in paragraph at lines 461--462
 \/cmr/m/n/10 ^^So
  []
 
 
-Overfull \hbox (4.44444pt too wide) in paragraph at lines 426--427
+Overfull \hbox (4.44444pt too wide) in paragraph at lines 461--462
 \/cmr/m/n/10 ^^Se
  []
 
 ! Undefined control sequence.
-l.428 \subsubsection
+l.463 \subsubsection
                     {Caso particular: presencia de dos campos peri\'odicos}
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -13412,17 +14469,17 @@ Missing character: There is no c in font nullfont!
 Missing character: There is no o in font nullfont!
 Missing character: There is no s in font nullfont!
 
-Overfull \hbox (20.0pt too wide) in paragraph at lines 428--429
+Overfull \hbox (20.0pt too wide) in paragraph at lines 463--464
 []
  []
 
 
-Overfull \hbox (5.00002pt too wide) in paragraph at lines 428--429
+Overfull \hbox (5.00002pt too wide) in paragraph at lines 463--464
 \/cmr/m/n/10 ^^So 
  []
 
 ! Undefined control sequence.
-l.430 \subsubsection
+l.465 \subsubsection
                     {Dependencia de frecuencia $\Omega$ para el control de s...
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -13486,23 +14543,23 @@ Missing character: There is no c in font nullfont!
 Missing character: There is no a in font nullfont!
 Missing character: There is no s in font nullfont!
 
-Overfull \hbox (20.0pt too wide) in paragraph at lines 430--431
+Overfull \hbox (20.0pt too wide) in paragraph at lines 465--466
 []
  []
 
 
-Overfull \hbox (7.22223pt too wide) in paragraph at lines 430--431
+Overfull \hbox (7.22223pt too wide) in paragraph at lines 465--466
 \/cmr/m/n/10 
 $
  []
 
 
-Overfull \hbox (5.00002pt too wide) in paragraph at lines 430--431
+Overfull \hbox (5.00002pt too wide) in paragraph at lines 465--466
 \/cmr/m/n/10 ^^So 
  []
 
 ! Undefined control sequence.
-l.432 \subsubsection
+l.467 \subsubsection
                     {Dependencia de par\'ametro de atenuaci\'on $\alpha$ par...
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -13575,32 +14632,32 @@ Missing character: There is no c in font nullfont!
 Missing character: There is no a in font nullfont!
 Missing character: There is no s in font nullfont!
 
-Overfull \hbox (20.0pt too wide) in paragraph at lines 432--433
+Overfull \hbox (20.0pt too wide) in paragraph at lines 467--468
 []
  []
 
 
-Overfull \hbox (5.00002pt too wide) in paragraph at lines 432--433
+Overfull \hbox (5.00002pt too wide) in paragraph at lines 467--468
 \/cmr/m/n/10 ^^Sa
  []
 
 
-Overfull \hbox (5.00002pt too wide) in paragraph at lines 432--433
+Overfull \hbox (5.00002pt too wide) in paragraph at lines 467--468
 \/cmr/m/n/10 ^^So
  []
 
 
-Overfull \hbox (6.43404pt too wide) in paragraph at lines 432--433
+Overfull \hbox (6.43404pt too wide) in paragraph at lines 467--468
 \OML/cmm/m/it/10 $
  []
 
 
-Overfull \hbox (5.00002pt too wide) in paragraph at lines 432--433
+Overfull \hbox (5.00002pt too wide) in paragraph at lines 467--468
 \/cmr/m/n/10 ^^So 
  []
 
 ! Undefined control sequence.
-l.434 \subsubsection
+l.469 \subsubsection
                     {Rol de las simetr\'ias del sistema \ref{gitterman1} par...
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -13637,7 +14694,7 @@ Missing character: There is no a in font nullfont!
 ! Undefined control sequence.
 <write> ...eference `gitterman1' on page \thepage 
                                                   \space undefined\on@line .
-l.434 ... simetr\'ias del sistema \ref{gitterman1}
+l.469 ... simetr\'ias del sistema \ref{gitterman1}
                                                    para la presencia de caos}
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -13646,7 +14703,7 @@ spelling (e.g., `I\hbox'). Otherwise just continue,
 and I'll forget about whatever was undefined.
 
 
-LaTeX Warning: Reference `gitterman1' on page  undefined on input line 434.
+LaTeX Warning: Reference `gitterman1' on page  undefined on input line 469.
 
 Missing character: There is no p in font nullfont!
 Missing character: There is no a in font nullfont!
@@ -13670,22 +14727,22 @@ Missing character: There is no a in font nullfont!
 Missing character: There is no o in font nullfont!
 Missing character: There is no s in font nullfont!
 
-Overfull \hbox (20.0pt too wide) in paragraph at lines 434--435
+Overfull \hbox (20.0pt too wide) in paragraph at lines 469--470
 []
  []
 
 
-Overfull \hbox (2.77779pt too wide) in paragraph at lines 434--435
+Overfull \hbox (2.77779pt too wide) in paragraph at lines 469--470
 []\/cmr/m/n/10 i
  []
 
 
-Overfull \hbox (10.86105pt too wide) in paragraph at lines 434--435
+Overfull \hbox (10.86105pt too wide) in paragraph at lines 469--470
 []
  []
 
 ! Undefined control sequence.
-l.436 \subsubsection
+l.471 \subsubsection
                     {Rol de la difusi\'on en p\'endulos ca\'oticos}
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -13724,27 +14781,27 @@ Missing character: There is no c in font nullfont!
 Missing character: There is no o in font nullfont!
 Missing character: There is no s in font nullfont!
 
-Overfull \hbox (20.0pt too wide) in paragraph at lines 436--437
+Overfull \hbox (20.0pt too wide) in paragraph at lines 471--472
 []
  []
 
 
-Overfull \hbox (5.00002pt too wide) in paragraph at lines 436--437
+Overfull \hbox (5.00002pt too wide) in paragraph at lines 471--472
 \/cmr/m/n/10 ^^So
  []
 
 
-Overfull \hbox (4.44444pt too wide) in paragraph at lines 436--437
+Overfull \hbox (4.44444pt too wide) in paragraph at lines 471--472
 \/cmr/m/n/10 ^^Se
  []
 
 
-Overfull \hbox (5.00002pt too wide) in paragraph at lines 436--437
+Overfull \hbox (5.00002pt too wide) in paragraph at lines 471--472
 \/cmr/m/n/10 ^^So 
  []
 
 ! Undefined control sequence.
-l.438 \subsection
+l.473 \subsection
                  {M\'etodos anal\'iticos}
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -13768,12 +14825,12 @@ Missing character: There is no c in font nullfont!
 Missing character: There is no o in font nullfont!
 Missing character: There is no s in font nullfont!
 
-Overfull \hbox (24.44444pt too wide) in paragraph at lines 438--439
+Overfull \hbox (24.44444pt too wide) in paragraph at lines 473--474
 []\/cmr/m/n/10 ^^Se
  []
 
 
-Overfull \hbox (2.77779pt too wide) in paragraph at lines 438--439
+Overfull \hbox (2.77779pt too wide) in paragraph at lines 473--474
 []\/cmr/m/n/10 i 
  []
 
@@ -14150,67 +15207,67 @@ Missing character: There is no a in font nullfont!
 Missing character: There is no s in font nullfont!
 Missing character: There is no . in font nullfont!
 
-Overfull \hbox (20.0pt too wide) in paragraph at lines 440--441
+Overfull \hbox (20.0pt too wide) in paragraph at lines 475--476
 []
  []
 
 
-Overfull \hbox (4.44444pt too wide) in paragraph at lines 440--441
+Overfull \hbox (4.44444pt too wide) in paragraph at lines 475--476
 \/cmr/m/n/10 ^^Se
  []
 
 
-Overfull \hbox (2.77779pt too wide) in paragraph at lines 440--441
+Overfull \hbox (2.77779pt too wide) in paragraph at lines 475--476
 []\/cmr/m/n/10 i
  []
 
 
-Overfull \hbox (2.77779pt too wide) in paragraph at lines 440--441
+Overfull \hbox (2.77779pt too wide) in paragraph at lines 475--476
 []\/cmr/m/n/10 i
  []
 
 
-Overfull \hbox (4.44444pt too wide) in paragraph at lines 440--441
+Overfull \hbox (4.44444pt too wide) in paragraph at lines 475--476
 \/cmr/m/n/10 ^^Se
  []
 
 
-Overfull \hbox (5.00002pt too wide) in paragraph at lines 440--441
+Overfull \hbox (5.00002pt too wide) in paragraph at lines 475--476
 \/cmr/m/n/10 ^^So
  []
 
 
-Overfull \hbox (5.00002pt too wide) in paragraph at lines 440--441
+Overfull \hbox (5.00002pt too wide) in paragraph at lines 475--476
 \/cmr/m/n/10 ^^So
  []
 
 
-Overfull \hbox (4.44444pt too wide) in paragraph at lines 440--441
+Overfull \hbox (4.44444pt too wide) in paragraph at lines 475--476
 \/cmr/m/n/10 ^^Se
  []
 
 
-Overfull \hbox (4.44444pt too wide) in paragraph at lines 440--441
+Overfull \hbox (4.44444pt too wide) in paragraph at lines 475--476
 \/cmr/m/n/10 ^^Se
  []
 
 
-Overfull \hbox (4.44444pt too wide) in paragraph at lines 440--441
+Overfull \hbox (4.44444pt too wide) in paragraph at lines 475--476
 \/cmr/m/n/10 ^^Se
  []
 
 
-Overfull \hbox (2.77779pt too wide) in paragraph at lines 440--441
+Overfull \hbox (2.77779pt too wide) in paragraph at lines 475--476
 []\/cmr/m/n/10 i
  []
 
 
-Overfull \hbox (5.00002pt too wide) in paragraph at lines 440--441
+Overfull \hbox (5.00002pt too wide) in paragraph at lines 475--476
 \/cmr/m/n/10 ^^So
  []
 
 ! Undefined control sequence.
-l.442 \subsubsection
+l.477 \subsubsection
                     {Bifurcaciones que duplican periodos}
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -14251,12 +15308,12 @@ Missing character: There is no d in font nullfont!
 Missing character: There is no o in font nullfont!
 Missing character: There is no s in font nullfont!
 
-Overfull \hbox (20.0pt too wide) in paragraph at lines 442--443
+Overfull \hbox (20.0pt too wide) in paragraph at lines 477--478
 []
  []
 
 ! Undefined control sequence.
-l.444 \subsubsection
+l.479 \subsubsection
                     {M\'etodo de Melinkov}
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -14280,12 +15337,12 @@ Missing character: There is no k in font nullfont!
 Missing character: There is no o in font nullfont!
 Missing character: There is no v in font nullfont!
 
-Overfull \hbox (24.44444pt too wide) in paragraph at lines 444--445
+Overfull \hbox (24.44444pt too wide) in paragraph at lines 479--480
 []\/cmr/m/n/10 ^^Se
  []
 
 ! Undefined control sequence.
-l.446 \section
+l.481 \section
               {Sistemas no lineales y Caos}
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -14317,7 +15374,7 @@ Missing character: There is no a in font nullfont!
 Missing character: There is no o in font nullfont!
 Missing character: There is no s in font nullfont!
 ! Undefined control sequence.
-l.447 \lipsum
+l.482 \lipsum
              
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -14326,7 +15383,7 @@ spelling (e.g., `I\hbox'). Otherwise just continue,
 and I'll forget about whatever was undefined.
 
 ! Undefined control sequence.
-l.448 \subsection
+l.483 \subsection
                  {Sensibilidad a condiciones iniciales}
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -14368,7 +15425,7 @@ Missing character: There is no l in font nullfont!
 Missing character: There is no e in font nullfont!
 Missing character: There is no s in font nullfont!
 ! Undefined control sequence.
-l.449 \subsection
+l.484 \subsection
                  {Mapas de Poincar\'e y caracterizaci\'on cualitativa}
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -14417,7 +15474,7 @@ Missing character: There is no i in font nullfont!
 Missing character: There is no v in font nullfont!
 Missing character: There is no a in font nullfont!
 ! Undefined control sequence.
-l.450 \subsection
+l.485 \subsection
                  {Transici\'on a caos en sistemas param\'etricos}
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -14461,27 +15518,27 @@ Missing character: There is no c in font nullfont!
 Missing character: There is no o in font nullfont!
 Missing character: There is no s in font nullfont!
 
-Overfull \hbox (20.0pt too wide) in paragraph at lines 446--451
+Overfull \hbox (20.0pt too wide) in paragraph at lines 481--486
 []
  []
 
 
-Overfull \hbox (4.44444pt too wide) in paragraph at lines 446--451
+Overfull \hbox (4.44444pt too wide) in paragraph at lines 481--486
 \/cmr/m/n/10 ^^Se
  []
 
 
-Overfull \hbox (5.00002pt too wide) in paragraph at lines 446--451
+Overfull \hbox (5.00002pt too wide) in paragraph at lines 481--486
 \/cmr/m/n/10 ^^So
  []
 
 
-Overfull \hbox (5.00002pt too wide) in paragraph at lines 446--451
+Overfull \hbox (5.00002pt too wide) in paragraph at lines 481--486
 \/cmr/m/n/10 ^^So
  []
 
 
-Overfull \hbox (4.44444pt too wide) in paragraph at lines 446--451
+Overfull \hbox (4.44444pt too wide) in paragraph at lines 481--486
 \/cmr/m/n/10 ^^Se 
  []
 
@@ -14493,11 +15550,11 @@ Overfull \hbox (4.44444pt too wide) in paragraph at lines 446--451
 
  
 Here is how much of TeX's memory you used:
- 76 strings out of 474486
- 1292 string characters out of 5743755
- 1957542 words of memory out of 5000000
- 22458 multiletter control sequences out of 15000+600000
+ 85 strings out of 474486
+ 1457 string characters out of 5743755
+ 1958542 words of memory out of 5000000
+ 22467 multiletter control sequences out of 15000+600000
  558723 words of font info for 38 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 27i,7n,32p,700b,198s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 27i,7n,32p,736b,198s stack positions out of 10000i,1000n,20000p,200000b,200000s
 !  ==> Fatal error occurred, no output PDF file produced!

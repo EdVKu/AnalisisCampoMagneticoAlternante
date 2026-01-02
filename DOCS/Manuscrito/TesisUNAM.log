@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2025.12.5)  1 JAN 2026 18:21
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2025.12.5)  2 JAN 2026 16:32
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -950,7 +950,7 @@ Package hyperref Info: Link coloring OFF on input line 71.
 
 LaTeX Info: Redefining \. on input line 71.
 LaTeX Info: Redefining \% on input line 71.
-<Escudo-UNAM.pdf, id=250, 300.51309pt x 337.88977pt>
+<Escudo-UNAM.pdf, id=246, 300.51309pt x 337.88977pt>
 File: Escudo-UNAM.pdf Graphic file (type pdf)
 <use Escudo-UNAM.pdf>
 Package pdftex.def Info: Escudo-UNAM.pdf  used on input line 78.
@@ -971,7 +971,7 @@ Overfull \hbox (20.23529pt too wide) in paragraph at lines 76--93
 []$[]$ $[]$ 
  []
 
-<logo-ciencias.png, id=251, 405.6756pt x 451.6875pt>
+<logo-ciencias.png, id=247, 405.6756pt x 451.6875pt>
 File: logo-ciencias.png Graphic file (type png)
 <use logo-ciencias.png>
 Package pdftex.def Info: logo-ciencias.png  used on input line 105.
@@ -1056,22 +1056,22 @@ LaTeX Info: Redefining \% on input line 342.
 LaTeX Info: Redefining \. on input line 380.
 LaTeX Info: Redefining \% on input line 380.
  [10]
-LaTeX Info: Redefining \. on input line 417.
-LaTeX Info: Redefining \% on input line 417.
+LaTeX Info: Redefining \. on input line 424.
+LaTeX Info: Redefining \% on input line 424.
  [11]
-LaTeX Info: Redefining \. on input line 448.
-LaTeX Info: Redefining \% on input line 448.
+LaTeX Info: Redefining \. on input line 462.
+LaTeX Info: Redefining \% on input line 462.
  [12]
-LaTeX Info: Redefining \. on input line 469.
-LaTeX Info: Redefining \% on input line 469.
+LaTeX Info: Redefining \. on input line 483.
+LaTeX Info: Redefining \% on input line 483.
  [13]
-LaTeX Info: Redefining \. on input line 469.
-LaTeX Info: Redefining \% on input line 469.
- [14])
+LaTeX Info: Redefining \. on input line 490.
+LaTeX Info: Redefining \% on input line 490.
+ [14]
+LaTeX Info: Redefining \. on input line 490.
+LaTeX Info: Redefining \% on input line 490.
+ [15])
 (Contenido/informacioncaos.tex
-LaTeX Info: Redefining \. on input line 1.
-LaTeX Info: Redefining \% on input line 1.
- [15]
 LaTeX Info: Redefining \. on input line 1.
 LaTeX Info: Redefining \% on input line 1.
  [16]
@@ -1087,17 +1087,17 @@ LaTeX Info: Redefining \. on input line 1.
 LaTeX Info: Redefining \% on input line 1.
  [18]
 Cap\'{\i }tulo 3.
-<betaneg_1.png, id=610, 602.25pt x 401.5pt>
+<betaneg_1.png, id=609, 602.25pt x 401.5pt>
 File: betaneg_1.png Graphic file (type png)
 <use betaneg_1.png>
 Package pdftex.def Info: betaneg_1.png  used on input line 19.
 (pdftex.def)             Requested size: 137.67587pt x 91.78555pt.
-<betaneg_0_5.png, id=611, 602.25pt x 401.5pt>
+<betaneg_0_5.png, id=610, 602.25pt x 401.5pt>
 File: betaneg_0_5.png Graphic file (type png)
 <use betaneg_0_5.png>
 Package pdftex.def Info: betaneg_0_5.png  used on input line 25.
 (pdftex.def)             Requested size: 137.67587pt x 91.78555pt.
-<betaneg_0_01.png, id=612, 602.25pt x 401.5pt>
+<betaneg_0_01.png, id=611, 602.25pt x 401.5pt>
 File: betaneg_0_01.png Graphic file (type png)
 <use betaneg_0_01.png>
 Package pdftex.def Info: betaneg_0_01.png  used on input line 31.
@@ -1108,17 +1108,17 @@ LaTeX Warning: `!h' float specifier changed to `!ht'.
 [19
 
 ]
-<betaneg_1_cota.png, id=620, 602.25pt x 401.5pt>
+<betaneg_1_cota.png, id=619, 602.25pt x 401.5pt>
 File: betaneg_1_cota.png Graphic file (type png)
 <use betaneg_1_cota.png>
 Package pdftex.def Info: betaneg_1_cota.png  used on input line 47.
 (pdftex.def)             Requested size: 137.67587pt x 91.78555pt.
-<betaneg_0_5_cota.png, id=621, 602.25pt x 401.5pt>
+<betaneg_0_5_cota.png, id=620, 602.25pt x 401.5pt>
 File: betaneg_0_5_cota.png Graphic file (type png)
 <use betaneg_0_5_cota.png>
 Package pdftex.def Info: betaneg_0_5_cota.png  used on input line 53.
 (pdftex.def)             Requested size: 137.67587pt x 91.78555pt.
-<betaneg_0_01_cota.png, id=622, 602.25pt x 401.5pt>
+<betaneg_0_01_cota.png, id=621, 602.25pt x 401.5pt>
 File: betaneg_0_01_cota.png Graphic file (type png)
 <use betaneg_0_01_cota.png>
 Package pdftex.def Info: betaneg_0_01_cota.png  used on input line 59.
@@ -1178,10 +1178,13 @@ LaTeX Info: Redefining \. on input line 1.
 LaTeX Info: Redefining \% on input line 1.
  [28] [29
 
-])
+]
+LaTeX Info: Redefining \. on input line 101.
+LaTeX Info: Redefining \% on input line 101.
+ [30])
 LaTeX Info: Redefining \. on input line 158.
 LaTeX Info: Redefining \% on input line 158.
- [30] (TesisUNAM.aux
+ [31] (TesisUNAM.aux
 LaTeX Info: Redefining \. on input line 11.
 LaTeX Info: Redefining \% on input line 11.
 )
@@ -1190,20 +1193,20 @@ LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-04>
  ***********
 Package rerunfilecheck Info: File `TesisUNAM.out' has not changed.
-(rerunfilecheck)             Checksum: 11834EF96CC832EE4D1D37C35E52C558;12918.
+(rerunfilecheck)             Checksum: 6934E0471721CFDD9F198DE662624F6C;12640.
  )
 (\end occurred inside a group at level 1)
 
 ### semi simple group (level 1) entered at line 2 (\begingroup)
 ### bottom level 
 Here is how much of TeX's memory you used:
- 27518 strings out of 474486
- 504237 string characters out of 5743755
+ 27525 strings out of 474486
+ 504344 string characters out of 5743755
  1951542 words of memory out of 5000000
- 49068 multiletter control sequences out of 15000+600000
+ 49071 multiletter control sequences out of 15000+600000
  579866 words of font info for 82 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 84i,15n,93p,750b,1420s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 84i,15n,93p,718b,1420s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\lalit\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/
 ec/dpi600\ectt1200.pk> <C:\Users\lalit\AppData\Local\MiKTeX\fonts/pk/ljfour/jkn
 appen/ec/dpi600\tcrm1200.pk> <C:\Users\lalit\AppData\Local\MiKTeX\fonts/pk/ljfo
@@ -1237,9 +1240,9 @@ fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/lalit/AppData/Local/Program
 s/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy6.pfb><C:/Users/lalit/AppData/Local
 /Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb><C:/Users/lalit/AppDa
 ta/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on TesisUNAM.pdf (39 pages, 888468 bytes).
+Output written on TesisUNAM.pdf (40 pages, 891058 bytes).
 PDF statistics:
- 1414 PDF objects out of 1440 (max. 8388607)
- 246 named destinations out of 1000 (max. 500000)
- 541 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 1421 PDF objects out of 1440 (max. 8388607)
+ 250 named destinations out of 1000 (max. 500000)
+ 533 words of extra memory for PDF output out of 10000 (max. 10000000)
 

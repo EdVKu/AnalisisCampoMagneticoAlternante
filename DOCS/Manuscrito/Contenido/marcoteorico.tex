@@ -349,7 +349,7 @@ para el t\'ermino $\varphi^0$, la soluci\'on es $f_0 = F(\tau) \exp\left(i \pi \
 		F_r(\tau) = F_o \exp\left(\pm \frac{\sqrt{1-a_1^2}}{\left(2 \pi \omega\right)} \tau\right)
 	\end{equation}
 	
-	De esta manera, podemos concluir que las soluciones que inducen inestabilidad en la forma de crecimiento monotonico y no acotado ocurren para el caso donde  $a_1 \in (-1,1)$, mientras que para obtener soluciones estables, $a_1 \not \in [-1,1]$ concluyendo as\'i que la frontera de estabilidad cercana a $\varphi = 0$ existe cuando $a_1 = \pm 1$. Por tanto, la expansi\'on en series de $a$ en la vecindad cercana a $\varphi = 0$ es:
+	De esta manera, podemos concluir que las soluciones que inducen inestabilidad en la forma de crecimiento monotonico y no acotado ocurren para el caso donde  $a_1 \in (-1,1)$, mientras que para obtener soluciones estables, $a_1 \in\ )-1,1($ concluyendo as\'i que la frontera de estabilidad cercana a $\varphi = 0$ existe cuando $a_1 = \pm 1$. Por tanto, la expansi\'on en series de $a$ en la vecindad cercana a $\varphi = 0$ es:
 	
 	\begin{equation}
 		a = (\pi \omega)^2 \pm \varphi + O(\varphi^2)
@@ -376,21 +376,30 @@ Es posible continuar este proceso para \'ordenes mayores o iguales a $\varphi^2$
 
 Seg\'un \cite{atkins2013dictionary}, el amortiguamiento se define como la perdida de energ\'ia en un sistema din\'amico generada mediante disipaci\'on.  La disipaci\'on, como es descrita en \cite{strogatz2024nonlinear}, es visible mediante los cambios de volumen del espacio fase del sistema a modelar. Las secciones que le siguen a esta introducci\'on servir\'an para brindar detalles y derivaciones importantes que permiten entender mejor la conexi\'on entre el comportamiento disipativo de un sistema y la geometr\'ia de su espacio fase.
 
-Consid\'erese que todas las posibles condiciones iniciales de posici\'on y velocidad para un sistema din\'amico generan una variedad n-dimensional. Al evaluar los cambios en su volumen respecto del tiempo, $\dot{V}$, es posible deliberar la forma en la que este sistema puede evolucionar revisando un conjunto dado de condiciones iniciales de manera simult\'anea, de manera que si $\dot{V} < 0$, el sistema sufre disipaci\'on. 
+Consid\'erese que todas las posibles condiciones iniciales de posici\'on y velocidad para un sistema din\'amico generan una variedad n-dimensional. Al evaluar los cambios en su volumen respecto del tiempo, $\dot{\Theta}$, es posible deliberar la forma en la que este sistema puede evolucionar revisando un conjunto dado de condiciones iniciales de manera simult\'anea, de manera que si $\dot{\Theta} < 0$, el sistema sufre disipaci\'on. 
 
-\subsection{Descripci\'on geom\'etrica de la disipaci\'on}
-
-Consideremos un volumen $\Theta(t)$ perteneciente a la imagen del espacio fase de alg\'un sistema $\dot{\textbf{x}}(t) = \textbf{f}\left(\textbf{x}(t)\right)$, acotado por una superficie cerrada $\Sigma(t)$. Luego de un periodo de tiempo de longitud infinitesimal $dt$, $\Sigma(t)$ se convierte en $\Sigma(t + dt)$, mientras que el cambio de volumen $\Theta$ en $t + dt$ depende tambi\'en de la funci\'on de velocidad de los puntos contenedores de $\Theta$, sea esta $\textbf{f}$, en particular, de la integral de la proyecci\'on de $\textbf{f}$ sobre una regi\'on infinitesimal de \'area $dA$, orientada por el vector normal $\textbf{n}$, a lo largo de $\Sigma$. Es decir:
+\begin{theorem}
+	Para un sistema din\'amico en alg\'un volumen $\Theta$ del espacio fase, de soporte compacto, la integral de la divergencia del campo vectorial que lo rige, sobre $\Theta$, equivale a $\dot{\Theta}$.
+\end{theorem}
+\begin{proof}
+Consideremos un volumen $\Theta(t)$ perteneciente a la imagen del espacio fase de alg\'un sistema $\dot{\textbf{x}}(t) = \textbf{f}\left(\textbf{x}(t)\right)$, acotado por una superficie cerrada $\Sigma(t)$, en adelante descrita como $\Sigma_0$. Luego de un periodo de tiempo de longitud infinitesimal $dt$, $\Sigma(t)$ se convierte en $\Sigma(t + dt)$, en adelante descrita como $\Sigma_1$, mientras que $\Theta$ se calcula al multiplicar el \'area $A$ recorrida por las condiciones iniciales en $\Theta$ por la longitud que recorren para llegar a $\Sigma_1$:
 
 \begin{equation}
-\Theta(t + dt) = \Theta(t) + \int_{\Sigma} \textbf{f}\cdot \textbf{n}\ dt\ dA
+\Theta(t + dt) = \Theta(t) + A\ d\ell
+\label{cambioVol0}
+\end{equation} 
+
+Podemos obsevar que $d\ell = \textbf{f} \cdot \textbf{n}\ dt$, donde $\textbf{n}$ es un vector normal a un pedazo infinitesimal de \'area perteneciente a $\Sigma_1$. Al ser $A = \int_{\Sigma_1} dA$, podemos reescribir a \ref{cambioVol0} como:
+
+\begin{equation}
+\Theta(t + dt) = \Theta(t) + \int_{\Sigma_1} \textbf{f}\cdot \textbf{n}\ dt\ dA
 \label{cambioVol}
 \end{equation} 
 
 Reordenando los t\'erminos de la ecuaci\'on \ref{cambioVol}, es posible obtener:
 
 \begin{equation}
-\dot{\Theta} = \int_{\Sigma} \textbf{f}\cdot \textbf{n}\ dA
+\dot{\Theta} = \int_{\Sigma_1} \textbf{f}\cdot \textbf{n}\ dA
 \label{cambioVol2}
 \end{equation}
 
@@ -401,15 +410,27 @@ Aplicando el teorema de la divergencia en la ecuaci\'on \ref{cambioVol2} obtenem
 \label{cambioVol3}
 \end{equation}
 
+\end{proof}
+
 La ecuaci\'on \ref{cambioVol3} nos permite evaluar los efectos disipativos cualitativamente, ya que, si $\int_{\Theta} \nabla \cdot \textbf{f}\ dV<0$, el sistema es disipativo. 
-
-
 
 \subsection{Formas de amortiguamiento viscoso}
 
 
 
 \subsection{Influencia en la estabilidad y la amplitud}
+
+En esta secci\'on se demostrar\'an algunos resultados que permiten generar un nexo entre la presencia (o ausencia) de amortiguamiento y la estabilidad de las soluciones generadas por dicho amortiguamiento.
+
+\begin{theorem}
+	lipsum
+\end{theorem}
+
+\begin{proof}
+	lipsum
+\end{proof}
+
+
 \subsection{Amortiguamiento en sistemas forzados y param\'etricos}
 \section{M\'etodos anal\'iticos y M\'etodos Num\'ericos}
 
@@ -444,7 +465,7 @@ Tomando a $\theta = \Omega t$.
 
 \subsubsection{Impacto en soluciones ca\'oticas de los par\'ametros fijos}
 
-Por lo anteriormente explicado, la existencia de soluciones ca\'oticas en el sistema descrito por \ref{gitterman1} depende de la magnitud de $f$ y $\alpha$. Para un valor de $\alpha$ lo suficientemente alto o un valor de $f$ lo suficientemente bajo, las soluciones converge nde distintas maneras. Para la primera situaci\'on, la dimensionalidad del sistema pasa a ser de orden 2, mientras que para la segunda, se presentan oscilaciones donde sea posible aproximar linealmente el t\'ermino sinusoidal.
+Por lo anteriormente explicado, la existencia de soluciones ca\'oticas en el sistema descrito por \ref{gitterman1} depende de la magnitud de $f$ y $\alpha$. Para un valor de $\alpha$ lo suficientemente alto o un valor de $f$ lo suficientemente bajo, las soluciones convergen de distintas maneras. Para la primera situaci\'on, la dimensionalidad del sistema pasa a ser de orden 2, mientras que para la segunda, se presentan oscilaciones donde sea posible aproximar linealmente el t\'ermino sinusoidal.
 
 \subsubsection{Caso particular: presencia de dos campos peri\'odicos}
 

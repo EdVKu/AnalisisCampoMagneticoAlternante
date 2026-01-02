@@ -16,10 +16,9 @@
 \contentsline {subsection}{\numberline {1.2.2}Ecuaciones cl\'asicas de osciladores param\'etricos: Ecuaci\'on de Mathieu}{5}{subsection.1.2.2}%
 \contentsline {subsubsection}{Fronteras de estabilidad para la ecuaci\'on \ref {mathieu}}{7}{section*.6}%
 \contentsline {section}{\numberline {1.3}Amortiguamiento en sistemas din\'amicos}{10}{section.1.3}%
-\contentsline {subsection}{\numberline {1.3.1}Descripci\'on geom\'etrica de la disipaci\'on}{11}{subsection.1.3.1}%
-\contentsline {subsection}{\numberline {1.3.2}Formas de amortiguamiento viscoso}{12}{subsection.1.3.2}%
-\contentsline {subsection}{\numberline {1.3.3}Influencia en la estabilidad y la amplitud}{12}{subsection.1.3.3}%
-\contentsline {subsection}{\numberline {1.3.4}Amortiguamiento en sistemas forzados y param\'etricos}{12}{subsection.1.3.4}%
+\contentsline {subsection}{\numberline {1.3.1}Formas de amortiguamiento viscoso}{12}{subsection.1.3.1}%
+\contentsline {subsection}{\numberline {1.3.2}Influencia en la estabilidad y la amplitud}{12}{subsection.1.3.2}%
+\contentsline {subsection}{\numberline {1.3.3}Amortiguamiento en sistemas forzados y param\'etricos}{12}{subsection.1.3.3}%
 \contentsline {section}{\numberline {1.4}M\'etodos anal\'iticos y M\'etodos Num\'ericos}{12}{section.1.4}%
 \contentsline {subsubsection}{Impacto en soluciones ca\'oticas de los par\'ametros fijos}{13}{section*.7}%
 \contentsline {subsubsection}{Caso particular: presencia de dos campos peri\'odicos}{13}{section*.8}%
