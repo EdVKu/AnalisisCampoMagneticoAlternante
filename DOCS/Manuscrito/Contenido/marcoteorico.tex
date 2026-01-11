@@ -252,36 +252,36 @@ Buscaremos aproximaciones para obtener las regiones donde se transicionan las so
 	Observamos que la soluci\'on para $\theta$ diverge si $a \neq 0$, por lo que para $a > 0$, tenemos que:
 	
 	\begin{equation}
-	\theta_0(t) = A \exp\left( i \sqrt{a} t\right) + A \exp\left(-i\sqrt{a} t\right)
+	\theta_0(t) = A \exp\left( i \sqrt{\frac{g}{r}a} t\right) + A \exp\left(-i\sqrt{\frac{g}{r}a} t\right)
 	\label{soltheta0}
 	\end{equation}
 	
-	Utilizando la relaci\'on $2 \cos\left(at\right) = \exp\left(i a t\right) + \exp\left(- i at\right)$, es posible obtener una expresi\'on para la ecuaci\'on inducida por $\varphi^2$:
+	Utilizando la relaci\'on $2 \cos\left(bt\right) = \exp\left(i b t\right) + \exp\left(- i b t\right)$, es posible obtener una expresi\'on para la ecuaci\'on inducida por $\varphi^2$:
 	\begin{equation}
 	\begin{aligned}
 	\ddot{\theta}_1 + \frac{g}{r} a \theta_1 = -2 \frac{Ag}{r} \Bigg[ 
-		&\exp\left(i (\sqrt{a} + 2\pi \omega) t\right) + 
-		\exp\left(-i (\sqrt{a} - 2\pi \omega) t\right) \\
-		&+ \exp\left(i (\sqrt{a} - 2\pi \omega) t\right) + 
-		\exp\left(-i (\sqrt{a} + 2\pi \omega) t\right) \Bigg]
+		&\exp\left(i (\sqrt{\frac{g}{r}a} + 2\pi \omega) t\right) + 
+		\exp\left(-i (\sqrt{\frac{g}{r}a} - 2\pi \omega) t\right) \\
+		&+ \exp\left(i (\sqrt{\frac{g}{r}a} - 2\pi \omega) t\right) + 
+		\exp\left(-i (\sqrt{\frac{g}{r}a} + 2\pi \omega) t\right) \Bigg]
 	\end{aligned}
 	\label{soltheta1}
 	\end{equation}	
-	Notamos que, para que $\theta_1$ se convierta en una soluci\'on divergente (es decir, que sea posible recuperar la relaci\'on $2 \cos\left(at\right) = \exp\left(i a t\right) + \exp\left(- i at\right)$), se tiene que cumplir la condici\'on $a = \left(\pi \omega\right)^2$. Este proceso puede ser repetido para \'ordenes de perturbaci\'on arbitrariamente grandes, dando como resultado que siempre es posible obtener soluciones divergentes para el en\'esimo orden de perturbaci\'on siempre y cuando se cumpla:
+	Notamos que, para que $\theta_1$ se convierta en una soluci\'on divergente (es decir, que sea posible recuperar la relaci\'on $2 \cos\left(b t\right) = \exp\left(i b t\right) + \exp\left(- i b t\right)$), se tiene que cumplir la condici\'on $a = \left(\frac{r}{g}\pi \omega\right)^2$. Este proceso puede ser repetido para \'ordenes de perturbaci\'on arbitrariamente grandes, dando como resultado que siempre es posible obtener soluciones divergentes para el en\'esimo orden de perturbaci\'on siempre y cuando se cumpla:
 	
 	\begin{equation}
-		a \in \left(n\pi \omega\right)^2\ \forall\ n \in \mathbb{N},\ n\geq 1
+		\frac{g}{r}a \in \left(n\pi \omega\right)^2\ \forall\ n \in \mathbb{N},\ n\geq 1
 		\label{reso}
 	\end{equation}
 	
-	Es posible, mediante el cambio de variable $a = \omega_0^2$, $2 \pi \omega = \omega_p$, obtener que la condici\'on descrita por \ref{reso} se puede reescribir como $\omega_p = \frac{2 \omega_0}{n},\ n \in \{1,2,3,\dots\}$. Esta condici\'on da pie al fen\'omeno de \textit{resonancia param\'etrica} \cite{goldstein19801}.
+	Es posible, mediante el cambio de variable $\frac{g}{r}a = \omega_0^2$, $2 \pi \omega = \omega_p$, obtener que la condici\'on descrita por \ref{reso} se puede reescribir como $\omega_p = \frac{2 \omega_0}{n},\ n \in \{1,2,3,\dots\}$. Esta condici\'on da pie al fen\'omeno de \textit{resonancia param\'etrica} \cite{goldstein19801}.
 	
-	Esto nos indica que siempre y cuando, para la expansi\'on perturbativa de $\theta$, se cumpla que $a \not \in \left(n\pi \omega\right)^2$, es posible garantizar que la soluci\'on es inestable. Ahora, es necesario saber para qu\'e otros valores de $a$ se mantiene la condici\'on de inestabilidad, as\'i como para qu\'e valores de $a$ se presenta una transici\'on entre estabilidad e inestabilidad.
+	Esto nos indica que siempre y cuando, para la expansi\'on perturbativa de $\theta$, se cumpla que $\frac{g}{r}a \not \in \left(n\pi \omega\right)^2$, es posible garantizar que la soluci\'on es inestable. Ahora, es necesario saber para qu\'e otros valores de $\frac{g}{r}a$ se mantiene la condici\'on de inestabilidad, as\'i como para qu\'e valores de $\frac{g}{r}a$ se presenta una transici\'on entre estabilidad e inestabilidad.
 	\item{Revisi\'on perturbativa para soluciones de $a$ cercanas a $\left(\pi \omega\right)^2$}:
 	Empezaremos asumiendo que $a$ es una serie de potencias en $\varphi$:
 	
 	\begin{equation}
-		a = \left(\pi \omega\right)^2 + a_1 \varphi + O(\varphi^2)
+		a = \frac{r}{g}\left(\left(\pi \omega\right)^2 + a_1 \varphi + O(\varphi^2)\right)
 	\end{equation}
 	
 	Sustituyendo en \ref{mathieu} obtenemos:
@@ -352,7 +352,7 @@ para el t\'ermino $\varphi^0$, la soluci\'on es $f_0 = F(\tau) \exp\left(i \pi \
 	De esta manera, podemos concluir que las soluciones que inducen inestabilidad en la forma de crecimiento monotonico y no acotado ocurren para el caso donde  $a_1 \in (-1,1)$, mientras que para obtener soluciones estables, $a_1 \in\ )-1,1($ concluyendo as\'i que la frontera de estabilidad cercana a $\varphi = 0$ existe cuando $a_1 = \pm 1$. Por tanto, la expansi\'on en series de $a$ en la vecindad cercana a $\varphi = 0$ es:
 	
 	\begin{equation}
-		a = (\pi \omega)^2 \pm \varphi + O(\varphi^2)
+		a = \frac{r}{g}\left((\pi \omega)^2 \pm \varphi + O(\varphi^2)\right)
 		\label{exporden2}
 	\end{equation}
 	Es decir, que para segundo orden la frontera de estabilidad consiste de dos rectas a $\pm \frac{\pi}{2}$ radianes del eje a en el espacio $(a, \varphi)$. 	
@@ -456,8 +456,8 @@ Gitterman describe dos condiciones para la existencia de caos, la no linealidad 
 \begin{equation}
 	\begin{cases}
 	\dot{x} = w\\
-	\dot{\theta} = \Omega\\
-	\dot{w} = -\left( \alpha w + \sin(x) - f \sin(\theta)\right)
+	\dot{w} = -\left( \alpha w + \sin(x) - f \sin(\theta)\right)\\
+	\dot{\theta} = \Omega
 	\end{cases}
 \end{equation}
 
@@ -465,9 +465,18 @@ Tomando a $\theta = \Omega t$.
 
 \subsubsection{Impacto en soluciones ca\'oticas de los par\'ametros fijos}
 
-Por lo anteriormente explicado, la existencia de soluciones ca\'oticas en el sistema descrito por \ref{gitterman1} depende de la magnitud de $f$ y $\alpha$. Para un valor de $\alpha$ lo suficientemente alto o un valor de $f$ lo suficientemente bajo, las soluciones convergen de distintas maneras. Para la primera situaci\'on, la dimensionalidad del sistema pasa a ser de orden 2, mientras que para la segunda, se presentan oscilaciones donde sea posible aproximar linealmente el t\'ermino sinusoidal.
+Por lo anteriormente explicado, la existencia de soluciones ca\'oticas en el sistema descrito por \ref{gitterman1} depende de la magnitud de $f$ y $\alpha$. Para un valor de $\alpha$ lo suficientemente alto o un valor de $f$ lo suficientemente bajo, las soluciones convergen por distintas razones. Para la primera situaci\'on, la dimensionalidad del sistema pasa a ser de orden 2, mientras que para la segunda, se presentan oscilaciones en el regimen de amplitudes bajas donde es posible linearizar el t\'ermino sinusoidal.
 
 \subsubsection{Caso particular: presencia de dos campos peri\'odicos}
+
+Retomando lo visto en la secci\'on anterior, los p\'endulos sujetos a campos externos que oscilan (tal cono se ve en la ecuaci\'on \ref{gitterman1}) exhiben comportamiento ca\'otico para algunos par\'ametros externos. Tambi\'en es posible, como veremos a continuaci\'on, que al agregar una perturbaci\'on peri\'odica de baja amplpitud sea posible controlar la tendencia al caos de las soluciones. Consid\'erese la ecuaci\'on
+
+\begin{equation}
+\ddot{x} + \alpha \dot{x} + \sin(x) = A_1 \sin(\Omega_1 t) + A_2 \sin(\Omega_2 t)
+\label{gitterman2}
+\end{equation}
+
+Se han llevado a cabo c\'alculos num\'ericos \cite{ref48Gitterman}
 
 \subsubsection{Dependencia de frecuencia $\Omega$ para el control de soluciones ca\'oticas}
 
