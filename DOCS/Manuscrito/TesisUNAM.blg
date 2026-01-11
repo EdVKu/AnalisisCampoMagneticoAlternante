@@ -1,48 +1,50 @@
-This is BibTeX, Version 0.99d (TeX Live 2026/dev/Arch Linux)
+This is BibTeX, Version 0.99d
 Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: TesisUNAM.aux
+Reallocating 'name_of_file' (item size: 1) to 4 items.
+Reallocating 'name_of_file' (item size: 1) to 7 items.
 The style file: ieeetr.bst
 Database file #1: ref.bib
 Warning--empty journal in chasnov2022scientific
-You've used 22 entries,
+You've used 23 entries,
             1876 wiz_defined-function locations,
-            615 strings with 6809 characters,
-and the built_in function-call counts, 5256 in all, are:
-= -- 555
-> -- 145
+            623 strings with 6955 characters,
+and the built_in function-call counts, 5618 in all, are:
+= -- 597
+> -- 153
 < -- 0
-+ -- 60
-- -- 38
-* -- 322
-:= -- 724
-add.period$ -- 31
-call.type$ -- 22
-change.case$ -- 14
++ -- 63
+- -- 40
+* -- 347
+:= -- 769
+add.period$ -- 32
+call.type$ -- 23
+change.case$ -- 15
 chr.to.int$ -- 0
-cite$ -- 23
-duplicate$ -- 284
-empty$ -- 532
-format.name$ -- 38
-if$ -- 1320
+cite$ -- 24
+duplicate$ -- 302
+empty$ -- 563
+format.name$ -- 40
+if$ -- 1410
 int.to.chr$ -- 0
-int.to.str$ -- 22
-missing$ -- 29
-newline$ -- 78
-num.names$ -- 22
-pop$ -- 75
+int.to.str$ -- 23
+missing$ -- 30
+newline$ -- 81
+num.names$ -- 23
+pop$ -- 76
 preamble$ -- 1
 purify$ -- 0
 quote$ -- 0
-skip$ -- 187
+skip$ -- 206
 stack$ -- 0
-substring$ -- 322
-swap$ -- 116
+substring$ -- 362
+swap$ -- 127
 text.length$ -- 0
 text.prefix$ -- 0
 top$ -- 0
 type$ -- 0
 warning$ -- 1
-while$ -- 52
-width$ -- 24
-write$ -- 219
+while$ -- 56
+width$ -- 25
+write$ -- 229
 (There was 1 warning)
