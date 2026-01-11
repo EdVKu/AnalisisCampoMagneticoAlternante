@@ -22,11 +22,11 @@
 \contentsline {section}{\numberline {1.4}M\'etodos anal\'iticos y M\'etodos Num\'ericos}{12}{section.1.4}%
 \contentsline {subsubsection}{Impacto en soluciones ca\'oticas de los par\'ametros fijos}{13}{section*.7}%
 \contentsline {subsubsection}{Caso particular: presencia de dos campos peri\'odicos}{13}{section*.8}%
-\contentsline {subsubsection}{Dependencia de frecuencia $\Omega $ para el control de soluciones ca\'oticas}{13}{section*.9}%
-\contentsline {subsubsection}{Dependencia de par\'ametro de atenuaci\'on $\alpha $ para el control de soluciones ca\'oticas}{13}{section*.10}%
-\contentsline {subsubsection}{Rol de las simetr\'ias del sistema \ref {gitterman1} para la presencia de caos}{13}{section*.11}%
-\contentsline {subsubsection}{Rol de la difusi\'on en p\'endulos ca\'oticos}{13}{section*.12}%
-\contentsline {subsection}{\numberline {1.4.1}M\'etodos anal\'iticos}{13}{subsection.1.4.1}%
+\contentsline {subsubsection}{Dependencia de frecuencia $\Omega $ para el control de soluciones ca\'oticas}{14}{section*.9}%
+\contentsline {subsubsection}{Dependencia de par\'ametro de atenuaci\'on $\alpha $ para el control de soluciones ca\'oticas}{14}{section*.10}%
+\contentsline {subsubsection}{Rol de las simetr\'ias del sistema \ref {gitterman1} para la presencia de caos}{14}{section*.11}%
+\contentsline {subsubsection}{Rol de la difusi\'on en p\'endulos ca\'oticos}{14}{section*.12}%
+\contentsline {subsection}{\numberline {1.4.1}M\'etodos anal\'iticos}{14}{subsection.1.4.1}%
 \contentsline {subsubsection}{Bifurcaciones que duplican periodos}{14}{section*.13}%
 \contentsline {subsubsection}{M\'etodo de Melinkov}{14}{section*.14}%
 \contentsline {section}{\numberline {1.5}Sistemas no lineales y Caos}{14}{section.1.5}%
