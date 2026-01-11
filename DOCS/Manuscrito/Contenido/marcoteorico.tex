@@ -379,7 +379,7 @@ Seg\'un \cite{atkins2013dictionary}, el amortiguamiento se define como la perdid
 Consid\'erese que todas las posibles condiciones iniciales de posici\'on y velocidad para un sistema din\'amico generan una variedad n-dimensional. Al evaluar los cambios en su volumen respecto del tiempo, $\dot{\Theta}$, es posible deliberar la forma en la que este sistema puede evolucionar revisando un conjunto dado de condiciones iniciales de manera simult\'anea, de manera que si $\dot{\Theta} < 0$, el sistema sufre disipaci\'on. 
 
 \begin{theorem}
-	Para un sistema din\'amico en alg\'un volumen $\Theta$ del espacio fase, de soporte compacto, la integral de la divergencia del campo vectorial que lo rige, sobre $\Theta$, equivale a $\dot{\Theta}$.
+	Para un sistema din\'amico en alg\'un volumen $\Theta$ del espacio fase de un campo vectorial $\textbf{f}$ de clase $\mathcal{C}^2$, se cumple que $\int_{\Theta} \nabla \cdot \textbf{f}\ dV = \dot{\Theta}$.
 \end{theorem}
 \begin{proof}
 Consideremos un volumen $\Theta(t)$ perteneciente a la imagen del espacio fase de alg\'un sistema $\dot{\textbf{x}}(t) = \textbf{f}\left(\textbf{x}(t)\right)$, acotado por una superficie cerrada $\Sigma(t)$, en adelante descrita como $\Sigma_0$. Luego de un periodo de tiempo de longitud infinitesimal $dt$, $\Sigma(t)$ se convierte en $\Sigma(t + dt)$, en adelante descrita como $\Sigma_1$, mientras que $\Theta$ se calcula al multiplicar el \'area $A$ recorrida por las condiciones iniciales en $\Theta$ por la longitud que recorren para llegar a $\Sigma_1$:
