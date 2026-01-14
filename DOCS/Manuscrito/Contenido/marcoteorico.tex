@@ -416,22 +416,104 @@ La ecuaci\'on \ref{cambioVol3} nos permite evaluar los efectos disipativos cuali
 
 \subsection{Formas de amortiguamiento viscoso}
 
-\cite{rao2012vibrations}
+Para la evaluaci\'on de sistemas de una dimensi\'on, es posible evaluar la presencia de amortiguamiento viscoso partiendo de una fuerza proporcional a la velocidad de movimiento siguiente:
+
+\begin{equation}
+	F = w\dot{s}
+\end{equation}
+
+Generando de esta forma la ecuaci\'on de movimiento para un resorte amortiguado (o cualquier sistema que tenga una fuerza restitutiva que dependa de la posici\'on)
+
+\begin{equation}
+m\ddot{s} + w\dot{s} + ks = 0
+\label{ecamortiguamientoviscoso}
+\end{equation}
+
+La ecuaci\'on \ref{ecamortiguamientoviscoso} es soluble al proponer la familia de funciones de la forma $s(t) = A\exp(\xi t)$, permitiendo generar la ecuaci\'on algebr\'aica para resolver los posibles valores de $\xi$, los cuales son:
+
+\begin{equation}
+\xi_{1,2} = \frac{-w}{2m} \pm \sqrt{\left(\frac{w}{2m}\right)^2 - \frac{k}{m}}
+\label{xi12}
+\end{equation}
+
+La presencia de dos posibles soluciones v\'alidas para $\xi$ nos indica que la soluci\'on incluir\'a una superposici\'on de las funciones propuestas, de la siguiente forma:
+
+\begin{equation}
+s(t) = A_1 \exp(\xi_1 t) + A_2\exp(\xi_2 t)
+\label{solamortiguamientogral}
+\end{equation}
+
+Donde $A_1, A_2$ son obtenibles mediante la propoisic\'on de condiciones iniciales pertinentes a lo que se busque modelar \cite{rao2012vibrations}.
+
+Ahora, notemos que es posible ajustar el par\'ametro $w$ en \ref{solamortiguamientogral} para que s\'olo haya un posible valor para $\xi$. Esto ocurre cuando se cumple la condici\'on:
+
+\begin{equation}
+	w_c = 2\sqrt{km}
+	\label{amortcritico}
+\end{equation}
+
+La relaci\'on \ref{amortcritico} define al par\'ametro de \textit{amortiguamiento cr\'itico} para estos sistemas. Es posible describir a $w$ en relaci\'on a $w_c$ con la relaci\'on:
+
+\begin{equation}
+\nu = \frac{w}{w_c}
+\end{equation}
+
+que nos perimite reescribir a \ref{xi12} como:
+
+\begin{equation}
+\xi_{1,2} = \left(-\nu \pm \sqrt{\nu^2 -1}\right)\frac{w_c}{2m} 
+\end{equation}
 
 \subsection{Influencia en la estabilidad y la amplitud}
 
-En esta secci\'on se demostrar\'an algunos resultados que permiten generar un nexo entre la presencia (o ausencia) de amortiguamiento y la estabilidad de las soluciones generadas por dicho amortiguamiento.
+El cambio de variable observado anteriormente no solamente permite simplificar la notaci\'on, el valor del par\'ametro de orden $\nu$ impacta en el tipo de soluciones que podremos observar. Para el caso trivial $\nu = 0$, el sistema carece de amortiguaci\'on, pero cuando se asume que $\nu \neq 0$, distintos sistemas pueden surgir:
 
-\begin{theorem}
-	lipsum
-\end{theorem}
+\begin{enumerate}
+\item $\nu < 1$: 
 
-\begin{proof}
-	lipsum
-\end{proof}
+Este sistema es conocido como \textit{sistema no amortiguado}, teniendo de soluciones para $\xi$ los siguientes valores:
+
+\begin{equation}
+\xi_{1,2} = \left(-\nu \pm i\sqrt{1-\nu^2}\right)\frac{w_c}{2m} 
+\end{equation}
+
+Esto afecta a las soluciones para $s(t)$ de dos maneras cr\'iticas. Por un lado, al ser $\xi_{1,2} \in \mathbb{C}$ con coeficientes tanto reales como puramente imaginarios, las soluciones oscilan (usando la equivalencia $\exp(i at) = \cos(at) + i \sin(at)$) y por el otro, reducen exponencialmente su valor. 
+
+
+\item $\nu = 1$:
+
+Este sistema es conocido como \textit{sistema cr\'iticamente amortiguado}. Para este caso s\'olo es posible obtener una soluci\'on para $\xi$:
+
+\begin{equation}
+\xi = \left(-\nu\right)\frac{w_c}{2m} 
+\end{equation}
+
+Al ser una ra\'iz doble la soluci\'on para $s(t)$ se convierte en:
+
+ \begin{equation}
+ \left(A_1 + A_2 t\right) \exp(\xi t)
+ \end{equation}
+
+\item $\nu > 1$:
+
+Este sistema es conocido como \textit{sistema sobreamortiguado}. Para este caso, las soluciones de $\xi$ son de la forma:
+
+\begin{equation}
+\xi_{1,2} = \left(-\nu \pm \sqrt{\nu^2-1}\right)\frac{w_c}{2m} 
+\end{equation}
+
+Huelga notar que sin importar los valores particulares de $\xi_{1,2}$, sus valores son negativos. Esto indica que la soluci\'on general para $s(t)$ converge a cero. 
+\end{enumerate}
+
+%\subsubsection{Consideraciones finales respecto al comportamiento de las soluciones para amortiguamiento viscoso}
 
 
 \subsection{Amortiguamiento en sistemas forzados y param\'etricos}
+
+Ahora, consideremos sistemas param\'etricos y amortiguados. Es decir, sistemas que incluyen el t\'ermino de fuerza descrito en la subsecci\'on anterior, junto con aquellos que tienen un movimiento regido por un oscilador param\'etrico.  Su ecuaci\'on de movimiento es la siguiente:
+
+
+
 \section{M\'etodos anal\'iticos y M\'etodos Num\'ericos}
 
 El estudio de soluciones ca\'oticas a sistemas regidos por din\'amica oscilatoria se ha estudiado en trabajos como el expuesto por Gitterman \cite{gitterman2010chaotic}. En \'el, el autor presenta algunos resultados que permiten brindar cimientos para el estudio sistematico del sistema generado por la ecuaci\'on \ref{ec1}.
@@ -497,7 +579,49 @@ No se han logrado descubrir m\'etodos anal\'iticos para obtener de manera expl\'
 \subsubsection{M\'etodo de Melinkov}
 
 \section{Sistemas no lineales y Caos}
-\lipsum
+\subsection{¿Cómo se define al caos en el contexto de este trabajo?}
+
+El sistema a analizar en la presente tesis es un ejemplo de un sistema dinámico, definido como un sistema que evoluciona con el tiempo, el cual est\'a descrito mediante una ecuación diferencial, cuyos componentes son aplicaciones de la derivada temporal, de segundo orden, no lineal, debido a que est\'a compuesta por funciones no lineales. Podemos notar la presencia de no linealidad si reducimos el grado de la ecuación al generar el sistema de ecuaciones siguiente:
+
+%\begin{equation}
+%        \ddot{x} + \delta \ddot{x} + \beta\left(\dot{x} + \delta\dot{x} \right) + \omega_o^2 \sin(2\pi f t)\cos( 2\pi f \delta t) + \cos(2\pi f t)\sin(2\pi f \delta t)+\sin(x)\cos(\delta x) + \sin(\delta x)\cos(x)= 0 
+%\end{equation}
+
+%Notamos que, para deliberar linealidad, la ecuación debería de adquirir la forma
+
+%\begin{equation}
+%    \ddot{x} + \delta \ddot{x} + \beta\left(\dot{x} + \delta\dot{x} \right) + \omega_o^2 \left[\sin(2\pi f t) + \sin(2\pi f \delta t)\right] \left[\sin(x) + \sin(\delta x)\right] = 0
+%\end{equation}
+
+%Por tanto, la ecuación a analizar es no lineal.
+
+\begin{equation}
+    \centering
+\left\{\begin{split}
+\dot{x}&=v \\
+\dot{v} &= -\left(\beta v + \omega_o^2 \sin(\tau) \sin(x)\right) \\ 
+\dot{\tau} &= 2 \pi f
+\end{split}\right.
+\label{espfase}
+\end{equation}
+
+Así, en la definici\'on de $\dot{v}$ en la ecuaci\'on \ref{espfase} observamos la presencia de t\'erminos no lineales. Es posible observar que el sistema de ecuaciones tiene la forma:
+
+\begin{equation}
+    \dot{\textbf{x}} = \textbf{F}(\textbf{x}) 
+\end{equation}
+
+siendo $\textbf{x} = (v, x)$ el vector de estados, es posible deliberar que la ecuación es no autónoma. Las condiciones que se usarán en el presente trabajo de tesis para deliberar la posibilidad de soluciones caóticas fueron descritas por Magnitskii \cite{magnitskii2012universality}, basadas en trabajos hechos por Feigenbaum \cite{feigenbaum1978quantitative}, Sharkovskii \cite{sharkovskii1964cycles}, Magnitskii \& Sidorov \cite{magnitskii2006new}, y Magnitskii \cite{magnitskii2007universal}, \cite{magnitskii2008new}, \cite{magnitskii2008universal}, \cite{magnitskii2010topological}, y se explorarán en el resto del capítulo.
+
+En particular, se usan los criterios siguientes, obtenidos de \cite{magnitskii2012universality}:
+
+\begin{itemize}
+    \item La existencia de un ciclo, pero no un punto, singular es una condición necesaria para generar atractores singulares en sistemas autónomos de Ecuaciones Diferenciales Ordinarias
+    \item Los exponentes de Lyapunov de cualquier atractor singular de un sistema autónomo tridimensional deberían de satisfacer las condiciones $\lambda_1 < 0,\ \lambda_2 = 0,\ \lambda_3 = 0$
+    \item La dimensión fractal de cualquier atractor singular no es mayor a 2
+\end{itemize}
+
+La razón por la que se usaron estas condiciones es porque es posible aplicarlas a ecuaciones del mismo tipo que la ecuación \ref{ec1}. 
 \subsection{Sensibilidad a condiciones iniciales}
 \subsection{Mapas de Poincar\'e y caracterizaci\'on cualitativa}
 \subsection{Transici\'on a caos en sistemas param\'etricos}
