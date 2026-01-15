@@ -611,18 +611,52 @@ Así, en la definici\'on de $\dot{v}$ en la ecuaci\'on \ref{espfase} observamos 
     \dot{\textbf{x}} = \textbf{F}(\textbf{x}) 
 \end{equation}
 
-siendo $\textbf{x} = (v, x)$ el vector de estados, es posible deliberar que la ecuación es no autónoma. Las condiciones que se usarán en el presente trabajo de tesis para deliberar la posibilidad de soluciones caóticas fueron descritas por Magnitskii \cite{magnitskii2012universality}, basadas en trabajos hechos por Feigenbaum \cite{feigenbaum1978quantitative}, Sharkovskii \cite{sharkovskii1964cycles}, Magnitskii \& Sidorov \cite{magnitskii2006new}, y Magnitskii \cite{magnitskii2007universal}, \cite{magnitskii2008new}, \cite{magnitskii2008universal}, \cite{magnitskii2010topological}, y se explorarán en el resto del capítulo.
+siendo $\textbf{x} = (v, x, t)$ el vector de estados, es posible deliberar que la ecuación es no autónoma. Las condiciones que se usarán en el presente trabajo de tesis para deliberar la posibilidad de soluciones caóticas fueron descritas por Magnitskii \cite{magnitskii2012universality}, basadas en trabajos hechos por Feigenbaum \cite{feigenbaum1978quantitative}, Sharkovskii \cite{sharkovskii1964cycles}, Magnitskii \& Sidorov \cite{magnitskii2006new}, y Magnitskii \cite{magnitskii2007universal}, \cite{magnitskii2008new}, \cite{magnitskii2008universal}, \cite{magnitskii2010topological}, y se explorarán en el resto del capítulo.
 
 En particular, se usan los criterios siguientes, obtenidos de \cite{magnitskii2012universality}:
 
 \begin{itemize}
     \item La existencia de un ciclo, pero no un punto, singular es una condición necesaria para generar atractores singulares en sistemas autónomos de Ecuaciones Diferenciales Ordinarias
-    \item Los exponentes de Lyapunov de cualquier atractor singular de un sistema autónomo tridimensional deberían de satisfacer las condiciones $\lambda_1 < 0,\ \lambda_2 = 0,\ \lambda_3 = 0$
+    \item Los exponentes de Lyapunov de cualquier atractor singular de un sistema autónomo tridimensional deberían de satisfacer las condiciones $\lambda_1 < 0,\ \lambda_2 = 0,\ \lambda_3 > 0$
     \item La dimensión fractal de cualquier atractor singular no es mayor a 2
 \end{itemize}
 
 La razón por la que se usaron estas condiciones es porque es posible aplicarlas a ecuaciones del mismo tipo que la ecuación \ref{ec1}. 
+
+Antes de trabajar en el sistema de la ecuaci\'on \ref{ec1} directamente, y por simplicidad, comenzaremos evaluando t\'ecnicas para demostrar la presencia de atractores ca\'oticos en sistemas de una dimensi\'on.
 \subsection{Sensibilidad a condiciones iniciales}
+
+Una caracter\'istica particular de los sistemas ca\'oticos es la sensibilidad en las condiciones iniciales. Esto quiere decir que, tomando una vecindad centrada en alguna condici\'on inicial v\'alida $x_o$, cualquier par de elementos de esta vecindad (sean estos $x_1,\ x_2$ tales que $0 < d(x_1, x_2) < \epsilon \forall \epsilon >0$), al aplicarse al sistema, generar\'an soluciones cuyas distancias aumenten monot\'onicamente a lo largo del tiempo. Es posible encontrar metodolog\'ias que nos permitan cuantificar el comportamiento de estas separaciones mediante la generaci\'on de coeficientes de Lyapunov.
+
+\subsubsection{Coeficientes de Lyapunov}
+
+Empezando con un par de condiciones iniciales $x_n, x_m$, donde $x_m = x_n + \delta$, siendo $\delta$ muy pequeño. Sea ahora $\delta_n$ la separaci\'on luego de n iteraciones de un mallado temporal dado (es decir, que $t_n = n\Delta t + t_o$, considerando $t_o = 0$). Si se cumple la condici\'on $\vert \delta_n \vert = \vert \delta \vert \exp(n\lambda)$, es posible definir a $\lambda$ como el \textit{coeficiente de Lyapunov} del sistema. Si $\lambda > 0$, es posible argumentar la presencia de caos.
+
+Notando que $\delta_n = f^n(x_o + \delta) - f^n(x_o)$ es posible obtener:
+
+\begin{align*}
+\lambda &\approx \frac{1}{n} \ln \left \vert \frac{\delta_n}{\delta}\right \vert\\
+&= \frac{1}{n} \ln \left \vert \frac{f^n(x_o + \delta) - f^n(x_o)}{\delta}\right \vert\\
+&= \frac{1}{n} \ln \left \vert f^n(x_o)'\right \vert
+\end{align*}
+
+Tomando el l\'imite cuando $\delta \to 0$ para el \'ultimo paso. Aplicando regla de la cadena y propiedades de logaritmos, es posible reescribir $\lambda$ como:
+
+\begin{equation}
+\lambda \approx \frac{1}{n} \sum_{i=0}^{n-1}\ln \left \vert f'(x_i)\right \vert
+\end{equation}
+
+Si nuestra expresi\'on $f$ converge, es posible definir a $\lambda$ de la siguiente forma:
+
+\begin{equation}
+\lambda = \lim_{n \to \infty} \frac{1}{n} \sum_{i=0}^{n-1}\ln \left \vert f'(x_i)\right \vert
+\end{equation}
+
+Notemos que para cumplir que $\lambda < 0$, la suma de los logaritmos deber\'ia de ser menor a 0, lo que nos indica que $0<f'(x_i)<1$ para suficientes valores de $x_i$, o tiempos suficientemente largos, lo que nos indican puntos o ciclos fijos y estables. Si $f'(x_i)>1$ para suficientes valores de $x_i$ o tiempos suficientemente largos, es posible argumentar la presencia de atractores ca\'oticos, cuantificando la sensibilidad a condiciones iniciales mencionada anteriormente. 
+
 \subsection{Mapas de Poincar\'e y caracterizaci\'on cualitativa}
+
+
+
 \subsection{Transici\'on a caos en sistemas param\'etricos}
 
