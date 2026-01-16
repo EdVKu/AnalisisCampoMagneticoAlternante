@@ -105,6 +105,24 @@ Lo cual nos permite crear un espacio fase bidimensional, cuyas soluciones pueden
 
 \subsection{Aproximaci\'on de \'angulos pequeños vs r\'egimen no lineal}
 
+Para poder argumentar la validez de la aproximaci\'on de \'angulos pequeños, vale la pena observar la expansi\'on en serie de MacLaurin de la funci\'on seno:
+
+\begin{equation}
+\sin(x) = \sum_{n=0}^{\infty} \frac{\left(-1\right)^{n}}{\left(2n + 1\right)!}x^{2n + 1}
+\end{equation}
+
+Uno puede percatarse que, al ser una serie infinita, es posible acotar el dominio de la funci\'on seno de tal manera que permite el truncamiento de la serie hasta donde sea conveniente para el an\'alisis. As\'i, eligiendo un mapeo $x \to x\epsilon$ de manera que $\epsilon^n \to 0\ n \geq 2,\ \epsilon = 1$, efectivamente acotando a $x$, es posible truncar la funci\'on seno. Este truncamiento hasta primer orden se le conoce como \textit{Aproximaci\'on de \'Angulos Pequeños}.
+
+Esta aproximaci\'on es \'util debido a que la funci\'on seno es no lineal, como podemos observar a continuaci\'on:
+
+\begin{theorem}
+La funci\'on $\sin(x) \colon [0,2\pi] \to [-1, 1]$ es no lineal
+\end{theorem}
+
+\begin{proof}
+Considera una perturbaci\'on a $x$, tal que $x \to x + \delta$. As\'i, tenemos que $\sin(x + \delta) = \sin(x)\cos(\delta) + \cos(x)\sin(\delta)$. Esto discrepa con la definici\'on de mapeo lineal, ya que $\sin(x + \delta) \neq \sin(x) + \sin(\delta)$ para ning\'un valor de $\delta$ en el dominio.
+\end{proof}
+
 \subsection{Energ\'ia y fases del p\'endulo no lineal}
 
 La aproximaci\'on de \'angulos cortos puede ser interpretada como una familia de soluciones a la ecuaci\'on \ref{pendulo1} para bajas energ\'ias. es posible desarrollar aproximaciones similares para distintos rangos de valores iniciales, generando familias de soluciones para distintos reg\'imenes energ\'eticos. A continuaci\'on se presentan otros de estos reg\'imenes, tambi\'en expresables como \textit{fases}, para el p\'endulo no lineal:
@@ -301,8 +319,8 @@ Buscaremos aproximaciones para obtener las regiones donde se transicionan las so
 
 	\begin{equation}
 	\begin{cases}
-		\varphi^0: \frac{\partial^2 f_0}{\partial t^2} + f_0\left(\pi \omega\right)^2 = 0\\
-		\varphi^1: \frac{\partial^2 f_1}{\partial t^2} + f_1\left(\pi \omega\right)^2 = -\left(a_1 + 2\cos\left(2 \pi \omega t\right)\right) f_0 - 2 \frac{\partial^2 f_0}{\partial t \partial \tau}\\
+		\varphi^0: \partial_t^2 f_0 + f_0\left(\pi \omega\right)^2 = 0\\
+		\varphi^1: \partial_t^2 f_1 + f_1\left(\pi \omega\right)^2 = -\left(a_1 + 2\cos\left(2 \pi \omega t\right)\right) f_0 - 2 \frac{\partial^2 f_0}{\partial t \partial \tau}\\
 		\dots
 	\end{cases}
 	\label{ecsphi2}
@@ -655,6 +673,24 @@ Si nuestra expresi\'on $f$ converge, es posible definir a $\lambda$ de la siguie
 Notemos que para cumplir que $\lambda < 0$, la suma de los logaritmos deber\'ia de ser menor a 0, lo que nos indica que $0<f'(x_i)<1$ para suficientes valores de $x_i$, o tiempos suficientemente largos, lo que nos indican puntos o ciclos fijos y estables. Si $f'(x_i)>1$ para suficientes valores de $x_i$ o tiempos suficientemente largos, es posible argumentar la presencia de atractores ca\'oticos, cuantificando la sensibilidad a condiciones iniciales mencionada anteriormente. 
 
 \subsection{Mapas de Poincar\'e y caracterizaci\'on cualitativa}
+
+Una estrategia para observar convergencia de soluciones num\'ericas involucra elegir una escala temporal arbitrariamente larga para acotar la simulaci\'on, lo que provoca la manipulaci\'on de grandes cantidades de informaci\'on. Sin embargo, si es posible demostrar la existencia de soluciones peri\'odicas, uno puede limitarse a analizar soluciones encontradas en la regi\'on acotada por $[0, 2\pi] \times [y_1, y_2]$ siendo $y_1, y_2$ las cotas de las soluciones peri\'odicas. 
+
+Consid\'erese una trayectoria que empieza en el punto $y \in [y_1, y_2]$, y contin\'ua hasta  el punto $P(y)$. El mapeo de $y$ a $P(y)$ es definido como \textit{Mapa de Poincar\'e}, y describen los cambios en $y$ para un periodo de las soluciones. 
+
+A pesar de que no sea posible hacer el c\'alculo exacto de $P(y)$, s\'i es posible demostrar lo siguiente:
+
+\begin{theorem}\label{teoremaptofijo}
+Si una trayectoria $P(y)$ como la descrita anteriormente genera una \'orbita cerrada, existe un punto $y^{\ast}$ tal que $P(y^{\ast}) = y^{\ast}$. El punto $y^{\ast}$ es definido como \textit{punto fijo}.
+\end{theorem}
+
+\begin{proof}
+Inmediata, aplicando el \textit{Teorema de Punto Fijo de Brouwer} al ser un mapeo de un conjunto compacto convexo a s\'i mismo.
+\end{proof}
+
+Es posible demostrar casos particulares para la contraposici\'on del teorema \ref{teoremaptofijo}, incluso demostrando la unicidad del punto fijo, siguiendo los argumentos expuestos por Strogatz \cite{strogatz2024nonlinear}.
+
+\subsubsection{Bifurcaci\'on Homocl\'inica}
 
 
 
