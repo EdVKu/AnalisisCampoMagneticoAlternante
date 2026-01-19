@@ -127,6 +127,32 @@ Considera una perturbaci\'on a $x$, tal que $x \to x + \delta$. As\'i, tenemos q
 
 La aproximaci\'on de \'angulos cortos puede ser interpretada como una familia de soluciones a la ecuaci\'on \ref{pendulo1} para bajas energ\'ias. es posible desarrollar aproximaciones similares para distintos rangos de valores iniciales, generando familias de soluciones para distintos reg\'imenes energ\'eticos. A continuaci\'on se presentan otros de estos reg\'imenes, tambi\'en expresables como \textit{fases}, para el p\'endulo no lineal:
 
+\begin{enumerate}
+\item Fase de bajas energ\'ias:
+
+Recordando que las energ\'ias cin\'etica y potencial para un p\'endulo en coordenadas polares $\left(r, \theta\right)$ se describen como:
+
+\begin{align}
+K &= \frac{1}{2}m\left(r^2\dot{\theta}^2\right)\\
+U &= mgr\left(\cos(\theta) - \cos(\theta_0)\right)
+\end{align}
+
+Con $\theta_0$ un valor constante. Es posible, argumentando que $\theta$ es lo suficientemente pequeño, truncar la serie de potencias para $\cos(\theta)$ al aplicar ecuaciones de Euler-Lagrange. Esto nos brinda la ecuaci\'on de movimiento siguiente:
+
+\begin{equation}
+r \ddot{\theta} - g \theta = 0
+\end{equation}
+
+\item Fase de altas energ\'ias:
+
+Para esta fase, s\'olo es necesario dejar la funci\'on seno como est\'a, resultando en la siguiente ecuaci\'on de movimiento:
+
+\begin{equation}
+r \ddot{\theta} - g \sin(\theta) = 0
+\end{equation}
+
+\end{enumerate}
+
 \section{Osciladores Param\'etricos}
 
 \subsection{Definiciones y tipos de osciladores param\'etricos}
@@ -582,6 +608,8 @@ Si se acopla una fuerza constante $a$ a la ecuaci\'on \ref{gitterman2}, la prese
 
 \subsubsection{Dependencia de frecuencia $\Omega$ para el control de soluciones ca\'oticas}
 
+
+
 \subsubsection{Dependencia de par\'ametro de atenuaci\'on $\alpha$ para el control de soluciones ca\'oticas}
 
 \subsubsection{Rol de las simetr\'ias del sistema \ref{gitterman1} para la presencia de caos}
@@ -601,17 +629,6 @@ No se han logrado descubrir m\'etodos anal\'iticos para obtener de manera expl\'
 
 El sistema a analizar en la presente tesis es un ejemplo de un sistema dinámico, definido como un sistema que evoluciona con el tiempo, el cual est\'a descrito mediante una ecuación diferencial, cuyos componentes son aplicaciones de la derivada temporal, de segundo orden, no lineal, debido a que est\'a compuesta por funciones no lineales. Podemos notar la presencia de no linealidad si reducimos el grado de la ecuación al generar el sistema de ecuaciones siguiente:
 
-%\begin{equation}
-%        \ddot{x} + \delta \ddot{x} + \beta\left(\dot{x} + \delta\dot{x} \right) + \omega_o^2 \sin(2\pi f t)\cos( 2\pi f \delta t) + \cos(2\pi f t)\sin(2\pi f \delta t)+\sin(x)\cos(\delta x) + \sin(\delta x)\cos(x)= 0 
-%\end{equation}
-
-%Notamos que, para deliberar linealidad, la ecuación debería de adquirir la forma
-
-%\begin{equation}
-%    \ddot{x} + \delta \ddot{x} + \beta\left(\dot{x} + \delta\dot{x} \right) + \omega_o^2 \left[\sin(2\pi f t) + \sin(2\pi f \delta t)\right] \left[\sin(x) + \sin(\delta x)\right] = 0
-%\end{equation}
-
-%Por tanto, la ecuación a analizar es no lineal.
 
 \begin{equation}
     \centering
@@ -690,9 +707,15 @@ Inmediata, aplicando el \textit{Teorema de Punto Fijo de Brouwer} al ser un mape
 
 Es posible demostrar casos particulares para la contraposici\'on del teorema \ref{teoremaptofijo}, incluso demostrando la unicidad del punto fijo, siguiendo los argumentos expuestos por Strogatz \cite{strogatz2024nonlinear}.
 
-\subsubsection{Bifurcaci\'on Homocl\'inica}
+En dos dimensiones, autores como Chen  \cite{chen2024nonlinear} definen al mapeo de Poincar\'e como un mapeo $M_{\Delta} \colon (x_1, y_1) \to (x_2, y_2)$ donde $(x_1, y_1),\ (x_2, y_2)$ son puntos pertenecientes a una \'orbita de soluci\'on y que intersecan a una curva  $\Delta$ que inicia en un punto de equilibrio del sistema. Esta definici\'on nos permite argumentar que los puntos de equilibrio $P^{\ast}$ en \'orbitas peri\'odicas son tales que:
 
+\begin{equation}
+P^{\ast} = M^n_{\Delta}(P^{\ast})\ \forall n \in \mathbb{N}
+\end{equation}
 
+M\'as a\'un si tenemos puntos $P_i$, $P_i'$ pertenecientes a \'orbitas distintas en lugares opuestos de $P^{\ast}$, y se cumple que ambas tienen de punto de equilibrio a $P^{\ast}$, entonces la \'orbita donde est\'a $P^{\ast}$ es un ciclo l\'imite estable.
+
+Es posible usar mapeos de Poincar\'e para encontrar regiones donde se puedan encontrar soluciones ca\'oticas.
 
 \subsection{Transici\'on a caos en sistemas param\'etricos}
 

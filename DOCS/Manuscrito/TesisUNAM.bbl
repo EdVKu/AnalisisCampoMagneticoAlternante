@@ -92,14 +92,14 @@ N.~Magnitskii, ``On the topological structure of singular attractors of
   nonlinear systems of differential equations,'' {\em Differential Equations},
   vol.~46, no.~11, pp.~1552--1560, 2010.
 
+\bibitem{chen2024nonlinear}
+G.~Chen, {\em Nonlinear Systems: Stability, Dynamics and Control}.
+\newblock World Scientific, 2024.
+
 \bibitem{rackauckas2017differentialequations}
 C.~Rackauckas and Q.~Nie, ``Differential{E}quations.jl--a performant and
   feature-rich ecosystem for solving differential equations in {J}ulia,'' {\em
   Journal of Open Research Software}, vol.~5, no.~1, 2017.
-
-\bibitem{chen2024nonlinear}
-G.~Chen, {\em Nonlinear Systems: Stability, Dynamics and Control}.
-\newblock World Scientific, 2024.
 
 \bibitem{teschl2012ordinary}
 G.~Teschl, {\em Ordinary differential equations and dynamical systems},
