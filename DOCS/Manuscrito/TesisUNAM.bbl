@@ -1,114 +1,150 @@
 \begin{thebibliography}{10}
 
-\bibitem{Moctezuma_2025}
-R.~E. Moctezuma, F.~H. Flores, F.~Donado, and F.~J. Sevilla, ``Dry-active
-  motion induced by resonant dynamics through an alternating magnetic field,''
-  {\em Physica Scripta}, vol.~100, p.~055231, apr 2025.
-
-\bibitem{PhysRevE.56.6613}
-S.-Y. Kim, S.-H. Shin, J.~Yi, and C.-W. Jang, ``Bifurcations in a
-  parametrically forced magnetic pendulum,'' {\em Phys. Rev. E}, vol.~56,
-  pp.~6613--6619, Dec 1997.
-
-\bibitem{chasnov2022scientific}
-J.~R. Chasnov, ``scientific-computing,'' pp.~64--66, 2022.
-
-\bibitem{Rothman2006}
-D.~Rothman, ``2.050j nonlinear dynamics i: Chaos,'' Fall 2006.
-\newblock Lecture 6.
-
-\bibitem{bender2013advanced}
-C.~M. Bender and S.~A. Orszag, {\em Advanced mathematical methods for
-  scientists and engineers I: Asymptotic methods and perturbation theory}.
-\newblock Springer Science \& Business Media, 2013.
-
-\bibitem{goldstein19801}
-H.~Goldstein, C.~Poole, J.~Safko, {\em et~al.}, {\em 1., Classical Mechanics}.
-\newblock Addison-Wesley, Reading, MA, 1980.
+\bibitem{ref48Gitterman}
+Z.~Abbadi and E.~Simiu.
+\newblock Taming chaotic dynamics with weak periodic perturbations: an
+  elucidation and critique.
+\newblock {\em Nanotechnology}, 13(2):153, feb 2002.
 
 \bibitem{atkins2013dictionary}
-A.~G. Atkins and M.~Escudier, {\em A dictionary of mechanical engineering}.
+A.~G. Atkins and M.~Escudier.
+\newblock {\em A dictionary of mechanical engineering}.
 \newblock Oxford University Press, USA, 2013.
 
-\bibitem{strogatz2024nonlinear}
-S.~H. Strogatz, {\em Nonlinear dynamics and chaos: with applications to
-  physics, biology, chemistry, and engineering}.
-\newblock Chapman and Hall/CRC, 2024.
-
-\bibitem{rao2012vibrations}
-S.~S. Rao, {\em Mechanical Vibrations}.
-\newblock Pearson, 2012.
-
-\bibitem{gitterman2010chaotic}
-M.~Gitterman, {\em The Chaotic Pendulum}.
-\newblock World Scientific, 2010.
-
-\bibitem{ref48Gitterman}
-Z.~Abbadi and E.~Simiu, ``Taming chaotic dynamics with weak periodic
-  perturbations: an elucidation and critique,'' {\em Nanotechnology}, vol.~13,
-  p.~153, feb 2002.
+\bibitem{bender2013advanced}
+C.~M. Bender and S.~A. Orszag.
+\newblock {\em Advanced mathematical methods for scientists and engineers I:
+  Asymptotic methods and perturbation theory}.
+\newblock Springer Science \& Business Media, 2013.
 
 \bibitem{ref49Gitterman}
-Y.~Braiman and I.~Goldhirsch, ``Taming chaotic dynamics with weak periodic
-  perturbations,'' {\em Phys. Rev. Lett.}, vol.~66, pp.~2545--2548, May 1991.
+Y.~Braiman and I.~Goldhirsch.
+\newblock Taming chaotic dynamics with weak periodic perturbations.
+\newblock {\em Phys. Rev. Lett.}, 66:2545--2548, May 1991.
 
-\bibitem{magnitskii2012universality}
-N.~A. Magnitskii, ``Universality of transition to chaos in all kinds of
-  nonlinear differential equations,'' {\em Nonlinearity, Bifurcation and
-  Chaos-Theory and Applications}, pp.~133--174, 2012.
-
-\bibitem{feigenbaum1978quantitative}
-M.~J. Feigenbaum, ``Quantitative universality for a class of nonlinear
-  transformations,'' {\em Journal of statistical physics}, vol.~19, no.~1,
-  pp.~25--52, 1978.
-
-\bibitem{sharkovskii1964cycles}
-A.~Sharkovskii, ``Cycles coexistence of continuous transformation of line in
-  itself,'' {\em Ukr. Math. Journal}, vol.~26, no.~1, pp.~61--71, 1964.
-
-\bibitem{magnitskii2006new}
-N.~A. Magnitskii and S.~V. Sidorov, {\em New methods for chaotic dynamics},
-  vol.~58.
-\newblock World Scientific, 2006.
-
-\bibitem{magnitskii2007universal}
-N.~Magnitskii, ``Universal theory of dynamical and spatio-temporal chaos in
-  complex systems,'' {\em Dynamics of complex systems}, vol.~1, no.~1,
-  pp.~18--39, 2007.
-
-\bibitem{magnitskii2008new}
-N.~Magnitskii, ``New approach to the analysis of hamiltonian and conservative
-  systems,'' {\em Differential Equations}, vol.~44, no.~12, pp.~1682--1690,
-  2008.
-
-\bibitem{magnitskii2008universal}
-N.~A. Magnitskii, ``Universal theory of dynamical chaos in nonlinear
-  dissipative systems of differential equations,'' {\em Communications in
-  Nonlinear Science and Numerical Simulation}, vol.~13, no.~2, pp.~416--433,
-  2008.
-
-\bibitem{magnitskii2010topological}
-N.~Magnitskii, ``On the topological structure of singular attractors of
-  nonlinear systems of differential equations,'' {\em Differential Equations},
-  vol.~46, no.~11, pp.~1552--1560, 2010.
+\bibitem{chasnov2022scientific}
+J.~R. Chasnov.
+\newblock scientific-computing.
+\newblock pages 64--66, 2022.
 
 \bibitem{chen2024nonlinear}
-G.~Chen, {\em Nonlinear Systems: Stability, Dynamics and Control}.
+G.~Chen.
+\newblock {\em Nonlinear Systems: Stability, Dynamics and Control}.
 \newblock World Scientific, 2024.
 
-\bibitem{rackauckas2017differentialequations}
-C.~Rackauckas and Q.~Nie, ``Differential{E}quations.jl--a performant and
-  feature-rich ecosystem for solving differential equations in {J}ulia,'' {\em
-  Journal of Open Research Software}, vol.~5, no.~1, 2017.
+\bibitem{ref40gitterman}
+D.~D'Humieres, M.~R. Beasley, B.~A. Huberman, and A.~Libchaber.
+\newblock Chaotic states and routes to chaos in the forced pendulum.
+\newblock {\em Phys. Rev. A}, 26:3483--3496, Dec 1982.
 
-\bibitem{teschl2012ordinary}
-G.~Teschl, {\em Ordinary differential equations and dynamical systems},
-  vol.~140.
-\newblock American Mathematical Soc., 2012.
+\bibitem{feigenbaum1978quantitative}
+M.~J. Feigenbaum.
+\newblock Quantitative universality for a class of nonlinear transformations.
+\newblock {\em Journal of statistical physics}, 19(1):25--52, 1978.
+
+\bibitem{gitterman2010chaotic}
+M.~Gitterman.
+\newblock {\em The Chaotic Pendulum}.
+\newblock World Scientific, 2010.
+
+\bibitem{goldstein19801}
+H.~Goldstein, C.~Poole, J.~Safko, et~al.
+\newblock {\em 1., Classical Mechanics}.
+\newblock Addison-Wesley, Reading, MA, 1980.
 
 \bibitem{GREBOGI1983181}
-C.~Grebogi, E.~Ott, and J.~A. Yorke, ``Crises, sudden changes in chaotic
-  attractors, and transient chaos,'' {\em Physica D: Nonlinear Phenomena},
-  vol.~7, no.~1, pp.~181--200, 1983.
+C.~Grebogi, E.~Ott, and J.~A. Yorke.
+\newblock Crises, sudden changes in chaotic attractors, and transient chaos.
+\newblock {\em Physica D: Nonlinear Phenomena}, 7(1):181--200, 1983.
+
+\bibitem{ref41gitterman}
+B.~Huberman, J.~Crutchfield, and N.~Packard.
+\newblock Noise phenomena in josephson junctions.
+\newblock {\em Applied Physics Letters}, 37(8):750--752, 1980.
+
+\bibitem{PhysRevE.56.6613}
+S.-Y. Kim, S.-H. Shin, J.~Yi, and C.-W. Jang.
+\newblock Bifurcations in a parametrically forced magnetic pendulum.
+\newblock {\em Phys. Rev. E}, 56:6613--6619, Dec 1997.
+
+\bibitem{magnitskii2007universal}
+N.~Magnitskii.
+\newblock Universal theory of dynamical and spatio-temporal chaos in complex
+  systems.
+\newblock {\em Dynamics of complex systems}, 1(1):18--39, 2007.
+
+\bibitem{magnitskii2008new}
+N.~Magnitskii.
+\newblock New approach to the analysis of hamiltonian and conservative systems.
+\newblock {\em Differential Equations}, 44(12):1682--1690, 2008.
+
+\bibitem{magnitskii2010topological}
+N.~Magnitskii.
+\newblock On the topological structure of singular attractors of nonlinear
+  systems of differential equations.
+\newblock {\em Differential Equations}, 46(11):1552--1560, 2010.
+
+\bibitem{magnitskii2008universal}
+N.~A. Magnitskii.
+\newblock Universal theory of dynamical chaos in nonlinear dissipative systems
+  of differential equations.
+\newblock {\em Communications in Nonlinear Science and Numerical Simulation},
+  13(2):416--433, 2008.
+
+\bibitem{magnitskii2012universality}
+N.~A. Magnitskii.
+\newblock Universality of transition to chaos in all kinds of nonlinear
+  differential equations.
+\newblock {\em Nonlinearity, Bifurcation and Chaos-Theory and Applications},
+  pages 133--174, 2012.
+
+\bibitem{magnitskii2006new}
+N.~A. Magnitskii and S.~V. Sidorov.
+\newblock {\em New methods for chaotic dynamics}, volume~58.
+\newblock World Scientific, 2006.
+
+\bibitem{Moctezuma_2025}
+R.~E. Moctezuma, F.~H. Flores, F.~Donado, and F.~J. Sevilla.
+\newblock Dry-active motion induced by resonant dynamics through an alternating
+  magnetic field.
+\newblock {\em Physica Scripta}, 100(5):055231, apr 2025.
+
+\bibitem{rackauckas2017differentialequations}
+C.~Rackauckas and Q.~Nie.
+\newblock Differential{E}quations.jl--a performant and feature-rich ecosystem
+  for solving differential equations in {J}ulia.
+\newblock {\em Journal of Open Research Software}, 5(1), 2017.
+
+\bibitem{rao2012vibrations}
+S.~S. Rao.
+\newblock {\em Mechanical Vibrations}.
+\newblock Pearson, 2012.
+
+\bibitem{Rothman2006}
+D.~Rothman.
+\newblock 2.050j nonlinear dynamics i: Chaos, Fall 2006.
+\newblock Lecture 6.
+
+\bibitem{sharkovskii1964cycles}
+A.~Sharkovskii.
+\newblock Cycles coexistence of continuous transformation of line in itself.
+\newblock {\em Ukr. Math. Journal}, 26(1):61--71, 1964.
+
+\bibitem{strogatz2024nonlinear}
+S.~H. Strogatz.
+\newblock {\em Nonlinear dynamics and chaos: with applications to physics,
+  biology, chemistry, and engineering}.
+\newblock Chapman and Hall/CRC, 2024.
+
+\bibitem{ref51Gitterman}
+N.~Takimoto and M.~Tange.
+\newblock New dynamical aspects of the driven pendulum.
+\newblock {\em Progress of theoretical physics}, 90(4):817--834, 1993.
+
+\bibitem{teschl2012ordinary}
+G.~Teschl.
+\newblock {\em Ordinary differential equations and dynamical systems}, volume
+  140.
+\newblock American Mathematical Soc., 2012.
 
 \end{thebibliography}

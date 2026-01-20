@@ -99,7 +99,7 @@ Lo cual nos permite crear un espacio fase bidimensional, cuyas soluciones pueden
 
 \end{itemize}
 
-\subsection{Ecuaci\'on exacta del p\'endulo}
+%\subsection{Ecuaci\'on exacta del p\'endulo}
 
 
 
@@ -116,7 +116,7 @@ Uno puede percatarse que, al ser una serie infinita, es posible acotar el domini
 Esta aproximaci\'on es \'util debido a que la funci\'on seno es no lineal, como podemos observar a continuaci\'on:
 
 \begin{theorem}
-La funci\'on $\sin(x) \colon [0,2\pi] \to [-1, 1]$ es no lineal
+La funci\'on $\sin(x) \colon \mathbb{R} \to [-1, 1]$ es no lineal
 \end{theorem}
 
 \begin{proof}
@@ -589,6 +589,8 @@ Gitterman describe dos condiciones para la existencia de caos, la no linealidad 
 
 Tomando a $\theta = \Omega t$. 
 
+\subsection{M\'etodos Anal\'iticos}
+
 \subsubsection{Impacto en soluciones ca\'oticas de los par\'ametros fijos}
 
 Por lo anteriormente explicado, la existencia de soluciones ca\'oticas en el sistema descrito por \ref{gitterman1} depende de la magnitud de $f$ y $\alpha$. Para un valor de $\alpha$ lo suficientemente alto o un valor de $f$ lo suficientemente bajo, las soluciones convergen por distintas razones. Para la primera situaci\'on, la dimensionalidad del sistema pasa a ser de orden 2, mientras que para la segunda, se presentan oscilaciones en el regimen de amplitudes bajas donde es posible linearizar el t\'ermino sinusoidal.
@@ -608,15 +610,44 @@ Si se acopla una fuerza constante $a$ a la ecuaci\'on \ref{gitterman2}, la prese
 
 \subsubsection{Dependencia de frecuencia $\Omega$ para el control de soluciones ca\'oticas}
 
+En la ecuaci\'on \ref{gitterman1} existen tres par\'ametros con dimensi\'on de tiempo inverso:
 
+\begin{itemize}
+\item La frecuencia $\omega_o$ para pequeñas oscilaciones
+\item La frecuencia $\Omega$
+\item El coeficiente de amortiguamiento $\alpha$
+\end{itemize}
 
-\subsubsection{Dependencia de par\'ametro de atenuaci\'on $\alpha$ para el control de soluciones ca\'oticas}
+Para inducir soluciones ca\'oticas, $\Omega$ debe ser menor a $\omega_o$. Si se busca adimensionalizar el sistema, entonces $\omega_o = 1$, por lo que $\Omega < 1$ para casos adimensionales. Esto ocurre debido a que $\Omega$ tiene que acercarse a la frecuencia caracter\'istica del p\'endulo, que se vuelve menor a $\omega_o$ debido a efectos no lineales. Al realizarse an\'alisis num\'ericos a \ref{gitterman1} \cite{ref40gitterman}, se puede concluir que si $f$ es mayor que el valor que permite rotaciones para el p\'endulo, el movimiento es una combinaci\'on de rotaciones a favor y en contra de las manecillas del reloj entre las cuales el p\'endulo se somete a oscilaciones amortiguadas, lo cual conduce a un estado de caos debido a la sensibilidad a condiciones iniciales que se presenta. Averiguar el valor $\Omega_{min}$ donde a\'un existe el caos es dif\'icil, pero algunos an\'alisis \cite{ref41gitterman} indican que $\Omega_{min} \approx \alpha$, y la regi\'on ca\'otica se extiende hasta $\Omega \ll 1$ \ref{ref40gitterman}. 
+
+Para el caso contrario, donde $\Omega \gg 1$, y con par\'ametros $\alpha = 0.2,\ \Omega = 2$ en la ecuaci\'on \ref{gitterman1}, las oscilaciones cerca de la posici\'on hacia arriba han sido encontradas, sin exponer reg\'imenes ca\'oticos lejos de la condici\'on de resonancia $\Omega = 1$ \cite{ref51Gitterman}.
+
+La soluci\'on estacionaria para \ref{gitterman1} es:
+
+\begin{equation}
+\phi(t) = A_1\cos\left(\theta_1\right) + A_3\cos\left(\theta_3\right) + A_5\cos\left(\theta_5\right) + \dots \quad \theta_j = j \omega t- \alpha_j \quad 0 < \alpha_j < \pi
+\label{solestacionaria}
+\end{equation}
+
+El coeficiente $A_1$ aumenta fon $f$, y cuando $f > 8.77,\ A_1 > 2.425$, el cual se acerca al primer cero de la funci\'on de Bessel $J_0(A_1)$. Para esta condici\'on se rompe la simetr\'ia respecto de $\phi \to - \phi$, y la soluci\'on presente en \ref{solestacionaria} se transforma en la soluci\'on de ruptura de simetr\'ia:
+
+\begin{equation}
+\phi(t) = A_0 + A_1\cos\left(\theta_1\right) + A_2\cos\left(\theta_2\right) + A_3\cos\left(\theta_3\right) + \dots 
+\end{equation}
+
+A este punto, fen\'omenos similares al caos ocurren. Cambios en las condiciones iniciales del orden de $10^7$ son capaces de inducir cambios significativos en $A_0$. Esta sensibilidad depende fuertemente del valor de $f$, pero para fen\'omenos de caos determinista la sensibilidad a condiciones iniciales existen casi en todas partes, para una regi\'on dada del espacio de par\'ametros. Al aumentar $f$, $\vert A_0 \vert \approx \pi$ para $f = 10.58$, donde el p\'endulo viaja hacia arriba. Si $f$ sigue aumentando, $A_1$ aumenta hasta llegar al segundo cero de la funci\'on de Bessel, siendo $\vert A_0 \vert \approx \pi$, para luego bajar con $A_1$, hasta que $A_0$ llega a cero y el p\'endulo vuelve al r\'egimen descrito por \ref{solestacionaria}. Luego, $A_1$ aumenta hasta llegar al tercer cero de la funci\'on de Bessel, y as\'i sucesivamente. El par\'ametro $f$ manifiesta distintos estados para $\phi$ en distintos reg\'imenes. Por ejemplo, en el regimen $f \in (3.77, 11.40)$, ocurre un estado rotacional modelado mediante la estimaci\'on $\phi = A_0 + A_1 \cos(\omega t - \alpha_1) \pm \omega t$, con el $\pm$ correspondiendo a dos direcciones posibles de rotaci\'on. Al generar soluciones num\'ericas es posible observar un comportamiento similar a lo descubierto anal\'iticamente  \cite{ref51Gitterman}. 
+
+\subsubsection{Rol del par\'ametro de atenuaci\'on $\alpha$ para el control de soluciones ca\'oticas}
+
+La ecuaci\'on \ref{gitterman1} tambi\'en describe el comportamiento de uniones de Josephson y ciertas ondas de densidad de carga con distintos niveles de disipaci\'on. Sus soluciones num\'ericas se han obtenido para varios valores fijos de $\alpha$, y para una cantidad suficiente de valores para $f$ y $\Omega$. Para bajos valores de $\alpha (=0.5)$ se ha podido construir un diagrama de fase $f - \Omega$ que muestra duplicado de periodo y regiones para la transici\'on intermitente al caos, las cuales son muy delgadas. M\'as a\'un, para el regimen bajo, los estados ca\'oticos y peri\'odicos se acercan entre s\'i sin una regi\'on de transici\'on, dependiendo de ciertas propiedades de simetr\'ia que se discutir\'an m\'as adelante. 
+
+Adem\'as de la amortiguaci\'on lineal, algunas versiones del p\'endulo no lineal amortiguado se han analizado. 
 
 \subsubsection{Rol de las simetr\'ias del sistema \ref{gitterman1} para la presencia de caos}
 
 \subsubsection{Rol de la difusi\'on en p\'endulos ca\'oticos}
 
-\subsection{M\'etodos anal\'iticos}
+\subsection{M\'etodos Num\'ericos}
 
 No se han logrado descubrir m\'etodos anal\'iticos para obtener de manera expl\'icita las soluciones a las ecuaciones del p\'endulo descritas en esta secci\'on. Todo lo que se ha podido concluir sobre el c\'omo se ven estas soluciones ha surgido a partir de m\'etodos num\'ericos. No obstante, Feigenbaum y Melinkov describen dos m\'etodos anal\'iticos para entender el comportamiento de estas soluciones, sin llegar necesariamente a una descripci\'on cualitativa de estas.
 
