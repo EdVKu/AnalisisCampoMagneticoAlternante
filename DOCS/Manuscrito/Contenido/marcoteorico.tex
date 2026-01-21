@@ -565,7 +565,7 @@ El estudio de soluciones ca\'oticas a sistemas regidos por din\'amica oscilatori
 Consideremos la ecuaci\'on:
 
 \begin{equation}
-	\ddot{x} + \alpha \dot{x} + \sin(x) = f \sin(\Omega t)
+	\ddot{\phi} + \alpha \dot{\phi} + \sin(\phi) = f \sin(\Omega t)
 	\label{gitterman1}
 \end{equation}
 
@@ -589,9 +589,8 @@ Gitterman describe dos condiciones para la existencia de caos, la no linealidad 
 
 Tomando a $\theta = \Omega t$. 
 
-\subsection{M\'etodos Anal\'iticos}
 
-\subsubsection{Impacto en soluciones ca\'oticas de los par\'ametros fijos}
+\subsection{Impacto en soluciones ca\'oticas de los par\'ametros fijos}
 
 Por lo anteriormente explicado, la existencia de soluciones ca\'oticas en el sistema descrito por \ref{gitterman1} depende de la magnitud de $f$ y $\alpha$. Para un valor de $\alpha$ lo suficientemente alto o un valor de $f$ lo suficientemente bajo, las soluciones convergen por distintas razones. Para la primera situaci\'on, la dimensionalidad del sistema pasa a ser de orden 2, mientras que para la segunda, se presentan oscilaciones en el regimen de amplitudes bajas donde es posible linearizar el t\'ermino sinusoidal.
 
@@ -600,7 +599,7 @@ Por lo anteriormente explicado, la existencia de soluciones ca\'oticas en el sis
 Retomando lo visto en la secci\'on anterior, los p\'endulos sujetos a campos externos que oscilan (tal cono se ve en la ecuaci\'on \ref{gitterman1}) exhiben comportamiento ca\'otico para algunos par\'ametros externos. Tambi\'en es posible, como veremos a continuaci\'on, que al agregar una perturbaci\'on peri\'odica de baja amplpitud sea posible controlar la tendencia al caos de las soluciones. Consid\'erese la ecuaci\'on
 
 \begin{equation}
-\ddot{x} + \alpha \dot{x} + \sin(x) = A_1 \sin(\Omega_1 t) + A_2 \sin(\Omega_2 t)
+\ddot{\phi} + \alpha \dot{\phi} + \sin(\phi) = A_1 \sin(\Omega_1 t) + A_2 \sin(\Omega_2 t)
 \label{gitterman2}
 \end{equation}
 
@@ -641,19 +640,107 @@ A este punto, fen\'omenos similares al caos ocurren. Cambios en las condiciones 
 
 La ecuaci\'on \ref{gitterman1} tambi\'en describe el comportamiento de uniones de Josephson y ciertas ondas de densidad de carga con distintos niveles de disipaci\'on. Sus soluciones num\'ericas se han obtenido para varios valores fijos de $\alpha$, y para una cantidad suficiente de valores para $f$ y $\Omega$. Para bajos valores de $\alpha (=0.5)$ se ha podido construir un diagrama de fase $f - \Omega$ que muestra duplicado de periodo y regiones para la transici\'on intermitente al caos, las cuales son muy delgadas. M\'as a\'un, para el regimen bajo, los estados ca\'oticos y peri\'odicos se acercan entre s\'i sin una regi\'on de transici\'on, dependiendo de ciertas propiedades de simetr\'ia que se discutir\'an m\'as adelante. 
 
-Adem\'as de la amortiguaci\'on lineal, algunas versiones del p\'endulo no lineal amortiguado se han analizado. 
+Adem\'as de la amortiguaci\'on lineal, algunas versiones del p\'endulo no lineal amortiguado se han analizado.  El t\'ermino amoriguado $\alpha \dot{\phi}$ en la ecuaci\'on \ref{gitterman1}, al ser reemplazado por $\left(1 + \gamma\cos(\phi)\right) \dot{\phi}$ y estudiando las soluciones para los par\'ametros $\alpha = 0.4,\ f = 0.8, \gamma = -0.8$ y regiones de frecuencias $0.718 \leq \Omega \leq 1.2$ se encontr\'o una soluci\'on sim\'etrica \cite{ref53Gitterman}. A partir del valor $\Omega \approx 0.718$ surge una bifurcaci\'on que rompe simetr\'ias, dejando dos soluciones que rompen simetr\'ias, las cuales son sim\'etricas respecto al origen en el diagrama del espacio fase. La primera duplicaci\'on de periodo ocurre para $\Omega \approx 0.685$ que lleva a dos atractores ca\'oticos independientes luego de pasar por duplicaciones de periodo adicionales. Para $\Omega$ que var\'ia de $0.73$ a $0.45$ ocurren intervalos alternantes de comportamiento peri\'odico y ca\'otico. Hay dos cambios s\'ubitos, o crisis, en comportamiento ca\'otico para los valores de $\Omega \approx 0.67,\ \Omega \approx 0.55$ donde un gran atractor ca\'otico es creado a partir de dos atractores ca\'oticos independientes (o de esos atractores y dos \'orbitas inestables distintas). 
 
 \subsubsection{Rol de las simetr\'ias del sistema \ref{gitterman1} para la presencia de caos}
 
+Es posible demostrar que la ecuaci\'on \ref{gitterman1} es invariante bajo las siguientes transformaciones:
+
+\begin{equation}
+\phi \to -\phi \quad t \to t + \left(2n+1\right)\frac{T}{2}
+\end{equation}
+
+siendo T el periodo de la fuerza que gu\'ia la din\'amica del sistema, y n un entero. Para estas traslaciones, hace falta revisar la simetr\'ia de funciones que llevan a cabo estas traslaciones, ya que si se cumple la ecuaci\'on
+
+\begin{equation}
+-\phi\left(t + \left(2n+1\right)\frac{T}{2}\right) = \phi(t) + 2\pi n
+\label{phisimetrica}
+\end{equation}
+
+estas soluciones se describes como \textit{sim\'etricas}. De otra forma, las soluciones se describen como \textit{sim\'etricas rotas}. Podemos observar lo siguiente, a partir de \ref{phisimetrica}:
+
+\begin{equation}
+\frac{d}{dt}\left[\phi\left(t + \left(2n+1\right)\frac{T}{2}\right) \right] = -\frac{d \phi}{dt}
+\label{dphidt}
+\end{equation}
+
+lo cual nos indica que una soluci\'on sim\'etrica es peri\'odica, con un periodo $T_s = \left(2n + 1\right) T$, un multiplo impar de $T$. Promediando \ref{dphidt} sobre $T_s$ nos encontramos con que para este caso
+
+\begin{equation}
+\left<\frac{d \phi}{dt}\right> = 0
+\end{equation}
+
+Y los m\'ultiplos enteros de $\omega_s = \frac{2\pi}{T_s}$ faltan en el espectro de potencias de las soluciones sim\'etricas de \ref{gitterman1}.
+
+La soluci\'on num\'erica de \ref{gitterman1} muestra un cambio de simetr\'ia conforme aumentan monot\'onicamente los par\'ametros de contol. Por ejemplo, para condiciones iniciales $\phi = 0, \dot{\phi} = -3$ es posible encontrar bifurcaciones en su secci\'on de Poincar\'e de $\frac{d\phi}{dt}$ sobre $\alpha^{-1}$ favoreciendo la aparici\'on de atractores izquierdo y derecho, generando ruptura de simetr\'ia en $\alpha^{-1} = 1.245$. 
+
 \subsubsection{Rol de la difusi\'on en p\'endulos ca\'oticos}
 
-\subsection{M\'etodos Num\'ericos}
+La propiedad distintiva de \textit{aos determinista}, definido como dependencia exponencial a condiciones iniciales, devuelve una serie de trayectorias que inician con condiciones ligeramente distintas. Estas trayectorias equivalen a caminatas aleatorias que presentan difusi\'on, la cual puede se normal, con amplitud media cuadrada que depende linealmente con el tiempo, o an\'omala, teniendo a $\left<\phi\right>^2 \approx t^{\mu}\ \mu \neq 1$.  
+
+
+
+\subsection{M\'etodos Anal\'iticos}
 
 No se han logrado descubrir m\'etodos anal\'iticos para obtener de manera expl\'icita las soluciones a las ecuaciones del p\'endulo descritas en esta secci\'on. Todo lo que se ha podido concluir sobre el c\'omo se ven estas soluciones ha surgido a partir de m\'etodos num\'ericos. No obstante, Feigenbaum y Melinkov describen dos m\'etodos anal\'iticos para entender el comportamiento de estas soluciones, sin llegar necesariamente a una descripci\'on cualitativa de estas.
 
 \subsubsection{Bifurcaciones que duplican periodos}
 
+En secciones anteriores se expusieron condiciones para observar cambios en el comportamiento de $\frac{d\phi}{dt}$ respecto de $\alpha^{-1}$ en el punto $\alpha^{-1} = 1.245$, cambiando la cantidad de atractores observados, as\'i como su simetr\'ia. Esto vuelve a ocurrir en $\alpha^{-1} = 1.348$ tanto para la ruptura de simetr\'ia que favorece trayectorias hacia la izquierda como la que favorece trayectorias hacia la derecha, para $\alpha^{-1} = 1.348$ en el caso izquierdo, como un valor cercano a $\alpha^{-1} = 1.348$ para el caso derecho. A estas bifurcaciones se le llaman \textit{Bifurcaciones que duplican periodos} porque para $\alpha^{-1} < 1.348$ el periodo de oscilaci\'on equivale al de la fuerza que genera la din\'amica y la trayectoria se cierra luego de una revoluci\'on, mientras que para $\alpha^{-1} > 1.348$, el periodo se duplica respecto al de la fuerza que genera la din\'amica y la trayectoria se cierra luego de dos revoluciones. Esta bifurcaci\'on es un ejemplo de ruptura de simetr\'ia temporal, complementaria a la ruptura de simetr\'ia espacial en $\alpha^{-1} = 1.245$. Es posible encontrar duplicaciones para m\'as valores de $\alpha^{-1}$ (describiendo a $\alpha^{-1}_n$ como el valor que induce la en\'esima bifurcaci\'on de este estilo).  
+
+Se logr\'o demostrar la presencia de una raz\'on universal de dos valores sucesivos de los par\'ametros que definen las duplicaciones de periodo \cite{feigenbaum1978quantitative}:
+
+\begin{equation}
+\frac{\alpha_{n-1}^{-1} - \alpha_{n-2}^{-1}}{\alpha_{n}^{-1} - \alpha_{n-1}^{-1}} = 4.6692...
+\end{equation}
+
 \subsubsection{M\'etodo de Melinkov}
+
+El m\'etodo de Melinkov consiste en la reescritura de la ecuaci\'on a estudiar (en este caso \ref{gitterman1}) en dos ecuaciones de primer orden:
+
+\begin{equation}
+\frac{d\phi}{dt} = y \quad \frac{dy}{dt} = -\sin(\phi) - \epsilon \alpha y - \epsilon A \sin\left(\Omega t\right)
+\label{melinkov1}
+\end{equation}
+
+Donde \ref{gitterman1} es un caso particular de \ref{melinkov1} con $\epsilon = 1$, y con $\epsilon = 0$ se reducen al sistema:
+
+\begin{equation}
+\frac{d\phi}{dt} = y \quad \frac{dy}{dt} = -\sin(\phi)
+\label{melinkov2}
+\end{equation}
+
+Las ecuaciones en \ref{melinkov2} presentan equailibrio de tipo silla para $\phi = \pm \pi$, y equilibrio central para $\phi = 0$. Una trayectoria que empieza y termina en el punto silla uqe rodea al centro es conocida como \textit{trayectoria homocl\'inica}. Si un sistema din\'amico tiene 2 o m\'as atractores, la frontera entre cada uno de estos atractores es conocida como \textit{separatriz}. En el caso de 2 atractores, la separatriz es una curva simple, pero para distribuciones de atractores m\'as complicados, puede tener una topolog\'ia mucho m\'as compleja, con separaciones y regiones auto similares. Para las ecuaciones \ref{melinkov1} una de sus 3 posibles separatrices asociadas describe comportamiento ca\'otico, por ejemplo, m\'as adelante se explica por qu\'e. Primeramente, es necesario introducir las funciones de Melinkov.
+
+\subsubsection{Funciones de Melinkov}
+
+Las funciones de Melinkov \cite{ref64Gitterman} describen la distancia entre dos partes de una separatriz partida, donde si esa se desvanece ocurre caos. 
+
+Para usarlas es necesario obtener trayectorias heterocl\'inicas $\psi_h(t)$ para el problema sin perturbar, luego sustiturlas en la integral de Melinkov:
+
+\begin{equation}
+M(t_o) = \int_{-\infty}^{\infty} dt \psi_h(t-t_o)\Gamma(t-t_o)
+\end{equation}
+
+Donde $\epsilon \Gamma$ es la perturbaci\'on descrita poor la ecuaci\'on \ref{melinkov1}. Para ese caso, se tienen:
+
+\begin{align}
+\psi_h(t) &= \pm 2\arctan(\sinh(t))\\
+M(t_o) &= \int_{-\infty}^{\infty} dt y_h(t-t_o)\left[A\sin(\Omega t - \alpha y_h(t-t_o)\right]
+\end{align}
+
+Lo que nos devuelve
+
+\begin{equation}
+M(t_o) = -8\alpha \pm 2\pi A\sech\left(\frac{\pi \Omega}{2}\right)\sin(\Omega t_o)
+\label{melinkovfuncionfinal}
+\end{equation}
+
+Este m\'etodo es perturbativo, lo que nos indica que depende de comportamiento particular de $\epsilon$, donde se debe cumplir que $\epsilon \ll 1$. Es posible obtener garantizando este comportamiento, y con la ecuaci\'on \ref{melinkovfuncionfinal}, el criterio de Melinkov para presencia de caos
+
+\begin{equation}
+A \geq \frac{4\alpha}{\pi} \cosh\left(\frac{\pi \Omega}{2}\right)
+\end{equation}
 
 \section{Sistemas no lineales y Caos}
 \subsection{¿Cómo se define al caos en el contexto de este trabajo?}

@@ -109,6 +109,11 @@ R.~E. Moctezuma, F.~H. Flores, F.~Donado, and F.~J. Sevilla.
   magnetic field.
 \newblock {\em Physica Scripta}, 100(5):055231, apr 2025.
 
+\bibitem{ref53Gitterman}
+F.~Palmero and F.~R. Romero.
+\newblock Interior crises and symmetries in a driven josephson junction.
+\newblock {\em Physics Letters A}, 160(6):553--558, 1991.
+
 \bibitem{rackauckas2017differentialequations}
 C.~Rackauckas and Q.~Nie.
 \newblock Differential{E}quations.jl--a performant and feature-rich ecosystem
@@ -124,6 +129,12 @@ S.~S. Rao.
 D.~Rothman.
 \newblock 2.050j nonlinear dynamics i: Chaos, Fall 2006.
 \newblock Lecture 6.
+
+\bibitem{ref64Gitterman}
+T.~Schwalger, A.~Dzhanoev, and A.~Loskutov.
+\newblock May chaos always be suppressed by parametric perturbations?
+\newblock {\em Chaos: An Interdisciplinary Journal of Nonlinear Science},
+  16(2), 2006.
 
 \bibitem{sharkovskii1964cycles}
 A.~Sharkovskii.

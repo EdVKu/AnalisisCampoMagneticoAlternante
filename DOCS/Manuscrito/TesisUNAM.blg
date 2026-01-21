@@ -4,45 +4,45 @@ The top-level auxiliary file: TesisUNAM.aux
 The style file: abbrv.bst
 Database file #1: ref.bib
 Warning--empty journal in chasnov2022scientific
-You've used 27 entries,
+You've used 29 entries,
             2118 wiz_defined-function locations,
-            670 strings with 7735 characters,
-and the built_in function-call counts, 8014 in all, are:
-= -- 787
-> -- 317
+            685 strings with 8102 characters,
+and the built_in function-call counts, 8627 in all, are:
+= -- 848
+> -- 348
 < -- 4
-+ -- 129
-- -- 100
-* -- 537
-:= -- 1354
-add.period$ -- 81
-call.type$ -- 27
-change.case$ -- 121
++ -- 141
+- -- 110
+* -- 584
+:= -- 1461
+add.period$ -- 87
+call.type$ -- 29
+change.case$ -- 132
 chr.to.int$ -- 0
-cite$ -- 28
-duplicate$ -- 317
-empty$ -- 674
-format.name$ -- 100
-if$ -- 1662
+cite$ -- 30
+duplicate$ -- 338
+empty$ -- 719
+format.name$ -- 110
+if$ -- 1785
 int.to.chr$ -- 0
-int.to.str$ -- 27
-missing$ -- 35
-newline$ -- 138
-num.names$ -- 54
-pop$ -- 141
+int.to.str$ -- 29
+missing$ -- 37
+newline$ -- 148
+num.names$ -- 58
+pop$ -- 148
 preamble$ -- 1
-purify$ -- 103
+purify$ -- 112
 quote$ -- 0
-skip$ -- 211
+skip$ -- 227
 stack$ -- 0
-substring$ -- 524
-swap$ -- 44
+substring$ -- 559
+swap$ -- 46
 text.length$ -- 4
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 90
+type$ -- 98
 warning$ -- 1
-while$ -- 84
-width$ -- 29
-write$ -- 290
+while$ -- 90
+width$ -- 31
+write$ -- 312
 (There was 1 warning)
