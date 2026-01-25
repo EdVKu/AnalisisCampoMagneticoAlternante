@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2026/dev/Arch Linux) (preloaded format=pdflatex 2026.1.18)  21 JAN 2026 12:24
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2026/dev/Arch Linux) (preloaded format=pdflatex 2026.1.18)  25 JAN 2026 14:13
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -875,7 +875,7 @@ Package hyperref Info: Link coloring OFF on input line 73.
 
 LaTeX Info: Redefining \. on input line 73.
 LaTeX Info: Redefining \% on input line 73.
-<Escudo-UNAM.pdf, id=240, 300.51309pt x 337.88977pt>
+<Escudo-UNAM.pdf, id=244, 300.51309pt x 337.88977pt>
 File: Escudo-UNAM.pdf Graphic file (type pdf)
 <use Escudo-UNAM.pdf>
 Package pdftex.def Info: Escudo-UNAM.pdf  used on input line 80.
@@ -896,7 +896,7 @@ Overfull \hbox (20.23529pt too wide) in paragraph at lines 78--95
 []$[]$ $[]$ 
  []
 
-<logo-ciencias.png, id=241, 405.6756pt x 451.6875pt>
+<logo-ciencias.png, id=245, 405.6756pt x 451.6875pt>
 File: logo-ciencias.png Graphic file (type png)
 <use logo-ciencias.png>
 Package pdftex.def Info: logo-ciencias.png  used on input line 107.
@@ -1089,71 +1089,105 @@ LaTeX Info: Redefining \. on input line 1.
 LaTeX Info: Redefining \% on input line 1.
 [26]
 Cap\'{\i }tulo 2.
-<betaneg_1.png, id=727, 602.25pt x 401.5pt>
-File: betaneg_1.png Graphic file (type png)
-<use betaneg_1.png>
-Package pdftex.def Info: betaneg_1.png  used on input line 25.
-(pdftex.def)             Requested size: 137.67587pt x 91.78555pt.
-<betaneg_0_5.png, id=728, 602.25pt x 401.5pt>
-File: betaneg_0_5.png Graphic file (type png)
-<use betaneg_0_5.png>
-Package pdftex.def Info: betaneg_0_5.png  used on input line 31.
-(pdftex.def)             Requested size: 137.67587pt x 91.78555pt.
-<betaneg_0_01.png, id=729, 602.25pt x 401.5pt>
-File: betaneg_0_01.png Graphic file (type png)
-<use betaneg_0_01.png>
-Package pdftex.def Info: betaneg_0_01.png  used on input line 37.
-(pdftex.def)             Requested size: 137.67587pt x 91.78555pt.
 
-LaTeX Warning: `!h' float specifier changed to `!ht'.
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 2.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\beta' on input line 2.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 2.
 
 
 
 [27
 
-{/usr/share/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc}]
-<betaneg_1_cota.png, id=739, 602.25pt x 401.5pt>
-File: betaneg_1_cota.png Graphic file (type png)
-<use betaneg_1_cota.png>
-Package pdftex.def Info: betaneg_1_cota.png  used on input line 53.
-(pdftex.def)             Requested size: 137.67587pt x 91.78555pt.
-<betaneg_0_5_cota.png, id=740, 602.25pt x 401.5pt>
-File: betaneg_0_5_cota.png Graphic file (type png)
-<use betaneg_0_5_cota.png>
-Package pdftex.def Info: betaneg_0_5_cota.png  used on input line 59.
-(pdftex.def)             Requested size: 137.67587pt x 91.78555pt.
-<betaneg_0_01_cota.png, id=741, 602.25pt x 401.5pt>
-File: betaneg_0_01_cota.png Graphic file (type png)
-<use betaneg_0_01_cota.png>
-Package pdftex.def Info: betaneg_0_01_cota.png  used on input line 65.
-(pdftex.def)             Requested size: 137.67587pt x 91.78555pt.
+]
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 30.
 
 
-LaTeX Info: Redefining \. on input line 84.
-LaTeX Info: Redefining \% on input line 84.
-[28 <./betaneg_1.png> <./betaneg_0_5.png> <./betaneg_0_01.png> <./betaneg_1_cot
-a.png> <./betaneg_0_5_cota.png> <./betaneg_0_01_cota.png>])
-(./Contenido/resultados.tex
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\omega' on input line 30.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `subscript' on input line 30.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `superscript' on input line 30.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 30.
+
+
+
+LaTeX Info: Redefining \. on input line 69.
+LaTeX Info: Redefining \% on input line 69.
+[28]) (./Contenido/resultados.tex
 
 LaTeX Info: Redefining \. on input line 1.
 LaTeX Info: Redefining \% on input line 1.
 [29]
 Cap\'{\i }tulo 3.
+<betaneg_1.png, id=764, 602.25pt x 401.5pt>
+File: betaneg_1.png Graphic file (type png)
+<use betaneg_1.png>
+Package pdftex.def Info: betaneg_1.png  used on input line 15.
+(pdftex.def)             Requested size: 137.67587pt x 91.78555pt.
+<betaneg_0_5.png, id=765, 602.25pt x 401.5pt>
+File: betaneg_0_5.png Graphic file (type png)
+<use betaneg_0_5.png>
+Package pdftex.def Info: betaneg_0_5.png  used on input line 21.
+(pdftex.def)             Requested size: 137.67587pt x 91.78555pt.
+<betaneg_0_01.png, id=766, 602.25pt x 401.5pt>
+File: betaneg_0_01.png Graphic file (type png)
+<use betaneg_0_01.png>
+Package pdftex.def Info: betaneg_0_01.png  used on input line 27.
+(pdftex.def)             Requested size: 137.67587pt x 91.78555pt.
+<betaneg_1_cota.png, id=767, 602.25pt x 401.5pt>
+File: betaneg_1_cota.png Graphic file (type png)
+<use betaneg_1_cota.png>
+Package pdftex.def Info: betaneg_1_cota.png  used on input line 41.
+(pdftex.def)             Requested size: 137.67587pt x 91.78555pt.
+<betaneg_0_5_cota.png, id=768, 602.25pt x 401.5pt>
+File: betaneg_0_5_cota.png Graphic file (type png)
+<use betaneg_0_5_cota.png>
+Package pdftex.def Info: betaneg_0_5_cota.png  used on input line 47.
+(pdftex.def)             Requested size: 137.67587pt x 91.78555pt.
+<betaneg_0_01_cota.png, id=769, 602.25pt x 401.5pt>
+File: betaneg_0_01_cota.png Graphic file (type png)
+<use betaneg_0_01_cota.png>
+Package pdftex.def Info: betaneg_0_01_cota.png  used on input line 53.
+(pdftex.def)             Requested size: 137.67587pt x 91.78555pt.
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
 ) (./Contenido/conclusiones.tex
 
 [30
 
-]
+ <./betaneg_1.png> <./betaneg_0_5.png> <./betaneg_0_01.png>]
+
+LaTeX Info: Redefining \. on input line 1.
+LaTeX Info: Redefining \% on input line 1.
+[31 <./betaneg_1_cota.png> <./betaneg_0_5_cota.png> <./betaneg_0_01_cota.png>]
 Cap\'{\i }tulo 4.
 ) (./Contenido/anexos.tex
 
-[31
+[32
 
 ]
 Cap\'{\i }tulo 5.
 
 
-[32
+[33
 
 ] (/usr/share/texmf-dist/tex/latex/listings/lstlang1.sty
 File: lstlang1.sty 2024/09/23 1.10c listings language file
@@ -1170,11 +1204,11 @@ nput line 34.
 
 LaTeX Info: Redefining \. on input line 49.
 LaTeX Info: Redefining \% on input line 49.
-[33]
+[34{/usr/share/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc}]
 
 LaTeX Info: Redefining \. on input line 76.
 LaTeX Info: Redefining \% on input line 76.
-[34]
+[35]
 Overfull \hbox (20.37216pt too wide) in paragraph at lines 94--96
 [][][][][][][][][][][][][][][][][][][][][][][][][][] 
  []
@@ -1183,23 +1217,23 @@ Overfull \hbox (20.37216pt too wide) in paragraph at lines 94--96
 
 LaTeX Info: Redefining \. on input line 106.
 LaTeX Info: Redefining \% on input line 106.
-[35]) (./TesisUNAM.bbl
+[36]) (./TesisUNAM.bbl
 
 LaTeX Info: Redefining \. on input line 1.
 LaTeX Info: Redefining \% on input line 1.
-[36]
+[37]
 
-[37
+[38
 
 ]
 
 LaTeX Info: Redefining \. on input line 123.
 LaTeX Info: Redefining \% on input line 123.
-[38])
+[39])
 
 LaTeX Info: Redefining \. on input line 160.
 LaTeX Info: Redefining \% on input line 160.
-[39] (./TesisUNAM.aux
+[40] (./TesisUNAM.aux
 LaTeX Info: Redefining \. on input line 11.
 LaTeX Info: Redefining \% on input line 11.
 )
@@ -1212,20 +1246,20 @@ L3 programming layer <2025-01-18>
 LaTeX Warning: There were undefined references.
 
 Package rerunfilecheck Info: File `TesisUNAM.out' has not changed.
-(rerunfilecheck)             Checksum: CDDCC30CA2C7CA3914233A6EC4E4F28A;12240.
+(rerunfilecheck)             Checksum: 085EBCD93E454DF399F5DEA9B05CC128;12905.
  )
 (\end occurred inside a group at level 1)
 
 ### semi simple group (level 1) entered at line 2 (\begingroup)
 ### bottom level 
 Here is how much of TeX's memory you used:
- 28114 strings out of 475036
- 501209 string characters out of 5763855
- 1154190 words of memory out of 5000000
- 50335 multiletter control sequences out of 15000+600000
- 584102 words of font info for 87 fonts, out of 8000000 for 9000
+ 28140 strings out of 475036
+ 501567 string characters out of 5763855
+ 1154337 words of memory out of 5000000
+ 50353 multiletter control sequences out of 15000+600000
+ 588247 words of font info for 104 fonts, out of 8000000 for 9000
  85 hyphenation exceptions out of 8191
- 84i,15n,93p,1384b,1372s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 84i,15n,93p,1384b,1392s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pf
 b></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/
 texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></usr/share/texmf-dist/fon
@@ -1251,10 +1285,10 @@ public/cm-super/sfrm1440.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super
 /sfsl1200.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfti1200.pfb><
 /usr/share/texmf-dist/fonts/type1/public/cm-super/sftt1200.pfb></usr/share/texm
 f-dist/fonts/type1/public/cm-super/sfxc1200.pfb>
-Output written on TesisUNAM.pdf (48 pages, 939513 bytes).
+Output written on TesisUNAM.pdf (49 pages, 943337 bytes).
 PDF statistics:
- 1051 PDF objects out of 1200 (max. 8388607)
- 921 compressed objects within 10 object streams
- 305 named destinations out of 1000 (max. 500000)
- 517 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 1072 PDF objects out of 1200 (max. 8388607)
+ 941 compressed objects within 10 object streams
+ 312 named destinations out of 1000 (max. 500000)
+ 525 words of extra memory for PDF output out of 10000 (max. 10000000)
 

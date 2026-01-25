@@ -286,8 +286,8 @@ Buscaremos aproximaciones para obtener las regiones donde se transicionan las so
 	\begin{equation}
 	\begin{cases}
 		\varphi^0: \ddot{\theta_0} + \frac{g}{r} a \theta_0 = 0\\
-		\varphi^1:\ddot{\theta_1} + \frac{g}{r} a \theta_1 = -2 \frac{g}{r} \cos\left(2\pi\omega t\right)\theta_0\\
-		\varphi^2:\ddot{\theta_2} + \frac{g}{r}a \theta_2 = -2\frac{g}{r}\cos\left(2\pi \omega t\right)\theta_1\\
+		\varphi^1:\ddot{\theta_1} + \frac{g}{r} a \theta_1 = -2 \frac{g}{r} \cos\left(2\pi\Omega t\right)\theta_0\\
+		\varphi^2:\ddot{\theta_2} + \frac{g}{r}a \theta_2 = -2\frac{g}{r}\cos\left(2\pi \Omega t\right)\theta_1\\
 		\dots
 	\end{cases}
 	\label{ecsphi}
@@ -304,34 +304,34 @@ Buscaremos aproximaciones para obtener las regiones donde se transicionan las so
 	\begin{equation}
 	\begin{aligned}
 	\ddot{\theta}_1 + \frac{g}{r} a \theta_1 = -2 \frac{Ag}{r} \Bigg[ 
-		&\exp\left(i (\sqrt{\frac{g}{r}a} + 2\pi \omega) t\right) + 
-		\exp\left(-i (\sqrt{\frac{g}{r}a} - 2\pi \omega) t\right) \\
-		&+ \exp\left(i (\sqrt{\frac{g}{r}a} - 2\pi \omega) t\right) + 
-		\exp\left(-i (\sqrt{\frac{g}{r}a} + 2\pi \omega) t\right) \Bigg]
+		&\exp\left(i (\sqrt{\frac{g}{r}a} + 2\pi \Omega) t\right) + 
+		\exp\left(-i (\sqrt{\frac{g}{r}a} - 2\pi \Omega) t\right) \\
+		&+ \exp\left(i (\sqrt{\frac{g}{r}a} - 2\pi \Omega) t\right) + 
+		\exp\left(-i (\sqrt{\frac{g}{r}a} + 2\pi \Omega) t\right) \Bigg]
 	\end{aligned}
 	\label{soltheta1}
 	\end{equation}	
-	Notamos que, para que $\theta_1$ se convierta en una soluci\'on divergente (es decir, que sea posible recuperar la relaci\'on $2 \cos\left(b t\right) = \exp\left(i b t\right) + \exp\left(- i b t\right)$), se tiene que cumplir la condici\'on $a = \left(\frac{r}{g}\pi \omega\right)^2$. Este proceso puede ser repetido para \'ordenes de perturbaci\'on arbitrariamente grandes, dando como resultado que siempre es posible obtener soluciones divergentes para el en\'esimo orden de perturbaci\'on siempre y cuando se cumpla:
+	Notamos que, para que $\theta_1$ se convierta en una soluci\'on divergente (es decir, que sea posible recuperar la relaci\'on $2 \cos\left(b t\right) = \exp\left(i b t\right) + \exp\left(- i b t\right)$), se tiene que cumplir la condici\'on $a = \left(\frac{r}{g}\pi \Omega\right)^2$. Este proceso puede ser repetido para \'ordenes de perturbaci\'on arbitrariamente grandes, dando como resultado que siempre es posible obtener soluciones divergentes para el en\'esimo orden de perturbaci\'on siempre y cuando se cumpla:
 	
 	\begin{equation}
-		\frac{g}{r}a \in \left(n\pi \omega\right)^2\ \forall\ n \in \mathbb{N},\ n\geq 1
+		\frac{g}{r}a \in \left(n\pi \Omega\right)^2\ \forall\ n \in \mathbb{N},\ n\geq 1
 		\label{reso}
 	\end{equation}
 	
-	Es posible, mediante el cambio de variable $\frac{g}{r}a = \omega_0^2$, $2 \pi \omega = \omega_p$, obtener que la condici\'on descrita por \ref{reso} se puede reescribir como $\omega_p = \frac{2 \omega_0}{n},\ n \in \{1,2,3,\dots\}$. Esta condici\'on da pie al fen\'omeno de \textit{resonancia param\'etrica} \cite{goldstein19801}.
+	Es posible, mediante el cambio de variable $\frac{g}{r}a = \Omega_0^2$, $2 \pi \Omega = \Omega_p$, obtener que la condici\'on descrita por \ref{reso} se puede reescribir como $\Omega_p = \frac{2 \Omega_0}{n},\ n \in \{1,2,3,\dots\}$. Esta condici\'on da pie al fen\'omeno de \textit{resonancia param\'etrica} \cite{goldstein19801}.
 	
-	Esto nos indica que siempre y cuando, para la expansi\'on perturbativa de $\theta$, se cumpla que $\frac{g}{r}a \not \in \left(n\pi \omega\right)^2$, es posible garantizar que la soluci\'on es inestable. Ahora, es necesario saber para qu\'e otros valores de $\frac{g}{r}a$ se mantiene la condici\'on de inestabilidad, as\'i como para qu\'e valores de $\frac{g}{r}a$ se presenta una transici\'on entre estabilidad e inestabilidad.
-	\item{Revisi\'on perturbativa para soluciones de $a$ cercanas a $\left(\pi \omega\right)^2$}:
+	Esto nos indica que siempre y cuando, para la expansi\'on perturbativa de $\theta$, se cumpla que $\frac{g}{r}a \not \in \left(n\pi \Omega\right)^2$, es posible garantizar que la soluci\'on es inestable. Ahora, es necesario saber para qu\'e otros valores de $\frac{g}{r}a$ se mantiene la condici\'on de inestabilidad, as\'i como para qu\'e valores de $\frac{g}{r}a$ se presenta una transici\'on entre estabilidad e inestabilidad.
+	\item{Revisi\'on perturbativa para soluciones de $a$ cercanas a $\left(\pi \Omega\right)^2$}:
 	Empezaremos asumiendo que $a$ es una serie de potencias en $\varphi$:
 	
 	\begin{equation}
-		a = \frac{r}{g}\left(\left(\pi \omega\right)^2 + a_1 \varphi + O(\varphi^2)\right)
+		a = \frac{r}{g}\left(\left(\pi \Omega\right)^2 + a_1 \varphi + O(\varphi^2)\right)
 	\end{equation}
 	
 	Sustituyendo en \ref{mathieu} obtenemos:
 	
 	\begin{equation}
-		\ddot{\theta} + \frac{g}{r}\left( \left(\pi \omega\right)^2 + \left(a_1 + \frac{\cos\left(2\pi\Omega t\right)}{g}\right) \varphi + a_2 \varphi^2 + \dots \right)\theta= 0
+		\ddot{\theta} + \frac{g}{r}\left( \left(\pi \Omega\right)^2 + \left(a_1 + \frac{\cos\left(2\pi\Omega t\right)}{g}\right) \varphi + a_2 \varphi^2 + \dots \right)\theta= 0
 		\label{frontera}
 	\end{equation}
 	
@@ -345,26 +345,26 @@ Buscaremos aproximaciones para obtener las regiones donde se transicionan las so
 
 	\begin{equation}
 	\begin{cases}
-		\varphi^0: \partial_t^2 f_0 + f_0\left(\pi \omega\right)^2 = 0\\
-		\varphi^1: \partial_t^2 f_1 + f_1\left(\pi \omega\right)^2 = -\left(a_1 + 2\cos\left(2 \pi \omega t\right)\right) f_0 - 2 \frac{\partial^2 f_0}{\partial t \partial \tau}\\
+		\varphi^0: \partial_t^2 f_0 + f_0\left(\pi \Omega\right)^2 = 0\\
+		\varphi^1: \partial_t^2 f_1 + f_1\left(\pi \Omega\right)^2 = -\left(a_1 + 2\cos\left(2 \pi \Omega t\right)\right) f_0 - 2 \frac{\partial^2 f_0}{\partial t \partial \tau}\\
 		\dots
 	\end{cases}
 	\label{ecsphi2}
 	\end{equation}	
 	
-para el t\'ermino $\varphi^0$, la soluci\'on es $f_0 = F(\tau) \exp\left(i \pi \omega t\right) + F^{\ast}(\tau) \exp\left(-i \pi \omega t\right)$. Al sustituir en \ref{ecsphi2}, para el t\'ermino proporcional a $\varphi^1$, se obtiene:
+para el t\'ermino $\varphi^0$, la soluci\'on es $f_0 = F(\tau) \exp\left(i \pi \Omega t\right) + F^{\ast}(\tau) \exp\left(-i \pi \Omega t\right)$. Al sustituir en \ref{ecsphi2}, para el t\'ermino proporcional a $\varphi^1$, se obtiene:
 	\begin{equation}
 	\begin{aligned}
-	\frac{\partial^2 f_1}{\partial t^2} + f_1 \left(\pi \omega\right)^2 = -\left[a_1 F + 2i\omega \pi F' + F^{\ast} \right] \exp\left(i \pi \omega t\right) - F\exp\left(i 3 \pi \omega t\right) \\
-	- \left(F + 2 i \pi \omega F^{\ast'} + F^{\ast} a_1\right) \exp\left(- i\pi\omega t\right) + F^{\ast}\exp\left(- i3\pi\omega t\right)
+	\frac{\partial^2 f_1}{\partial t^2} + f_1 \left(\pi \Omega\right)^2 = -\left[a_1 F + 2i\Omega \pi F' + F^{\ast} \right] \exp\left(i \pi \Omega t\right) - F\exp\left(i 3 \pi \Omega t\right) \\
+	- \left(F + 2 i \pi \Omega F^{\ast'} + F^{\ast} a_1\right) \exp\left(- i\pi\Omega t\right) + F^{\ast}\exp\left(- i3\pi\Omega t\right)
 	\end{aligned}
 	\end{equation}
 	
 	donde podemos concluir que la soluci\'on divergen cuando:
 	\begin{equation}
 	\begin{cases}
-		i F^{\ast '} = \frac{1}{2 \pi \omega} \left(F + F^{\ast} a_1\right)\\
-		i F' = -\frac{1}{2 \pi \omega} \left(Fa_1 + F^{\ast}\right)
+		i F^{\ast '} = \frac{1}{2 \pi \Omega} \left(F + F^{\ast} a_1\right)\\
+		i F' = -\frac{1}{2 \pi \Omega} \left(Fa_1 + F^{\ast}\right)
 	\end{cases}	
 	\end{equation}
 	
@@ -376,27 +376,27 @@ para el t\'ermino $\varphi^0$, la soluci\'on es $f_0 = F(\tau) \exp\left(i \pi \
 	Podemos concluir que la soluci\'on diverge cuando las ecuaciones para $F_r$ y $F_j$ son:
 	\begin{equation}
 	\begin{cases}
-		F_r'(\tau) = \frac{F_j}{2\pi \omega}\left(1-a_1\right)\\
-		F_j'(\tau) = \frac{F_r}{2\pi \omega}\left(1+a_1\right)
+		F_r'(\tau) = \frac{F_j}{2\pi \Omega}\left(1-a_1\right)\\
+		F_j'(\tau) = \frac{F_r}{2\pi \Omega}\left(1+a_1\right)
 	\end{cases}
 	\end{equation}
 	
 	Es posible concluir entonces que la parte real de F sigue la ecuaci\'on diferencial:
 	
 	\begin{equation}
-		F_r"(\tau) = \frac{F_r}{\left(2 \pi \omega\right)^2}\left(1-a_1^2\right)
+		F_r"(\tau) = \frac{F_r}{\left(2 \pi \Omega\right)^2}\left(1-a_1^2\right)
 	\end{equation}
 	
 	Que nos indica entonces que:
 	
 	\begin{equation}
-		F_r(\tau) = F_o \exp\left(\pm \frac{\sqrt{1-a_1^2}}{\left(2 \pi \omega\right)} \tau\right)
+		F_r(\tau) = F_o \exp\left(\pm \frac{\sqrt{1-a_1^2}}{\left(2 \pi \Omega\right)} \tau\right)
 	\end{equation}
 	
 	De esta manera, podemos concluir que las soluciones que inducen inestabilidad en la forma de crecimiento monotonico y no acotado ocurren para el caso donde  $a_1 \in (-1,1)$, mientras que para obtener soluciones estables, $a_1 \in\ )-1,1($ concluyendo as\'i que la frontera de estabilidad cercana a $\varphi = 0$ existe cuando $a_1 = \pm 1$. Por tanto, la expansi\'on en series de $a$ en la vecindad cercana a $\varphi = 0$ es:
 	
 	\begin{equation}
-		a = \frac{r}{g}\left((\pi \omega)^2 \pm \varphi + O(\varphi^2)\right)
+		a = \frac{r}{g}\left((\pi \Omega)^2 \pm \varphi + O(\varphi^2)\right)
 		\label{exporden2}
 	\end{equation}
 	Es decir, que para segundo orden la frontera de estabilidad consiste de dos rectas a $\pm \frac{\pi}{2}$ radianes del eje a en el espacio $(a, \varphi)$. 	
@@ -487,7 +487,7 @@ s(t) = A_1 \exp(\xi_1 t) + A_2\exp(\xi_2 t)
 \label{solamortiguamientogral}
 \end{equation}
 
-Donde $A_1, A_2$ son obtenibles mediante la propoisic\'on de condiciones iniciales pertinentes a lo que se busque modelar \cite{rao2012vibrations}.
+Donde $A_1, A_2$ son obtenibles mediante la propoisic\'on de condiciones iniciales pertinentes a lo que se busque modelar.
 
 Ahora, notemos que es posible ajustar el par\'ametro $w$ en \ref{solamortiguamientogral} para que s\'olo haya un posible valor para $\xi$. Esto ocurre cuando se cumple la condici\'on:
 
@@ -510,7 +510,7 @@ que nos perimite reescribir a \ref{xi12} como:
 
 \subsection{Influencia en la estabilidad y la amplitud}
 
-El cambio de variable observado anteriormente no solamente permite simplificar la notaci\'on, el valor del par\'ametro de orden $\nu$ impacta en el tipo de soluciones que podremos observar. Para el caso trivial $\nu = 0$, el sistema carece de amortiguaci\'on, pero cuando se asume que $\nu \neq 0$, distintos sistemas pueden surgir:
+El cambio de variable observado anteriormente no solamente permite simplificar la notaci\'on, el valor del par\'ametro de orden $\nu$ impacta en el tipo de soluciones que podremos observar. Para el caso trivial $\nu = 0$, el sistema carece de amortiguaci\'on, pero cuando se asume que $\nu \neq 0$, distintos sistemas pueden surgir \cite{rao2012vibrations}:
 
 \begin{enumerate}
 \item $\nu < 1$: 
@@ -835,5 +835,5 @@ M\'as a\'un si tenemos puntos $P_i$, $P_i'$ pertenecientes a \'orbitas distintas
 
 Es posible usar mapeos de Poincar\'e para encontrar regiones donde se puedan encontrar soluciones ca\'oticas.
 
-\subsection{Transici\'on a caos en sistemas param\'etricos}
+%\subsection{Transici\'on a caos en sistemas param\'etricos}
 
