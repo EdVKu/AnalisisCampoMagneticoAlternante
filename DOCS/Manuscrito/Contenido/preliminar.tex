@@ -15,7 +15,7 @@
     
     Podemos notar que si $\beta>0$, el t\'ermino proporcional a $v$ es de amortiguaci\'on (las condiciones iniciales pertenecientes a $\Theta$ convergen a un punto), mientras que, si $\beta < 0$, el volumen diverge (las condiciones iniciales en $\Theta$ se alejan entre s\'i conforme $t\to \infty$). Podemos igualmente observar que la amortiguaci\'on est\'a regulada exclusivamente por $\beta$.
     
-Es posible concluir, mediante lo expuesto anteriormente y utilizando la segunda ley de Newton para describir a $\ddot{x} = \frac{F}{m}$ en la ecuaci\'on \ref{eq1} que el par\'ametro $\beta v$ es interpretable f\'iscamente como una fuerza provocada por los efectos de fricci\'on en el sistema.
+Es posible concluir, mediante lo expuesto anteriormente y utilizando la segunda ley de Newton para describir a $\ddot{x} = \frac{F}{m}$ en la ecuaci\'on \ref{ec1} que el par\'ametro $\beta v$ es interpretable f\'iscamente como una fuerza provocada por los efectos de fricci\'on en el sistema.
 
 %El tiempo de ejecución de la simulación sigue la condición $\omega_o^2 - \beta y >0$. Es posible garantizar que la condición $\omega_o^2 - \beta y >0$ se cumpla siempre y cuando $y>0$. De igual manera, notamos que al restarle el valor de velocidad obtenido numéricamente a la imagen de la función cota, obtenemos valores postivos, concordando esto con el hecho de que la función $h(t) \equiv \frac{\omega_o^2}{\beta}\left(1-\exp(-\beta t)\right)$ es una cota superior.
 
@@ -28,34 +28,7 @@ El \textit{Teorema de Grobman-Hartman} nos indica lo siguiente:
      %pon la ecuacion.
      
 \cite{chen2024nonlinear}
-      
-\subsection{Comportamiento del par\'ametrro $\omega_o^2$ en el regimen de bajas energ\'ias}
-
-El reg\'imen de bajas energ\'ias para $x$ en la ecuaci\'on \ref{ec1} es:
-
-\begin{equation}
-\ddot{x} + \beta \dot{x} + \omega_o^2\sin(2\pi f t)x = 0
-\end{equation}
-
-Para el caso ideal donde $\beta = 0$ (y por lo tanto, se conserva el volumen de soluciones del espacio fase, seg\'un la secci\'on \ref{sec:beta}), podemos encontrar que la ecuaci\'on \ref{ec1} es:
-
-\begin{equation}
-\ddot{x} + \omega_o^2\sin(2\pi f t)x = 0
-\end{equation}
-
-La cual es comparable a una ecuaci\'on de Mathieu al usar la identidad $\sin(x) = -cos(x+\frac{\pi}{2})$, y si expandimos el par\'ametro $\omega_o^2$ para una regi\'on cercana a 0, induciendo una funci\'on de $\epsilon$, con $\epsilon \ll 1$:
-
-\begin{equation}
-\ddot{x} + \left(\omega_o^2(0) - \epsilon\cos(2\pi f (t + \frac{\pi}{2}))\right)x = 0
-\end{equation}
-
-Aplicando lo concluido en el marco te\'orico, deliberamos que el valor estable de $\omega_o^2$ para esta versi\'on de la ecuaci\'on de Mathieu, hasta segundo orden, es:
-
-\begin{equation}
-\omega_o^2 = \left(\pi \Omega\right)^2 \pm \epsilon + O\left(\epsilon^2\right)
-\end{equation}
-
-Truncando a primer orden concluimos que $\omega_o^2$ es proporcional a $\Omega^2$. 
+     
     
     \subsection{Teorema de recurrencia de Poincaré}
 

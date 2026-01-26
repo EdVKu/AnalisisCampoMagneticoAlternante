@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2026/dev/Arch Linux) (preloaded format=pdflatex 2026.1.18)  25 JAN 2026 14:13
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2026/dev/Arch Linux) (preloaded format=pdflatex 2026.1.18)  25 JAN 2026 14:24
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1108,60 +1108,60 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 ]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 30.
+(hyperref)                removing `math shift' on input line 32.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\omega' on input line 30.
+(hyperref)                removing `\omega' on input line 32.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `subscript' on input line 30.
+(hyperref)                removing `subscript' on input line 32.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `superscript' on input line 30.
+(hyperref)                removing `superscript' on input line 32.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 30.
+(hyperref)                removing `math shift' on input line 32.
 
 
 
-LaTeX Info: Redefining \. on input line 69.
-LaTeX Info: Redefining \% on input line 69.
+LaTeX Info: Redefining \. on input line 72.
+LaTeX Info: Redefining \% on input line 72.
 [28]) (./Contenido/resultados.tex
 
 LaTeX Info: Redefining \. on input line 1.
 LaTeX Info: Redefining \% on input line 1.
 [29]
 Cap\'{\i }tulo 3.
-<betaneg_1.png, id=764, 602.25pt x 401.5pt>
+<betaneg_1.png, id=766, 602.25pt x 401.5pt>
 File: betaneg_1.png Graphic file (type png)
 <use betaneg_1.png>
 Package pdftex.def Info: betaneg_1.png  used on input line 15.
 (pdftex.def)             Requested size: 137.67587pt x 91.78555pt.
-<betaneg_0_5.png, id=765, 602.25pt x 401.5pt>
+<betaneg_0_5.png, id=767, 602.25pt x 401.5pt>
 File: betaneg_0_5.png Graphic file (type png)
 <use betaneg_0_5.png>
 Package pdftex.def Info: betaneg_0_5.png  used on input line 21.
 (pdftex.def)             Requested size: 137.67587pt x 91.78555pt.
-<betaneg_0_01.png, id=766, 602.25pt x 401.5pt>
+<betaneg_0_01.png, id=768, 602.25pt x 401.5pt>
 File: betaneg_0_01.png Graphic file (type png)
 <use betaneg_0_01.png>
 Package pdftex.def Info: betaneg_0_01.png  used on input line 27.
 (pdftex.def)             Requested size: 137.67587pt x 91.78555pt.
-<betaneg_1_cota.png, id=767, 602.25pt x 401.5pt>
+<betaneg_1_cota.png, id=769, 602.25pt x 401.5pt>
 File: betaneg_1_cota.png Graphic file (type png)
 <use betaneg_1_cota.png>
 Package pdftex.def Info: betaneg_1_cota.png  used on input line 41.
 (pdftex.def)             Requested size: 137.67587pt x 91.78555pt.
-<betaneg_0_5_cota.png, id=768, 602.25pt x 401.5pt>
+<betaneg_0_5_cota.png, id=770, 602.25pt x 401.5pt>
 File: betaneg_0_5_cota.png Graphic file (type png)
 <use betaneg_0_5_cota.png>
 Package pdftex.def Info: betaneg_0_5_cota.png  used on input line 47.
 (pdftex.def)             Requested size: 137.67587pt x 91.78555pt.
-<betaneg_0_01_cota.png, id=769, 602.25pt x 401.5pt>
+<betaneg_0_01_cota.png, id=771, 602.25pt x 401.5pt>
 File: betaneg_0_01_cota.png Graphic file (type png)
 <use betaneg_0_01_cota.png>
 Package pdftex.def Info: betaneg_0_01_cota.png  used on input line 53.
@@ -1253,10 +1253,10 @@ Package rerunfilecheck Info: File `TesisUNAM.out' has not changed.
 ### semi simple group (level 1) entered at line 2 (\begingroup)
 ### bottom level 
 Here is how much of TeX's memory you used:
- 28140 strings out of 475036
- 501567 string characters out of 5763855
- 1154337 words of memory out of 5000000
- 50353 multiletter control sequences out of 15000+600000
+ 28141 strings out of 475036
+ 501582 string characters out of 5763855
+ 1154437 words of memory out of 5000000
+ 50354 multiletter control sequences out of 15000+600000
  588247 words of font info for 104 fonts, out of 8000000 for 9000
  85 hyphenation exceptions out of 8191
  84i,15n,93p,1384b,1392s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -1285,10 +1285,10 @@ public/cm-super/sfrm1440.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super
 /sfsl1200.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfti1200.pfb><
 /usr/share/texmf-dist/fonts/type1/public/cm-super/sftt1200.pfb></usr/share/texm
 f-dist/fonts/type1/public/cm-super/sfxc1200.pfb>
-Output written on TesisUNAM.pdf (49 pages, 943337 bytes).
+Output written on TesisUNAM.pdf (49 pages, 943969 bytes).
 PDF statistics:
- 1072 PDF objects out of 1200 (max. 8388607)
- 941 compressed objects within 10 object streams
+ 1074 PDF objects out of 1200 (max. 8388607)
+ 943 compressed objects within 10 object streams
  312 named destinations out of 1000 (max. 500000)
  525 words of extra memory for PDF output out of 10000 (max. 10000000)
 
