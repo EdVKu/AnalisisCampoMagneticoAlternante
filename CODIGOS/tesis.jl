@@ -14,10 +14,10 @@ using DifferentialEquations
 Random.seed!(5678)
 
 const t_start::Int64 = 0
-const t_end::Int64 = 600
+const t_end::Int64 = 6000
 const t_range = t_end - t_start
 const Dom::Int64 = 110
-const F::Int64 = 300
+const F::Int64 = 1000
 const x_o = rand(Uniform(-1,1), Dom) .* (π)
 const y_o::Float64 = 0
 const w::Float64 = 1
@@ -65,32 +65,27 @@ for j in eachindex(xos)
     end
     println("listo ", j)
 end
-
-labels = ["xo = $(round(x_o[xos[i]]; digits = 2))" for i in 1:5]
+labels = [string(L"$x_o =$ ", round(x_o[xos[i]]; digits = 2)) for i in 1:5]
 
 f1 = plot(b, [vtot[1,:] vtot[2,:] vtot[3,:] vtot[4,:] vtot[5,:]], 
     label = false,
-    title = "f = $(round(f[1]; digits = 2))",
     xlabel = L"$\beta$",
     ylabel = L"$\left<v\right>$",
     annotation = (0.95, 0.95, text("(a)", :right, 10)))
 
 f2 = plot(b, [vtot2[1,:] vtot2[2,:] vtot2[3,:] vtot2[4,:] vtot2[5,:]], 
     label = false,
-    title = "f = $(round(f[5]; digits = 2))",
     xlabel = L"$\beta$",
     ylabel = L"$\left<v\right>$",
     annotation = (0.95, 0.95, text("(b)", :right, 10)))
 
 f3 = plot(b, [vtot3[1,:] vtot3[2,:] vtot3[3,:] vtot3[4,:] vtot3[5,:]], 
     label = false,
-    title = "f = $(round(f[15]; digits = 2))",
     xlabel = L"$\beta$",
     ylabel = L"$\left<v\right>$",
     annotation = (0.95, 0.95, text("(c)", :right, 10)))
 f4 = plot(b, [vtot4[1,:] vtot4[2,:] vtot4[3,:] vtot4[4,:] vtot4[5,:]], 
     label = [labels[1] labels[2] labels[3] labels[4] labels[5]],
-    title = "f = $(round(f[25]; digits = 2))",
     xlabel = L"$\beta$",
     ylabel = L"$\left<v\right>$",
     annotation = (0.95, 0.95, text("(d)", :right, 10)))
@@ -102,9 +97,6 @@ plot(f1, f2, f3, f4,
     right_margin = 15mm,
     left_margin = 5mm,
     bottom_margin = 5mm)  
-#plot!(legend=:outerbottom,
-# legendcolumns=5,
-# label = labels)
 
 savefig("solsobreBeta.png")
 println("todo listo")
