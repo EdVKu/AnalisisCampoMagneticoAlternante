@@ -4,7 +4,9 @@
 # investigar diagramas de bifurcacion
 using Random
 using Distributions
-using Plots
+using Plots, Measures
+gr()
+using LaTeXStrings
 # using FFTW
 using Statistics
 using DifferentialEquations
@@ -12,15 +14,15 @@ using DifferentialEquations
 Random.seed!(5678)
 
 const t_start::Int64 = 0
-const t_end::Int64 = 6000
+const t_end::Int64 = 600
 const t_range = t_end - t_start
 const Dom::Int64 = 110
-const F::Int64 = 5000
+const F::Int64 = 300
 const x_o = rand(Uniform(-1,1), Dom) .* (π)
 const y_o::Float64 = 0
 const w::Float64 = 1
-const b = range(0.01,0.9, length = F).*w
-const f = range(0.1, 1.5, length=F).*2*π
+const b = range(0.01, 0.9, length = F).*w
+const f = range(0.1, 1.5, length = F).*2*π
 tspan = (t_start, t_end)
 
 # xo = sort(x_o)
@@ -34,32 +36,79 @@ tspan = (t_start, t_end)
     du[2] = -(b*y + w^2 * sin(p*t) * sin(x))
 end
 
-vtot = zeros(10, length(b))
-xos = [i*10 for i in 1:10]
+vtot, vtot2, vtot3, vtot4 = zeros(10, length(b)), zeros(10, length(b)), zeros(10, length(b)), zeros(10, length(b))
+xos = [i*20 for i in 1:5]
 
 for j in eachindex(xos)
     incond = [x_o[xos[j]],y_o]
     for i in eachindex(b)
-        Ω1 = [b[i],w,f[5]]
+        Ω1 = [b[i],w,f[1]]
+        Ω2 = [b[i],w,f[5]]
+        Ω3 = [b[i],w,f[15]]
+        Ω4 = [b[i],w,f[25]]
         probl = ODEProblem(PhaseSpace!, incond, tspan, Ω1)
         sol = solve(probl, Tsit5(), reltol=1e-8, abstol=1e-8)
         local y_ = [t[2] for t in sol.u]
-        vtot[j,i] = mean(y_)  
+        vtot[j,i] = mean(y_)
+        probl = ODEProblem(PhaseSpace!, incond, tspan, Ω2)
+        sol = solve(probl, Tsit5(), reltol=1e-8, abstol=1e-8)
+        local y_2 = [t[2] for t in sol.u]
+        vtot2[j,i] = mean(y_2)
+        probl = ODEProblem(PhaseSpace!, incond, tspan, Ω3)
+        sol = solve(probl, Tsit5(), reltol=1e-8, abstol=1e-8)
+        local y_3 = [t[2] for t in sol.u]
+        vtot3[j,i] = mean(y_3)  
+        probl = ODEProblem(PhaseSpace!, incond, tspan, Ω4)
+        sol = solve(probl, Tsit5(), reltol=1e-8, abstol=1e-8)
+        local y_4 = [t[2] for t in sol.u]
+        vtot4[j,i] = mean(y_4)  
     end
     println("listo ", j)
 end
 
-plot(b,vtot[1,:], legend = round(x_o[xos[1]]; digits = 3), xlabel = "β", ylabel = "<v>")
-plot!(b,vtot[2,:], legend = round(x_o[xos[2]]; digits = 3))
-plot!(b,vtot[3,:], legend = round(x_o[xos[3]]; digits = 3))
-plot!(b,vtot[4,:], legend = round(x_o[xos[4]]; digits = 3))
-plot!(b,vtot[5,:], legend = round(x_o[xos[5]]; digits = 3))
-plot!(b,vtot[6,:], legend = round(x_o[xos[6]]; digits = 3))
-plot!(b,vtot[7,:], legend = round(x_o[xos[7]]; digits = 3))
-plot!(b,vtot[8,:], legend = round(x_o[xos[8]]; digits = 3))
-plot!(b,vtot[9,:], legend = round(x_o[xos[9]]; digits = 3))
-plot!(b,vtot[10,:], legend = round(x_o[xos[10]]; digits = 3))
+labels = ["xo = $(round(x_o[xos[i]]; digits = 2))" for i in 1:5]
+
+f1 = plot(b, [vtot[1,:] vtot[2,:] vtot[3,:] vtot[4,:] vtot[5,:]], 
+    label = false,
+    title = "f = $(round(f[1]; digits = 2))",
+    xlabel = L"$\beta$",
+    ylabel = L"$\left<v\right>$",
+    annotation = (0.95, 0.95, text("(a)", :right, 10)))
+
+f2 = plot(b, [vtot2[1,:] vtot2[2,:] vtot2[3,:] vtot2[4,:] vtot2[5,:]], 
+    label = false,
+    title = "f = $(round(f[5]; digits = 2))",
+    xlabel = L"$\beta$",
+    ylabel = L"$\left<v\right>$",
+    annotation = (0.95, 0.95, text("(b)", :right, 10)))
+
+f3 = plot(b, [vtot3[1,:] vtot3[2,:] vtot3[3,:] vtot3[4,:] vtot3[5,:]], 
+    label = false,
+    title = "f = $(round(f[15]; digits = 2))",
+    xlabel = L"$\beta$",
+    ylabel = L"$\left<v\right>$",
+    annotation = (0.95, 0.95, text("(c)", :right, 10)))
+f4 = plot(b, [vtot4[1,:] vtot4[2,:] vtot4[3,:] vtot4[4,:] vtot4[5,:]], 
+    label = [labels[1] labels[2] labels[3] labels[4] labels[5]],
+    title = "f = $(round(f[25]; digits = 2))",
+    xlabel = L"$\beta$",
+    ylabel = L"$\left<v\right>$",
+    annotation = (0.95, 0.95, text("(d)", :right, 10)))
+
+plot(f1, f2, f3, f4, 
+    layout = (2,2),
+    size = (900, 500),
+    top_margin = 15mm,
+    right_margin = 15mm,
+    left_margin = 5mm,
+    bottom_margin = 5mm)  
+#plot!(legend=:outerbottom,
+# legendcolumns=5,
+# label = labels)
+
 savefig("solsobreBeta.png")
+println("todo listo")
+
 
 #=
 incond1 = [xo[end-20],y_o]
@@ -77,8 +126,8 @@ dt = tp[10]-tp[9]
 anim = @animate for i ∈ 1:nmax
     temp = round(tp[i]; digits = 3)
     plot(xp[1:i], yp[1:i], 
-        legend=false,
-        title="β = $(Ω1[1]), x₀ = $xoround, t = $temp",
+        label=false,
+        title="β = "+"$(Ω1[1]), x₀ = $xoround, t = $temp",
         xlabel="x", ylabel="y",
         xlims = (minimum(xp), maximum(xp)),
         ylims = (minimum(yp), maximum(yp)),
@@ -86,7 +135,7 @@ anim = @animate for i ∈ 1:nmax
 end
 gif(anim, "espacio_fase/sols_b_$(Ω1[1])_xo_$xoround.gif", fps=50)
 
-plot(xp, yp, label = "x, v",title = "solucion para beta = $(Ω1[1]), x_o = $(incond1[1])")
+plot(xp, yp, label = "x, v",title = "solucion para beta = "+"$(Ω1[1]), x_o = "+"$(incond1[1])")
 
 savefig("espacio_fase/sols_b_$(Ω1[1])_xo_$xoround.png")
 =#
@@ -103,20 +152,20 @@ savefig("espacio_fase/sols_b_$(Ω1[1])_xo_$xoround.png")
 
 #=
 plot(f, ω_t[1, :]
-, label = "b = $(b[5])"
+, label = "b = "+"$(b[5])"
 , marker =:circle
 , size = (900,600))
 plot!(f, ω_t[2, :]
-, label = "b = $(b[2])"
+, label = "b = "+"$(b[2])"
 , marker =:circle)
 plot!(f, ω_t[3, :]
-, label = "b = $(b[3])"
+, label = "b = "+"$(b[3])"
 , marker =:circle)
 plot!(f, ω_t[4, :]
-, label = "b = $(b[4])"
+, label = "b = "+"$(b[4])"
 , marker =:circle)
 plot!(f, ω_t[5, :]
-, label = "b = $(b[5])"
+, label = "b = "+"$(b[5])"
 , marker =:circle)
 
 
@@ -162,21 +211,21 @@ anim = @animate for i in 1:length(x)-1
     
     # Subplot 1
     plot!(subplot=1, x[1:i], v[1:i], 
-          title="x₀ = $(round(incond1[1]; digits=3))",
+          title="x₀ = "+"$(round(incond1[1]; digits=3))",
           xlims=x_lims, ylims=v_lims,
-          legend=false, linewidth=1.5)
+          label=false, linewidth=1.5)
     
     # Subplot 2
     plot!(subplot=2, x2[1:i], v2[1:i],
-          title="x₀ = $(round(incond2[1]; digits=3))",
+          title="x₀ = "+"$(round(incond2[1]; digits=3))",
           xlims=x_lims, ylims=v_lims,
-          legend=false, linewidth=1.5)
+          label=false, linewidth=1.5)
     
     # Subplot 3
     plot!(subplot=3, x3[1:i], v3[1:i],
-          title="x₀ = $(round(incond3[1]; digits=3))",
+          title="x₀ = "+"$(round(incond3[1]; digits=3))",
           xlims=x_lims, ylims=v_lims,
-          legend=false, linewidth=1.5)
+          label=false, linewidth=1.5)
 end
 
 # Guardar animación
@@ -235,13 +284,13 @@ plot(Tt, Xt,
      xlabel="Tiempo (Tt)", 
      ylabel="Posición (Xt)", 
      title="Comparación de soluciones",
-     label="Ω = $(Ω0[3])",
+     label="Ω = "+"$(Ω0[3])",
      linewidth=1.5)
 savefig("soluciones_$(Ω0[3]).png")
 Xt_centrado = Xt.- mean(Xt)
 powspec = abs.(fft(Xt_centrado))
 plot(powspec
-, label = "Ω = $(Ω0[3])")
+, label = "Ω = "+"$(Ω0[3])")
 xlabel!("Frecuencia")
 ylabel!("Amplitud")
 title!("Espectro de frecuencias")
