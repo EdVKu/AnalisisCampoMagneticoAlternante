@@ -1,18 +1,12 @@
-using Plots
-using LaTeXStrings
-gr()
-labels = ["sin(x)", "cos(x)"]
-
-x = range(0, 10, length=100)
-y1 = sin.(x)
-y2 = cos.(x)
-y3 = @. sin(x)^2 - 1/2
-plot(x, [y1 y2], label=[labels[1] labels[2]], lw=[2 1])
-plot!(x, y3, label="sin(x)^2 - 1/2", lw=3, ls=:dot)
-plot!(legend=:outerbottom, legendcolumns=3)
-xlims!(0, 2pi)
-title!(string(L"$\pi$: ", round(3.14159; digits = 2)))
-xlabel!("x")
-ylabel!("y") 
-
-println()
+import DifferentialEquations as DE
+function lorenz!(du, u, p, t)
+    du[1] = 10.0 * (u[2] - u[1])
+    du[2] = u[1] * (28.0 - u[3]) - u[2]
+    du[3] = u[1] * u[2] - (8 / 3) * u[3]
+end
+u0 = [1.0; 0.0; 0.0]
+tspan = (0.0, 100.0)
+prob = DE.ODEProblem(lorenz!, u0, tspan)
+sol = DE.solve(prob)
+v = [t[2] for t in sol.u]
+print(v)
