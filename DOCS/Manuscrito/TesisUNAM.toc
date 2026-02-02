@@ -12,9 +12,9 @@
 \contentsline {subsection}{\numberline {1.1.2}Energ\'ia y fases del p\'endulo no lineal}{4}{subsection.1.1.2}%
 \contentsline {section}{\numberline {1.2}Osciladores Param\'etricos}{5}{section.1.2}%
 \contentsline {subsection}{\numberline {1.2.1}Definiciones y tipos de osciladores param\'etricos}{5}{subsection.1.2.1}%
-\contentsline {subsection}{\numberline {1.2.2}Teor\'ia de Floquet}{6}{subsection.1.2.2}%
-\contentsline {subsection}{\numberline {1.2.3}Ecuaciones cl\'asicas de osciladores param\'etricos: Ecuaci\'on de Mathieu}{6}{subsection.1.2.3}%
+\contentsline {subsection}{\numberline {1.2.2}Ecuaciones cl\'asicas de osciladores param\'etricos: Ecuaci\'on de Mathieu}{6}{subsection.1.2.2}%
 \contentsline {subsubsection}{Fronteras de estabilidad para la ecuaci\'on \ref {mathieu}}{8}{section*.6}%
+\contentsline {subsection}{\numberline {1.2.3}Ecuaci\'on de Mathieu amortiguada}{11}{subsection.1.2.3}%
 \contentsline {section}{\numberline {1.3}Amortiguamiento en sistemas din\'amicos}{12}{section.1.3}%
 \contentsline {subsection}{\numberline {1.3.1}Formas de amortiguamiento viscoso}{13}{subsection.1.3.1}%
 \contentsline {subsection}{\numberline {1.3.2}Influencia en la estabilidad y la amplitud}{14}{subsection.1.3.2}%
@@ -46,29 +46,29 @@
 \contentsline {subsection}{\numberline {2.1.8}Tema 2.2}{29}{subsection.2.1.8}%
 \contentsline {section}{\numberline {2.2}Implementaci\'on de t\'ecnicas exploratorias aplicadas a los par\'ametros fijos}{29}{section.2.2}%
 \contentsline {subsection}{\numberline {2.2.1}Mapas de Poincar\'e}{29}{subsection.2.2.1}%
-\contentsline {subsection}{\numberline {2.2.2}Tema 2.5}{29}{subsection.2.2.2}%
-\contentsline {section}{\numberline {2.3}Tema 3}{29}{section.2.3}%
-\contentsline {chapter}{\numberline {3}Resultados}{30}{chapter.3}%
-\contentsline {section}{\numberline {3.1}Pruebas numéricas}{30}{section.3.1}%
-\contentsline {subsubsection}{Par\'ametro $\beta $}{30}{section*.16}%
-\contentsline {subsubsection}{Regiones de estabilidad presentes en $\omega _o$}{31}{section*.19}%
-\contentsline {subsection}{\numberline {3.1.1}Obtenci\'on experimental de regiones de estabilidad en las soluciones para la ecuaci\'on \ref {ec1}}{31}{subsection.3.1.1}%
-\contentsline {chapter}{\numberline {4}Conclusiones}{32}{chapter.4}%
-\contentsline {chapter}{\numberline {5}Código de Simulación del Sistema Dinámico}{33}{chapter.5}%
-\contentsline {section}{\numberline {5.1}Descripción General}{33}{section.5.1}%
-\contentsline {section}{\numberline {5.2}Parámetros y Configuración Inicial}{33}{section.5.2}%
-\contentsline {subsection}{\numberline {5.2.1}Configuración Temporal}{33}{subsection.5.2.1}%
-\contentsline {subsection}{\numberline {5.2.2}Parámetros del Sistema}{34}{subsection.5.2.2}%
-\contentsline {subsection}{\numberline {5.2.3}Rangos de Parámetros}{34}{subsection.5.2.3}%
-\contentsline {section}{\numberline {5.3}Implementación del Sistema Dinámico}{34}{section.5.3}%
-\contentsline {subsection}{\numberline {5.3.1}Función del Espacio de Fases}{34}{subsection.5.3.1}%
-\contentsline {section}{\numberline {5.4}Configuración de la Simulación}{35}{section.5.4}%
-\contentsline {subsection}{\numberline {5.4.1}Condiciones Específicas}{35}{subsection.5.4.1}%
-\contentsline {subsection}{\numberline {5.4.2}Condición de Terminación}{35}{subsection.5.4.2}%
-\contentsline {section}{\numberline {5.5}Ejecución y Solución}{35}{section.5.5}%
-\contentsline {subsection}{\numberline {5.5.1}Resolución Numérica}{35}{subsection.5.5.1}%
-\contentsline {subsection}{\numberline {5.5.2}Extracción de Resultados}{36}{subsection.5.5.2}%
-\contentsline {section}{\numberline {5.6}Visualización de Resultados}{36}{section.5.6}%
-\contentsline {subsection}{\numberline {5.6.1}Generación del Gráfico}{36}{subsection.5.6.1}%
-\contentsline {section}{\numberline {5.7}Paquetes y Dependencias}{36}{section.5.7}%
-\contentsline {section}{\numberline {5.8}Consideraciones Numéricas}{37}{section.5.8}%
+\contentsline {subsection}{\numberline {2.2.2}Tema 2.5}{30}{subsection.2.2.2}%
+\contentsline {section}{\numberline {2.3}Tema 3}{30}{section.2.3}%
+\contentsline {chapter}{\numberline {3}Resultados}{31}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Pruebas numéricas}{31}{section.3.1}%
+\contentsline {subsubsection}{Par\'ametro $\beta $}{31}{section*.16}%
+\contentsline {subsubsection}{Regiones de estabilidad presentes en $\omega _o$}{32}{section*.19}%
+\contentsline {subsection}{\numberline {3.1.1}Obtenci\'on experimental de regiones de estabilidad en las soluciones para la ecuaci\'on \ref {ec1}}{32}{subsection.3.1.1}%
+\contentsline {chapter}{\numberline {4}Conclusiones}{33}{chapter.4}%
+\contentsline {chapter}{\numberline {5}Código de Simulación del Sistema Dinámico}{34}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Descripción General}{34}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Parámetros y Configuración Inicial}{34}{section.5.2}%
+\contentsline {subsection}{\numberline {5.2.1}Configuración Temporal}{34}{subsection.5.2.1}%
+\contentsline {subsection}{\numberline {5.2.2}Parámetros del Sistema}{35}{subsection.5.2.2}%
+\contentsline {subsection}{\numberline {5.2.3}Rangos de Parámetros}{35}{subsection.5.2.3}%
+\contentsline {section}{\numberline {5.3}Implementación del Sistema Dinámico}{35}{section.5.3}%
+\contentsline {subsection}{\numberline {5.3.1}Función del Espacio de Fases}{35}{subsection.5.3.1}%
+\contentsline {section}{\numberline {5.4}Configuración de la Simulación}{36}{section.5.4}%
+\contentsline {subsection}{\numberline {5.4.1}Condiciones Específicas}{36}{subsection.5.4.1}%
+\contentsline {subsection}{\numberline {5.4.2}Condición de Terminación}{36}{subsection.5.4.2}%
+\contentsline {section}{\numberline {5.5}Ejecución y Solución}{36}{section.5.5}%
+\contentsline {subsection}{\numberline {5.5.1}Resolución Numérica}{36}{subsection.5.5.1}%
+\contentsline {subsection}{\numberline {5.5.2}Extracción de Resultados}{37}{subsection.5.5.2}%
+\contentsline {section}{\numberline {5.6}Visualización de Resultados}{37}{section.5.6}%
+\contentsline {subsection}{\numberline {5.6.1}Generación del Gráfico}{37}{subsection.5.6.1}%
+\contentsline {section}{\numberline {5.7}Paquetes y Dependencias}{37}{section.5.7}%
+\contentsline {section}{\numberline {5.8}Consideraciones Numéricas}{38}{section.5.8}%

@@ -43,13 +43,54 @@ El \textit{Teorema de Grobman-Hartman} nos indica lo siguiente:
  \ddot{x} + \beta \dot{x} + \omega_o^2  \sin\left(2 \pi f t\right)x = 0
  \end{equation}
 
-Agregando la fase $t \to \tau = t + \frac{\pi}{2}$ es posible obtener
+La cual forma el siguiente sistema de ecuaciones:
 
  \begin{equation}
- \ddot{x} + \beta \dot{x} - \omega_o^2  \cos\left(2 \pi f \tau \right)x = 0
+ \frac{d}{dt}\begin{bmatrix} x\\ y \end{bmatrix}
+ =
+  \begin{bmatrix}
+   0 & 1 \\ 
+   -\omega_o^2  \sin\left(2 \pi f t\right) & -\beta
+   \end{bmatrix}
+   \begin{bmatrix} x \\ y \end{bmatrix}
  \end{equation}
  
- La cual es una ecuaci\'on de Mathieu amortiguada con $a = 0$, $\omega_o^2 = \varphi$. 
+ La matriz resultante es diagonalizable, para obtener el polinomio caracter\'istico siguiente:
+ 
+ \begin{equation}
+\lambda^2 + \beta \lambda + \omega_o^2  \sin\left(2 \pi f t\right) = 0
+ \end{equation}
+ 
+ De esta manera, podemos saber posibles valores para $\omega_o^2$ que devuelven distintas soluciones ya conocidas:
+ 
+ \begin{enumerate}
+ \item Si $\lambda \in \mathbb{R}$, es necesario cumplir con la condici\'on siguiente:
+ 
+ \begin{equation}
+ \left(\frac{\beta}{2\omega_o}\right)^2 \geq \sin\left(2 \pi f t\right)
+ \end{equation}
+ 
+ En particular, para que $\lambda$ fuera un s\'olo valor, es necesario cumplir con la condici\'on:
+ 
+  \begin{equation}
+ \left(\frac{\beta}{2\omega_o}\right)^2 = \sin\left(2 \pi f t\right)
+ \end{equation}
+ 
+ \item Si $\lambda \in \mathbb{C}$, es necesario cumplir con la condici\'on siguiente:
+ 
+ \begin{equation}
+ \left(\frac{\beta}{2\omega_o}\right)^2 < \sin\left(2 \pi f t\right)
+ \end{equation}
+ 
+Asimismo, es posible utilizar la cota superior de la funci\'on $\sin(x)$ para obtener esta condici\'on:
+ 
+ \begin{equation}
+ \left(\frac{\beta}{2\omega_o}\right)^2 < 1
+ \end{equation}
+ 
+ \end{enumerate}
+ 
+ Concluyendo que la relaci\'on entre $\beta$ y $\omega_o^2$ nos permite determinar las formas de las soluciones en el regimen de energ\'ias bajas.
     
     \subsection{Teorema de recurrencia de Poincar\'e}
 

@@ -172,11 +172,11 @@ La aproximaci\'on de \'angulos cortos para el caso de amortiguaci\'on nula se vu
 
 Al ser $g$ dependiente del tiempo, es extremadamente complicado el proceso para obtener una soluci\'on no trivial. Sin embargo, es posible reconocer al instante que el caso donde $\theta = \dot{\theta} = 0$ (cuando el sistema se encuentra en reposo) es una posible soluci\'on. Huelga revisar la estabilidad de dicha soluci\'on.
 
-\subsection{Teor\'ia de Floquet}
+%\subsection{Teor\'ia de Floquet}
 
-Es posible analizar sistemas din\'amicos que presentan t\'erminos de fuerza peri\'odicos mediante la \textit{Teor\'ia de Floquet}. 
+%Es posible analizar sistemas din\'amicos que presentan t\'erminos de fuerza peri\'odicos mediante la \textit{Teor\'ia de Floquet}. 
 
-Presentando un sistema de la forma
+%Presentando un sistema de la forma
 
 \begin{equation}
 \dot{\textbf{x}} = \textbf{Qx}
@@ -426,7 +426,19 @@ Es posible continuar este proceso para \'ordenes mayores o iguales a $\varphi^2$
  
 %\subsection{Modulaci\'on de par\'ametros vs fuerza externa}
 
+\subsection{Ecuaci\'on de Mathieu amortiguada}
 
+Al acoplar un t\'ermino de amortiguamiento a la ecuaci\'on \ref{mathieu} se obtiene la siguiente ecuaci\'on:
+
+\begin{equation}
+\ddot{\theta} \beta \dot{\theta} + \frac{g}{r}\left(a + h\cos\left(2\pi\Omega t\right)\right)\theta = 0
+\label{mathieuamortiguada}
+\end{equation}
+
+Es posible obtener informaci\'on sobre sus regiones de estabilidad en el espacio de configuraciones para la ecuaci\'on \ref{mathieuamortiguada} considerando lo ya estudiado en la secci\'on pasada.
+
+
+\cite{turyn1993damped}
 
 \section{Amortiguamiento en sistemas din\'amicos}
 
