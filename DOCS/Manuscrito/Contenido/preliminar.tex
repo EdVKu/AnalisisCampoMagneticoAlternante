@@ -28,7 +28,30 @@ El \textit{Teorema de Grobman-Hartman} nos indica lo siguiente:
      %pon la ecuacion.
      
 \cite{chen2024nonlinear}
+
+ \subsection{An\'alisis Energ\'etico}
  
+ La energ\'a del sistema descrito por la ecuaci\'on \ref{ec1} es definida como:
+ 
+ \begin{equation}
+ 	E = \frac{1}{2}m v^2 + U(t)
+ \end{equation}
+ 
+ Donde $U(t)$ es la energ\'ia potencial creada por la presencia del camp magn\'etico oscilante y el vector de momento magn\'etico de la part\'icula. A continuaci\'on observamos la definici\'on del potencial magn\'etico del sistema, asumiendo que la gravedad no afecta la posici\'on angular de la part\'icula.
+ 
+ \subsubsection{Potencial magn\'etico}
+ 
+ Utilizando el teorema Trabajo-Energ\'ia, se obtiene la siguiente descripci\'on para la energ\'ia que la fuerza obtenible de la ecuaci\'on \ref{ec1} produce:
+ 
+ \begin{align*}
+  U &= M \int dt \dot{v} \\
+  &= -M \int dt \beta v + \omega_o^2 \sin(2 \pi f t) \sin(x) \\
+  &= -M \left(x(T)-x(0) + \omega_o^2 \int dt \sin(2 \pi f t) \sin(x)\right)\\
+ \end{align*}
+ 
+ Notando as\'i que $\dot{U} \neq 0$, por lo que el sistema, en general, no conserva la energ\'ia. A continuaci\'on es posible apreciar los resultados para la integraci\'on num\'erica que define a $U$:
+ 
+ Para poder determinar las condiciones que permiten definir las \textit{bajas energ\'ias}, basta determinar las vecindades en el espacio fase que se encuentren cercanas a m\'inimos de energ\'ia. 
  \subsection{Regiones de estabilidad para el regimen de bajas energ\'ias}
  
  Es posible considerar las soluciones de la ecuaci\'on \ref{ec1} para la transformaci\'on $x \to \epsilon x$ donde $\epsilon$ es tal que $\epsilon^n \to 0\ n \geq 2, \epsilon \neq 0$. Aplicando esta transformaci\'on a la ecuaci\'on \ref{ec1} obtenemos:
