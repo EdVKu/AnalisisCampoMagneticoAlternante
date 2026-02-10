@@ -3,8 +3,16 @@
         
 \section{Pruebas numéricas}
 
-    \subsubsection{Par\'ametro $\beta$}
-    \label{cap:exp}
+	\subsection{An\'alisis de energ\'ias}
+	A continuaci\'on presento los resultados de la simulaci\'on de la energ\'ia total del sistema, para condiciones iniciales y par\'ametros fijos dados:
+	\subsection{Valores experimentales que reflejan las bajas energ\'ias}
+	A continuaci\'on presento los resultados de la comparaci\'on entre las soluciones de la ecuaci\'on \ref{ec1} con condiciones iniciales para $x$ que se espera devuelvan resultados de bajas energías contra la correspondiente soluci\'on asumiendo que se tienen estas bajas energ\'ias:
+%	\subsubsection{Trabajo}	
+%	A continuaci\'on es posible apreciar los resultados para la integraci\'on num\'erica definida por la ecuaci\'on \ref{defvT}:
+
+	\subsection{Par\'ametros fijos}
+	\subsubsection{$\beta$}
+	\label{cap:exp}
 
     Utilizando la biblioteca \textit{DifferentialEquations.jl} del lenguaje de programación Julia\cite{rackauckas2017differentialequations} se pudieron obtener los siguientes resultados para distintos valores de $\beta$ menores a cero:
 
@@ -29,7 +37,7 @@
             \label{fig:beta001}
         \end{subfigure}
     \end{tabular}
-    \caption{Resultados para $v(t)$ en regiones temporales donde $\omega_o^2 - \beta v > 0$ para distintos valores de $\beta$}
+    \caption{Resultados para $v(t)$ para distintos valores de $\beta$}
     \label{fig:all_betas}
 \end{figure}
 
@@ -39,19 +47,19 @@
     \begin{tabular}{ccc}
         \begin{subfigure}{0.3\linewidth}
             \includegraphics[width=\linewidth]{betaneg_1_cota.png}
-            \caption{Resultados de $h(t)-v(t)$ para $\beta = -1$}
+            \caption{Resultados de $v(t)$ para $\beta = -1$}
             \label{fig:beta1c}
         \end{subfigure}
         &
         \begin{subfigure}{0.3\linewidth}
             \includegraphics[width=\linewidth]{betaneg_0_5_cota.png}
-            \caption{Resultados de $h(t)-v(t)$ para $\beta = -0.5$}
+            \caption{Resultados de $v(t)$ para $\beta = -0.5$}
             \label{fig:beta05c}
         \end{subfigure}
         &
         \begin{subfigure}{0.3\linewidth}
             \includegraphics[width=\linewidth]{betaneg_0_01_cota.png}
-            \caption{Resultados de $h(t)-v(t)$ para $\beta = -0.01$}
+            \caption{Resultados de $v(t)$ para $\beta = -0.01$}
             \label{fig:beta001c}
         \end{subfigure}
     \end{tabular}

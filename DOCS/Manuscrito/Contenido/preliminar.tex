@@ -37,23 +37,44 @@ El \textit{Teorema de Grobman-Hartman} nos indica lo siguiente:
  	E = \frac{1}{2}m v^2 + U(t)
  \end{equation}
  
- Donde $U(t)$ es la energ\'ia potencial creada por la presencia del camp magn\'etico oscilante y el vector de momento magn\'etico de la part\'icula. A continuaci\'on observamos la definici\'on del potencial magn\'etico del sistema, asumiendo que la gravedad no afecta la posici\'on angular de la part\'icula.
+ Donde $U(t)$ es la energ\'ia potencial creada por la presencia del campo magn\'etico oscilante y el vector de momento magn\'etico de la part\'icula, definido como \cite{jackson2021classical}:
  
- \subsubsection{Potencial magn\'etico}
+ \begin{equation}
+ U_m = \textbf{m} \cdot \textbf{B}
+ \end{equation}
  
- Utilizando el teorema Trabajo-Energ\'ia, se obtiene la siguiente descripci\'on para la energ\'ia que la fuerza obtenible de la ecuaci\'on \ref{ec1} produce:
+ por lo que se tiene la energ\'ia total:
  
- \begin{align*}
-  U &= M \int dt \dot{v} \\
-  &= -M \int dt \beta v + \omega_o^2 \sin(2 \pi f t) \sin(x) \\
-  &= -M \left(x(T)-x(0) + \omega_o^2 \int dt \sin(2 \pi f t) \sin(x)\right)\\
- \end{align*}
+  \begin{equation}
+ 	E = \frac{1}{2}m v^2 - \omega_o^2\sin(2 \pi f t) \cos(x)
+ \end{equation}
  
- Notando as\'i que $\dot{U} \neq 0$, por lo que el sistema, en general, no conserva la energ\'ia. A continuaci\'on es posible apreciar los resultados para la integraci\'on num\'erica que define a $U$:
+ Observemos que:
  
- Para poder determinar las condiciones que permiten definir las \textit{bajas energ\'ias}, basta determinar las vecindades en el espacio fase que se encuentren cercanas a m\'inimos de energ\'ia. 
- \subsection{Regiones de estabilidad para el regimen de bajas energ\'ias}
+   \begin{equation}
+ 	\dot{E} = -\beta m v^2 - \omega_o^2 \left[v\sin(2\pi f t)\sin(x)\left( 1-m\right) +2 \pi f \cos(2 \pi f t) \cos(x) \right]
+ \end{equation}
  
+ Entonces, para obtener la condici\'on de Energ\'ia constante respecto al tiempo, es necesario cumplirse que:
+ 
+ \begin{equation}
+K.E = -\frac{\omega_o^2}{2\beta} \left[v\sin(2\pi f t)\sin(x)\left( 1-m\right) +2 \pi f \cos(2 \pi f t) \cos(x) \right]
+ \end{equation}
+ 
+La descripci\'on para el trabajo generado por la fuerza presente en la ecuaci\'on \ref{ec1} permite generar la siguiente definici\'on de $v(T)$, dado $v(0) = 0$:
+ 
+ \begin{align}
+ \nonumber
+  v(T) &= \int dt \dot{v} \\
+  \nonumber
+  &= - \int dt \beta v + \omega_o^2 \sin(2 \pi f t) \sin(x) \\
+  \nonumber
+  &= - \left(\beta(x(T)-x(0)) + \omega_o^2 \int dt \sin(2 \pi f t) \sin(x)\right)\\
+  \label{defvT}
+ \end{align}
+ 
+ Para poder determinar las condiciones que permiten definir las \textit{bajas energ\'ias}, basta con utilizar la descripci\'on en series de la funci\'on $\sin(x)$, y asegurando que se cumpla la condici\'on $\frac{\vert x\vert^3}{6} \ll \vert x\vert$, concluyendo que $-\epsilon < x < \epsilon$ donde $\epsilon \ll \sqrt{6}$. En este caso, se acotan las energías para que sea posible utilizar la aproximaci\'on a primer orden de la funci\'on $\sin(x)$. 
+
  Es posible considerar las soluciones de la ecuaci\'on \ref{ec1} para la transformaci\'on $x \to \epsilon x$ donde $\epsilon$ es tal que $\epsilon^n \to 0\ n \geq 2, \epsilon \neq 0$. Aplicando esta transformaci\'on a la ecuaci\'on \ref{ec1} obtenemos:
  
  \begin{equation}

@@ -38,39 +38,40 @@
 \contentsline {section}{\numberline {2.1}Comportamiento del par\'ametro $\beta $ en el espacio fase}{27}{section.2.1}%
 \contentsline {subsection}{\numberline {2.1.1}Teorema de Grobman-Hartman}{27}{subsection.2.1.1}%
 \contentsline {subsection}{\numberline {2.1.2}An\'alisis Energ\'etico}{28}{subsection.2.1.2}%
-\contentsline {subsubsection}{Potencial magn\'etico}{28}{section*.16}%
-\contentsline {subsection}{\numberline {2.1.3}Regiones de estabilidad para el regimen de bajas energ\'ias}{28}{subsection.2.1.3}%
-\contentsline {subsection}{\numberline {2.1.4}Teorema de recurrencia de Poincar\'e}{30}{subsection.2.1.4}%
-\contentsline {subsection}{\numberline {2.1.5}M\'etodo de \textit {Balance Arm\'onico}}{30}{subsection.2.1.5}%
-\contentsline {subsection}{\numberline {2.1.6}M\'etodo de \textit {Teor\'ia de Perturbaci\'on singular}}{30}{subsection.2.1.6}%
-\contentsline {subsection}{\numberline {2.1.7}Comparaci\'on de m\'etodos}{30}{subsection.2.1.7}%
-\contentsline {subsection}{\numberline {2.1.8}Tema 2.1}{30}{subsection.2.1.8}%
-\contentsline {subsection}{\numberline {2.1.9}Tema 2.2}{30}{subsection.2.1.9}%
-\contentsline {section}{\numberline {2.2}Implementaci\'on de t\'ecnicas exploratorias aplicadas a los par\'ametros fijos}{30}{section.2.2}%
-\contentsline {subsection}{\numberline {2.2.1}Mapas de Poincar\'e}{30}{subsection.2.2.1}%
-\contentsline {subsection}{\numberline {2.2.2}Tema 2.5}{30}{subsection.2.2.2}%
-\contentsline {section}{\numberline {2.3}Tema 3}{30}{section.2.3}%
-\contentsline {chapter}{\numberline {3}Resultados}{31}{chapter.3}%
-\contentsline {section}{\numberline {3.1}Pruebas numéricas}{31}{section.3.1}%
-\contentsline {subsubsection}{Par\'ametro $\beta $}{31}{section*.17}%
-\contentsline {subsubsection}{Regiones de estabilidad presentes en $\omega _o$}{32}{section*.20}%
-\contentsline {subsection}{\numberline {3.1.1}Obtenci\'on experimental de regiones de estabilidad en las soluciones para la ecuaci\'on \ref {ec1}}{32}{subsection.3.1.1}%
-\contentsline {chapter}{\numberline {4}Conclusiones}{33}{chapter.4}%
-\contentsline {chapter}{\numberline {5}Código de Simulación del Sistema Dinámico}{34}{chapter.5}%
-\contentsline {section}{\numberline {5.1}Descripción General}{34}{section.5.1}%
-\contentsline {section}{\numberline {5.2}Parámetros y Configuración Inicial}{34}{section.5.2}%
-\contentsline {subsection}{\numberline {5.2.1}Configuración Temporal}{34}{subsection.5.2.1}%
-\contentsline {subsection}{\numberline {5.2.2}Parámetros del Sistema}{35}{subsection.5.2.2}%
-\contentsline {subsection}{\numberline {5.2.3}Rangos de Parámetros}{35}{subsection.5.2.3}%
-\contentsline {section}{\numberline {5.3}Implementación del Sistema Dinámico}{35}{section.5.3}%
-\contentsline {subsection}{\numberline {5.3.1}Función del Espacio de Fases}{35}{subsection.5.3.1}%
-\contentsline {section}{\numberline {5.4}Configuración de la Simulación}{36}{section.5.4}%
-\contentsline {subsection}{\numberline {5.4.1}Condiciones Específicas}{36}{subsection.5.4.1}%
-\contentsline {subsection}{\numberline {5.4.2}Condición de Terminación}{36}{subsection.5.4.2}%
-\contentsline {section}{\numberline {5.5}Ejecución y Solución}{36}{section.5.5}%
-\contentsline {subsection}{\numberline {5.5.1}Resolución Numérica}{36}{subsection.5.5.1}%
-\contentsline {subsection}{\numberline {5.5.2}Extracción de Resultados}{37}{subsection.5.5.2}%
-\contentsline {section}{\numberline {5.6}Visualización de Resultados}{37}{section.5.6}%
-\contentsline {subsection}{\numberline {5.6.1}Generación del Gráfico}{37}{subsection.5.6.1}%
-\contentsline {section}{\numberline {5.7}Paquetes y Dependencias}{37}{section.5.7}%
-\contentsline {section}{\numberline {5.8}Consideraciones Numéricas}{38}{section.5.8}%
+\contentsline {subsection}{\numberline {2.1.3}Teorema de recurrencia de Poincar\'e}{31}{subsection.2.1.3}%
+\contentsline {subsection}{\numberline {2.1.4}M\'etodo de \textit {Balance Arm\'onico}}{31}{subsection.2.1.4}%
+\contentsline {subsection}{\numberline {2.1.5}M\'etodo de \textit {Teor\'ia de Perturbaci\'on singular}}{31}{subsection.2.1.5}%
+\contentsline {subsection}{\numberline {2.1.6}Comparaci\'on de m\'etodos}{31}{subsection.2.1.6}%
+\contentsline {subsection}{\numberline {2.1.7}Tema 2.1}{31}{subsection.2.1.7}%
+\contentsline {subsection}{\numberline {2.1.8}Tema 2.2}{31}{subsection.2.1.8}%
+\contentsline {section}{\numberline {2.2}Implementaci\'on de t\'ecnicas exploratorias aplicadas a los par\'ametros fijos}{31}{section.2.2}%
+\contentsline {subsection}{\numberline {2.2.1}Mapas de Poincar\'e}{31}{subsection.2.2.1}%
+\contentsline {subsection}{\numberline {2.2.2}Tema 2.5}{31}{subsection.2.2.2}%
+\contentsline {section}{\numberline {2.3}Tema 3}{31}{section.2.3}%
+\contentsline {chapter}{\numberline {3}Resultados}{32}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Pruebas numéricas}{32}{section.3.1}%
+\contentsline {subsection}{\numberline {3.1.1}An\'alisis de energ\'ias}{32}{subsection.3.1.1}%
+\contentsline {subsection}{\numberline {3.1.2}Valores experimentales que reflejan las bajas energ\'ias}{32}{subsection.3.1.2}%
+\contentsline {subsection}{\numberline {3.1.3}Par\'ametros fijos}{32}{subsection.3.1.3}%
+\contentsline {subsubsection}{$\beta $}{32}{section*.16}%
+\contentsline {subsubsection}{Regiones de estabilidad presentes en $\omega _o$}{33}{section*.19}%
+\contentsline {subsection}{\numberline {3.1.4}Obtenci\'on experimental de regiones de estabilidad en las soluciones para la ecuaci\'on \ref {ec1}}{33}{subsection.3.1.4}%
+\contentsline {chapter}{\numberline {4}Conclusiones}{34}{chapter.4}%
+\contentsline {chapter}{\numberline {5}Código de Simulación del Sistema Dinámico}{35}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Descripción General}{35}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Parámetros y Configuración Inicial}{35}{section.5.2}%
+\contentsline {subsection}{\numberline {5.2.1}Configuración Temporal}{35}{subsection.5.2.1}%
+\contentsline {subsection}{\numberline {5.2.2}Parámetros del Sistema}{36}{subsection.5.2.2}%
+\contentsline {subsection}{\numberline {5.2.3}Rangos de Parámetros}{36}{subsection.5.2.3}%
+\contentsline {section}{\numberline {5.3}Implementación del Sistema Dinámico}{36}{section.5.3}%
+\contentsline {subsection}{\numberline {5.3.1}Función del Espacio de Fases}{36}{subsection.5.3.1}%
+\contentsline {section}{\numberline {5.4}Configuración de la Simulación}{37}{section.5.4}%
+\contentsline {subsection}{\numberline {5.4.1}Condiciones Específicas}{37}{subsection.5.4.1}%
+\contentsline {subsection}{\numberline {5.4.2}Condición de Terminación}{37}{subsection.5.4.2}%
+\contentsline {section}{\numberline {5.5}Ejecución y Solución}{37}{section.5.5}%
+\contentsline {subsection}{\numberline {5.5.1}Resolución Numérica}{37}{subsection.5.5.1}%
+\contentsline {subsection}{\numberline {5.5.2}Extracción de Resultados}{38}{subsection.5.5.2}%
+\contentsline {section}{\numberline {5.6}Visualización de Resultados}{38}{section.5.6}%
+\contentsline {subsection}{\numberline {5.6.1}Generación del Gráfico}{38}{subsection.5.6.1}%
+\contentsline {section}{\numberline {5.7}Paquetes y Dependencias}{38}{section.5.7}%
+\contentsline {section}{\numberline {5.8}Consideraciones Numéricas}{39}{section.5.8}%
