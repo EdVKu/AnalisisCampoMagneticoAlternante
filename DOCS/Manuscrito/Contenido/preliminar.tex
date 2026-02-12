@@ -61,18 +61,7 @@ El \textit{Teorema de Grobman-Hartman} nos indica lo siguiente:
 K.E = -\frac{\omega_o^2}{2\beta} \left[v\sin(2\pi f t)\sin(x)\left( 1-m\right) +2 \pi f \cos(2 \pi f t) \cos(x) \right]
  \end{equation}
  
-La descripci\'on para el trabajo generado por la fuerza presente en la ecuaci\'on \ref{ec1} permite generar la siguiente definici\'on de $v(T)$, dado $v(0) = 0$:
- 
- \begin{align}
- \nonumber
-  v(T) &= \int dt \dot{v} \\
-  \nonumber
-  &= - \int dt \beta v + \omega_o^2 \sin(2 \pi f t) \sin(x) \\
-  \nonumber
-  &= - \left(\beta(x(T)-x(0)) + \omega_o^2 \int dt \sin(2 \pi f t) \sin(x)\right)\\
-  \label{defvT}
- \end{align}
- 
+  
  Para poder determinar las condiciones que permiten definir las \textit{bajas energ\'ias}, basta con utilizar la descripci\'on en series de la funci\'on $\sin(x)$, y asegurando que se cumpla la condici\'on $\frac{\vert x\vert^3}{6} \ll \vert x\vert$, concluyendo que $-\epsilon < x < \epsilon$ donde $\epsilon \ll \sqrt{6}$. En este caso, se acotan las energías para que sea posible utilizar la aproximaci\'on a primer orden de la funci\'on $\sin(x)$. 
 
  Es posible considerar las soluciones de la ecuaci\'on \ref{ec1} para la transformaci\'on $x \to \epsilon x$ donde $\epsilon$ es tal que $\epsilon^n \to 0\ n \geq 2, \epsilon \neq 0$. Aplicando esta transformaci\'on a la ecuaci\'on \ref{ec1} obtenemos:
@@ -135,7 +124,20 @@ Asimismo, es posible utilizar la cota superior de la funci\'on $\sin(x)$ para ob
  \end{enumerate}
  
  Concluyendo la relaci\'on entre $\beta$ y $\omega_o^2$ que nos permite determinar la forma de las soluciones en el regimen de energ\'ias bajas. 
+ 
+	\subsection{Estad\'istica de las variables din\'amicas}
 
+Usando la ecuaci\'on \ref{ec1}, es posible obtener el valor de $\left\langle v \right\rangle$:
+
+ \begin{align}
+ \nonumber
+   \left\langle v \right\rangle &= \left<\beta \dot{v} - \omega_o^2 \sin(2\pi f t)\sin(x)\right> \\
+  \nonumber
+  &= \beta \left\langle \dot{v} \right\rangle - \omega_o^2 \left<\sin(2\pi f t)\sin(x)\right> \\
+  \nonumber
+  &= \frac{\beta}{T} v(T) - \frac{\omega_o^2}{T} \int dt \sin(2 \pi f t) \sin(x)\\
+  \label{defvprom}
+ \end{align}
     
     \subsection{Teorema de recurrencia de Poincar\'e}
 

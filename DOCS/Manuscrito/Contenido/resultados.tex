@@ -30,8 +30,32 @@
     \caption{Evoluci\'on de $E(t)$, en a) 100 b) 500 c) 1000 d) 5000 segundos}
     \label{fig:all_energies}
 \end{figure}
-	\subsection{Valores experimentales en bajas energ\'ias}
-	A continuaci\'on presento los resultados de la comparaci\'on entre las soluciones de la ecuaci\'on \ref{ec1} con condiciones iniciales para $x$ que se espera devuelvan resultados de bajas energías contra la correspondiente soluci\'on asumiendo que se tienen estas bajas energ\'ias:
+	\subsection{Comparaciones experimentales para r\'egimen de bajas energ\'ias}
+	Se resolvi\'o num\'ericamente una versi\'on del sistema suponiendo que el t\'ermino proporcional de $\sin(x)$ lleva a cabo un proceso de truncado hasta tercer orden en su serie de potencias, a la soluci\'on num\'erica sin truncamiento se le resta esta soluci\'on, obteniendo as\'i las diferencias entre ambas soluciones tanto para su \'angulo como para su velocidad angular $\left(\Delta x, \Delta y\right)$. A continuaci\'on presento los resultados:
+		\begin{figure}[h!]
+    \centering
+    \begin{tabular}{ccc}
+        \begin{subfigure}{0.3\linewidth}
+            \includegraphics[width=\linewidth]{/home/edvku/Documentos/Tesis/CODIGOS/resultados_finales/DifLLE_[0.1, 1.0, 0.6693823626688489]_tfinal_[5, 7, 9, 11].png}
+            \caption{Resultados de $\Delta x,\ \Delta y$ para $\beta = 0.1$}
+            \label{fig:beta001}
+        \end{subfigure}
+        &
+        \begin{subfigure}{0.3\linewidth}
+            \includegraphics[width=\linewidth]{/home/edvku/Documentos/Tesis/CODIGOS/resultados_finales/DifLLE_[0.3, 1.0, 0.6693823626688489]_tfinal_[5, 7, 9, 11].png}
+            \caption{Resultados de $\Delta x,\ \Delta y$ para $\beta = 0.3$}
+            \label{fig:beta03}
+        \end{subfigure}
+        &
+        \begin{subfigure}{0.3\linewidth}
+            \includegraphics[width=\linewidth]{/home/edvku/Documentos/Tesis/CODIGOS/resultados_finales/DifLLE_[0.5, 1.0, 0.6693823626688489]_tfinal_[5, 7, 9, 11].png}
+            \caption{Resultados de $\Delta x,\ \Delta y$ para $\beta = 0.5$}
+            \label{fig:beta05}
+        \end{subfigure}
+    \end{tabular}
+    \caption{Evoluci\'on de $\Delta x,\ \Delta y$ en a) 5 b) 7 c) 9 d) 11 segundos}
+    \label{fig:all_deltaLE}
+\end{figure}
 %	\subsubsection{Trabajo}	
 %	A continuaci\'on es posible apreciar los resultados para la integraci\'on num\'erica definida por la ecuaci\'on \ref{defvT}:
 

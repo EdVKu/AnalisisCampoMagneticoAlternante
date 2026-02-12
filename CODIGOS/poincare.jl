@@ -28,6 +28,6 @@ tspan = (t_start, t_end)
     du[2] = -(b*y + w^2 * sin(p*t) * sin(x))
 end
 
-function Poincare()
+@inline function Poincare()
     println("hola mundo")
 end

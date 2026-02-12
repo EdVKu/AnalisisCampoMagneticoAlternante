@@ -20,12 +20,12 @@ const x_o = rand(Uniform(-1,1), Dom) .* (π)
 const y_o::Float64 = 0
 const w::Float64 = 1
 const b = range(0.01, 0.9, length = F).*w
-const f = range(0.1, 1.5, length = F).*2*π
+const f = range(0.1, 1.5, length = F)
 const x_oLE = rand(Uniform(-1,1), Dom) .* (sqrt(6)-1)
 
-t_end = [10, 15, 20, 25]
-Ω = [0.55, w, f[15]]
-incond = [x_oLE[50], 0]
+t_end = [400, 600, 800, 1000]
+
+incond = [x_oLE[16], 0]
 
 @inline function PhaseSpace!(du::Vector{Float64}, u::Vector{Float64}, Ω::Vector{Float64}, t::Float64)
     x, y = u
@@ -46,52 +46,55 @@ diff_LEy = Vector{Vector{Float64}}()
 T_ = Vector{Vector{Float64}}()
 
 for i in eachindex(t_end)
-    time_def = range(t_start, t_end[i], length=12*t_end[i])
-    tspan = (t_start, t_end[i])
-    probl = ODEProblem(PhaseSpace!, incond, tspan, Ω)
-    probLE = ODEProblem(PhaseSpaceLE!, incond, tspan, Ω)
-    sol_ = solve(probl, Tsit5(), reltol=1e-8, abstol=1e-8, saveat=time_def)
-    soLE_ = solve(probLE, Tsit5(), reltol=1e-8, abstol=1e-8, saveat=time_def)
-    difx = [i[1] for i in sol_.u] - [i[1] for i in soLE_.u]
-    dify = [i[2] for i in sol_.u] - [i[2] for i in soLE_.u]
+    difx = zeros(length(f))
+    dify = zeros(length(f))
+    for j in eachindex(f)
+        Ω = [0.25, w, f[j]]
+        time_def = range(t_start, t_end[i], length=12*t_end[i])
+        tspan = (t_start, t_end[i])
+        probl = ODEProblem(PhaseSpace!, incond, tspan, Ω)
+        probLE = ODEProblem(PhaseSpaceLE!, incond, tspan, Ω)
+        sol_ = solve(probl, Tsit5(), reltol=1e-8, abstol=1e-8, saveat=time_def)
+        soLE_ = solve(probLE, Tsit5(), reltol=1e-8, abstol=1e-8, saveat=time_def)
+        difx[j] = mean([w[1] for w in sol_.u] - [w[1] for w in soLE_.u])
+        dify[j] = mean([w[2] for w in sol_.u] - [w[2] for w in soLE_.u])
+    end
     push!(diff_LEx, difx)
     push!(diff_LEy, dify)
-    push!(T_, sol_.t)
-
 end
 
-E1 = plot(T_[1],
+E1 = plot(f,
     [diff_LEx[1] diff_LEy[1]],
-    label = [L"$\Delta x$" L"$\Delta y$"],
-    xlabel = L"$t$",
+    label = [L"$\left<\Delta x\right>$" L"$\left<\Delta y\right>$"],
+    xlabel = L"$f$",
     title = "(a)",
     titleloc = :left,
     titlefontsize = 10,
     margin = 7mm)                      
 
 
-E2 = plot(T_[2],
+E2 = plot(f,
     [diff_LEx[2] diff_LEy[2]],
     label = false,
-    xlabel = L"$t$",
+    xlabel = L"$f$",
     title = "(b)",
     titleloc = :left,
     titlefontsize = 10,
     margin = 7mm)
 
-E3 = plot(T_[3],
+E3 = plot(f,
     [diff_LEx[3] diff_LEy[3]],
     label = false,
-    xlabel = L"$t$",
+    xlabel = L"$f$",
     title = "(c)",
     titleloc = :left,
     titlefontsize = 10,
     margin = 7mm)
 
-E4 = plot(T_[4],
+E4 = plot(f,
     [diff_LEx[4] diff_LEy[4]],
     label = false,
-    xlabel = L"$t$",
+    xlabel = L"$f$",
     title = "(d)",
     titleloc = :left,
     titlefontsize = 10,
@@ -102,4 +105,4 @@ plot(E1, E2, E3, E4,
     size = (800, 800))   
 
 
-savefig("resultados_finales/DifLLE_$(Ω)_tfinal_$(t_end).png")
+savefig("resultados_finales/DifLLE_tfinal_$(t_end).png")
