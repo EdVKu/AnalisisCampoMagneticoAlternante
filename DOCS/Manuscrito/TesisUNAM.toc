@@ -54,7 +54,7 @@
 \contentsline {subsection}{\numberline {3.1.1}An\'alisis de energ\'ias}{32}{subsection.3.1.1}%
 \contentsline {subsection}{\numberline {3.1.2}Comparaciones experimentales para r\'egimen de bajas energ\'ias}{33}{subsection.3.1.2}%
 \contentsline {subsection}{\numberline {3.1.3}Resultados de la modificaci\'on de par\'ametros fijos}{33}{subsection.3.1.3}%
-\contentsline {subsubsection}{Regiones de estabilidad presentes en $\omega _o$}{34}{section*.20}%
+\contentsline {subsubsection}{Regiones de estabilidad presentes en $\omega _o$}{34}{section*.19}%
 \contentsline {subsection}{\numberline {3.1.4}Obtenci\'on experimental de regiones de estabilidad en las soluciones para la ecuaci\'on \ref {ec1}}{34}{subsection.3.1.4}%
 \contentsline {chapter}{\numberline {4}Conclusiones}{35}{chapter.4}%
 \contentsline {chapter}{\numberline {5}Código de Simulación del Sistema Dinámico}{36}{chapter.5}%
