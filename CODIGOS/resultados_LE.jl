@@ -6,7 +6,7 @@ using Plots, Measures
 gr()
 using LaTeXStrings
 # using FFTW
-using Statistics
+using Statistics, StatsBase
 using DifferentialEquations
 
 Random.seed!(5678)
@@ -23,7 +23,8 @@ const b = range(0.01, 0.9, length = F).*w
 const f = range(0.1, 1.5, length = F)
 const x_oLE = rand(Uniform(-1,1), Dom) .* (sqrt(6)-1)
 
-t_end = [400, 600, 800, 1000]
+m::Int64 = 2
+t_end = 100
 
 incond = [x_oLE[16], 0]
 
@@ -37,11 +38,16 @@ end
 @inline function PhaseSpaceLE2!(du::Vector{Float64}, u::Vector{Float64}, Ω::Vector{Float64}, t::Float64)
     x, y = u
     b, w, p = Ω
-    hm = 8*(factorial(m)*factorial(m-1)*b/4)^(1/m)
-    gm = (8/(m^2-1))*(factorial(m)*factorial(m-1)*b/4)^(2/m) + (b/4)^2
-    w = hm
+    if m >= 2
+        hm = 8*(factorial(m)*factorial(m-1)*b/4)^(1/m)
+        gm = (8/(m^2-1))*(factorial(m)*factorial(m-1)*b/4)^(2/m) + (b/4)^2
+        w = hm
+        a = m^2 + gm
+    else
+        a = 0
+    end
     du[1] = y
-    du[2] = -(b*y + (w * sin(p*t)) * x)
+    du[2] = -(b*y + (a + w * sin(p*t)) * x)
 end
 
 @inline function PhaseSpaceLE!(du::Vector{Float64}, u::Vector{Float64}, Ω::Vector{Float64}, t::Float64)
@@ -53,21 +59,22 @@ end
 
 diff_LEx = Vector{Vector{Float64}}()
 diff_LEy = Vector{Vector{Float64}}()
-T_ = Vector{Vector{Float64}}()
 
-for i in eachindex(t_end)
+
+for i in range(start = 2, stop = 5)
+    m = i
     difx = zeros(length(f))
     dify = zeros(length(f))
     for j in eachindex(f)
         Ω = [0.25, w, f[j]]
-        time_def = range(t_start, t_end[i], length=12*t_end[i])
-        tspan = (t_start, t_end[i])
+        time_def = range(t_start, t_end, length=12*t_end)
+        tspan = (t_start, t_end)
         probl = ODEProblem(PhaseSpace!, incond, tspan, Ω)
-        probLE = ODEProblem(PhaseSpaceLE!, incond, tspan, Ω)
+        probLE = ODEProblem(PhaseSpaceLE2!, incond, tspan, Ω)
         sol_ = solve(probl, Tsit5(), reltol=1e-8, abstol=1e-8, saveat=time_def)
         soLE_ = solve(probLE, Tsit5(), reltol=1e-8, abstol=1e-8, saveat=time_def)
-        difx[j] = mean([w[1] for w in sol_.u] - [w[1] for w in soLE_.u])
-        dify[j] = mean([w[2] for w in sol_.u] - [w[2] for w in soLE_.u])
+        difx[j] = rmsd([w[1] for w in sol_.u], [w[1] for w in soLE_.u])
+        dify[j] = rmsd([w[2] for w in sol_.u], [w[2] for w in soLE_.u])
     end
     push!(diff_LEx, difx)
     push!(diff_LEy, dify)
@@ -75,7 +82,7 @@ end
 
 E1 = plot(f,
     [diff_LEx[1] diff_LEy[1]],
-    label = [L"$\left<\Delta x\right>$" L"$\left<\Delta y\right>$"],
+    label = [L"$RMSD(x)$" L"$RMSD(y)$"],
     xlabel = L"$f$",
     title = "(a)",
     titleloc = :left,
