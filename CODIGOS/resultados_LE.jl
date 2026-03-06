@@ -14,28 +14,27 @@ Random.seed!(5678)
 const t_start::Int64 = 0
 #const t_end::Int64 = 5000
 #const t_range = t_end - t_start
-const Dom::Int64 = 110
+const Dom::Int64 = 5000
 const F::Int64 = 3000
 const x_o = rand(Uniform(-1,1), Dom) .* (π)
 const y_o::Float64 = 0
 const w::Float64 = 1
-const b = range(0.01, 0.9, length = F).*w
+#const b = range(0.01, 0.9, length = F).*w
 const f = range(0.1, 1.5, length = F)
 const x_oLE = rand(Uniform(-1,1), Dom) .* (sqrt(6)-1)
+b = [0.2, 0.25, 0.3, 0.4].+0.6
+t_end = 200
 
-m::Int64 = 2
-t_end = 100
-
-incond = [x_oLE[16], 0]
 
 @inline function PhaseSpace!(du::Vector{Float64}, u::Vector{Float64}, Ω::Vector{Float64}, t::Float64)
     x, y = u
     b, w, p = Ω
     du[1] = y
     du[2] = -(b*y + w^2 * sin(p*t) * sin(x))
+    
 end
 
-@inline function PhaseSpaceLE2!(du::Vector{Float64}, u::Vector{Float64}, Ω::Vector{Float64}, t::Float64)
+@inline function PhaseSpaceLE2!(du::Vector{Float64}, u::Vector{Float64}, Ω::Vector{Float64}, t::Float64, m::Int64)
     x, y = u
     b, w, p = Ω
     if m >= 2
@@ -61,16 +60,17 @@ diff_LEx = Vector{Vector{Float64}}()
 diff_LEy = Vector{Vector{Float64}}()
 
 
-for i in range(start = 2, stop = 5)
-    m = i
-    difx = zeros(length(f))
-    dify = zeros(length(f))
-    for j in eachindex(f)
-        Ω = [0.25, w, f[j]]
+for i in b
+    PhaseSpaceApprox! = (du, u, Ω, t) -> PhaseSpaceLE2!(du, u, Ω, t, 2)
+    difx = zeros(length(x_o))
+    dify = zeros(length(x_o))
+    Ω = [i, w, 0.55]
+    for j in eachindex(x_o)
+        incond = [x_o[j], 0]
         time_def = range(t_start, t_end, length=12*t_end)
         tspan = (t_start, t_end)
         probl = ODEProblem(PhaseSpace!, incond, tspan, Ω)
-        probLE = ODEProblem(PhaseSpaceLE2!, incond, tspan, Ω)
+        probLE = ODEProblem(PhaseSpaceApprox!, incond, tspan, Ω)
         sol_ = solve(probl, Tsit5(), reltol=1e-8, abstol=1e-8, saveat=time_def)
         soLE_ = solve(probLE, Tsit5(), reltol=1e-8, abstol=1e-8, saveat=time_def)
         difx[j] = rmsd([w[1] for w in sol_.u], [w[1] for w in soLE_.u])
@@ -80,38 +80,38 @@ for i in range(start = 2, stop = 5)
     push!(diff_LEy, dify)
 end
 
-E1 = plot(f,
+E1 = scatter(x_o,
     [diff_LEx[1] diff_LEy[1]],
     label = [L"$RMSD(x)$" L"$RMSD(y)$"],
-    xlabel = L"$f$",
+    xlabel = L"$x_o$",
     title = "(a)",
     titleloc = :left,
     titlefontsize = 10,
     margin = 7mm)                      
 
 
-E2 = plot(f,
+E2 = scatter(x_o,
     [diff_LEx[2] diff_LEy[2]],
     label = false,
-    xlabel = L"$f$",
+    xlabel = L"$x_o$",
     title = "(b)",
     titleloc = :left,
     titlefontsize = 10,
     margin = 7mm)
 
-E3 = plot(f,
+E3 = scatter(x_o,
     [diff_LEx[3] diff_LEy[3]],
     label = false,
-    xlabel = L"$f$",
+    xlabel = L"$x_o$",
     title = "(c)",
     titleloc = :left,
     titlefontsize = 10,
     margin = 7mm)
 
-E4 = plot(f,
+E4 = scatter(x_o,
     [diff_LEx[4] diff_LEy[4]],
     label = false,
-    xlabel = L"$f$",
+    xlabel = L"$x_o$",
     title = "(d)",
     titleloc = :left,
     titlefontsize = 10,
@@ -121,5 +121,4 @@ plot(E1, E2, E3, E4,
     layout = (2,2),
     size = (800, 800))   
 
-
-savefig("resultados_finales/DifLLE_tfinal_$(t_end).png")
+savefig("resultados_finales/DifLLE_tfinal_x_o_$(t_end)_$(b)_f-0.55.png")
