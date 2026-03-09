@@ -26,9 +26,9 @@ C.~M. Bender and S.~A. Orszag, {\em Advanced mathematical methods for
 H.~Goldstein, C.~Poole, J.~Safko, {\em et~al.}, {\em 1., Classical Mechanics}.
 \newblock Addison-Wesley, Reading, MA, 1980.
 
-\bibitem{turyn1993damped}
-L.~Turyn, ``The damped mathieu equation,'' {\em Quarterly of applied
-  mathematics}, vol.~51, no.~2, pp.~389--398, 1993.
+\bibitem{stabilityDampedMathieu}
+J.~Taylor, ``Stability of the damped mathieu equation,'' {\em IEEE Transactions
+  on Automatic Control}, 1968.
 
 \bibitem{atkins2013dictionary}
 A.~G. Atkins and M.~Escudier, {\em A dictionary of mechanical engineering}.

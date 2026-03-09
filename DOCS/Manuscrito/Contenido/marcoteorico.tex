@@ -428,30 +428,22 @@ Es posible continuar este proceso para \'ordenes mayores o iguales a $\varphi^2$
 Al acoplar un t\'ermino de amortiguamiento a la ecuaci\'on \ref{mathieu} se obtiene la siguiente ecuaci\'on:
 
 \begin{equation}
-\ddot{\theta} + \beta \dot{\theta} + \frac{g}{r}\left(m^2 + \gamma + h\cos\left(2\Omega t\right)\right)\theta = 0
+\ddot{\theta} + \beta \dot{\theta} + \frac{g}{r}\left(\gamma + 2h\cos\left(2 t\right)\right)\theta = 0
 \label{mathieuamortiguada}
 \end{equation}
 
-Con $h, \gamma, \beta$ pequeños, $m \in \{0,1,2,3,\dots\}$. Para mejorar la legibilidad, se define el par\'ametro $a = m^2 + \gamma$.
-
-A continuaci\'on se presenta un valor m\'inimo en el par\'ametro $h$ requerido para provocar inestabilidad cerca de la condici\'on $a = m^2$, en adelante definido como $h_m$, las cuales pueden verse como condiciones similares a las que generan resonancia param\'etrica en la ecuaci\'on \ref{mathieu}.
-
-De acuerdo con lo presentado por Turyn 
-\cite{turyn1993damped}, en su teorema 1.1, se establece que fijando valores pequeños, no nulos de $\beta > 0$, $m \geq 1$, es posible hallar que el valor de $h_m$ puede ser descrito como proporcional a:
+De acuerdo con lo presentado por Taylor 
+\cite{stabilityDampedMathieu}, para obtener regiones de estabilidad es posible acotar el par\'ametro $h$, requiriendo que, para valores pequeños de $\beta$, se cumplan dos condiciones: Que $\vert h \vert < \frac{1}{2} \gamma$ y que $h_- < h < h_+$ donde:
 
 \begin{equation}
-\hat{h}_m \equiv 8\left[m!\left(m-1\right)! \frac{\beta}{4}\right]^{\frac{1}{m}}
+h_{\pm} = \pm \frac{2\gamma \beta}{\left(\gamma + 1\right)^2}\left\{\left[\left(2 \beta\right)^2 + \left(\gamma + 1\right)^2 \right]^{1/2} - 2 \beta\right\}
 \end{equation}
 
-Para estos casos los v\'ertices, regiones donde la $m$-\'esima inestabilidad se encuentra m\'as cerca del eje $a$, son dados por $\left(a, h\right) = \left(m^2 + \hat{\gamma}_m, \pm\hat{h}_m\right)$
-
-donde $\gamma_m$ es proporcional a:
+Teniendo $\beta$ suficientemente pequeña nos encontramos con la condici\'on:
 
 \begin{equation}
-	\hat{\gamma}_m \equiv \frac{8}{m^2-1}\left[m!\left(m-1\right)!\frac{\beta}{4}\right]^{\frac{2}{m}} + \frac{\beta^2}{4}
+\vert h \vert < \frac{2 \gamma \beta}{\gamma + 1}
 \end{equation}
-
-Para $m \geq 2$. En el caso de $m = 1$, entonces $\gamma_1$ es aproximadamente $\hat{\gamma}_1 = 0$. 
 
 \section{Amortiguamiento en sistemas din\'amicos}
 
