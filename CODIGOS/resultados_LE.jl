@@ -46,7 +46,7 @@ end
         a = 0
     end
     du[1] = y
-    du[2] = -(b*y + (a + w * sin(p*t)) * x)
+    du[2] = -(2*b/p*y + (a + w * sin(2*t)) * x*4/p^2)
 end
 
 @inline function PhaseSpaceLE!(du::Vector{Float64}, u::Vector{Float64}, Ω::Vector{Float64}, t::Float64)
@@ -121,4 +121,4 @@ plot(E1, E2, E3, E4,
     layout = (2,2),
     size = (800, 800))   
 
-savefig("resultados_finales/DifLLE_tfinal_x_o_$(t_end)_$(b)_f-0.55.png")
+savefig("resultados_finales/DifLLE_tfinal_corr_tau_x_o_$(t_end)_$(b)_f-0.55.png")
