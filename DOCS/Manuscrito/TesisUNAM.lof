@@ -6,7 +6,10 @@
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \contentsline {figure}{\numberline {4.1}{\ignorespaces Evoluci\'on de $E(t)$, en a) 100 b) 500 c) 1000 d) 5000 segundos}}{35}{figure.caption.15}%
-\contentsline {figure}{\numberline {4.2}{\ignorespaces Evoluci\'on de $\Delta x,\ \Delta y$ en a) 5 b) 7 c) 9 d) 11 segundos}}{36}{figure.caption.16}%
-\contentsline {figure}{\numberline {4.3}{\ignorespaces Resultados para $v-\Theta $ para distintos valores de $\beta $}}{37}{figure.caption.17}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces Evoluci\'on de $RMSD(x),\ RMSD(y)$ para $\beta = \text {a) 0.2 b) 0.25 c) 0.3 d) 0.4}\ \times 10^{-6} \frac {Ns}{m}$}}{36}{figure.caption.16}%
+\contentsline {figure}{\numberline {4.3}{\ignorespaces Evoluci\'on de $RMSD(x),\ RMSD(y)$ para $\beta = \text {a) 0.4 b) 0.45 c) 0.5 d) 0.6}\ \times 10^{-6} \frac {Ns}{m}$}}{37}{figure.caption.17}%
+\contentsline {figure}{\numberline {4.4}{\ignorespaces Evoluci\'on de $RMSD(x),\ RMSD(y)$ para $\beta = \text {a) 0.8 b) 0.85 c) 0.9 d) 1.0}\ \times 10^{-6} \frac {Ns}{m}$}}{37}{figure.caption.18}%
+\contentsline {figure}{\numberline {4.5}{\ignorespaces Resultados de $RMSD(x), RMSD(y)$ usando distintos valores de $\beta $, acoplando valores l\'imite en $x_o = \pm \left [\sqrt {6}-0.25\right ]$ (apreciables como l\'ineas verticales verdes)}}{38}{figure.caption.19}%
+\contentsline {figure}{\numberline {4.6}{\ignorespaces Resultados para $v-\Theta $ para distintos valores de $\beta $}}{39}{figure.caption.20}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }

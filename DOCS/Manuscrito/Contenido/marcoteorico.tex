@@ -425,25 +425,26 @@ Es posible continuar este proceso para \'ordenes mayores o iguales a $\varphi^2$
 
 \subsection{Ecuaci\'on de Mathieu amortiguada}
 
-Al acoplar un t\'ermino de amortiguamiento a la ecuaci\'on \ref{mathieu} se obtiene la siguiente ecuaci\'on:
+Turyn \cite{turyn1993damped} analiza la ecuaci\'on de Mathieu amortiguada, de la forma
 
 \begin{equation}
-\ddot{\theta} + \beta \dot{\theta} + \frac{g}{r}\left(\gamma + 2h\cos\left(2 t\right)\right)\theta = 0
-\label{mathieuamortiguada}
+\ddot{x} + \beta \dot{x} + \left(\lambda + \omega \cos(2t)\right) x
+\label{matAm}
 \end{equation}
 
-De acuerdo con lo presentado por Taylor 
-\cite{stabilityDampedMathieu}, para obtener regiones de estabilidad es posible acotar el par\'ametro $h$, requiriendo que, para valores pequeños de $\beta$, se cumplan dos condiciones: Que $\vert h \vert < \frac{1}{2} \gamma$ y que $h_- < h < h_+$ donde:
+con $\lambda = m^2 + a$, con $m \in \{1,2,3,\dots\}$. El autor desarrolla condiciones para $\omega,\ a$ como funciones de $m,\ \beta$ para $m \geq 2$, generando las ecuaciones
 
 \begin{equation}
-h_{\pm} = \pm \frac{2\gamma \beta}{\left(\gamma + 1\right)^2}\left\{\left[\left(2 \beta\right)^2 + \left(\gamma + 1\right)^2 \right]^{1/2} - 2 \beta\right\}
+\centering
+\left \{\begin{split}
+\omega = 8m!\left(\left(m-1\right)!\frac{\beta}{4}\right)^{\frac{1}{m}}\\
+a = \frac{8}{m^2-1}\left(m!\left(m-1\right)!\frac{\beta}{4}\right)^{\frac{2}{m}} + \left(\frac{\beta}{2}\right)^2
+\end{split}\right.
 \end{equation}
 
-Teniendo $\beta$ suficientemente pequeña nos encontramos con la condici\'on:
+pero si $m = 1,\ a = 0$.
 
-\begin{equation}
-\vert h \vert < \frac{2 \gamma \beta}{\gamma + 1}
-\end{equation}
+El objetivo del art\'iculo de Turyn es brindar las condiciones m\'inimas que debe de cumplir el par\'ametro $\omega$ para inducir inestabilidad cerca de $\lambda = m^2$. para cualquier $m \geq 1$.
 
 \section{Amortiguamiento en sistemas din\'amicos}
 

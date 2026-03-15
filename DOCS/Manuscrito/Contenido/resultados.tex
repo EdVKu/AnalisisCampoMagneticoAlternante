@@ -10,19 +10,19 @@
     \centering
     \begin{tabular}{ccc}
         \begin{subfigure}{0.3\linewidth}
-            \includegraphics[width=\linewidth]{../../../CODIGOS/resultados_finales/Energias_[0.01, 1.0, 0.6693823626688489].png}
+            \includegraphics[width=\linewidth]{../../CODIGOS/resultados_finales/Energias_[0.01, 1.0, 0.6693823626688489].png}
             \caption{Resultados de $E(t)$ para $\beta = 0.01$}
             \label{fig:beta0001}
         \end{subfigure}
         &
         \begin{subfigure}{0.3\linewidth}
-            \includegraphics[width=\linewidth]{../../../CODIGOS/resultados_finales/Energias_[0.05, 1.0, 0.6693823626688489].png}
+            \includegraphics[width=\linewidth]{../../CODIGOS/resultados_finales/Energias_[0.05, 1.0, 0.6693823626688489].png}
             \caption{Resultados de $E(t)$ para $\beta = 0.05$}
             \label{fig:beta005}
         \end{subfigure}
         &
         \begin{subfigure}{0.3\linewidth}
-            \includegraphics[width=\linewidth]{../../../CODIGOS/resultados_finales/Energias_[0.1, 1.0, 0.6693823626688489].png}
+            \includegraphics[width=\linewidth]{../../CODIGOS/resultados_finales/Energias_[0.1, 1.0, 0.6693823626688489].png}
             \caption{Resultados de $E(t)$ para $\beta = 0.1$}
             \label{fig:beta01}
         \end{subfigure}
@@ -31,40 +31,72 @@
     \label{fig:all_energies}
 \end{figure}
 	\subsection{Comparaciones experimentales para r\'egimen de bajas energ\'ias}
-	Se resolvi\'o num\'ericamente una versi\'on del sistema suponiendo que el t\'ermino proporcional de $\sin(x)$ lleva a cabo un proceso de truncado hasta tercer orden en su serie de potencias, a la soluci\'on num\'erica sin truncamiento se le resta esta soluci\'on, obteniendo as\'i las diferencias entre ambas soluciones tanto para su \'angulo como para su velocidad angular $\left(\Delta x, \Delta y\right)$. A continuaci\'on presento los resultados:
-		\begin{figure}[h!]
+	Se resolvi\'o num\'ericamente la ecuaci\'on amortiguada de Mathieu y la ecuaci\'on \ref{ec1}, y se calcul\'o la ra\'iz de la diferencia cuadr\'atica media entre ambas soluciones tanto para su \'angulo como para su velocidad angular $\left(RMSD(x), RMSD(y)\right)$, fijando la frecuencia a $\frac{1.4}{2\pi}\ Hz$. A continuaci\'on presento los resultados:
+	
+\begin{figure}[h!]
     \centering
-    \begin{tabular}{ccc}
-        \begin{subfigure}{0.3\linewidth}
-            \includegraphics[width=\linewidth]{../../../CODIGOS/resultados_finales/DifLLE_[0.1, 1.0, 0.6693823626688489]_tfinal_[5, 7, 9, 11].png}
-            \caption{Resultados de $\Delta x,\ \Delta y$ para $\beta = 0.1$}
-            \label{fig:beta001}
-        \end{subfigure}
-        &
-        \begin{subfigure}{0.3\linewidth}
-            \includegraphics[width=\linewidth]{../../../CODIGOS/resultados_finales/DifLLE_[0.3, 1.0, 0.6693823626688489]_tfinal_[5, 7, 9, 11].png}
-            \caption{Resultados de $\Delta x,\ \Delta y$ para $\beta = 0.3$}
-            \label{fig:beta03}
-        \end{subfigure}
-        &
-        \begin{subfigure}{0.3\linewidth}
-            \includegraphics[width=\linewidth]{../../../CODIGOS/resultados_finales/DifLLE_[0.5, 1.0, 0.6693823626688489]_tfinal_[5, 7, 9, 11].png}
-            \caption{Resultados de $\Delta x,\ \Delta y$ para $\beta = 0.5$}
-            \label{fig:beta05}
-        \end{subfigure}
-    \end{tabular}
-    \caption{Evoluci\'on de $\Delta x,\ \Delta y$ en a) 5 b) 7 c) 9 d) 11 segundos}
-    \label{fig:all_deltaLE}
+            \includegraphics[width=0.45\linewidth]{../../CODIGOS/resultados_finales/DifLLE_tfinal_x_o_200_[0.2, 0.25, 0.3, 0.4]_f-1.4.png}
+    \caption{Evoluci\'on de $RMSD(x),\ RMSD(y)$ para $\beta =  \text{a) 0.2 b) 0.25 c) 0.3 d) 0.4}\ \times 10^{-6} \frac{Ns}{m}$}
+    \label{fig:all_deltaLE1}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering
+            \includegraphics[width=0.45\linewidth]{../../CODIGOS/resultados_finales/DifLLE_tfinal_x_o_200_[0.4, 0.45, 0.5, 0.6]_f-1.4.png}
+    \caption{Evoluci\'on de $RMSD(x),\ RMSD(y)$ para $\beta =  \text{a) 0.4 b) 0.45 c) 0.5 d) 0.6}\ \times 10^{-6} \frac{Ns}{m}$}
+    \label{fig:all_deltaLE2}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering
+            \includegraphics[width=0.45\linewidth]{../../CODIGOS/resultados_finales/DifLLE_tfinal_x_o_200_[0.8, 0.85, 0.9, 1.0]_f-1.4.png}
+    \caption{Evoluci\'on de $RMSD(x),\ RMSD(y)$  para $\beta =  \text{a) 0.8 b) 0.85 c) 0.9 d) 1.0}\ \times 10^{-6} \frac{Ns}{m}$}
+    \label{fig:all_deltaLE3}
 \end{figure}
 %	\subsubsection{Trabajo}	
 %	A continuaci\'on es posible apreciar los resultados para la integraci\'on num\'erica definida por la ecuaci\'on \ref{defvT}:
+\newpage
+
+En los resultados con la distribuci\'on de $RMSD$ m\'as baja obtenida es posible discenrir un pico en los valores de $RMSD(x)$, el cual coincide con valores menores a $\sqrt{6}$, como se aprecia en las siguientes im\'agenes:
+
+\begin{figure}[h!]
+    \centering
+    \begin{tabular}{cc}
+        \begin{subfigure}{0.3\linewidth}
+            \includegraphics[width=\linewidth]{../../CODIGOS/resultados_finales/DifLLE_tfinal_x_o_200_0.40_f-1.4.png}
+            \caption{Resultados de $RMSD(x), RMSD(y)$ para $\beta = 0.4$}
+            \label{fig:beta04rmsd}
+        \end{subfigure}
+        &
+        \begin{subfigure}{0.3\linewidth}
+            \includegraphics[width=\linewidth]{../../CODIGOS/resultados_finales/DifLLE_tfinal_x_o_200_0.60_f-1.4.png}
+            \caption{Resultados de $RMSD(x), RMSD(y)$ para $\beta = 0.6$}
+            \label{fig:beta06rmsd}
+        \end{subfigure}\\
+        \begin{subfigure}{0.3\linewidth}
+            \includegraphics[width=\linewidth]{../../CODIGOS/resultados_finales/DifLLE_tfinal_x_o_200_0.80_f-1.4.png}
+            \caption{Resultados de $RMSD(x), RMSD(y)$ para $\beta = 0.8$}
+            \label{fig:beta08rmsd}
+        \end{subfigure}
+        &
+        \begin{subfigure}{0.3\linewidth}
+            \includegraphics[width=\linewidth]{../../CODIGOS/resultados_finales/DifLLE_tfinal_x_o_200_1.0_f-1.4.png}
+            \caption{Resultados de $RMSD(x), RMSD(y)$ para $\beta = 1.0$}
+            \label{fig:beta1rmsd}
+        \end{subfigure}
+    \end{tabular}
+    \caption{Resultados de $RMSD(x), RMSD(y)$ usando distintos valores de $\beta$, acoplando valores l\'imite en $x_o = \pm \left[\sqrt{6}-0.25\right]$ (apreciables como l\'ineas verticales verdes)}
+    \label{fig:all_rmsd_cutoffs}
+\end{figure}
+
+\newpage
+
+Los resultados presentes en la figura \ref{fig:all_rmsd_cutoffs} parecen corroborar que la regi\'on donde se obtiene el menor $RMSD$ entre los \'angulos generados por la ecuaci\'on \ref{ec1} y la ecuaci\'on amortiguada de Mathieu se encuentra acotada por $\left(-\left[\sqrt{6}-0.25\right], \sqrt{6}-0.25\right)$.
 
 	\subsection{Resultados de la modificaci\'on de par\'ametros fijos}
 	\label{cap:exp}
 
     Utilizando la biblioteca \textit{DifferentialEquations.jl} del lenguaje de programación Julia\cite{rackauckas2017differentialequations} se resolvi\'o num\'ericamente el sistema correspondiente a la ecuaci\'on \ref{ec1}, rest\'andole la velocidad obtenida el valor de $\Theta(t)$ correspondiente, siendo esta una funci\'on que sirve de cota superior para la soluci\'on del sistema, aplic\'andose a distintos valores de $\beta$ menores a cero, imponiendo de l\'imite de ejecuci\'on para el resolvedor la condici\'on de que $v \leq 0.997 c$:
-
-\newpage
 \begin{figure}[h!]
     \centering
     \begin{tabular}{ccc}
@@ -90,10 +122,6 @@
     \label{fig:all_betas}
 \end{figure}
 
-
-
 Esto nos indica una tendencia aproximadamente lineal para los valores de $\log_10(v-\Theta)$, de tal manera que es inmediato concluir la forma de $v-\Theta \propto \exp(at + b)$ cuando $\beta < 0$, lo cual nos permite observar la tendencia del sistema a diverger con el par\'ametro $\beta < 0$, concluyendo que el t\'ermino $\beta v$ es equivalente a una fuerza de fricci\'on.
-
-\subsubsection{Regiones de estabilidad presentes en $\omega_o$}
 
 \subsection{Obtenci\'on experimental de regiones de estabilidad en las soluciones para la ecuaci\'on \ref{ec1}}

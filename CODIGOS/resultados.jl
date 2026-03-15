@@ -10,7 +10,6 @@ using Statistics
 using DifferentialEquations
 using .Energias: Energies
 Random.seed!(5678)
-
 const t_start::Int64 = 0
 #const t_end::Int64 = 5000
 #const t_range = t_end - t_start
@@ -32,6 +31,21 @@ incond = [x_o[20], 0]
     b, w, p = Ω
     du[1] = y
     du[2] = -(b*y + w^2 * sin(p*t) * sin(x))
+end
+
+@inline function PhaseSpaceLE2!(du::Vector{Float64}, u::Vector{Float64}, Ω::Vector{Float64}, t::Float64, m::Int64)
+    x, y = u
+    b, w, p = Ω
+    if m >= 2
+        hm = 8*(factorial(m)*factorial(m-1)*b/4)^(1/m)
+        gm = (8/(m^2-1))*(factorial(m)*factorial(m-1)*b/4)^(2/m) + (b/4)^2
+        w = hm
+        a = m^2 + gm
+    else
+        a = 0
+    end
+    du[1] = y
+    du[2] = -(b*y + (a + w * sin(2*t)) * x)
 end
 
 @inline function PhaseSpaceLE!(du::Vector{Float64}, u::Vector{Float64}, Ω::Vector{Float64}, t::Float64)
