@@ -10,10 +10,10 @@ using DifferentialEquations
 Random.seed!(5678)
 
 const t_start::Int64 = 0
-const t_end::Int64 = 6000
+const t_end::Int64 = 1000
 const t_range = t_end - t_start
-const Dom::Int64 = 110
-const F::Int64 = 3000
+const Dom::Int64 = 50
+const F::Int64 = 50
 const x_o = rand(Uniform(-1,1), Dom) .* (π)
 const y_o::Float64 = 0
 const w::Float64 = 1
@@ -28,6 +28,48 @@ tspan = (t_start, t_end)
     du[2] = -(b*y + w^2 * sin(p*t) * sin(x))
 end
 
-function Lyapunov()
-    println("hola mundo")
+
+
+function Lyapunov(x::Vector{Float64}, y::Vector{Float64})
+    if 0 in abs.(x[1:end-1]) || 0 in abs.(y[1:end-1])
+        lambda = mean(log.(abs.(x[1:end-1].+ 1e-12)))
+        lambda2 = mean(log.(abs.(y[1:end-1].+ 1e-12)))
+    else
+        lambda = mean(log.(abs.(x[1:end-1])))
+        lambda2 = mean(log.(abs.(y[1:end-1])))
+    end
+    return lambda, lambda2
 end
+
+
+Sup_x = Array{Float64, 2}(undef, F, F)
+Sup_y = Array{Float64, 2}(undef, F, F)
+
+for u in eachindex(b)
+    for i in eachindex(f)
+        Lyap1 = Vector{Float64}()
+        Lyap2 = Vector{Float64}()
+        Ω = [b[u], w, f[i]]
+        for j in x_o
+            incond = [j, 0]
+            probl = ODEProblem(PhaseSpace!, incond, tspan, Ω)
+            sol_ = solve(probl, Tsit5(), reltol=1e-8, abstol=1e-8)
+            x = [w[1] for w in sol_.u]
+            y = [w[2] for w in sol_.u]
+            l1, l2 = Lyapunov(x, y)
+            push!(Lyap1, l1)
+            push!(Lyap2, l2)
+        end
+        Sup_x[u, i] = maximum(Lyap1)
+        Sup_y[u, i] = maximum(Lyap2)
+    end
+end
+
+E1 = heatmap(b,f, Sup_x, label = "x", xlabel = L"$\beta$", ylabel = L"$2 \pi f$")
+E2 = heatmap(b, f, Sup_y, label = "y", xlabel = L"$\beta$", ylabel = L"$2 \pi f$")
+
+plot(E1, E2,
+    layout = (2,1),
+    size = (800, 800))  
+
+savefig("resultados_finales/Lyapunov/Lyapunov_sobre_b_f_x_o.png")

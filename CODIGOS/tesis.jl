@@ -3,6 +3,7 @@
 # sacar periodos temporales
 # investigar diagramas de bifurcacion
 using Random
+using Trapz
 using Distributions
 using Plots, Measures
 gr()
@@ -14,7 +15,7 @@ using DifferentialEquations
 Random.seed!(5678)
 
 const t_start::Int64 = 0
-const t_end::Int64 = 4000
+const t_end::Int64 = 1000
 const t_range = t_end - t_start
 const Dom::Int64 = 110
 const F::Int64 = 1000
@@ -23,7 +24,7 @@ const x_o = rand(Uniform(-1,1), Dom) .* (π)
 const y_o::Float64 = 0
 const w::Float64 = 1
 const b = range(0.01, 0.9, length = Xf).*w
-const f = range(0.1, 1.5, length = F).*2*π
+const f = range(0.1, 1.5, length = F).*(2*π)
 tspan = (t_start, t_end)
 
 # xo = sort(x_o)
@@ -37,50 +38,82 @@ tspan = (t_start, t_end)
     du[2] = -(b*y + w^2 * sin(p*t) * sin(x))
 end
 
-vtot, vtot2, vtot3, vtot4 = zeros(5, length(b)), zeros(5, length(b)), zeros(5, length(b)), zeros(5, length(b))
+@inline function PhaseSpaceLE2!(du::Vector{Float64}, u::Vector{Float64}, Ω::Vector{Float64}, t::Float64, m::Int64)
+    x, y = u
+    b, w, p = Ω
+    if m >= 2
+        hm = 8*(factorial(m)*factorial(m-1)*b/4)^(1/m)
+        gm = (8/(m^2-1))*(factorial(m)*factorial(m-1)*b/4)^(2/m) + (b/2)^2
+        w = hm
+        a = m^2 + gm
+    else
+        hm = 8*(factorial(m)*factorial(m-1)*b/4)^(1/m)
+        a = m^2
+        w = hm
+    end
+    du[1] = y
+    du[2] = -(b*y + (a + w * sin(p*t)) * x)
+end
+
+Mathieu = (du, u, Ω, t) -> PhaseSpaceLE2!(du, u, Ω, t, 2)
+
+@inline function PhaseSpaceLE!(du::Vector{Float64}, u::Vector{Float64}, Ω::Vector{Float64}, t::Float64)
+    x, y = u
+    b, w, p = Ω
+    du[1] = y
+    du[2] = -(b*y + w^2 * sin(p*t) * x)
+end
+
+vtot, vtot2, vtot3, vtot4 = zeros(5, length(f)), zeros(5, length(f)), zeros(5, length(f)), zeros(5, length(f))
 xos = [i*20 for i in 1:5]
 # [b[i],w,f[1,5,15,25]]
-function vprom(b_,xo::Float64,w_::Float64,f_::Float64,yo::Float64)
-    yr = zeros(1,length(b_))
+function vprom(b_,xo::Float64,w_::Float64,f_,yo::Float64, func)
+    yr = zeros(length(f_))
     incond = [xo,yo]
-    for i in eachindex(b)
-        Ω = [b_[i],w_,f_]
-        probl = ODEProblem(PhaseSpace!, incond, tspan, Ω)
+    for i in eachindex(f_)
+        Ω = [b_,w_,f_[i]]
+        probl = ODEProblem(func, incond, tspan, Ω)
         sol = solve(probl, Tsit5(), reltol=1e-8, abstol=1e-8)
-        yr[1,i] =  mean([t[2] for t in sol.u])
+        Ymean = trapz(sol.t,[t[2] for t in sol.u])/(t_end-t_start)
+        if Ymean < 1e2
+            yr[i] = Ymean
+        else
+            yr[i] = 1e2
+        end
     end
     return yr
 end
+
 for j in eachindex(1:5)
-    vtot[j,:] = vprom(b,x_o[xos[j]],w,f[1],y_o)
-    vtot2[j,:] = vprom(b,x_o[xos[j]],w,f[5],y_o)
-    vtot3[j,:] = vprom(b,x_o[xos[j]],w,f[15],y_o)
-    vtot4[j,:] = vprom(b,x_o[xos[j]],w,f[25],y_o)
+    vtot[j,:] = abs.(vprom(0.1,x_o[xos[j]],w,f,y_o, PhaseSpace!))
+    vtot2[j,:] = abs.(vprom(0.2,x_o[xos[j]],w,f,y_o, PhaseSpace!))
+    vtot3[j,:] = abs.(vprom(0.5,x_o[xos[j]],w,f,y_o, PhaseSpace!))
+    vtot4[j,:] = abs.(vprom(0.9,x_o[xos[j]],w,f,y_o, PhaseSpace!))
     println("listo ", j)
 end
 labels = [string(L"$x_o =$ ", round(x_o[xos[i]]; digits = 2)) for i in 1:5]
 
-f1 = scatter(b, [vtot[1,:] vtot[2,:] vtot[3,:] vtot[4,:] vtot[5,:]], 
+f1 = scatter(f, [vtot[1,:] vtot[2,:] vtot[3,:] vtot[4,:] vtot[5,:]], 
     label = false,
-    xlabel = L"$\beta$",
+    xlabel = L"$f$",
     ylabel = L"$\left<v\right>$",
     annotation = (0.95, 0.95, text("(a)", :right, 10)))
 
-f2 = scatter(b, [vtot2[1,:] vtot2[2,:] vtot2[3,:] vtot2[4,:] vtot2[5,:]], 
+f2 = scatter(f, [vtot2[1,:] vtot2[2,:] vtot2[3,:] vtot2[4,:] vtot2[5,:]], 
     label = false,
-    xlabel = L"$\beta$",
+    xlabel = L"$f$",
     ylabel = L"$\left<v\right>$",
     annotation = (0.95, 0.95, text("(b)", :right, 10)))
 
-f3 = scatter(b, [vtot3[1,:] vtot3[2,:] vtot3[3,:] vtot3[4,:] vtot3[5,:]], 
+f3 = scatter(f, [vtot3[1,:] vtot3[2,:] vtot3[3,:] vtot3[4,:] vtot3[5,:]], 
     label = false,
-    xlabel = L"$\beta$",
+    xlabel = L"$f$",
     ylabel = L"$\left<v\right>$",
     annotation = (0.95, 0.95, text("(c)", :right, 10)))
 
-f4 = scatter(b, [vtot4[1,:] vtot4[2,:] vtot4[3,:] vtot4[4,:] vtot4[5,:]], 
+f4 = scatter(f, [vtot4[1,:] vtot4[2,:] vtot4[3,:] vtot4[4,:] vtot4[5,:]], 
     label = [labels[1] labels[2] labels[3] labels[4] labels[5]],
-    xlabel = L"$\beta$",
+    xlabel = L"$f$",
     ylabel = L"$\left<v\right>$",
     annotation = (0.95, 0.95, text("(d)", :right, 10)))
 
@@ -92,9 +125,8 @@ plot(f1, f2, f3, f4,
     left_margin = 5mm,
     bottom_margin = 5mm)  
 
-savefig("solsobreBeta.png")
+savefig("solsobref_b_a_0.1_b_b_0.2_b_c_0.5_b_d_0.9.png")
 println("todo listo")
-println(string("f_a =$(f[1]),f_b =$(f[5]),f_c =$(f[15]),f_d =$(f[25])"))
 
 #=
 incond1 = [xo[end-20],y_o]

@@ -67,7 +67,7 @@ for i in b
     
     incond = [0.05, 0]
     for j in eachindex(f)
-        EcuacionLEInestable!(du, u, Ω, t) -> PhaseSpaceLE2!(du, u, Ω, t, 2)
+        EcuacionLEInestable = (du, u, Ω, t) -> PhaseSpaceLE2!(du, u, Ω, t, 2)
         Ω = [i, w, f[j]]
         time_def = range(t_start, t_end, length=12*t_end)
         tspan = (t_start, t_end)

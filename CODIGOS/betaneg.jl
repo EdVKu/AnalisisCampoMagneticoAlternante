@@ -1,6 +1,7 @@
 using Random
 using Distributions
 using Plots, Measures
+using GLM, DataFrames
 gr()
 using LaTeXStrings
 # using FFTW
@@ -23,8 +24,8 @@ tspan = (t_start, t_end)
 incond = [x_o[10],y_o]
 
 cb = DiscreteCallback(
-    (u, t, integrator) -> u[2] > 2.99e8,
-    integrator -> terminate!(integrator)
+(u, t, integrator) -> u[2] > 2.99e8,
+integrator -> terminate!(integrator)
 )
 
 @inline function PhaseSpace!(du::Vector{Float64}, u::Vector{Float64}, Ω::Vector{Float64}, t::Float64)
@@ -34,21 +35,9 @@ cb = DiscreteCallback(
     du[2] = -(b*y + w^2 * sin(p*t) * sin(x))
 end
 
-Ω = [-0.01, w, f[10]]
-
-probl = ODEProblem(PhaseSpace!, incond, tspan, Ω)
-sol_ = solve(probl, Tsit5(), reltol=1e-8, abstol=1e-8, callback=cb)
-
-theta = [exp(-Ω[1]*t) for t in sol_.t]
-y = [i[2] for i in sol_.u]
-dif = abs.(y-theta).+0.03
-plot(sol_.t,
-dif,
-title=L"$v-\Theta$ con $\beta = -0.01$",
-xlabel=L"$t$",
-ylabel=L"$v-\Theta$, escala $log_{10}$",
-yaxis=:log10)
-savefig("/home/edvku/Documentos/Tesis/DOCS/Manuscrito/betaneg_0_01_cota.png")
+function LinealPlot!(x::Vector{Float64}, a::Float64, b::Float64)
+    return a .* x .+ b
+end
 
 Ω5 = [-0.5, w, f[10]]
 
@@ -57,14 +46,18 @@ sol_05 = solve(probl05, Tsit5(), reltol=1e-8, abstol=1e-8, callback=cb)
 
 theta = [exp(-Ω5[1]*t) for t in sol_05.t]
 y = [i[2] for i in sol_05.u]
-dif = abs.(y-theta).+0.03
+dif = log10.(abs.((y-theta)))
+DF = DataFrame(x=sol_05.t, y=dif)
+lineal = lm(@formula(y ~ x), DF)
+y2 = LinealPlot!(sol_05.t, coef(lineal)[2], coef(lineal)[1])
 
 plot(sol_05.t,
 dif,
+label = L"$v-\Theta$",
 title=L"$v-\Theta$ con $\beta = -0.5$",
 xlabel=L"$t$",
-ylabel=L"$v-\Theta$, escala $log_{10}$",
-yaxis=:log10)
+ylabel=L"$v-\Theta$, escala $log_{10}$")
+plot!(sol_05.t, y2, label = "Ajuste lineal")
 savefig("/home/edvku/Documentos/Tesis/DOCS/Manuscrito/betaneg_0_5_cota.png")
 
 
@@ -75,12 +68,39 @@ sol_10 = solve(probl10, Tsit5(), reltol=1e-8, abstol=1e-8, callback=cb)
 
 theta = [exp(-Ω10[1]*t) for t in sol_10.t]
 y = [i[2] for i in sol_10.u]
-dif = abs.(y-theta).+0.03
+dif = log10.(abs.((y-theta).+1e-5))
+DF = DataFrame(x=sol_10.t, y=dif)
+lineal = lm(@formula(y ~ x), DF)
+y2 = LinealPlot!(sol_10.t, coef(lineal)[2], coef(lineal)[1])
+
+
 plot(sol_10.t,
 dif,
+label = L"$v-\Theta$",
 title=L"$v-\Theta$ con $\beta = -1$",
 xlabel=L"$t$",
-ylabel=L"$v-\Theta$, escala $log_{10}$",
-yaxis=:log10)
+ylabel=L"$v-\Theta$, escala $log_{10}$")
+plot!(sol_10.t, y2, label = "Ajuste lineal")
 savefig("/home/edvku/Documentos/Tesis/DOCS/Manuscrito/betaneg_1_cota.png")
 
+Ω = [-0.01, w, f[10]]
+
+probl = ODEProblem(PhaseSpace!, incond, tspan, Ω)
+sol_ = solve(probl, Tsit5(), reltol=1e-8, abstol=1e-8, callback=cb)
+
+theta = [exp(-Ω[1]*t) for t in sol_.t]
+y = [i[2] for i in sol_.u]
+dif = log10.(abs.((y-theta).+1e-5))
+DF = DataFrame(x=sol_.t, y=dif)
+lineal = lm(@formula(y ~ x), DF)
+
+y2 = LinealPlot!(sol_.t, coef(lineal)[2], coef(lineal)[1])
+
+plot(sol_.t,
+dif,
+label = L"$v-\Theta$",
+title=L"$v-\Theta$ con $\beta = -0.01$",
+xlabel=L"$t$",
+ylabel=L"$v-\Theta$, escala $log_{10}$")
+plot!(sol_.t, y2, label = "Ajuste lineal")
+savefig("/home/edvku/Documentos/Tesis/DOCS/Manuscrito/betaneg_0_01_cota.png")

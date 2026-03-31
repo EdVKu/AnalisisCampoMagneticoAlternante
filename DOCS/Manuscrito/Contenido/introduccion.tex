@@ -29,20 +29,17 @@ Que describe la amplitud de la componente DC del campo magn\'etico $B_{dc}$ y la
 Observe que la ecuaci\'on descrita es no lineal, sin soluciones anal\'iticas para $x$. Sin embargo, es posible acotar los posibles valores de los par\'ametros din\'amicos de la ecuaci\'on \ref{ec1} y encontrar conjuntos de valores a asignar a los par\'ametros fijos para aproximarnos a problemas similares m\'as simples que brinden m\'as informaci\'on sobre el comportamiento de las soluciones presentes para ciertos reg\'imenes. En particular, la frecuencia, que da lugar a tres reg\'imenes principales:
 
 \begin{enumerate}
-    \item El r\'egimen de bajas frecuencias, 
-    \item El r\'egimen de frecuencias medias, 
-    \item El r\'egimen de frecuencias altas, 
+    \item El r\'egimen de bajas frecuencias, donde $2 \pi f \ll \omega_o$. 
+    \item El r\'egimen de frecuencias medias, donde $2 \pi f \approx \omega_o$.
+    \item El r\'egimen de frecuencias altas, donde $2 \pi f \gg \omega_o$.
 \end{enumerate}
 
-En el presente trabajo de tesis, hubo un enfoque en el r\'egimen de bajas frecuencias, debido a que da pie a diversas simplificaciones que permiten comparar la ecuaci\'on \ref{ec1} con una ecuaci\'on cuya din\'amica es m\'as conocida, la \textit{ecuacion amortiguada de Mathieu}, evaluando los posibles valores de frecuencias y coeficientes de fricci\'on que permitan tratar al sistema din\'amico como un sistema regido por una ecuaci\'on amortiguada de Mathieu.
+En el presente trabajo de tesis, se busca evaluar bajo qu\'e regimen de valores de constante de amortiguamiento y frecuencia resulta viable sustituir la ecuaci\'on \ref{ec1} con una versi\'on linealizada, usando la aproximaci\'on de \'angulos cortos $\sin(x) \approx x$, y la ecuaci\'on amortiguada de Mathieu, de la forma $\ddot{x} + \beta \dot{x} + (\lambda + \omega_o^2 \cos(2t))x$. 
 
-\section{Objetivo General}
-Realizar un an\'alisis minucioso y detallado de las soluciones de la ecuaci\'on \ref{ec1} en distintos reg\'imenes, que permitan obtener soluciones ca\'oticas, soluciones cerradas, y transiciones entre un tipo de soluci\'on y otro. En particular, para el r\'egimen de baja frecuencia, se obtendr\'an, de manera anal\'itica, estimaciones a los par\'ametros fijos que permitan soluciones cerradas en un periodo de tiempo dado.
-\section{Objetivos Particulares}
+\section{Objetivos}
 \begin{itemize}
-    \item Encontrar num\'ericamente las condiciones necesarias para minimizar la ra\'iz del error cuadr\'atico medio entre el sistema modelado por la ecuaci\'on \ref{ec1} y un sistema equivalente modelado por una ecuaci\'on amortiguada de Mathieu.
-    \item Estudiar las regiones ca\'oticas del sistema mediante an\'alisis de diagramas de bifurcaci\'on basados en los par\'ametros fijos de la ecuaci\'on para as\'i dilucidar el comportamiento de las soluciones para la velocidad angular.
-    
+    \item Comparar las tendencias que siguen los promedios de la velocidad sobre la frecuencia y sobre el par\'ametro de amortiguamiento de la ecuaci\'on \ref{ec1}, su aproximaci\'on lineal, y la ecuaci\'on de Mathieu amortiguada.
+    \item Evaluar el rango de valores donde debe de mantenerse el \'angulo inicial para que las soluciones de la ecuaci\'on \ref{ec1}, y la aproximaci\'on lineal puedan ser comparables, mediante el c\'alculo de su error cuadr\'atico medio.
 \end{itemize}
 
 
