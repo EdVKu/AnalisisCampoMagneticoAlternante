@@ -48,6 +48,20 @@ Es posible concluir, mediante lo expuesto anteriormente y utilizando la segunda 
   \begin{equation}
  	E = \frac{1}{2}m r^2 \dot{x}^2 - \omega_o^2\sin(2 \pi f t) \cos(x)
  \end{equation}
+ 
+ Observemos que
+ 
+   \begin{align*}
+ 	\dot{E} &= m r^2 \dot{x} \ddot{x} - \omega_o^2\left(2 \pi f \cos(2 \pi f t) \cos(x) - \dot{x} \sin(2 \pi f t) \sin(x)\right)\\
+ 			&= -m r^2 \dot{x} \left(\beta\dot{x} + \omega_o^2 \sin(2 \pi f t) \sin(x)\right) - \omega_o^2\left(2 \pi f \cos(2 \pi f t) \cos(x) - \dot{x} \sin(2 \pi f t) \sin(x)\right)\\ 
+ 			&= -m r^2 \left(\beta\dot{x}^2 + \omega_o^2 \dot{x}\sin(2 \pi f t) \sin(x)\right) - \omega_o^2\left(2 \pi f \cos(2 \pi f t) \cos(x) - \dot{x} \sin(2 \pi f t) \sin(x)\right)\\ 
+ 			&= -m r^2 \left(\beta\dot{x}^2\right) - \omega_o^2 \dot{x}\sin(2 \pi f t) \sin(x)\left(mr^2 -1\right) - \omega_o^2\left(2 \pi f \cos(2 \pi f t) \cos(x)\right)\\ 
+ 			&= -m r^2 \left(\beta\dot{x}^2\right) \\
+ 			&- \frac{\omega_o^2}{2} \left[\dot{x}\left(\cos(2 \pi f t - x)-\cos(2 \pi f t + x)\right)\left(mr^2 -1\right) - 2 \pi f \left(\cos(2 \pi f t-x) + \cos(2 \pi f t + x)\right)\right]\\
+ 			&= -m r^2 \left(\beta\dot{x}^2\right) - \frac{\omega_o^2}{2} \left[\cos(2 \pi f t - x)\left(\dot{x}\left[mr^2 -1\right] - 2 \pi f\right) - \cos(2 \pi f t + x)\left(\dot{x}\left[mr^2 -1\right] + 2 \pi f\right)\right]
+ \end{align*}
+ 
+ Esto nos permite concluir que la energ\'ia no se conserva.
   
  Para poder determinar las condiciones que permiten definir las \textit{bajas energ\'ias}, basta con utilizar la descripci\'on en series de la funci\'on $\sin(x)$, y asegurando que se cumpla la condici\'on $\frac{\vert x\vert^3}{6} \ll \vert x\vert$, concluyendo que $-\epsilon < x < \epsilon$ donde $\epsilon \ll \sqrt{6}$. En este caso, se acotan las energías para que sea posible utilizar la aproximaci\'on a primer orden de la funci\'on $\sin(x)$. 
 

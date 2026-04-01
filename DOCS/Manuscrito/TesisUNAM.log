@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.3.12)  31 MAR 2026 19:41
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.3.12)  1 APR 2026 00:22
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1111,9 +1111,13 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 [30
 
 ]
-LaTeX Info: Redefining \. on input line 91.
-LaTeX Info: Redefining \% on input line 91.
- [31]) (./Contenido/resultados.tex
+Overfull \hbox (39.99884pt too wide) detected at line 62
+[]
+ []
+
+LaTeX Info: Redefining \. on input line 69.
+LaTeX Info: Redefining \% on input line 69.
+[31]) (./Contenido/resultados.tex
 LaTeX Info: Redefining \. on input line 1.
 LaTeX Info: Redefining \% on input line 1.
  [32]
@@ -1429,7 +1433,7 @@ Package rerunfilecheck Info: File `TesisUNAM.out' has not changed.
 Here is how much of TeX's memory you used:
  28214 strings out of 469380
  507984 string characters out of 5467567
- 1170323 words of memory out of 5000000
+ 1170321 words of memory out of 5000000
  56076 multiletter control sequences out of 15000+600000
  654239 words of font info for 98 fonts, out of 8000000 for 9000
  85 hyphenation exceptions out of 8191
@@ -1458,7 +1462,7 @@ st/fonts/type1/public/cm-super/sfrm1440.pfb></usr/share/texmf-dist/fonts/type1/
 public/cm-super/sfsl1200.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super
 /sfti1200.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sftt1200.pfb><
 /usr/share/texmf-dist/fonts/type1/public/cm-super/sfxc1200.pfb>
-Output written on TesisUNAM.pdf (58 pages, 1548036 bytes).
+Output written on TesisUNAM.pdf (58 pages, 1548902 bytes).
 PDF statistics:
  1121 PDF objects out of 1200 (max. 8388607)
  973 compressed objects within 10 object streams
