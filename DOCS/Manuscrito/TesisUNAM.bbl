@@ -124,11 +124,6 @@ G.~Chen, {\em Nonlinear Systems: Stability, Dynamics and Control}.
 J.~D. Jackson, {\em Classical electrodynamics}.
 \newblock John Wiley \& Sons, 2021.
 
-\bibitem{GREBOGI1983181}
-C.~Grebogi, E.~Ott, and J.~A. Yorke, ``Crises, sudden changes in chaotic
-  attractors, and transient chaos,'' {\em Physica D: Nonlinear Phenomena},
-  vol.~7, no.~1, pp.~181--200, 1983.
-
 \bibitem{rackauckas2017differentialequations}
 C.~Rackauckas and Q.~Nie, ``Differential{E}quations.jl--a performant and
   feature-rich ecosystem for solving differential equations in {J}ulia,'' {\em
