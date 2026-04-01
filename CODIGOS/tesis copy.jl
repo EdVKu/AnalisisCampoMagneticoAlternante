@@ -51,8 +51,8 @@ end
         a = m^2
         w = hm
     end
-    du[1] = y
-    du[2] = -(b*y + (a + w * sin(p*t)) * x)
+    du[1] = y*p/2
+    du[2] = -(p)/2*(b*y + (a + w * sin(p*t)) * x)
 end
 
 Mathieu = (du, u, Ω, t) -> PhaseSpaceLE2!(du, u, Ω, t, 2)
@@ -87,17 +87,17 @@ end
 beta_ = [0.05, 0.1, 0.5, 0.7, 0.8]
 
 for j in eachindex(1:5)
-    vtot[j,:] = log.(abs.(vprom(beta_[j],x_o[xos[1]],w,f,y_o, PhaseSpaceLE!)).+ 1e-10)
+    vtot[j,:] = abs.(vprom(beta_[j],x_o[xos[1]],w,f,y_o, PhaseSpace!))
     println("listo ", j)
 end
-labels = [string(L"$x_o =$ ", round(x_o[xos[i]]; digits = 2)) for i in 1:5]
+#labels = [string(L"$x_o =$ ", round(x_o[xos[i]]; digits = 2)) for i in 1:5]
 
 scatter(f, [vtot[1,:] vtot[2,:] vtot[3,:] vtot[4,:] vtot[5,:]], 
     label = [L"$\beta = 0.05$" L"$\beta = $0.1" L"$\beta = $0.5" L"$\beta = $0.7" L"$\beta = $0.8"],
-    xlabel = L"$\frac{f}{2 \pi}$",
-    ylabel = L"$\left<v\right>$ escala $\ln$")
+    xlabel = L"$2 \pi f$",
+    ylabel = L"$\vert\left<v\right>\vert$")
 
-savefig("solsobref_b_$(beta_)_LE.png")
+savefig("solsobref_b_$(beta_)_original.png")
 println("todo listo")
 
 #=

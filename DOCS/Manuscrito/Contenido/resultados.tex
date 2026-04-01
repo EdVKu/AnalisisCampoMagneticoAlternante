@@ -32,7 +32,7 @@
     \label{fig:all_betas}
 \end{figure}
 
-Esto nos indica una tendencia lineal para los valores de $\log_{10}(v-\Theta)$, de tal manera que es inmediato concluir la forma de $v-\Theta \propto \exp(at + b)$ cuando $\beta < 0$, donde el sistema diverge si se asigna el par\'ametro $\beta < 0$, concluyendo que el t\'ermino $\beta v$ equivale a una fuerza de fricci\'on.
+Esto nos indica una tendencia lineal para los valores de $\ln(v-\Theta)$, de tal manera que es inmediato concluir que la forma de $v-\Theta \propto \exp(at + b)$ cuando $\beta < 0$, donde el sistema diverge si se asigna el par\'ametro $\beta < 0$, concluyendo que el t\'ermino $\beta v$ equivale a una fuerza de fricci\'on.
         
 \section{An\'alisis de energ\'ias}
 	A continuaci\'on presento los resultados de la simulaci\'on de la energ\'ia total del sistema, para  distintas condiciones iniciales y par\'ametros fijos:
@@ -64,7 +64,61 @@ Esto nos indica una tendencia lineal para los valores de $\log_{10}(v-\Theta)$, 
 
 \section{Promedio de $v$}
 
-A continuaci\'on se presenta el c\'alculo de $\left<v\right>$ al modular el par\'ametro de amortiguaci\'on y el par\'ametro de frecuencia $2\pi f$ de la ecuaci\'on $\ref{ec1}$:
+A continuaci\'on se presenta el c\'alculo de $\vert\left<v\right>\vert$ al modular el par\'ametro de amortiguaci\'on $\beta$ y la frecuencia $\frac{f}{2\pi}$ de la ecuaci\'on $\ref{ec1}$:
+
+\begin{figure}[h!]
+    \centering
+            \includegraphics[width=0.75\linewidth]{../../CODIGOS/solsobreBeta_f_a_0.63_f_b_0.66_f_c_0.75_f_d_0.84.png}
+    \caption{Valores de $\left<v\right>$ respecto a $\beta$ con $2 \pi f = 0.63 \text{ (a), } 0.66 \text{ (b), } 0.75 \text{ (c), } 0.84 \text{ (d)}$}
+    \label{fig:all_vprom_sobre_f_original}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering
+            \includegraphics[width=0.65\linewidth]{../../CODIGOS/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8]_original.png}
+    \caption{Valores de $\left<v\right>$ respecto a $2 \pi f$ con $x_o = -1.668$ rad}
+    \label{fig:all_vprom_sobre_beta_original}
+\end{figure}
+
+\newpage
+
+Ahora, los mismos resultados utilizando la ecuaci\'on \ref{ec1_LE}:
+
+\begin{figure}[h!]
+    \centering
+            \includegraphics[width=0.75\linewidth]{../../CODIGOS/solsobreBeta_LE_f_a_0.63_f_b_0.66_f_c_0.75_f_d_0.84.png}
+    \caption{Valores de $\left<v\right>$ respecto a $\beta$ con $2 \pi f = 0.63 \text{ (a), } 0.66 \text{ (b), } 0.75 \text{ (c), } 0.84 \text{ (d)}$}
+    \label{fig:all_vprom_sobre_beta_LE}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering
+            \includegraphics[width=0.65\linewidth]{../../CODIGOS/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8]_LE.png}
+    \caption{Valores de $\left<v\right>$ respecto a $2 \pi f$ con $x_o = -1.668$ rad}
+    \label{fig:all_vprom_sobre_F_le}
+\end{figure}
+
+\newpage
+
+Y la ecuaci\'on \ref{mathieuconomega}:
+
+\begin{figure}[h!]
+    \centering
+            \includegraphics[width=0.75\linewidth]{../../CODIGOS/solsobreBeta_Mathieu_f_a_0.63_f_b_0.66_f_c_0.75_f_d_0.84.png}
+    \caption{Valores de $\left<v\right>$ respecto a $\beta$ con $2 \pi f = 0.63 \text{ (a), } 0.66 \text{ (b), } 0.75 \text{ (c), } 0.84 \text{ (d)}$}
+    \label{fig:all_vprom_sobre_beta_mat}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering
+            \includegraphics[width=0.65\linewidth]{../../CODIGOS/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8]_Mathieu.png}
+    \caption{Valores de $\left<v\right>$ respecto a $2 \pi f$ con $x_o = -1.668$ rad}
+    \label{fig:all_vprom_sobre_F_mat}
+\end{figure}
+
+\newpage
+
+La figura \ref{fig:all_vprom_sobre_f_original} muestra una regi\'on de $\vert\left<v\right>\vert$ que se mantiene constante para ciertos valores de $\beta$. Asimismo, la ventana de valores de $\beta$ donde esta relaci\'on se valida es modulada por $2 \pi f$. Por otra parte, la tendencia que presenta $\vert\left<v\right>\vert$ respecto de $2 \pi f$ es lineal, y la ventana de valores de $2 \pi f$ donde esta tendencia se valida es modulada por $\beta$.
 
 
 
@@ -133,4 +187,4 @@ Los resultados presentes en la figura \ref{fig:all_rmsd_cutoffs} parecen corrobo
 
 
 
-\subsection{Obtenci\'on experimental de regiones de estabilidad en las soluciones para la ecuaci\'on \ref{ec1}}
+%\subsection{Obtenci\'on experimental de regiones de estabilidad en las soluciones para la ecuaci\'on \ref{ec1}}

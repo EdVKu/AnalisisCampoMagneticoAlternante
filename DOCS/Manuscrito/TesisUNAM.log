@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.3.12)  30 MAR 2026 18:52
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.3.12)  31 MAR 2026 19:30
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -890,7 +890,7 @@ Package hyperref Info: Link coloring OFF on input line 73.
 
 LaTeX Info: Redefining \. on input line 73.
 LaTeX Info: Redefining \% on input line 73.
-<Escudo-UNAM.pdf, id=264, 300.51309pt x 337.88977pt>
+<Escudo-UNAM.pdf, id=220, 300.51309pt x 337.88977pt>
 File: Escudo-UNAM.pdf Graphic file (type pdf)
 <use Escudo-UNAM.pdf>
 Package pdftex.def Info: Escudo-UNAM.pdf  used on input line 80.
@@ -911,7 +911,7 @@ Overfull \hbox (20.23529pt too wide) in paragraph at lines 78--95
 []$[]$ $[]$ 
  []
 
-<logo-ciencias.png, id=265, 405.6756pt x 451.6875pt>
+<logo-ciencias.png, id=221, 405.6756pt x 451.6875pt>
 File: logo-ciencias.png Graphic file (type png)
 <use logo-ciencias.png>
 Package pdftex.def Info: logo-ciencias.png  used on input line 107.
@@ -945,10 +945,10 @@ Overfull \hbox (23.17271pt too wide) in paragraph at lines 6--7
 LaTeX Info: Redefining \. on input line 1.
 LaTeX Info: Redefining \% on input line 1.
  [4]
-LaTeX Info: Redefining \. on input line 63.
-LaTeX Info: Redefining \% on input line 63.
+LaTeX Info: Redefining \. on input line 64.
+LaTeX Info: Redefining \% on input line 64.
 Package babel Info: 'spanish' activates 'spanish' shorthands.
-(babel)             Reported on input line 63.
+(babel)             Reported on input line 64.
  [5])
 \tf@toc=\write5
 \openout5 = `TesisUNAM.toc'.
@@ -959,7 +959,7 @@ LaTeX Info: Redefining \% on input line 146.
 LaTeX Info: Redefining \. on input line 1.
 LaTeX Info: Redefining \% on input line 1.
 
-Overfull \hbox (0.2439pt too wide) in paragraph at lines 10--10
+Overfull \hbox (0.2439pt too wide) in paragraph at lines 16--16
  [][] [][]\T1/cmr/m/n/12 Evolución de $\OML/cmm/m/it/12 RMSD\OT1/cmr/m/n/12 (\O
 ML/cmm/m/it/12 x\OT1/cmr/m/n/12 )\OML/cmm/m/it/12 ;  RMSD\OT1/cmr/m/n/12 (\OML/
 cmm/m/it/12 y\OT1/cmr/m/n/12 )$ \T1/cmr/m/n/12 pa-ra $\OML/cmm/m/it/12 ^^L \OT1
@@ -967,7 +967,7 @@ cmm/m/it/12 y\OT1/cmr/m/n/12 )$ \T1/cmr/m/n/12 pa-ra $\OML/cmm/m/it/12 ^^L \OT1
  []
 
 
-Overfull \hbox (0.2439pt too wide) in paragraph at lines 11--11
+Overfull \hbox (0.2439pt too wide) in paragraph at lines 17--17
  [][] [][]\T1/cmr/m/n/12 Evolución de $\OML/cmm/m/it/12 RMSD\OT1/cmr/m/n/12 (\O
 ML/cmm/m/it/12 x\OT1/cmr/m/n/12 )\OML/cmm/m/it/12 ;  RMSD\OT1/cmr/m/n/12 (\OML/
 cmm/m/it/12 y\OT1/cmr/m/n/12 )$ \T1/cmr/m/n/12 pa-ra $\OML/cmm/m/it/12 ^^L \OT1
@@ -975,7 +975,7 @@ cmm/m/it/12 y\OT1/cmr/m/n/12 )$ \T1/cmr/m/n/12 pa-ra $\OML/cmm/m/it/12 ^^L \OT1
  []
 
 
-Overfull \hbox (0.2439pt too wide) in paragraph at lines 12--12
+Overfull \hbox (0.2439pt too wide) in paragraph at lines 18--18
  [][] [][]\T1/cmr/m/n/12 Evolución de $\OML/cmm/m/it/12 RMSD\OT1/cmr/m/n/12 (\O
 ML/cmm/m/it/12 x\OT1/cmr/m/n/12 )\OML/cmm/m/it/12 ;  RMSD\OT1/cmr/m/n/12 (\OML/
 cmm/m/it/12 y\OT1/cmr/m/n/12 )$ \T1/cmr/m/n/12 pa-ra $\OML/cmm/m/it/12 ^^L \OT1
@@ -1014,84 +1014,87 @@ LaTeX Info: Redefining \% on input line 110.
 LaTeX Info: Redefining \. on input line 138.
 LaTeX Info: Redefining \% on input line 138.
  [6]
-LaTeX Info: Redefining \. on input line 188.
-LaTeX Info: Redefining \% on input line 188.
+LaTeX Info: Redefining \. on input line 178.
+LaTeX Info: Redefining \% on input line 178.
  [7]
-LaTeX Info: Redefining \. on input line 225.
-LaTeX Info: Redefining \% on input line 225.
+LaTeX Info: Redefining \. on input line 215.
+LaTeX Info: Redefining \% on input line 215.
  [8]
-LaTeX Info: Redefining \. on input line 280.
-LaTeX Info: Redefining \% on input line 280.
+LaTeX Info: Redefining \. on input line 270.
+LaTeX Info: Redefining \% on input line 270.
  [9]
-LaTeX Info: Redefining \. on input line 322.
-LaTeX Info: Redefining \% on input line 322.
+LaTeX Info: Redefining \. on input line 312.
+LaTeX Info: Redefining \% on input line 312.
  [10]
-LaTeX Info: Redefining \. on input line 345.
-LaTeX Info: Redefining \% on input line 345.
+LaTeX Info: Redefining \. on input line 335.
+LaTeX Info: Redefining \% on input line 335.
  [11]
-LaTeX Info: Redefining \. on input line 391.
-LaTeX Info: Redefining \% on input line 391.
+LaTeX Info: Redefining \. on input line 381.
+LaTeX Info: Redefining \% on input line 381.
  [12]
-LaTeX Info: Redefining \. on input line 437.
-LaTeX Info: Redefining \% on input line 437.
+LaTeX Info: Redefining \. on input line 427.
+LaTeX Info: Redefining \% on input line 427.
  [13]
 
 Package amsmath Warning: Cannot use `split' here;
-(amsmath)                trying to recover with `aligned' on input line 442.
+(amsmath)                trying to recover with `aligned' on input line 432.
 
-LaTeX Info: Redefining \. on input line 461.
-LaTeX Info: Redefining \% on input line 461.
+LaTeX Info: Redefining \. on input line 460.
+LaTeX Info: Redefining \% on input line 460.
 [14]
-LaTeX Info: Redefining \. on input line 507.
-LaTeX Info: Redefining \% on input line 507.
+LaTeX Info: Redefining \. on input line 499.
+LaTeX Info: Redefining \% on input line 499.
  [15]
-LaTeX Info: Redefining \. on input line 549.
-LaTeX Info: Redefining \% on input line 549.
+LaTeX Info: Redefining \. on input line 541.
+LaTeX Info: Redefining \% on input line 541.
  [16]
-LaTeX Info: Redefining \. on input line 588.
-LaTeX Info: Redefining \% on input line 588.
+LaTeX Info: Redefining \. on input line 579.
+LaTeX Info: Redefining \% on input line 579.
  [17]
-LaTeX Info: Redefining \. on input line 626.
-LaTeX Info: Redefining \% on input line 626.
+LaTeX Info: Redefining \. on input line 622.
+LaTeX Info: Redefining \% on input line 622.
  [18]
+LaTeX Info: Redefining \. on input line 643.
+LaTeX Info: Redefining \% on input line 643.
+ [19]
 
-LaTeX Warning: Reference `ref40gitterman' on page 19 undefined on input line 65
-0.
+LaTeX Warning: Reference `ref40gitterman' on page 20 undefined on input line 65
+4.
 
-LaTeX Info: Redefining \. on input line 651.
-LaTeX Info: Redefining \% on input line 651.
-[19]
-LaTeX Info: Redefining \. on input line 668.
-LaTeX Info: Redefining \% on input line 668.
- [20]
-LaTeX Info: Redefining \. on input line 679.
-LaTeX Info: Redefining \% on input line 679.
+LaTeX Info: Redefining \. on input line 669.
+LaTeX Info: Redefining \% on input line 669.
+[20]
+LaTeX Info: Redefining \. on input line 678.
+LaTeX Info: Redefining \% on input line 678.
  [21]
 LaTeX Info: Redefining \. on input line 710.
 LaTeX Info: Redefining \% on input line 710.
  [22]
-LaTeX Info: Redefining \. on input line 722.
-LaTeX Info: Redefining \% on input line 722.
+LaTeX Info: Redefining \. on input line 724.
+LaTeX Info: Redefining \% on input line 724.
  [23]
-LaTeX Info: Redefining \. on input line 757.
-LaTeX Info: Redefining \% on input line 757.
+LaTeX Info: Redefining \. on input line 753.
+LaTeX Info: Redefining \% on input line 753.
  [24]
 
 Package amsmath Warning: Cannot use `split' here;
-(amsmath)                trying to recover with `aligned' on input line 787.
+(amsmath)                trying to recover with `aligned' on input line 791.
 
-LaTeX Info: Redefining \. on input line 798.
-LaTeX Info: Redefining \% on input line 798.
+LaTeX Info: Redefining \. on input line 793.
+LaTeX Info: Redefining \% on input line 793.
 [25]
 LaTeX Info: Redefining \. on input line 817.
 LaTeX Info: Redefining \% on input line 817.
  [26]
 LaTeX Info: Redefining \. on input line 843.
 LaTeX Info: Redefining \% on input line 843.
- [27]) (./Contenido/preliminar.tex
+ [27]
+LaTeX Info: Redefining \. on input line 864.
+LaTeX Info: Redefining \% on input line 864.
+ [28]) (./Contenido/preliminar.tex
 LaTeX Info: Redefining \. on input line 1.
 LaTeX Info: Redefining \% on input line 1.
- [28]
+ [29]
 Cap\'{\i }tulo 3.
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
@@ -1105,42 +1108,36 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `math shift' on input line 2.
 
-[29
+[30
 
 ]
-LaTeX Info: Redefining \. on input line 68.
-LaTeX Info: Redefining \% on input line 68.
- [30]
-LaTeX Info: Redefining \. on input line 122.
-LaTeX Info: Redefining \% on input line 122.
- [31]
-LaTeX Info: Redefining \. on input line 152.
-LaTeX Info: Redefining \% on input line 152.
- [32]) (./Contenido/resultados.tex
+LaTeX Info: Redefining \. on input line 83.
+LaTeX Info: Redefining \% on input line 83.
+ [31]) (./Contenido/resultados.tex
 LaTeX Info: Redefining \. on input line 1.
 LaTeX Info: Redefining \% on input line 1.
- [33]
+ [32]
 Cap\'{\i }tulo 4.
-[34
+[33
 
 ]
-<betaneg_0_01_cota.png, id=841, 602.25pt x 401.5pt>
+<betaneg_0_01_cota.png, id=781, 602.25pt x 401.5pt>
 File: betaneg_0_01_cota.png Graphic file (type png)
 <use betaneg_0_01_cota.png>
 Package pdftex.def Info: betaneg_0_01_cota.png  used on input line 14.
 (pdftex.def)             Requested size: 137.67587pt x 91.78555pt.
-<betaneg_0_5_cota.png, id=842, 602.25pt x 401.5pt>
+<betaneg_0_5_cota.png, id=782, 602.25pt x 401.5pt>
 File: betaneg_0_5_cota.png Graphic file (type png)
 <use betaneg_0_5_cota.png>
 Package pdftex.def Info: betaneg_0_5_cota.png  used on input line 20.
 (pdftex.def)             Requested size: 137.67587pt x 91.78555pt.
-<betaneg_1_cota.png, id=843, 602.25pt x 401.5pt>
+<betaneg_1_cota.png, id=783, 602.25pt x 401.5pt>
 File: betaneg_1_cota.png Graphic file (type png)
 <use betaneg_1_cota.png>
 Package pdftex.def Info: betaneg_1_cota.png  used on input line 26.
 (pdftex.def)             Requested size: 137.67587pt x 91.78555pt.
 <../../CODIGOS/resultados_finales/Energias/Energias_[0.01, 1.0, 0.6693823626688
-489].png, id=844, 803.0pt x 702.625pt>
+489].png, id=784, 803.0pt x 702.625pt>
 File: ../../CODIGOS/resultados_finales/Energias/Energias_[0.01, 1.0, 0.66938236
 26688489].png Graphic file (type png)
 <use ../../CODIGOS/resultados_finales/Energias/Energias_[0.01, 1.0, 0.669382362
@@ -1149,7 +1146,7 @@ Package pdftex.def Info: ../../CODIGOS/resultados_finales/Energias/Energias_[0.
 01, 1.0, 0.6693823626688489].png  used on input line 44.
 (pdftex.def)             Requested size: 137.67587pt x 120.46318pt.
 <../../CODIGOS/resultados_finales/Energias/Energias_[0.05, 1.0, 0.6693823626688
-489].png, id=845, 803.0pt x 702.625pt>
+489].png, id=785, 803.0pt x 702.625pt>
 File: ../../CODIGOS/resultados_finales/Energias/Energias_[0.05, 1.0, 0.66938236
 26688489].png Graphic file (type png)
 <use ../../CODIGOS/resultados_finales/Energias/Energias_[0.05, 1.0, 0.669382362
@@ -1158,7 +1155,7 @@ Package pdftex.def Info: ../../CODIGOS/resultados_finales/Energias/Energias_[0.
 05, 1.0, 0.6693823626688489].png  used on input line 50.
 (pdftex.def)             Requested size: 137.67587pt x 120.46318pt.
 <../../CODIGOS/resultados_finales/Energias/Energias_[0.1, 1.0, 0.66938236266884
-89].png, id=846, 803.0pt x 702.625pt>
+89].png, id=786, 803.0pt x 702.625pt>
 File: ../../CODIGOS/resultados_finales/Energias/Energias_[0.1, 1.0, 0.669382362
 6688489].png Graphic file (type png)
 <use ../../CODIGOS/resultados_finales/Energias/Energias_[0.1, 1.0, 0.6693823626
@@ -1175,133 +1172,195 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `math shift' on input line 65.
 
-LaTeX Info: Redefining \. on input line 71.
-LaTeX Info: Redefining \% on input line 71.
-[35 <./betaneg_0_01_cota.png> <./betaneg_0_5_cota.png> <./betaneg_1_cota.png> <
+<../../CODIGOS/solsobreBeta_f_a_0.63_f_b_0.66_f_c_0.75_f_d_0.84.png, id=788, 90
+3.375pt x 501.875pt>
+File: ../../CODIGOS/solsobreBeta_f_a_0.63_f_b_0.66_f_c_0.75_f_d_0.84.png Graphi
+c file (type png)
+<use ../../CODIGOS/solsobreBeta_f_a_0.63_f_b_0.66_f_c_0.75_f_d_0.84.png>
+Package pdftex.def Info: ../../CODIGOS/solsobreBeta_f_a_0.63_f_b_0.66_f_c_0.75_
+f_d_0.84.png  used on input line 71.
+(pdftex.def)             Requested size: 344.1862pt x 191.2199pt.
+LaTeX Info: Redefining \. on input line 74.
+LaTeX Info: Redefining \% on input line 74.
+[34 <./betaneg_0_01_cota.png> <./betaneg_0_5_cota.png> <./betaneg_1_cota.png> <
 ../../CODIGOS/resultados_finales/Energias/Energias_[0.01, 1.0, 0.66938236266884
 89].png> <../../CODIGOS/resultados_finales/Energias/Energias_[0.05, 1.0, 0.6693
 823626688489].png> <../../CODIGOS/resultados_finales/Energias/Energias_[0.1, 1.
 0, 0.6693823626688489].png>]
-Overfull \hbox (0.99692pt too wide) in paragraph at lines 71--71
+<../../CODIGOS/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8]_original.png, id=796, 602
+.25pt x 401.5pt>
+File: ../../CODIGOS/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8]_original.png Graphic
+ file (type png)
+<use ../../CODIGOS/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8]_original.png>
+Package pdftex.def Info: ../../CODIGOS/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8]_o
+riginal.png  used on input line 78.
+(pdftex.def)             Requested size: 298.2919pt x 198.8687pt.
+LaTeX Info: Redefining \. on input line 83.
+LaTeX Info: Redefining \% on input line 83.
+ [35 <../../CODIGOS/solsobreBeta_f_a_0.63_f_b_0.66_f_c_0.75_f_d_0.84.png> <../.
+./CODIGOS/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8]_original.png>]
+<../../CODIGOS/solsobreBeta_LE_f_a_0.63_f_b_0.66_f_c_0.75_f_d_0.84.png, id=803,
+ 903.375pt x 501.875pt>
+File: ../../CODIGOS/solsobreBeta_LE_f_a_0.63_f_b_0.66_f_c_0.75_f_d_0.84.png Gra
+phic file (type png)
+<use ../../CODIGOS/solsobreBeta_LE_f_a_0.63_f_b_0.66_f_c_0.75_f_d_0.84.png>
+Package pdftex.def Info: ../../CODIGOS/solsobreBeta_LE_f_a_0.63_f_b_0.66_f_c_0.
+75_f_d_0.84.png  used on input line 89.
+(pdftex.def)             Requested size: 344.1862pt x 191.2199pt.
+<../../CODIGOS/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8]_LE.png, id=804, 602.25pt 
+x 401.5pt>
+File: ../../CODIGOS/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8]_LE.png Graphic file 
+(type png)
+<use ../../CODIGOS/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8]_LE.png>
+Package pdftex.def Info: ../../CODIGOS/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8]_L
+E.png  used on input line 96.
+(pdftex.def)             Requested size: 298.2919pt x 198.8687pt.
+LaTeX Info: Redefining \. on input line 101.
+LaTeX Info: Redefining \% on input line 101.
+ [36 <../../CODIGOS/solsobreBeta_LE_f_a_0.63_f_b_0.66_f_c_0.75_f_d_0.84.png> <.
+./../CODIGOS/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8]_LE.png>]
+<../../CODIGOS/solsobreBeta_Mathieu_f_a_0.63_f_b_0.66_f_c_0.75_f_d_0.84.png, id
+=810, 903.375pt x 501.875pt>
+File: ../../CODIGOS/solsobreBeta_Mathieu_f_a_0.63_f_b_0.66_f_c_0.75_f_d_0.84.pn
+g Graphic file (type png)
+<use ../../CODIGOS/solsobreBeta_Mathieu_f_a_0.63_f_b_0.66_f_c_0.75_f_d_0.84.png
+>
+Package pdftex.def Info: ../../CODIGOS/solsobreBeta_Mathieu_f_a_0.63_f_b_0.66_f
+_c_0.75_f_d_0.84.png  used on input line 107.
+(pdftex.def)             Requested size: 344.1862pt x 191.2199pt.
+<../../CODIGOS/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8]_Mathieu.png, id=811, 602.
+25pt x 401.5pt>
+File: ../../CODIGOS/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8]_Mathieu.png Graphic 
+file (type png)
+<use ../../CODIGOS/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8]_Mathieu.png>
+Package pdftex.def Info: ../../CODIGOS/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8]_M
+athieu.png  used on input line 114.
+(pdftex.def)             Requested size: 298.2919pt x 198.8687pt.
+LaTeX Info: Redefining \. on input line 119.
+LaTeX Info: Redefining \% on input line 119.
+
+[37 <../../CODIGOS/solsobreBeta_Mathieu_f_a_0.63_f_b_0.66_f_c_0.75_f_d_0.84.png
+> <../../CODIGOS/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8]_Mathieu.png>]
+Overfull \hbox (0.99692pt too wide) in paragraph at lines 125--125
 []\T1/cmr/bx/n/17.28 Comparaciones ex-pe-ri-men-ta-les pa-ra ré-gi-men de ba-
  []
 
 <../../CODIGOS/resultados_finales/DifLLE/DifLLE_tfinal_x_o_200_[0.2, 0.25, 0.3,
- 0.4]_f-1.4.png, id=857, 800.9925pt x 803.0pt>
+ 0.4]_f-1.4.png, id=819, 800.9925pt x 803.0pt>
 File: ../../CODIGOS/resultados_finales/DifLLE/DifLLE_tfinal_x_o_200_[0.2, 0.25,
  0.3, 0.4]_f-1.4.png Graphic file (type png)
 <use ../../CODIGOS/resultados_finales/DifLLE/DifLLE_tfinal_x_o_200_[0.2, 0.25, 
 0.3, 0.4]_f-1.4.png>
 Package pdftex.def Info: ../../CODIGOS/resultados_finales/DifLLE/DifLLE_tfinal_
-x_o_200_[0.2, 0.25, 0.3, 0.4]_f-1.4.png  used on input line 76.
+x_o_200_[0.2, 0.25, 0.3, 0.4]_f-1.4.png  used on input line 130.
 (pdftex.def)             Requested size: 206.51031pt x 207.02293pt.
 <../../CODIGOS/resultados_finales/DifLLE/DifLLE_tfinal_x_o_200_[0.4, 0.45, 0.5,
- 0.6]_f-1.4.png, id=858, 800.9925pt x 803.0pt>
+ 0.6]_f-1.4.png, id=820, 800.9925pt x 803.0pt>
 File: ../../CODIGOS/resultados_finales/DifLLE/DifLLE_tfinal_x_o_200_[0.4, 0.45,
  0.5, 0.6]_f-1.4.png Graphic file (type png)
 <use ../../CODIGOS/resultados_finales/DifLLE/DifLLE_tfinal_x_o_200_[0.4, 0.45, 
 0.5, 0.6]_f-1.4.png>
 Package pdftex.def Info: ../../CODIGOS/resultados_finales/DifLLE/DifLLE_tfinal_
-x_o_200_[0.4, 0.45, 0.5, 0.6]_f-1.4.png  used on input line 83.
+x_o_200_[0.4, 0.45, 0.5, 0.6]_f-1.4.png  used on input line 137.
 (pdftex.def)             Requested size: 206.51031pt x 207.02293pt.
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
 <../../CODIGOS/resultados_finales/DifLLE/DifLLE_tfinal_x_o_200_[0.8, 0.85, 0.9,
- 1.0]_f-1.4.png, id=859, 800.9925pt x 803.0pt>
+ 1.0]_f-1.4.png, id=821, 800.9925pt x 803.0pt>
 File: ../../CODIGOS/resultados_finales/DifLLE/DifLLE_tfinal_x_o_200_[0.8, 0.85,
  0.9, 1.0]_f-1.4.png Graphic file (type png)
 <use ../../CODIGOS/resultados_finales/DifLLE/DifLLE_tfinal_x_o_200_[0.8, 0.85, 
 0.9, 1.0]_f-1.4.png>
 Package pdftex.def Info: ../../CODIGOS/resultados_finales/DifLLE/DifLLE_tfinal_
-x_o_200_[0.8, 0.85, 0.9, 1.0]_f-1.4.png  used on input line 90.
+x_o_200_[0.8, 0.85, 0.9, 1.0]_f-1.4.png  used on input line 144.
 (pdftex.def)             Requested size: 206.51031pt x 207.02293pt.
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-LaTeX Info: Redefining \. on input line 96.
-LaTeX Info: Redefining \% on input line 96.
-[36 <../../CODIGOS/resultados_finales/DifLLE/DifLLE_tfinal_x_o_200_[0.2, 0.25, 
+LaTeX Info: Redefining \. on input line 150.
+LaTeX Info: Redefining \% on input line 150.
+[38 <../../CODIGOS/resultados_finales/DifLLE/DifLLE_tfinal_x_o_200_[0.2, 0.25, 
 0.3, 0.4]_f-1.4.png>]
 <../../CODIGOS/resultados_finales/DifLLE/DifLLE_tfinal_x_o_200_0.40_f-1.4.png, 
-id=864, 602.25pt x 401.5pt>
+id=826, 602.25pt x 401.5pt>
 File: ../../CODIGOS/resultados_finales/DifLLE/DifLLE_tfinal_x_o_200_0.40_f-1.4.
 png Graphic file (type png)
 <use ../../CODIGOS/resultados_finales/DifLLE/DifLLE_tfinal_x_o_200_0.40_f-1.4.p
 ng>
 Package pdftex.def Info: ../../CODIGOS/resultados_finales/DifLLE/DifLLE_tfinal_
-x_o_200_0.40_f-1.4.png  used on input line 104.
+x_o_200_0.40_f-1.4.png  used on input line 158.
 (pdftex.def)             Requested size: 137.67587pt x 91.78555pt.
 
-Underfull \hbox (badness 10000) in paragraph at lines 105--105
+Underfull \hbox (badness 10000) in paragraph at lines 159--159
 []\T1/cmr/m/n/10.95 (a) |Re-sul-ta-dos de
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 105--105
+Underfull \hbox (badness 10000) in paragraph at lines 159--159
 \OML/cmm/m/it/10.95 RMSD\OT1/cmr/m/n/10.95 (\OML/cmm/m/it/10.95 x\OT1/cmr/m/n/1
 0.95 )\OML/cmm/m/it/10.95 ; RMSD\OT1/cmr/m/n/10.95 (\OML/cmm/m/it/10.95 y\OT1/c
 mr/m/n/10.95 )$
  []
 
 <../../CODIGOS/resultados_finales/DifLLE/DifLLE_tfinal_x_o_200_0.60_f-1.4.png, 
-id=865, 602.25pt x 401.5pt>
+id=827, 602.25pt x 401.5pt>
 File: ../../CODIGOS/resultados_finales/DifLLE/DifLLE_tfinal_x_o_200_0.60_f-1.4.
 png Graphic file (type png)
 <use ../../CODIGOS/resultados_finales/DifLLE/DifLLE_tfinal_x_o_200_0.60_f-1.4.p
 ng>
 Package pdftex.def Info: ../../CODIGOS/resultados_finales/DifLLE/DifLLE_tfinal_
-x_o_200_0.60_f-1.4.png  used on input line 110.
+x_o_200_0.60_f-1.4.png  used on input line 164.
 (pdftex.def)             Requested size: 137.67587pt x 91.78555pt.
 
-Underfull \hbox (badness 10000) in paragraph at lines 111--111
+Underfull \hbox (badness 10000) in paragraph at lines 165--165
 []\T1/cmr/m/n/10.95 (b) |Re-sul-ta-dos de
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 111--111
+Underfull \hbox (badness 10000) in paragraph at lines 165--165
 \OML/cmm/m/it/10.95 RMSD\OT1/cmr/m/n/10.95 (\OML/cmm/m/it/10.95 x\OT1/cmr/m/n/1
 0.95 )\OML/cmm/m/it/10.95 ; RMSD\OT1/cmr/m/n/10.95 (\OML/cmm/m/it/10.95 y\OT1/c
 mr/m/n/10.95 )$
  []
 
 <../../CODIGOS/resultados_finales/DifLLE/DifLLE_tfinal_x_o_200_0.80_f-1.4.png, 
-id=866, 602.25pt x 401.5pt>
+id=828, 602.25pt x 401.5pt>
 File: ../../CODIGOS/resultados_finales/DifLLE/DifLLE_tfinal_x_o_200_0.80_f-1.4.
 png Graphic file (type png)
 <use ../../CODIGOS/resultados_finales/DifLLE/DifLLE_tfinal_x_o_200_0.80_f-1.4.p
 ng>
 Package pdftex.def Info: ../../CODIGOS/resultados_finales/DifLLE/DifLLE_tfinal_
-x_o_200_0.80_f-1.4.png  used on input line 115.
+x_o_200_0.80_f-1.4.png  used on input line 169.
 (pdftex.def)             Requested size: 137.67587pt x 91.78555pt.
 
-Underfull \hbox (badness 10000) in paragraph at lines 116--116
+Underfull \hbox (badness 10000) in paragraph at lines 170--170
 []\T1/cmr/m/n/10.95 (c) |Re-sul-ta-dos de
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 116--116
+Underfull \hbox (badness 10000) in paragraph at lines 170--170
 \OML/cmm/m/it/10.95 RMSD\OT1/cmr/m/n/10.95 (\OML/cmm/m/it/10.95 x\OT1/cmr/m/n/1
 0.95 )\OML/cmm/m/it/10.95 ; RMSD\OT1/cmr/m/n/10.95 (\OML/cmm/m/it/10.95 y\OT1/c
 mr/m/n/10.95 )$
  []
 
 <../../CODIGOS/resultados_finales/DifLLE/DifLLE_tfinal_x_o_200_1.0_f-1.4.png, i
-d=867, 602.25pt x 401.5pt>
+d=829, 602.25pt x 401.5pt>
 File: ../../CODIGOS/resultados_finales/DifLLE/DifLLE_tfinal_x_o_200_1.0_f-1.4.p
 ng Graphic file (type png)
 <use ../../CODIGOS/resultados_finales/DifLLE/DifLLE_tfinal_x_o_200_1.0_f-1.4.pn
 g>
 Package pdftex.def Info: ../../CODIGOS/resultados_finales/DifLLE/DifLLE_tfinal_
-x_o_200_1.0_f-1.4.png  used on input line 121.
+x_o_200_1.0_f-1.4.png  used on input line 175.
 (pdftex.def)             Requested size: 137.67587pt x 91.78555pt.
 
-Underfull \hbox (badness 10000) in paragraph at lines 122--122
+Underfull \hbox (badness 10000) in paragraph at lines 176--176
 []\T1/cmr/m/n/10.95 (d) |Re-sul-ta-dos de
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 122--122
+Underfull \hbox (badness 10000) in paragraph at lines 176--176
 \OML/cmm/m/it/10.95 RMSD\OT1/cmr/m/n/10.95 (\OML/cmm/m/it/10.95 x\OT1/cmr/m/n/1
 0.95 )\OML/cmm/m/it/10.95 ; RMSD\OT1/cmr/m/n/10.95 (\OML/cmm/m/it/10.95 y\OT1/c
 mr/m/n/10.95 )$
@@ -1310,24 +1369,27 @@ mr/m/n/10.95 )$
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-LaTeX Info: Redefining \. on input line 130.
-LaTeX Info: Redefining \% on input line 130.
-[37 <../../CODIGOS/resultados_finales/DifLLE/DifLLE_tfinal_x_o_200_[0.4, 0.45, 
+LaTeX Info: Redefining \. on input line 184.
+LaTeX Info: Redefining \% on input line 184.
+[39 <../../CODIGOS/resultados_finales/DifLLE/DifLLE_tfinal_x_o_200_[0.4, 0.45, 
 0.5, 0.6]_f-1.4.png> <../../CODIGOS/resultados_finales/DifLLE/DifLLE_tfinal_x_o
 _200_[0.8, 0.85, 0.9, 1.0]_f-1.4.png>]) (./Contenido/conclusiones.tex
 LaTeX Info: Redefining \. on input line 1.
 LaTeX Info: Redefining \% on input line 1.
- [38 <../../CODIGOS/resultados_finales/DifLLE/DifLLE_tfinal_x_o_200_0.40_f-1.4.
+ [40 <../../CODIGOS/resultados_finales/DifLLE/DifLLE_tfinal_x_o_200_0.40_f-1.4.
 png> <../../CODIGOS/resultados_finales/DifLLE/DifLLE_tfinal_x_o_200_0.60_f-1.4.
 png> <../../CODIGOS/resultados_finales/DifLLE/DifLLE_tfinal_x_o_200_0.80_f-1.4.
 png> <../../CODIGOS/resultados_finales/DifLLE/DifLLE_tfinal_x_o_200_1.0_f-1.4.p
 ng>]
 Cap\'{\i }tulo 5.
-) (./Contenido/anexos.tex [39
+[41
 
-]
+]) (./Contenido/anexos.tex
+LaTeX Info: Redefining \. on input line 1.
+LaTeX Info: Redefining \% on input line 1.
+ [42]
 Cap\'{\i }tulo 6.
-[40
+[43
 
 ] (/usr/share/texmf-dist/tex/latex/listings/lstlang1.sty
 File: lstlang1.sty 2025/11/14 1.11b listings language file
@@ -1342,28 +1404,28 @@ Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on i
 nput line 34.
 LaTeX Info: Redefining \. on input line 49.
 LaTeX Info: Redefining \% on input line 49.
- [41{/usr/share/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc}]
+ [44{/usr/share/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc}]
 LaTeX Info: Redefining \. on input line 76.
 LaTeX Info: Redefining \% on input line 76.
- [42]
+ [45]
 Overfull \hbox (20.37216pt too wide) in paragraph at lines 94--96
 [][][][][][][][][][][][][][][][][][][][][][][][][][] 
  []
 
 LaTeX Info: Redefining \. on input line 106.
 LaTeX Info: Redefining \% on input line 106.
-[43]) (./TesisUNAM.bbl
+[46]) (./TesisUNAM.bbl
 LaTeX Info: Redefining \. on input line 1.
 LaTeX Info: Redefining \% on input line 1.
- [44] [45
+ [47] [48
 
 ]
 LaTeX Info: Redefining \. on input line 103.
 LaTeX Info: Redefining \% on input line 103.
- [46])
+ [49])
 LaTeX Info: Redefining \. on input line 165.
 LaTeX Info: Redefining \% on input line 165.
- [47] (./TesisUNAM.aux
+ [50] (./TesisUNAM.aux
 LaTeX Info: Redefining \. on input line 11.
 LaTeX Info: Redefining \% on input line 11.
 )
@@ -1376,20 +1438,20 @@ L3 programming layer <2026-01-19>
 LaTeX Warning: There were undefined references.
 
 Package rerunfilecheck Info: File `TesisUNAM.out' has not changed.
-(rerunfilecheck)             Checksum: 69C0062AB1DA5DC1FC36021976EB47B4;13715.
+(rerunfilecheck)             Checksum: 4BB1FC6DE34B1802331575C266D0D6F3;11230.
  )
 (\end occurred inside a group at level 1)
 
 ### semi simple group (level 1) entered at line 2 (\begingroup)
 ### bottom level 
 Here is how much of TeX's memory you used:
- 28226 strings out of 469380
- 507272 string characters out of 5467567
- 1170233 words of memory out of 5000000
- 56071 multiletter control sequences out of 15000+600000
- 654940 words of font info for 99 fonts, out of 8000000 for 9000
+ 28251 strings out of 469380
+ 510169 string characters out of 5467567
+ 1171020 words of memory out of 5000000
+ 56108 multiletter control sequences out of 15000+600000
+ 654239 words of font info for 98 fonts, out of 8000000 for 9000
  85 hyphenation exceptions out of 8191
- 84i,15n,94p,1384b,1396s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 84i,15n,94p,1384b,1394s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pf
 b></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/
 texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></usr/share/texmf-dist/fon
@@ -1402,23 +1464,22 @@ ic/amsfonts/cm/cmsy10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm
 /cmsy6.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></us
 r/share/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></usr/share/t
 exmf-dist/fonts/type1/public/cm-super/sfbi1200.pfb></usr/share/texmf-dist/fonts
-/type1/public/cm-super/sfbi1440.pfb></usr/share/texmf-dist/fonts/type1/public/c
-m-super/sfbx1200.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfbx144
-0.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfbx1728.pfb></usr/sha
-re/texmf-dist/fonts/type1/public/cm-super/sfbx2488.pfb></usr/share/texmf-dist/f
-onts/type1/public/cm-super/sfcc1200.pfb></usr/share/texmf-dist/fonts/type1/publ
-ic/cm-super/sfcc1440.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfc
-c2074.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfrm0800.pfb></usr
-/share/texmf-dist/fonts/type1/public/cm-super/sfrm1095.pfb></usr/share/texmf-di
-st/fonts/type1/public/cm-super/sfrm1200.pfb></usr/share/texmf-dist/fonts/type1/
-public/cm-super/sfrm1440.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super
-/sfsl1200.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfti1200.pfb><
-/usr/share/texmf-dist/fonts/type1/public/cm-super/sftt1200.pfb></usr/share/texm
-f-dist/fonts/type1/public/cm-super/sfxc1200.pfb>
-Output written on TesisUNAM.pdf (55 pages, 1657223 bytes).
+/type1/public/cm-super/sfbx1200.pfb></usr/share/texmf-dist/fonts/type1/public/c
+m-super/sfbx1440.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfbx172
+8.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfbx2488.pfb></usr/sha
+re/texmf-dist/fonts/type1/public/cm-super/sfcc1200.pfb></usr/share/texmf-dist/f
+onts/type1/public/cm-super/sfcc1440.pfb></usr/share/texmf-dist/fonts/type1/publ
+ic/cm-super/sfcc2074.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfr
+m0800.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfrm1095.pfb></usr
+/share/texmf-dist/fonts/type1/public/cm-super/sfrm1200.pfb></usr/share/texmf-di
+st/fonts/type1/public/cm-super/sfrm1440.pfb></usr/share/texmf-dist/fonts/type1/
+public/cm-super/sfsl1200.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super
+/sfti1200.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sftt1200.pfb><
+/usr/share/texmf-dist/fonts/type1/public/cm-super/sfxc1200.pfb>
+Output written on TesisUNAM.pdf (58 pages, 2033167 bytes).
 PDF statistics:
- 1173 PDF objects out of 1200 (max. 8388607)
- 1028 compressed objects within 11 object streams
- 341 named destinations out of 1000 (max. 500000)
- 600 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 1140 PDF objects out of 1200 (max. 8388607)
+ 989 compressed objects within 10 object streams
+ 330 named destinations out of 1000 (max. 500000)
+ 542 words of extra memory for PDF output out of 10000 (max. 10000000)
 

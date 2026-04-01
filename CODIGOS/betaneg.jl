@@ -46,7 +46,7 @@ sol_05 = solve(probl05, Tsit5(), reltol=1e-8, abstol=1e-8, callback=cb)
 
 theta = [exp(-Ω5[1]*t) for t in sol_05.t]
 y = [i[2] for i in sol_05.u]
-dif = log10.(abs.((y-theta)))
+dif = log.(abs.((y-theta)))
 DF = DataFrame(x=sol_05.t, y=dif)
 lineal = lm(@formula(y ~ x), DF)
 y2 = LinealPlot!(sol_05.t, coef(lineal)[2], coef(lineal)[1])
@@ -56,7 +56,7 @@ dif,
 label = L"$v-\Theta$",
 title=L"$v-\Theta$ con $\beta = -0.5$",
 xlabel=L"$t$",
-ylabel=L"$v-\Theta$, escala $log_{10}$")
+ylabel=L"$v-\Theta$, escala $ln$")
 plot!(sol_05.t, y2, label = "Ajuste lineal")
 savefig("/home/edvku/Documentos/Tesis/DOCS/Manuscrito/betaneg_0_5_cota.png")
 
@@ -68,7 +68,7 @@ sol_10 = solve(probl10, Tsit5(), reltol=1e-8, abstol=1e-8, callback=cb)
 
 theta = [exp(-Ω10[1]*t) for t in sol_10.t]
 y = [i[2] for i in sol_10.u]
-dif = log10.(abs.((y-theta).+1e-5))
+dif = log.(abs.((y-theta).+1e-5))
 DF = DataFrame(x=sol_10.t, y=dif)
 lineal = lm(@formula(y ~ x), DF)
 y2 = LinealPlot!(sol_10.t, coef(lineal)[2], coef(lineal)[1])
@@ -79,7 +79,7 @@ dif,
 label = L"$v-\Theta$",
 title=L"$v-\Theta$ con $\beta = -1$",
 xlabel=L"$t$",
-ylabel=L"$v-\Theta$, escala $log_{10}$")
+ylabel=L"$v-\Theta$, escala $ln$")
 plot!(sol_10.t, y2, label = "Ajuste lineal")
 savefig("/home/edvku/Documentos/Tesis/DOCS/Manuscrito/betaneg_1_cota.png")
 
@@ -90,7 +90,7 @@ sol_ = solve(probl, Tsit5(), reltol=1e-8, abstol=1e-8, callback=cb)
 
 theta = [exp(-Ω[1]*t) for t in sol_.t]
 y = [i[2] for i in sol_.u]
-dif = log10.(abs.((y-theta).+1e-5))
+dif = log.(abs.((y-theta).+1e-5))
 DF = DataFrame(x=sol_.t, y=dif)
 lineal = lm(@formula(y ~ x), DF)
 
@@ -101,6 +101,6 @@ dif,
 label = L"$v-\Theta$",
 title=L"$v-\Theta$ con $\beta = -0.01$",
 xlabel=L"$t$",
-ylabel=L"$v-\Theta$, escala $log_{10}$")
+ylabel=L"$v-\Theta$, escala $ln$")
 plot!(sol_.t, y2, label = "Ajuste lineal")
 savefig("/home/edvku/Documentos/Tesis/DOCS/Manuscrito/betaneg_0_01_cota.png")

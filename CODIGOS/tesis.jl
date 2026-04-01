@@ -51,8 +51,8 @@ end
         a = m^2
         w = hm
     end
-    du[1] = y
-    du[2] = -(b*y + (a + w * sin(p*t)) * x)
+    du[1] = y*p/2
+    du[2] = -(p)/2*(b*y + (a + w * sin(p*t)) * x)
 end
 
 Mathieu = (du, u, Ω, t) -> PhaseSpaceLE2!(du, u, Ω, t, 2)
@@ -64,57 +64,53 @@ Mathieu = (du, u, Ω, t) -> PhaseSpaceLE2!(du, u, Ω, t, 2)
     du[2] = -(b*y + w^2 * sin(p*t) * x)
 end
 
-vtot, vtot2, vtot3, vtot4 = zeros(5, length(f)), zeros(5, length(f)), zeros(5, length(f)), zeros(5, length(f))
+vtot, vtot2, vtot3, vtot4 = zeros(5, length(b)), zeros(5, length(b)), zeros(5, length(b)), zeros(5, length(b))
 xos = [i*20 for i in 1:5]
 # [b[i],w,f[1,5,15,25]]
 function vprom(b_,xo::Float64,w_::Float64,f_,yo::Float64, func)
-    yr = zeros(length(f_))
+    yr = zeros(length(b_))
     incond = [xo,yo]
-    for i in eachindex(f_)
-        Ω = [b_,w_,f_[i]]
+    for i in eachindex(b_)
+        Ω = [b_[i],w_,f_]
         probl = ODEProblem(func, incond, tspan, Ω)
         sol = solve(probl, Tsit5(), reltol=1e-8, abstol=1e-8)
         Ymean = trapz(sol.t,[t[2] for t in sol.u])/(t_end-t_start)
-        if Ymean < 1e2
-            yr[i] = Ymean
-        else
-            yr[i] = 1e2
-        end
+        yr[i] = Ymean
     end
     return yr
 end
 
 for j in eachindex(1:5)
-    vtot[j,:] = abs.(vprom(0.1,x_o[xos[j]],w,f,y_o, PhaseSpace!))
-    vtot2[j,:] = abs.(vprom(0.2,x_o[xos[j]],w,f,y_o, PhaseSpace!))
-    vtot3[j,:] = abs.(vprom(0.5,x_o[xos[j]],w,f,y_o, PhaseSpace!))
-    vtot4[j,:] = abs.(vprom(0.9,x_o[xos[j]],w,f,y_o, PhaseSpace!))
+    vtot[j,:] = log.(abs.(vprom(b,x_o[xos[j]],w,0.63,y_o, PhaseSpaceLE!).+ 1e-10))
+    vtot2[j,:] = log.(abs.(vprom(b,x_o[xos[j]],w,0.66,y_o, PhaseSpaceLE!).+1e-10))
+    vtot4[j,:] = log.(abs.(vprom(b,x_o[xos[j]],w,0.84,y_o, PhaseSpaceLE!).+1e-10))
+    vtot3[j,:] = log.(abs.(vprom(b,x_o[xos[j]],w,0.75,y_o, PhaseSpaceLE!).+1e-10))
     println("listo ", j)
 end
 labels = [string(L"$x_o =$ ", round(x_o[xos[i]]; digits = 2)) for i in 1:5]
 
-f1 = scatter(f, [vtot[1,:] vtot[2,:] vtot[3,:] vtot[4,:] vtot[5,:]], 
+f1 = scatter(b, [vtot[1,:] vtot[2,:] vtot[3,:] vtot[4,:] vtot[5,:]], 
     label = false,
-    xlabel = L"$f$",
-    ylabel = L"$\left<v\right>$",
+    xlabel = L"$\beta$",
+    ylabel = L"$\vert\left<v\right>\vert$, escala $\ln$",
     annotation = (0.95, 0.95, text("(a)", :right, 10)))
 
-f2 = scatter(f, [vtot2[1,:] vtot2[2,:] vtot2[3,:] vtot2[4,:] vtot2[5,:]], 
+f2 = scatter(b, [vtot2[1,:] vtot2[2,:] vtot2[3,:] vtot2[4,:] vtot2[5,:]], 
     label = false,
-    xlabel = L"$f$",
-    ylabel = L"$\left<v\right>$",
+    xlabel = L"$\beta$",
+    ylabel = L"$\vert\left<v\right>\vert$, escala $\ln$",
     annotation = (0.95, 0.95, text("(b)", :right, 10)))
 
-f3 = scatter(f, [vtot3[1,:] vtot3[2,:] vtot3[3,:] vtot3[4,:] vtot3[5,:]], 
+f3 = scatter(b, [vtot3[1,:] vtot3[2,:] vtot3[3,:] vtot3[4,:] vtot3[5,:]], 
     label = false,
-    xlabel = L"$f$",
-    ylabel = L"$\left<v\right>$",
+    xlabel = L"$\beta$",
+    ylabel = L"$\vert\left<v\right>\vert$, escala $\ln$",
     annotation = (0.95, 0.95, text("(c)", :right, 10)))
 
-f4 = scatter(f, [vtot4[1,:] vtot4[2,:] vtot4[3,:] vtot4[4,:] vtot4[5,:]], 
+f4 = scatter(b, [vtot4[1,:] vtot4[2,:] vtot4[3,:] vtot4[4,:] vtot4[5,:]], 
     label = [labels[1] labels[2] labels[3] labels[4] labels[5]],
-    xlabel = L"$f$",
-    ylabel = L"$\left<v\right>$",
+    xlabel = L"$\beta$",
+    ylabel = L"$\vert\left<v\right>\vert$, escala $\ln$", 
     annotation = (0.95, 0.95, text("(d)", :right, 10)))
 
 plot(f1, f2, f3, f4, 
@@ -125,7 +121,7 @@ plot(f1, f2, f3, f4,
     left_margin = 5mm,
     bottom_margin = 5mm)  
 
-savefig("solsobref_b_a_0.1_b_b_0.2_b_c_0.5_b_d_0.9.png")
+savefig("solsobreBeta_LE_f_a_0.63_f_b_0.66_f_c_0.75_f_d_0.84.png")
 println("todo listo")
 
 #=

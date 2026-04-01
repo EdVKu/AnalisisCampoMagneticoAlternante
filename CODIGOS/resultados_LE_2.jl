@@ -45,8 +45,8 @@ end
         a = m^2
         w = hm
     end
-    du[1] = y
-    du[2] = -(b*y + (a + w * sin(p*t)) * x)
+    du[1] = y*p/2
+    du[2] = -p/2*(b*y + (a + w * sin(p*t)) * x)
 end
 
 @inline function PhaseSpaceLE!(du::Vector{Float64}, u::Vector{Float64}, Ω::Vector{Float64}, t::Float64)
@@ -60,7 +60,7 @@ diff_LEx = Vector{Vector{Float64}}()
 diff_LEy = Vector{Vector{Float64}}()
 
 incond = [sqrt(6)-1, 0]
-Ω = [0.4, w, 1.4]
+Ω = [0.2, w, 0.4]
 EcuacionLEInestable = (du, u, Ω, t) -> PhaseSpaceLE2!(du, u, Ω, t, 2)
 time_def = range(t_start, t_end, length=12*t_end)
 tspan = (t_start, t_end)
@@ -101,4 +101,4 @@ plot(E1, E2, E3,
     size = (800, 800))   
 #vline!([-sqrt(6)+0.25, sqrt(6)-0.25], label = false)
 
-savefig("resultados_finales/soluciones_LE_Comparacion_Omega_$(Ω).png")
+savefig("resultados_finales/comparaciones/soluciones_LE_Comparacion_Omega_$(Ω).png")

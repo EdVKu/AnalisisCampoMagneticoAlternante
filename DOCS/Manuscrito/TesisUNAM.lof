@@ -5,11 +5,17 @@
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {4.1}{\ignorespaces Resultados para $v-\Theta $ para distintos valores de $\beta $}}{35}{figure.caption.15}%
-\contentsline {figure}{\numberline {4.2}{\ignorespaces Evoluci\'on de $E(t)$, en a) 100 b) 500 c) 1000 d) 5000 segundos}}{35}{figure.caption.16}%
-\contentsline {figure}{\numberline {4.3}{\ignorespaces Evoluci\'on de $RMSD(x),\ RMSD(y)$ para $\beta = \text {a) 0.2 b) 0.25 c) 0.3 d) 0.4}\ \times 10^{-6} \frac {Ns}{m}$}}{36}{figure.caption.17}%
-\contentsline {figure}{\numberline {4.4}{\ignorespaces Evoluci\'on de $RMSD(x),\ RMSD(y)$ para $\beta = \text {a) 0.4 b) 0.45 c) 0.5 d) 0.6}\ \times 10^{-6} \frac {Ns}{m}$}}{37}{figure.caption.18}%
-\contentsline {figure}{\numberline {4.5}{\ignorespaces Evoluci\'on de $RMSD(x),\ RMSD(y)$ para $\beta = \text {a) 0.8 b) 0.85 c) 0.9 d) 1.0}\ \times 10^{-6} \frac {Ns}{m}$}}{37}{figure.caption.19}%
-\contentsline {figure}{\numberline {4.6}{\ignorespaces Resultados de $RMSD(x), RMSD(y)$ usando distintos valores de $\beta $, acoplando valores l\'imite en $x_o = \pm \left [\sqrt {6}-0.25\right ]$ (apreciables como l\'ineas verticales verdes)}}{38}{figure.caption.20}%
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Resultados para $v-\Theta $ para distintos valores de $\beta $}}{34}{figure.caption.15}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces Evoluci\'on de $E(t)$, en a) 100 b) 500 c) 1000 d) 5000 segundos}}{34}{figure.caption.16}%
+\contentsline {figure}{\numberline {4.3}{\ignorespaces Valores de $\left <v\right >$ respecto a $\beta $ con $2 \pi f = 0.63 \text { (a), } 0.66 \text { (b), } 0.75 \text { (c), } 0.84 \text { (d)}$}}{35}{figure.caption.17}%
+\contentsline {figure}{\numberline {4.4}{\ignorespaces Valores de $\left <v\right >$ respecto a $2 \pi f$ con $x_o = -1.668$ rad}}{35}{figure.caption.18}%
+\contentsline {figure}{\numberline {4.5}{\ignorespaces Valores de $\left <v\right >$ respecto a $\beta $ con $2 \pi f = 0.63 \text { (a), } 0.66 \text { (b), } 0.75 \text { (c), } 0.84 \text { (d)}$}}{36}{figure.caption.19}%
+\contentsline {figure}{\numberline {4.6}{\ignorespaces Valores de $\left <v\right >$ respecto a $2 \pi f$ con $x_o = -1.668$ rad}}{36}{figure.caption.20}%
+\contentsline {figure}{\numberline {4.7}{\ignorespaces Valores de $\left <v\right >$ respecto a $\beta $ con $2 \pi f = 0.63 \text { (a), } 0.66 \text { (b), } 0.75 \text { (c), } 0.84 \text { (d)}$}}{37}{figure.caption.21}%
+\contentsline {figure}{\numberline {4.8}{\ignorespaces Valores de $\left <v\right >$ respecto a $2 \pi f$ con $x_o = -1.668$ rad}}{37}{figure.caption.22}%
+\contentsline {figure}{\numberline {4.9}{\ignorespaces Evoluci\'on de $RMSD(x),\ RMSD(y)$ para $\beta = \text {a) 0.2 b) 0.25 c) 0.3 d) 0.4}\ \times 10^{-6} \frac {Ns}{m}$}}{38}{figure.caption.23}%
+\contentsline {figure}{\numberline {4.10}{\ignorespaces Evoluci\'on de $RMSD(x),\ RMSD(y)$ para $\beta = \text {a) 0.4 b) 0.45 c) 0.5 d) 0.6}\ \times 10^{-6} \frac {Ns}{m}$}}{39}{figure.caption.24}%
+\contentsline {figure}{\numberline {4.11}{\ignorespaces Evoluci\'on de $RMSD(x),\ RMSD(y)$ para $\beta = \text {a) 0.8 b) 0.85 c) 0.9 d) 1.0}\ \times 10^{-6} \frac {Ns}{m}$}}{39}{figure.caption.25}%
+\contentsline {figure}{\numberline {4.12}{\ignorespaces Resultados de $RMSD(x), RMSD(y)$ usando distintos valores de $\beta $, acoplando valores l\'imite en $x_o = \pm \left [\sqrt {6}-0.25\right ]$ (apreciables como l\'ineas verticales verdes)}}{40}{figure.caption.26}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }

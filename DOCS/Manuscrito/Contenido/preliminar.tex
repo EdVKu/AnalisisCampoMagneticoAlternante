@@ -31,10 +31,10 @@ El \textit{Teorema de Grobman-Hartman} nos indica lo siguiente:
 
  \subsection{An\'alisis Energ\'etico}
  
- La energ\'a del sistema descrito por la ecuaci\'on \ref{ec1} es definida como:
+ La energ\'a del sistema descrito por la ecuaci\'on \ref{ec1} en coordenadas polares para el sistema a considerar es definida como:
  
  \begin{equation}
- 	E = \frac{1}{2}m v^2 + U(t)
+ 	E = \frac{1}{2}m r^2 \dot{x}^2 + U(t)
  \end{equation}
  
  Donde $U(t)$ es la energ\'ia potencial creada por la presencia del campo magn\'etico oscilante y el vector de momento magn\'etico de la part\'icula, definido como \cite{jackson2021classical}:
@@ -46,21 +46,8 @@ El \textit{Teorema de Grobman-Hartman} nos indica lo siguiente:
  por lo que se tiene la energ\'ia total:
  
   \begin{equation}
- 	E = \frac{1}{2}m v^2 - \omega_o^2\sin(2 \pi f t) \cos(x)
+ 	E = \frac{1}{2}m r^2 \dot{x}^2 - \omega_o^2\sin(2 \pi f t) \cos(x)
  \end{equation}
- 
- Observemos que:
- 
-   \begin{equation}
- 	\dot{E} = -\beta m v^2 - \omega_o^2 \left[v\sin(2\pi f t)\sin(x)\left( 1-m\right) +2 \pi f \cos(2 \pi f t) \cos(x) \right]
- \end{equation}
- 
- Entonces, para obtener la condici\'on de Energ\'ia constante respecto al tiempo, es necesario cumplirse que:
- 
- \begin{equation}
-K.E = -\frac{\omega_o^2}{2\beta} \left[v\sin(2\pi f t)\sin(x)\left( 1-m\right) +2 \pi f \cos(2 \pi f t) \cos(x) \right]
- \end{equation}
- 
   
  Para poder determinar las condiciones que permiten definir las \textit{bajas energ\'ias}, basta con utilizar la descripci\'on en series de la funci\'on $\sin(x)$, y asegurando que se cumpla la condici\'on $\frac{\vert x\vert^3}{6} \ll \vert x\vert$, concluyendo que $-\epsilon < x < \epsilon$ donde $\epsilon \ll \sqrt{6}$. En este caso, se acotan las energías para que sea posible utilizar la aproximaci\'on a primer orden de la funci\'on $\sin(x)$. 
 
@@ -74,80 +61,47 @@ K.E = -\frac{\omega_o^2}{2\beta} \left[v\sin(2\pi f t)\sin(x)\left( 1-m\right) +
  
  \begin{equation}
  \ddot{x} + \beta \dot{x} + \omega_o^2  \sin\left(2 \pi f t\right)x = 0
+ \label{ec1_LE}
  \end{equation}
 
-La cual forma el siguiente sistema de ecuaciones:
+%La cual forma el siguiente sistema de ecuaciones:
 
- \begin{equation}
- \frac{d}{dt}\begin{bmatrix} x\\ y \end{bmatrix}
- =
-  \begin{bmatrix}
-   0 & 1 \\ 
-   -\omega_o^2  \sin\left(2 \pi f t\right) & -\beta
-   \end{bmatrix}
-   \begin{bmatrix} x \\ y \end{bmatrix}
- \end{equation}
- 
- La matriz resultante es diagonalizable, para obtener el polinomio caracter\'istico siguiente:
- 
- \begin{equation}
-\lambda^2 + \beta \lambda + \omega_o^2  \sin\left(2 \pi f t\right) = 0
- \end{equation}
- 
- De esta manera, podemos saber posibles valores para $\omega_o^2$ que devuelven distintas soluciones ya conocidas:
- 
- \begin{enumerate}
- \item Si $\lambda \in \mathbb{R}$, es necesario cumplir con la condici\'on siguiente:
- 
- \begin{equation}
- \left(\frac{\beta}{2\omega_o}\right)^2 \geq \sin\left(2 \pi f t\right)
- \end{equation}
- 
- En particular, para que $\lambda$ fuera un s\'olo valor, es necesario cumplir con la condici\'on:
- 
-  \begin{equation}
- \left(\frac{\beta}{2\omega_o}\right)^2 = \sin\left(2 \pi f t\right)
- \end{equation}
- 
- \item Si $\lambda \in \mathbb{C}$, es necesario cumplir con la condici\'on siguiente:
- 
- \begin{equation}
- \left(\frac{\beta}{2\omega_o}\right)^2 < \sin\left(2 \pi f t\right)
- \end{equation}
- 
-Asimismo, es posible utilizar la cota superior de la funci\'on $\sin(x)$ para obtener esta condici\'on:
- 
- \begin{equation}
- \left(\frac{\beta}{2\omega_o}\right)^2 < 1
- \end{equation}
- 
- \end{enumerate}
- 
- Concluyendo la relaci\'on entre $\beta$ y $\omega_o^2$ que nos permite determinar la forma de las soluciones en el regimen de energ\'ias bajas. 
+ %\begin{equation}
+ %\frac{d}{dt}\begin{bmatrix} x\\ y \end{bmatrix}
+ %=
+  %\begin{bmatrix}
+  % 0 & 1 \\ 
+  % -\omega_o^2  \sin\left(2 \pi f t\right) & -\beta
+   %\end{bmatrix}
+  % \begin{bmatrix} x \\ y \end{bmatrix}
+ %\end{equation}
  
 	\subsection{Estad\'istica de las variables din\'amicas}
 
-Usando la ecuaci\'on \ref{ec1}, es posible obtener el valor de $\left\langle v \right\rangle$:
+Usando la ecuaci\'on \ref{ec1}, es posible obtener el valor de $\left\langle v \right\rangle$ respecto de un tiempo T, fijando la condici\'on inicial $v(0) = 0$:
 
  \begin{align}
  \nonumber
-   \left\langle v \right\rangle &= \left<\beta \dot{v} - \omega_o^2 \sin(2\pi f t)\sin(x)\right> \\
+   \left\langle v \right\rangle &= -\frac{1}{\beta}\left(\left< \dot{v} + \omega_o^2 \sin(2\pi f t)\sin(x)\right>\right) \\
   \nonumber
-  &= \beta \left\langle \dot{v} \right\rangle - \omega_o^2 \left<\sin(2\pi f t)\sin(x)\right> \\
+  &= -\frac{1}{\beta} \left\langle \dot{v} \right\rangle - \frac{\omega_o^2}{\beta} \left<\sin(2\pi f t)\sin(x)\right> \\
   \nonumber
-  &= \frac{\beta}{T} v(T) - \frac{\omega_o^2}{T} \int dt \sin(2 \pi f t) \sin(x)\\
+  &= -\frac{1}{\beta T} v(T) - \frac{\omega_o^2}{\beta T} \int dt \sin(2 \pi f t) \sin(x)\\
   \label{defvprom}
  \end{align}
-    
-    \subsection{Teorema de recurrencia de Poincar\'e}
 
-    \subsection{M\'etodo de \textit{Balance Arm\'onico}}
-    \subsection{M\'etodo de \textit{Teor\'ia de Perturbaci\'on singular}}
-    \subsection{Comparaci\'on de m\'etodos}
-        \subsection{Tema 2.1}
-        \subsection{Tema 2.2}
-    \section{Implementaci\'on de t\'ecnicas exploratorias aplicadas a los par\'ametros fijos}
-        \subsection{Mapas de Poincar\'e}
-        \cite{teschl2012ordinary}
-        \subsection{Tema 2.5}
-    \section{Tema 3}
+En la secci\'on de resultados se obtienen los valores de $\left\langle v \right\rangle$ para distintos valores de $\beta$ y $2 \pi f$ que se obtuvieron num\'ericamente.
+ 
+    
+  %  \subsection{Teorema de recurrencia de Poincar\'e}
+
+  %  \subsection{M\'etodo de \textit{Balance Arm\'onico}}
+  %  \subsection{M\'etodo de \textit{Teor\'ia de Perturbaci\'on singular}}
+  %  \subsection{Comparaci\'on de m\'etodos}
+   %     \subsection{Tema 2.1}
+   %     \subsection{Tema 2.2}
+  %  \section{Implementaci\'on de t\'ecnicas exploratorias aplicadas a los par\'ametros fijos}
+   %     \subsection{Mapas de Poincar\'e}
+    %    \cite{teschl2012ordinary}
+     %   \subsection{Tema 2.5}
+   % \section{Tema 3}

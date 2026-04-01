@@ -170,16 +170,6 @@ La aproximaci\'on de \'angulos cortos para el caso de amortiguaci\'on nula se vu
 \label{ecparam}
 \end{equation}
 
-
-
-%\subsection{Teor\'ia de Floquet}
-
-%Es posible analizar sistemas din\'amicos que presentan t\'erminos de fuerza peri\'odicos mediante la \textit{Teor\'ia de Floquet}. 
-
-%Presentando un sistema de la forma
-
-
-
 \section{Ecuaciones cl\'asicas de osciladores param\'etricos} 
 \subsection{Ecuaci\'on de Mathieu}
 
@@ -446,6 +436,20 @@ pero si $m = 1,\ a = 0$.
 
 El objetivo del art\'iculo de Turyn es brindar las condiciones m\'inimas que debe de cumplir el par\'ametro $\omega$ para inducir inestabilidad cerca de $\lambda = m^2$. para cualquier $m \geq 1$.
 
+Al reparametrizar la ecuaci\'on mediante
+
+\begin{equation}
+2 t = \Omega \tau
+\end{equation}
+
+Con $\Omega \equiv 2 \pi f$, y utilizando la regla de la cadena, es posible transformar la ecuaci\'on \ref{matAm} en:
+
+\begin{equation}
+ \left(\frac{2}{\Omega}\right)^2 \frac{d^2 x}{d\tau^2} + \beta\frac{2}{\Omega} \frac{d x}{d\tau} + \left(\lambda + \omega \sin(\Omega \tau)\sin(x)\right) = 0
+ \label{mathieuconomega}
+\end{equation}
+
+Permitiendo as\'i acoplar la frecuencia al sistema. 
 \section{Amortiguamiento en sistemas din\'amicos}
 
 Seg\'un \cite{atkins2013dictionary}, el amortiguamiento se define como la perdida de energ\'ia en un sistema din\'amico generada mediante disipaci\'on.  La disipaci\'on, como es descrita en \cite{strogatz2024nonlinear}, es visible mediante los cambios de volumen del espacio fase del sistema a modelar. Las secciones que le siguen a esta introducci\'on servir\'an para brindar detalles y derivaciones importantes que permiten entender mejor la conexi\'on entre el comportamiento disipativo de un sistema y la geometr\'ia de su espacio fase.
