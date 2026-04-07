@@ -87,7 +87,7 @@ end
 beta_ = [0.05, 0.1, 0.5, 0.7, 0.8]
 
 for j in eachindex(1:5)
-    vtot[j,:] = abs.(vprom(beta_[j],x_o[xos[1]],w,f,y_o, PhaseSpace!))
+    vtot[j,:] = log.(abs.(vprom(beta_[j],x_o[xos[1]],w,f,y_o, PhaseSpace!)))
     println("listo ", j)
 end
 #labels = [string(L"$x_o =$ ", round(x_o[xos[i]]; digits = 2)) for i in 1:5]
