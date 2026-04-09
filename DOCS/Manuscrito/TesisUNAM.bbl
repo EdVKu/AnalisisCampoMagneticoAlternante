@@ -30,15 +30,6 @@ H.~Goldstein, C.~Poole, J.~Safko, {\em et~al.}, {\em 1., Classical Mechanics}.
 L.~Turyn, ``The damped mathieu equation,'' {\em Quarterly of applied
   mathematics}, vol.~51, no.~2, pp.~389--398, 1993.
 
-\bibitem{atkins2013dictionary}
-A.~G. Atkins and M.~Escudier, {\em A dictionary of mechanical engineering}.
-\newblock Oxford University Press, USA, 2013.
-
-\bibitem{strogatz2024nonlinear}
-S.~H. Strogatz, {\em Nonlinear dynamics and chaos: with applications to
-  physics, biology, chemistry, and engineering}.
-\newblock Chapman and Hall/CRC, 2024.
-
 \bibitem{rao2012vibrations}
 S.~S. Rao, {\em Mechanical Vibrations}.
 \newblock Pearson, 2012.
@@ -119,6 +110,11 @@ N.~A. Magnitskii, ``Universal theory of dynamical chaos in nonlinear
 N.~Magnitskii, ``On the topological structure of singular attractors of
   nonlinear systems of differential equations,'' {\em Differential Equations},
   vol.~46, no.~11, pp.~1552--1560, 2010.
+
+\bibitem{strogatz2024nonlinear}
+S.~H. Strogatz, {\em Nonlinear dynamics and chaos: with applications to
+  physics, biology, chemistry, and engineering}.
+\newblock Chapman and Hall/CRC, 2024.
 
 \bibitem{chen2024nonlinear}
 G.~Chen, {\em Nonlinear Systems: Stability, Dynamics and Control}.

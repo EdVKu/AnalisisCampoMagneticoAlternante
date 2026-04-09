@@ -2,7 +2,7 @@
 
 \section{Motivaci\'on}
 
-El presente trabajo de tesis lleva a cabo un an\'alisis de manera m\'as profunda la parte te\'orica del trabajo realizado por Moctezuma y colaboradores \cite{Moctezuma_2025}. Este considera un bal\'in de metal ferromagn\'etico posicionado en una mesa de vidrio, el cual es perturbado por un campo magn\'etico oscilante inducido por un par de bobinas de Helmholz (ver figura \ref{fig1Moctezuma}) y tiene una din\'amica que puede ser modelada mediante la siguiente ecuaci\'on
+El presente trabajo de tesis lleva a cabo un an\'alisis m\'as profundo de la parte te\'orica del trabajo realizado por Moctezuma y colaboradores \cite{Moctezuma_2025}. Este considera un bal\'in de metal ferromagn\'etico posicionado en una mesa de vidrio, el cual es perturbado por un campo magn\'etico oscilante inducido por un par de bobinas de Helmholz (ver figura \ref{fig1Moctezuma}) y tiene una din\'amica que puede ser modelada mediante la siguiente ecuaci\'on
 
 \begin{equation}
     \ddot{x} + \beta \dot{x} + \omega_o^2\sin(2\pi f t)\sin(x) = 0,
@@ -15,7 +15,7 @@ donde $x = x(t)$ es el \'angulo polar formado entre el momento magn\'etico del b
 
 \begin{enumerate}
     \item $f$ es la frecuencia que modifica la intensidad y sentido del campo magn\'etico, considerando que este est\'a descrito por la funci\'on vectorial $\vec{B}(t) = B_o \sin(2\pi f t) \hat{k}$.
-    \item $\omega_o^2 = \frac{mB_{ac}}{I f^2}$, con I el momento de inercia del objeto, $B_{ac}$ es la componente AC del campo magn\'etico y $m$ su masa.
+    \item $\omega_o^2 = \frac{mB_{ac}}{I f^2}$, con I el momento de inercia del objeto, $B_{ac}$ es la componente AC del campo magn\'etico y $m$ su masa. Fijada a la unidad para prop\'ositos de este an\'alisis.
     \item $\beta$ es un par\'ametro de amortiguaci\'on dependiente de la fricci\'on.
 \end{enumerate}
 
@@ -23,8 +23,8 @@ donde $x = x(t)$ es el \'angulo polar formado entre el momento magn\'etico del b
 
 \begin{figure}[h!]
     \centering
-    \includegraphics[width=0.8\textwidth]{Fig1Moctezuma.png}
-    \caption{Arreglo experimental utilizado por Moctezuma y colaboradores \cite{Moctezuma_2025}}
+    \includegraphics[width=\textwidth]{Fig1Moctezuma.png}
+    \caption{Arreglo experimental utilizado por Moctezuma y colaboradores \cite{Moctezuma_2025}. El \'angulo $\alpha$ est\'a asociado con $x$ en la ecuaci\'on \ref{ec1}}
     \label{fig1Moctezuma}
 \end{figure}
 
@@ -41,9 +41,9 @@ Donde $B_{dc}$ es la componente DC del campo magn\'etico. Debido a que solamente
 Partiendo del hecho de que la ecuaci\'on \ref{ec1} es no lineal, y las soluciones anal\'iticas para $x$ son dif\'iciles de obtener la hip\'otesis que se busca corroborar en el presente trabajo de tesis es que existen ciertos valores para la frecuencia y el par\'ametro de amortiguamiento para los cuales el promedio de la ecuaci\'on \ref{ec1} presenta un comportamiento similar al observado tanto en la aproximaci\'on lineal de la ecuaci\'on \ref{ec1} obtenida usando la aproximaci\'on de \'angulos cortos $\sin(x) \approx x$, como en la ecuaci\'on amortiguada de Mathieu de la forma $\ddot{x} + \beta \dot{x} + (\lambda + \omega_o^2 \cos(2t))x$. Para ello, se estudian tres regimenes de frecuencias:
 
 \begin{enumerate}
-    \item El r\'egimen de bajas frecuencias, donde $2 \pi f \ll \omega_o$. 
+    \item El r\'egimen de bajas frecuencias, donde $2 \pi f < \omega_o$. 
     \item El r\'egimen de frecuencias medias, donde $2 \pi f \approx \omega_o$.
-    \item El r\'egimen de frecuencias altas, donde $2 \pi f \gg \omega_o$.
+    \item El r\'egimen de frecuencias altas, donde $2 \pi f > \omega_o$.
 \end{enumerate}
 
 Tambi\'en se estudian valores no negativos del par\'ametro de amortiguaci\'on $\beta$. 

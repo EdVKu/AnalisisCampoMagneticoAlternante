@@ -129,3 +129,94 @@ En los resultados con la distribuci\'on de $RMSD$ m\'as baja obtenida es posible
 
 Los resultados presentes en la figura \ref{fig:all_rmsd_cutoffs} parecen corroborar que la regi\'on donde se obtiene el menor $RMSD$ entre los \'angulos generados por la ecuaci\'on \ref{ec1} y la ecuaci\'on amortiguada de Mathieu se encuentra acotada por $\left(-\left[\sqrt{6}-0.25\right], \sqrt{6}-0.25\right)$.
 
+
+Seg\'un \cite{atkins2013dictionary}, el amortiguamiento se define como la perdida de energ\'ia en un sistema din\'amico generada mediante disipaci\'on. La disipaci\'on, como es descrita en \cite{strogatz2024nonlinear}, es cuantificable al observar t\'erminos de fuerza proporcionales a la velocidad del sistema. Las secciones siguientes servir\'an para brindar detalles importantes que permiten entender mejor la conexi\'on entre el comportamiento disipativo de un sistema y la geometr\'ia de su espacio fase.
+
+Consid\'erese que todas las posibles condiciones iniciales de posici\'on y velocidad para un sistema din\'amico generan una variedad n-dimensional. Al evaluar los cambios en su volumen respecto del tiempo, $\dot{\Theta}$, es posible deliberar la forma en la que este sistema puede evolucionar revisando un conjunto dado de condiciones iniciales de manera simult\'anea, de manera que si $\dot{\Theta} < 0$, el sistema sufre disipaci\'on. 
+
+\begin{theorem}
+	Para un sistema din\'amico en alg\'un volumen $\Theta$ del espacio fase de un campo vectorial $\textbf{f}$ de clase $\mathcal{C}^2$, se cumple que $\int_{\Theta} \nabla \cdot \textbf{f}\ dV = \dot{\Theta}$.
+\end{theorem}
+\begin{proof}
+Consideremos un volumen $\Theta(t)$ perteneciente a la imagen del espacio fase de alg\'un sistema $\dot{\textbf{x}}(t) = \textbf{f}\left(\textbf{x}(t)\right)$, acotado por una superficie cerrada $\Sigma(t)$, en adelante descrita como $\Sigma_0$. Luego de un periodo de tiempo de longitud infinitesimal $dt$, $\Sigma(t)$ se convierte en $\Sigma(t + dt)$, en adelante descrita como $\Sigma_1$, mientras que $\Theta$ se calcula al multiplicar el \'area $A$ recorrida por las condiciones iniciales en $\Theta$ por la longitud que recorren para llegar a $\Sigma_1$
+
+\begin{equation}
+\Theta(t + dt) = \Theta(t) + A\ d\ell.
+\label{cambioVol0}
+\end{equation} 
+
+Podemos obsevar que $d\ell = \textbf{f} \cdot \textbf{n}\ dt$, donde $\textbf{n}$ es un vector normal a un pedazo infinitesimal de \'area perteneciente a $\Sigma_1$. Al ser $A = \int_{\Sigma_1} dA$, podemos reescribir a \ref{cambioVol0} como:
+
+\begin{equation}
+\Theta(t + dt) = \Theta(t) + \int_{\Sigma_1} \textbf{f}\cdot \textbf{n}\ dt\ dA.
+\label{cambioVol}
+\end{equation} 
+
+Reordenando los t\'erminos de la ecuaci\'on \ref{cambioVol}, es posible obtener:
+
+\begin{equation}
+\dot{\Theta} = \int_{\Sigma_1} \textbf{f}\cdot \textbf{n}\ dA.
+\label{cambioVol2}
+\end{equation}
+
+Aplicando el teorema de la divergencia en la ecuaci\'on \ref{cambioVol2} obtenemos:
+
+\begin{equation}
+\dot{\Theta} = \int_{\Theta} \nabla \cdot \textbf{f}\ dV.
+\label{cambioVol3}
+\end{equation}
+
+\end{proof}
+
+La ecuaci\'on \ref{cambioVol3} nos permite evaluar los efectos disipativos cualitativamente, ya que, si $\int_{\Theta} \nabla \cdot \textbf{f}\ dV<0$, el sistema es disipativo. 
+
+\subsection{Formas de amortiguamiento viscoso}
+
+%\section{An\'alisis de energ\'ias}
+%	A continuaci\'on presento los resultados de la simulaci\'on de la energ\'ia total del sistema, para  distintas condiciones iniciales y par\'ametros fijos:
+%	
+%	\begin{figure}[h!]
+   % \centering
+   % \begin{tabular}{ccc}
+  %      \begin{subfigure}{0.3\linewidth}
+   %         \includegraphics[width=\linewidth]{../../CODIGOS/resultados_finales/Energias/Energias_[0.01, 1.0, 0.6693823626688489].png}
+      %      \caption{Resultados de $E(t)$ para $\beta = 0.01$}
+    %        \label{fig:beta0001}
+     %   \end{subfigure}
+     %   &
+     %   \begin{subfigure}{0.3\linewidth}
+     %       \includegraphics[width=\linewidth]{../../CODIGOS/resultados_finales/Energias/Energias_[0.05, 1.0, 0.6693823626688489].png}
+     %       \caption{Resultados de $E(t)$ para $\beta = 0.05$}
+     %       \label{fig:beta005}
+     %   \end{subfigure}
+     %   &
+     %   \begin{subfigure}{0.3\linewidth}
+     %       \includegraphics[width=\linewidth]{../../CODIGOS/resultados_finales/Energias/Energias_[0.1, 1.0, 0.6693823626688489].png}
+     %       \caption{Resultados de $E(t)$ para $\beta = 0.1$}
+     %       \label{fig:beta01}
+     %   \end{subfigure}
+ %   \end{tabular}
+ %   \caption{Evoluci\'on de $E(t)$, en a) 100 b) 500 c) 1000 d) 5000 segundos}
+ %   \label{fig:all_energies}
+%\end{figure}
+
+
+%\subsection{Obtenci\'on experimental de regiones de estabilidad en las soluciones para la ecuaci\'on \ref{ec1}}
+
+    \section{Comportamiento del par\'ametro $\beta$ en el espacio fase}
+    \label{sec:beta}
+    
+    Tenemos el espacio fase del sistema de ecuaciones \ref{espfase}, integrando seg\'un lo obtenido en \ref{cambioVol3} para deliberar las condiciones que generan amortiguaci\'on, obtenemos que:
+    
+    \begin{equation}
+    		\dot{\Theta} = -\beta \Theta
+    \end{equation}
+    Cuya soluci\'on es:
+    
+    \begin{equation}
+		\Theta(t) = \Theta(0)\exp(-\beta t)
+    \end{equation}
+    
+    Podemos notar que si $\beta>0$, el t\'ermino proporcional a $v$ es de amortiguaci\'on (las condiciones iniciales pertenecientes a $\Theta$ convergen a un punto), mientras que, si $\beta < 0$, el volumen diverge (las condiciones iniciales en $\Theta$ se alejan entre s\'i conforme $t\to \infty$). Podemos igualmente observar que la amortiguaci\'on est\'a regulada exclusivamente por $\beta$.
+    
+Es posible concluir, mediante lo expuesto anteriormente y utilizando la segunda ley de Newton para describir a $\ddot{x} = \frac{F}{m}$ en la ecuaci\'on \ref{ec1} que el par\'ametro $\beta v$ es interpretable f\'iscamente como una fuerza provocada por los efectos de fricci\'on en el sistema.

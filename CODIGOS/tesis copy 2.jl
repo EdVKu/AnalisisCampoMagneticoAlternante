@@ -96,13 +96,19 @@ b1 = scatter(f, vtot[1,:],
     label = false,
     title = L"$\beta = 0.05$",
     xlabel = L"$2 \pi f$",
-    ylabel = L"$\vert\left<v\right>\vert$, escala $\ln$")
+    ylabel = L"$\vert\left<v\right>\vert$, escala $\ln$",
+    titleloc = :right,
+    titlefontsize = 10,               
+    margin = 7mm)
 
 b2 = scatter(f, vtot[2,:], 
     label = false,
     title = L"$\beta = 0.1$",
     xlabel = L"$2 \pi f$",
-    ylabel = L"$\vert\left<v\right>\vert$, escala $\ln$")
+    ylabel = L"$\vert\left<v\right>\vert$, escala $\ln$",
+    titleloc = :right,
+    titlefontsize = 10,               
+    margin = 7mm)
 
 #label = [L"$\beta = 0.05$" L"$\beta = $0.1" L"$\beta = $0.5" L"$\beta = $0.7" L"$\beta = $0.8"],
 
@@ -110,19 +116,28 @@ b3 = scatter(f, vtot[3,:],
     label = false,
     title = L"$\beta = 0.5$",
     xlabel = L"$2 \pi f$",
-    ylabel = L"$\vert\left<v\right>\vert$, escala $\ln$")
+    ylabel = L"$\vert\left<v\right>\vert$, escala $\ln$",
+    titleloc = :right,
+    titlefontsize = 10,               
+    margin = 7mm)
 
 b4 = scatter(f, vtot[4,:], 
     label = false,
     title = L"$\beta = 0.7$",
     xlabel = L"$2 \pi f$",
-    ylabel = L"$\vert\left<v\right>\vert$, escala $\ln$")
+    ylabel = L"$\vert\left<v\right>\vert$, escala $\ln$",
+    titleloc = :right,
+    titlefontsize = 10,               
+    margin = 7mm)
 
 b5 = scatter(f, vtot[5,:], 
     label = false,
     title = L"$\beta = 0.8$",
     xlabel = L"$2 \pi f$",
-    ylabel = L"$\vert\left<v\right>\vert$, escala $\ln$")
+    ylabel = L"$\vert\left<v\right>\vert$, escala $\ln$",
+    titleloc = :right,
+    titlefontsize = 10,               
+    margin = 7mm)
 
 plot(b1, b2, b3, b4, b5, 
     layout = (3,2),

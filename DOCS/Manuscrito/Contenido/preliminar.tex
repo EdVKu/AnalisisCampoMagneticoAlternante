@@ -1,37 +1,14 @@
 \chapter{An\'alisis fenomenol\'ogico}
-    \section{Comportamiento del par\'ametro $\beta$ en el espacio fase}
-    \label{sec:beta}
-    
-    Tenemos el espacio fase del sistema de ecuaciones \ref{espfase}, integrando seg\'un lo obtenido en \ref{cambioVol3} para deliberar las condiciones que generan amortiguaci\'on, obtenemos que:
-    
-    \begin{equation}
-    		\dot{\Theta} = -\beta \Theta
-    \end{equation}
-    Cuya soluci\'on es:
-    
-    \begin{equation}
-		\Theta(t) = \Theta(0)\exp(-\beta t)
-    \end{equation}
-    
-    Podemos notar que si $\beta>0$, el t\'ermino proporcional a $v$ es de amortiguaci\'on (las condiciones iniciales pertenecientes a $\Theta$ convergen a un punto), mientras que, si $\beta < 0$, el volumen diverge (las condiciones iniciales en $\Theta$ se alejan entre s\'i conforme $t\to \infty$). Podemos igualmente observar que la amortiguaci\'on est\'a regulada exclusivamente por $\beta$.
-    
-Es posible concluir, mediante lo expuesto anteriormente y utilizando la segunda ley de Newton para describir a $\ddot{x} = \frac{F}{m}$ en la ecuaci\'on \ref{ec1} que el par\'ametro $\beta v$ es interpretable f\'iscamente como una fuerza provocada por los efectos de fricci\'on en el sistema.
 
-%El tiempo de ejecuci\'on de la simulaci\'on sigue la condici\'on $\omega_o^2 - \beta y >0$. Es posible garantizar que la condici\'on $\omega_o^2 - \beta y >0$ se cumpla siempre y cuando $y>0$. De igual manera, notamos que al restarle el valor de velocidad obtenido num\'ericamente a la imagen de la funci\'on cota, obtenemos valores postivos, concordando esto con el hecho de que la funci\'on $h(t) \equiv \frac{\omega_o^2}{\beta}\left(1-\exp(-\beta t)\right)$ es una cota superior.
+En esta secci\'on se demuestra que el sistema a estudiar no preserva la energ\'ia, lo cual permite justificar la elecci\'on del proceso de soluci\'on num\'erica utilizado. 
 
-%\subsection{Teorema de Grobman-Hartman}
-
-%El \textit{Teorema de Grobman-Hartman} nos indica lo siguiente:
- %    \begin{theorem}
- %    Sea $\vec{x^{\ast}}$ un punto fijo hiperb\'olico del sistema no lineal, aut\'onomo. Entonces, las propiedades din\'amicas del sistema son cualitativamente las mismas que las de su versi\'on linealizada en una vecindad pequeña de $\vec{x^{\ast}}$.
-%     \end{theorem}
-     %pon la ecuacion.
+Igualmente se estudia las ecuaciones \ref{ec1}, \ref{ec1_LE}, y \ref{mathieuconomega} para obtener una expresi\'on para $\left \langle x \right \rangle$ en t\'erminos de $x, y, t$ y predecir posibles condiciones de divergencia.
      
 %\cite{chen2024nonlinear}
 
  \subsection{An\'alisis Energ\'etico}
  
- La energ\'a del sistema descrito por la ecuaci\'on \ref{ec1} en coordenadas polares para el sistema a considerar es definida como:
+ La energ\'a del sistema descrito por la ecuaci\'on \ref{ec1}, en coordenadas polares, para el sistema a considerar es definida como:
  
  \begin{equation}
  	E = \frac{1}{2}m r^2 \dot{x}^2 + U(t)
@@ -61,7 +38,7 @@ Es posible concluir, mediante lo expuesto anteriormente y utilizando la segunda 
  			&= -m r^2 \left(\beta\dot{x}^2\right) - \frac{\omega_o^2}{2} \left[\cos(2 \pi f t - x)\left(\dot{x}\left[mr^2 -1\right] - 2 \pi f\right) - \cos(2 \pi f t + x)\left(\dot{x}\left[mr^2 -1\right] + 2 \pi f\right)\right]
  \end{align*}
  
- Esto nos permite concluir que la energ\'ia no se conserva.
+ Esto nos permite concluir que la energ\'ia no se conserva, por lo que no es necesario utilizar m\'etodos simpl\'ecticos de soluci\'on de ecuaciones diferenciales de segundo orden, debido a que en ellos se garantiza la conservaci\'on de la energ\'ia. As\'i, utilizando un m\'etodo del tipo Runge-Kutta nos permite simular este sistema, ya que las p\'erdidas de energ\'ia que suceden son esperadas para las soluciones reales del sistema.
   
  Para poder determinar las condiciones que permiten definir las \textit{bajas energ\'ias}, basta con utilizar la descripci\'on en series de la funci\'on $\sin(x)$, y asegurando que se cumpla la condici\'on $\frac{\vert x\vert^3}{6} \ll \vert x\vert$, concluyendo que $-\epsilon < x < \epsilon$ donde $\epsilon \ll \sqrt{6}$. En este caso, se acotan las energías para que sea posible utilizar la aproximaci\'on a primer orden de la funci\'on $\sin(x)$. 
 
@@ -90,9 +67,9 @@ Es posible concluir, mediante lo expuesto anteriormente y utilizando la segunda 
   % \begin{bmatrix} x \\ y \end{bmatrix}
  %\end{equation}
  
-	\subsection{Estad\'istica de las variables din\'amicas}
+	\subsection{C\'alculo del promedio de la velocidad}
 
-Usando la ecuaci\'on \ref{ec1}, es posible obtener el valor de $\left\langle v \right\rangle$ respecto de un tiempo T, fijando la condici\'on inicial $v(0) = 0$:
+Usando la ecuaci\'on \ref{ec1}, es posible obtener el valor de $\left\langle v \right\rangle$ respecto de un tiempo T, fijando la condici\'on inicial $v(0) = 0$
 
  \begin{align}
  \nonumber
@@ -100,11 +77,35 @@ Usando la ecuaci\'on \ref{ec1}, es posible obtener el valor de $\left\langle v \
   \nonumber
   &= -\frac{1}{\beta} \left\langle \dot{v} \right\rangle - \frac{\omega_o^2}{\beta} \left<\sin(2\pi f t)\sin(x)\right> \\
   \nonumber
-  &= -\frac{1}{\beta T} v(T) - \frac{\omega_o^2}{\beta T} \int dt \sin(2 \pi f t) \sin(x)\\
+  &= -\frac{1}{\beta T} v(T) - \frac{\omega_o^2}{\beta T} \int dt \sin(2 \pi f t) \sin(x).\\
   \label{defvprom}
  \end{align}
-
-En la secci\'on de resultados se obtienen los valores de $\left\langle v \right\rangle$ para distintos valores de $\beta$ y $2 \pi f$ que se obtuvieron num\'ericamente.
+ 
+Para la ecuaci\'on \ref{ec1_LE}, el valor de $\left\langle v \right\rangle$ es
+ 
+ \begin{align}
+ \nonumber
+   \left\langle v \right\rangle &= -\frac{1}{\beta}\left(\left< \dot{v} + \omega_o^2 \sin(2\pi f t)x \right>\right) \\
+  \nonumber
+  &= -\frac{1}{\beta} \left\langle \dot{v} \right\rangle - \frac{\omega_o^2}{\beta} \left<\sin(2\pi f t)x\right> \\
+  \nonumber
+  &= -\frac{1}{\beta T} v(T) - \frac{\omega_o^2}{\beta T} \int dt \sin(2 \pi f t) x.\\
+  \label{defvprom_LE}
+ \end{align}
+ 
+ Y para la ecuaci\'on \ref{mathieuconomega}, este valor es
+ 
+  \begin{align}
+ \nonumber
+   \left\langle v \right\rangle &= -\frac{\pi f}{\beta}\left(\left< \dot{v} + \left(\lambda + \omega_o^2 \sin(2\pi f t)\right)x\right>\right) \\
+  \nonumber
+  &= -\frac{\pi f}{\beta} \left\langle \dot{v} \right\rangle - \frac{\pi f}{\beta} \left<\left(\lambda + \omega_o^2\sin(2\pi f t)\right)x\right> \\
+  \nonumber
+  &= -\frac{\pi f}{\beta T} v(T) - \frac{\pi f}{\beta T} \int dt \left(\lambda + \omega_o^2\sin(2 \pi f t)\right) x.\\
+  \label{defvprom_mathieu}
+ \end{align}
+ 
+ Es posible observar que en la ecuaci\'on \ref{defvprom_LE} y \ref{defvprom_mathieu} es posible acotar el resultado de $\left\langle v \right\rangle$ a $-\frac{1}{\beta}\left(\omega_o^2 \left\langle x \right\rangle + \frac{v(T)}{T}\right)$ y $-\frac{\pi f}{\beta}\left(\left(\omega_o^2 + \lambda\right) \left\langle x \right\rangle + \frac{v(T)}{T}\right)$, mientras que en \ref{defvprom} est\'a acotada a $-\frac{1}{\beta}\left(\omega_o^2+ \frac{v(T)}{T}\right)$. En la secci\'on de resultados se obtienen los valores de $\left\langle v \right\rangle$ para distintos valores de $\beta$ y $2 \pi f$ obtenidos num\'ericamente.
  
     
   %  \subsection{Teorema de recurrencia de Poincar\'e}

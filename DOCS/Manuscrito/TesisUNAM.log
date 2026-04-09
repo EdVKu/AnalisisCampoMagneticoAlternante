@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.3.12)  6 APR 2026 23:25
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.3.12)  8 APR 2026 10:52
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -890,7 +890,7 @@ Package hyperref Info: Link coloring OFF on input line 73.
 
 LaTeX Info: Redefining \. on input line 73.
 LaTeX Info: Redefining \% on input line 73.
-<Escudo-UNAM.pdf, id=199, 300.51309pt x 337.88977pt>
+<Escudo-UNAM.pdf, id=187, 300.51309pt x 337.88977pt>
 File: Escudo-UNAM.pdf Graphic file (type pdf)
 <use Escudo-UNAM.pdf>
 Package pdftex.def Info: Escudo-UNAM.pdf  used on input line 80.
@@ -911,7 +911,7 @@ Overfull \hbox (20.23529pt too wide) in paragraph at lines 78--95
 []$[]$ $[]$ 
  []
 
-<logo-ciencias.png, id=200, 405.6756pt x 451.6875pt>
+<logo-ciencias.png, id=188, 405.6756pt x 451.6875pt>
 File: logo-ciencias.png Graphic file (type png)
 <use logo-ciencias.png>
 Package pdftex.def Info: logo-ciencias.png  used on input line 107.
@@ -972,11 +972,11 @@ l.22 \newpage
 
 
 ]
-<Fig1Moctezuma.png, id=332, 856.19875pt x 407.5225pt>
+<Fig1Moctezuma.png, id=319, 856.19875pt x 407.5225pt>
 File: Fig1Moctezuma.png Graphic file (type png)
 <use Fig1Moctezuma.png>
 Package pdftex.def Info: Fig1Moctezuma.png  used on input line 26.
-(pdftex.def)             Requested size: 367.13335pt x 174.74pt.
+(pdftex.def)             Requested size: 458.91495pt x 218.42967pt.
 ) (./Contenido/marcoteorico.tex
 LaTeX Info: Redefining \. on input line 1.
 LaTeX Info: Redefining \% on input line 1.
@@ -1020,187 +1020,160 @@ LaTeX Info: Redefining \% on input line 367.
 Package amsmath Warning: Cannot use `split' here;
 (amsmath)                trying to recover with `aligned' on input line 384.
 
-LaTeX Info: Redefining \. on input line 404.
-LaTeX Info: Redefining \% on input line 404.
+LaTeX Info: Redefining \. on input line 407.
+LaTeX Info: Redefining \% on input line 407.
 [14]
-LaTeX Info: Redefining \. on input line 442.
-LaTeX Info: Redefining \% on input line 442.
+LaTeX Info: Redefining \. on input line 454.
+LaTeX Info: Redefining \% on input line 454.
  [15]
-LaTeX Info: Redefining \. on input line 483.
-LaTeX Info: Redefining \% on input line 483.
+LaTeX Info: Redefining \. on input line 490.
+LaTeX Info: Redefining \% on input line 490.
  [16]
-LaTeX Info: Redefining \. on input line 521.
-LaTeX Info: Redefining \% on input line 521.
+LaTeX Info: Redefining \. on input line 526.
+LaTeX Info: Redefining \% on input line 526.
  [17]
-LaTeX Info: Redefining \. on input line 555.
-LaTeX Info: Redefining \% on input line 555.
+LaTeX Info: Redefining \. on input line 547.
+LaTeX Info: Redefining \% on input line 547.
  [18]
-LaTeX Info: Redefining \. on input line 581.
-LaTeX Info: Redefining \% on input line 581.
- [19]
 
-LaTeX Warning: Reference `ref40gitterman' on page 20 undefined on input line 59
-2.
+LaTeX Warning: Reference `ref40gitterman' on page 19 undefined on input line 55
+0.
 
-LaTeX Info: Redefining \. on input line 604.
-LaTeX Info: Redefining \% on input line 604.
-[20]
-LaTeX Info: Redefining \. on input line 616.
-LaTeX Info: Redefining \% on input line 616.
+LaTeX Info: Redefining \. on input line 568.
+LaTeX Info: Redefining \% on input line 568.
+[19]
+LaTeX Info: Redefining \. on input line 579.
+LaTeX Info: Redefining \% on input line 579.
+ [20]
+LaTeX Info: Redefining \. on input line 610.
+LaTeX Info: Redefining \% on input line 610.
  [21]
-LaTeX Info: Redefining \. on input line 643.
-LaTeX Info: Redefining \% on input line 643.
+LaTeX Info: Redefining \. on input line 621.
+LaTeX Info: Redefining \% on input line 621.
  [22]
-LaTeX Info: Redefining \. on input line 661.
-LaTeX Info: Redefining \% on input line 661.
+LaTeX Info: Redefining \. on input line 656.
+LaTeX Info: Redefining \% on input line 656.
  [23]
-LaTeX Info: Redefining \. on input line 685.
-LaTeX Info: Redefining \% on input line 685.
- [24]
-LaTeX Info: Redefining \. on input line 720.
-LaTeX Info: Redefining \% on input line 720.
- [25]
 
 Package amsmath Warning: Cannot use `split' here;
-(amsmath)                trying to recover with `aligned' on input line 728.
+(amsmath)                trying to recover with `aligned' on input line 686.
 
-LaTeX Info: Redefining \. on input line 755.
-LaTeX Info: Redefining \% on input line 755.
-[26]
-LaTeX Info: Redefining \. on input line 781.
-LaTeX Info: Redefining \% on input line 781.
- [27]
-LaTeX Info: Redefining \. on input line 802.
-LaTeX Info: Redefining \% on input line 802.
- [28]) (./Contenido/preliminar.tex
+LaTeX Info: Redefining \. on input line 697.
+LaTeX Info: Redefining \% on input line 697.
+[24]
+LaTeX Info: Redefining \. on input line 717.
+LaTeX Info: Redefining \% on input line 717.
+ [25]
+LaTeX Info: Redefining \. on input line 743.
+LaTeX Info: Redefining \% on input line 743.
+ [26]) (./Contenido/preliminar.tex
 LaTeX Info: Redefining \. on input line 1.
 LaTeX Info: Redefining \% on input line 1.
- [29]
+ [27]
 Cap\'{\i }tulo 3.
 
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 2.
+Package hyperref Warning: Difference (2) between bookmark levels is greater 
+(hyperref)                than one, level fixed on input line 9.
 
 
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\beta' on input line 2.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 2.
-
-[30
-
-]
-Overfull \hbox (39.99884pt too wide) detected at line 62
+Overfull \hbox (39.99884pt too wide) detected at line 39
 []
  []
 
-LaTeX Info: Redefining \. on input line 69.
-LaTeX Info: Redefining \% on input line 69.
-[31]) (./Contenido/resultados.tex
+[28
+
+]
+LaTeX Info: Redefining \. on input line 74.
+LaTeX Info: Redefining \% on input line 74.
+ [29]) (./Contenido/resultados.tex
 LaTeX Info: Redefining \. on input line 1.
 LaTeX Info: Redefining \% on input line 1.
- [32]
+ [30]
 Cap\'{\i }tulo 4.
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 33.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 33.
-
-<../../CODIGOS/solsobreBeta_f_a_0.63_f_b_0.66_f_c_0.75_f_d_0.84.png, id=734, 90
+<../../CODIGOS/solsobreBeta_f_a_0.63_f_b_0.66_f_c_0.75_f_d_0.84.png, id=707, 90
 3.375pt x 501.875pt>
 File: ../../CODIGOS/solsobreBeta_f_a_0.63_f_b_0.66_f_c_0.75_f_d_0.84.png Graphi
 c file (type png)
 <use ../../CODIGOS/solsobreBeta_f_a_0.63_f_b_0.66_f_c_0.75_f_d_0.84.png>
 Package pdftex.def Info: ../../CODIGOS/solsobreBeta_f_a_0.63_f_b_0.66_f_c_0.75_
-f_d_0.84.png  used on input line 39.
-(pdftex.def)             Requested size: 344.1862pt x 191.2199pt.
-<../../CODIGOS/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8]_original.png, id=735, 602
+f_d_0.84.png  used on input line 10.
+(pdftex.def)             Requested size: 367.13335pt x 203.96278pt.
+<../../CODIGOS/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8]_original.png, id=708, 602
 .25pt x 401.5pt>
 File: ../../CODIGOS/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8]_original.png Graphic
  file (type png)
 <use ../../CODIGOS/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8]_original.png>
 Package pdftex.def Info: ../../CODIGOS/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8]_o
-riginal.png  used on input line 46.
-(pdftex.def)             Requested size: 298.2919pt x 198.8687pt.
+riginal.png  used on input line 17.
+(pdftex.def)             Requested size: 344.1862pt x 229.46388pt.
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-[33
+[31
 
  <../../CODIGOS/solsobreBeta_f_a_0.63_f_b_0.66_f_c_0.75_f_d_0.84.png>]
-<../../CODIGOS/solsobreBeta_LE_f_a_0.63_f_b_0.66_f_c_0.75_f_d_0.84.png, id=741,
+<../../CODIGOS/solsobreBeta_LE_f_a_0.63_f_b_0.66_f_c_0.75_f_d_0.84.png, id=714,
  903.375pt x 501.875pt>
 File: ../../CODIGOS/solsobreBeta_LE_f_a_0.63_f_b_0.66_f_c_0.75_f_d_0.84.png Gra
 phic file (type png)
 <use ../../CODIGOS/solsobreBeta_LE_f_a_0.63_f_b_0.66_f_c_0.75_f_d_0.84.png>
 Package pdftex.def Info: ../../CODIGOS/solsobreBeta_LE_f_a_0.63_f_b_0.66_f_c_0.
-75_f_d_0.84.png  used on input line 57.
-(pdftex.def)             Requested size: 344.1862pt x 191.2199pt.
-<../../CODIGOS/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8]_LE.png, id=742, 901.3675p
+75_f_d_0.84.png  used on input line 28.
+(pdftex.def)             Requested size: 367.13335pt x 203.96278pt.
+<../../CODIGOS/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8]_LE.png, id=715, 901.3675p
 t x 901.3675pt>
 File: ../../CODIGOS/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8]_LE.png Graphic file 
 (type png)
 <use ../../CODIGOS/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8]_LE.png>
 Package pdftex.def Info: ../../CODIGOS/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8]_L
-E.png  used on input line 64.
-(pdftex.def)             Requested size: 293.70528pt x 293.71117pt.
+E.png  used on input line 35.
+(pdftex.def)             Requested size: 344.1862pt x 344.18741pt.
 
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-LaTeX Info: Redefining \. on input line 69.
-LaTeX Info: Redefining \% on input line 69.
-[34 <../../CODIGOS/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8]_original.png> <../../
+LaTeX Info: Redefining \. on input line 40.
+LaTeX Info: Redefining \% on input line 40.
+[32 <../../CODIGOS/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8]_original.png> <../../
 CODIGOS/solsobreBeta_LE_f_a_0.63_f_b_0.66_f_c_0.75_f_d_0.84.png>]
 <../../CODIGOS/solsobreBeta_Mathieu_f_a_0.63_f_b_0.66_f_c_0.75_f_d_0.84.png, id
-=750, 903.375pt x 501.875pt>
+=723, 903.375pt x 501.875pt>
 File: ../../CODIGOS/solsobreBeta_Mathieu_f_a_0.63_f_b_0.66_f_c_0.75_f_d_0.84.pn
 g Graphic file (type png)
 <use ../../CODIGOS/solsobreBeta_Mathieu_f_a_0.63_f_b_0.66_f_c_0.75_f_d_0.84.png
 >
 Package pdftex.def Info: ../../CODIGOS/solsobreBeta_Mathieu_f_a_0.63_f_b_0.66_f
-_c_0.75_f_d_0.84.png  used on input line 75.
-(pdftex.def)             Requested size: 344.1862pt x 191.2199pt.
+_c_0.75_f_d_0.84.png  used on input line 46.
+(pdftex.def)             Requested size: 385.48686pt x 214.16322pt.
 
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-<../../CODIGOS/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8]_Mathieu.png, id=751, 602.
+<../../CODIGOS/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8]_Mathieu.png, id=724, 602.
 25pt x 401.5pt>
 File: ../../CODIGOS/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8]_Mathieu.png Graphic 
 file (type png)
 <use ../../CODIGOS/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8]_Mathieu.png>
 Package pdftex.def Info: ../../CODIGOS/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8]_M
-athieu.png  used on input line 82.
-(pdftex.def)             Requested size: 298.2919pt x 198.8687pt.
+athieu.png  used on input line 53.
+(pdftex.def)             Requested size: 367.13335pt x 244.7676pt.
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-LaTeX Info: Redefining \. on input line 87.
-LaTeX Info: Redefining \% on input line 87.
-[35 <../../CODIGOS/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8]_LE.png>])
+LaTeX Info: Redefining \. on input line 58.
+LaTeX Info: Redefining \% on input line 58.
+[33 <../../CODIGOS/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8]_LE.png>])
 (./Contenido/conclusiones.tex
 LaTeX Info: Redefining \. on input line 1.
 LaTeX Info: Redefining \% on input line 1.
- [36 <../../CODIGOS/solsobreBeta_Mathieu_f_a_0.63_f_b_0.66_f_c_0.75_f_d_0.84.pn
+ [34 <../../CODIGOS/solsobreBeta_Mathieu_f_a_0.63_f_b_0.66_f_c_0.75_f_d_0.84.pn
 g> <../../CODIGOS/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8]_Mathieu.png>]
 Cap\'{\i }tulo 5.
-[37
+) (./Contenido/anexos.tex [35
 
-]) (./Contenido/anexos.tex
-LaTeX Info: Redefining \. on input line 1.
-LaTeX Info: Redefining \% on input line 1.
- [38]
-Cap\'{\i }tulo 6.
-
-LaTeX Warning: Reference `cap:exp' on page 39 undefined on input line 5.
-
-[39
+]
+Ap\'{e}ndice A.
+[36
 
 ] (/usr/share/texmf-dist/tex/latex/listings/lstlang1.sty
 File: lstlang1.sty 2025/11/14 1.11b listings language file
@@ -1215,32 +1188,28 @@ Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on i
 nput line 34.
 LaTeX Info: Redefining \. on input line 49.
 LaTeX Info: Redefining \% on input line 49.
- [40{/usr/share/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc}]
+ [37{/usr/share/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc}]
 LaTeX Info: Redefining \. on input line 76.
 LaTeX Info: Redefining \% on input line 76.
- [41]
+ [38]
 Overfull \hbox (20.37216pt too wide) in paragraph at lines 94--96
 [][][][][][][][][][][][][][][][][][][][][][][][][][] 
  []
 
 LaTeX Info: Redefining \. on input line 106.
 LaTeX Info: Redefining \% on input line 106.
-[42]
-
-LaTeX Warning: Reference `cap:exp' on page 43 undefined on input line 119.
-
-) (./TesisUNAM.bbl
+[39]) (./TesisUNAM.bbl
 LaTeX Info: Redefining \. on input line 1.
 LaTeX Info: Redefining \% on input line 1.
- [43] [44
+ [40] [41
 
 ]
-LaTeX Info: Redefining \. on input line 106.
-LaTeX Info: Redefining \% on input line 106.
- [45])
-LaTeX Info: Redefining \. on input line 165.
-LaTeX Info: Redefining \% on input line 165.
- [46] (./TesisUNAM.aux
+LaTeX Info: Redefining \. on input line 103.
+LaTeX Info: Redefining \% on input line 103.
+ [42])
+LaTeX Info: Redefining \. on input line 166.
+LaTeX Info: Redefining \% on input line 166.
+ [43] (./TesisUNAM.aux
 LaTeX Info: Redefining \. on input line 11.
 LaTeX Info: Redefining \% on input line 11.
 )
@@ -1253,20 +1222,20 @@ L3 programming layer <2026-01-19>
 LaTeX Warning: There were undefined references.
 
 Package rerunfilecheck Info: File `TesisUNAM.out' has not changed.
-(rerunfilecheck)             Checksum: 21C18B797F60D232EC2663AF23BDE825;9929.
+(rerunfilecheck)             Checksum: E0B9A67DBC88CAA4AFE6427F3D97E01E;9288.
  )
 (\end occurred inside a group at level 1)
 
 ### semi simple group (level 1) entered at line 2 (\begingroup)
 ### bottom level 
 Here is how much of TeX's memory you used:
- 28097 strings out of 469380
- 502325 string characters out of 5467567
- 1166899 words of memory out of 5000000
- 55977 multiletter control sequences out of 15000+600000
- 651922 words of font info for 91 fonts, out of 8000000 for 9000
+ 28062 strings out of 469380
+ 502234 string characters out of 5467567
+ 1167216 words of memory out of 5000000
+ 55960 multiletter control sequences out of 15000+600000
+ 646500 words of font info for 78 fonts, out of 8000000 for 9000
  85 hyphenation exceptions out of 8191
- 84i,11n,94p,1384b,1393s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 84i,11n,94p,1384b,1392s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pf
 b></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></usr/share/
 texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/share/texmf-dist/font
@@ -1276,23 +1245,22 @@ amsfonts/cm/cmr12.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr
 e/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texmf-dist/f
 onts/type1/public/amsfonts/cm/cmsy6.pfb></usr/share/texmf-dist/fonts/type1/publ
 ic/amsfonts/cm/cmsy8.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/sym
-bols/msbm10.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfbi1200.pfb
-></usr/share/texmf-dist/fonts/type1/public/cm-super/sfbx1200.pfb></usr/share/te
-xmf-dist/fonts/type1/public/cm-super/sfbx1440.pfb></usr/share/texmf-dist/fonts/
-type1/public/cm-super/sfbx1728.pfb></usr/share/texmf-dist/fonts/type1/public/cm
--super/sfbx2488.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfcc1200
-.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfcc1440.pfb></usr/shar
-e/texmf-dist/fonts/type1/public/cm-super/sfcc2074.pfb></usr/share/texmf-dist/fo
-nts/type1/public/cm-super/sfrm0800.pfb></usr/share/texmf-dist/fonts/type1/publi
-c/cm-super/sfrm1200.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfrm
-1440.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfsl1200.pfb></usr/
-share/texmf-dist/fonts/type1/public/cm-super/sfti1200.pfb></usr/share/texmf-dis
-t/fonts/type1/public/cm-super/sftt1200.pfb></usr/share/texmf-dist/fonts/type1/p
-ublic/cm-super/sfxc1200.pfb>
-Output written on TesisUNAM.pdf (53 pages, 1248186 bytes).
+bols/msbm10.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfbx1200.pfb
+></usr/share/texmf-dist/fonts/type1/public/cm-super/sfbx1440.pfb></usr/share/te
+xmf-dist/fonts/type1/public/cm-super/sfbx1728.pfb></usr/share/texmf-dist/fonts/
+type1/public/cm-super/sfbx2488.pfb></usr/share/texmf-dist/fonts/type1/public/cm
+-super/sfcc1200.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfcc1440
+.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfcc2074.pfb></usr/shar
+e/texmf-dist/fonts/type1/public/cm-super/sfrm0800.pfb></usr/share/texmf-dist/fo
+nts/type1/public/cm-super/sfrm1200.pfb></usr/share/texmf-dist/fonts/type1/publi
+c/cm-super/sfrm1440.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfsl
+1200.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfti1200.pfb></usr/
+share/texmf-dist/fonts/type1/public/cm-super/sftt1200.pfb></usr/share/texmf-dis
+t/fonts/type1/public/cm-super/sfxc1200.pfb>
+Output written on TesisUNAM.pdf (50 pages, 1241039 bytes).
 PDF statistics:
- 1045 PDF objects out of 1200 (max. 8388607)
- 915 compressed objects within 10 object streams
- 308 named destinations out of 1000 (max. 500000)
- 442 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 1009 PDF objects out of 1200 (max. 8388607)
+ 884 compressed objects within 9 object streams
+ 296 named destinations out of 1000 (max. 500000)
+ 418 words of extra memory for PDF output out of 10000 (max. 10000000)
 

@@ -1,49 +1,20 @@
 \chapter{Resultados}
+\label{cap:res}
 %\cite{GREBOGI1983181}
 
-        
-%\section{An\'alisis de energ\'ias}
-%	A continuaci\'on presento los resultados de la simulaci\'on de la energ\'ia total del sistema, para  distintas condiciones iniciales y par\'ametros fijos:
-%	
-%	\begin{figure}[h!]
-   % \centering
-   % \begin{tabular}{ccc}
-  %      \begin{subfigure}{0.3\linewidth}
-   %         \includegraphics[width=\linewidth]{../../CODIGOS/resultados_finales/Energias/Energias_[0.01, 1.0, 0.6693823626688489].png}
-      %      \caption{Resultados de $E(t)$ para $\beta = 0.01$}
-    %        \label{fig:beta0001}
-     %   \end{subfigure}
-     %   &
-     %   \begin{subfigure}{0.3\linewidth}
-     %       \includegraphics[width=\linewidth]{../../CODIGOS/resultados_finales/Energias/Energias_[0.05, 1.0, 0.6693823626688489].png}
-     %       \caption{Resultados de $E(t)$ para $\beta = 0.05$}
-     %       \label{fig:beta005}
-     %   \end{subfigure}
-     %   &
-     %   \begin{subfigure}{0.3\linewidth}
-     %       \includegraphics[width=\linewidth]{../../CODIGOS/resultados_finales/Energias/Energias_[0.1, 1.0, 0.6693823626688489].png}
-     %       \caption{Resultados de $E(t)$ para $\beta = 0.1$}
-     %       \label{fig:beta01}
-     %   \end{subfigure}
- %   \end{tabular}
- %   \caption{Evoluci\'on de $E(t)$, en a) 100 b) 500 c) 1000 d) 5000 segundos}
- %   \label{fig:all_energies}
-%\end{figure}
-
-\section{Comparaci\'on en el promedio de $v$}
 
 A continuaci\'on se presenta el c\'alculo de $\vert\left<v\right>\vert$ al modular el par\'ametro de amortiguaci\'on $\beta$ y la frecuencia $2 \pi f$ de la ecuaci\'on $\ref{ec1}$:
 
 \begin{figure}[h!]
     \centering
-            \includegraphics[width=0.75\linewidth]{../../CODIGOS/solsobreBeta_f_a_0.63_f_b_0.66_f_c_0.75_f_d_0.84.png}
+            \includegraphics[width=0.80\linewidth]{../../CODIGOS/solsobreBeta_f_a_0.63_f_b_0.66_f_c_0.75_f_d_0.84.png}
     \caption{Valores de $\vert\left<v\right>\vert$ respecto a $\beta$ con $2 \pi f = 0.63 \text{ (a), } 0.66 \text{ (b), } 0.75 \text{ (c), } 0.84 \text{ (d)}$}
     \label{fig:all_vprom_sobre_f_original}
 \end{figure}
 
 \begin{figure}[h!]
     \centering
-            \includegraphics[width=0.65\linewidth]{../../CODIGOS/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8]_original.png}
+            \includegraphics[width=0.75\linewidth]{../../CODIGOS/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8]_original.png}
     \caption{Valores de $\vert\left<v\right>\vert$ respecto a $2 \pi f$ con $x_o = -1.668$ rad}
     \label{fig:all_vprom_sobre_beta_original}
 \end{figure}
@@ -54,14 +25,14 @@ Se puede apreciar una regi\'on de valores de $\beta$, dependiente de $2 \pi f$, 
 
 \begin{figure}[h!]
     \centering
-            \includegraphics[width=0.75\linewidth]{../../CODIGOS/solsobreBeta_LE_f_a_0.63_f_b_0.66_f_c_0.75_f_d_0.84.png}
+            \includegraphics[width=0.80\linewidth]{../../CODIGOS/solsobreBeta_LE_f_a_0.63_f_b_0.66_f_c_0.75_f_d_0.84.png}
     \caption{Valores de $\vert\left<v\right>\vert$ respecto a $\beta$ con $2 \pi f = 0.63 \text{ (a), } 0.66 \text{ (b), } 0.75 \text{ (c), } 0.84 \text{ (d)}$}
     \label{fig:all_vprom_sobre_beta_LE}
 \end{figure}
 
 \begin{figure}[h!]
     \centering
-            \includegraphics[width=0.64\linewidth]{../../CODIGOS/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8]_LE.png}
+            \includegraphics[width=0.75\linewidth]{../../CODIGOS/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8]_LE.png}
     \caption{Valores de $\vert\left<v\right>\vert$ respecto a $2 \pi f$ con $x_o = -1.668$ rad}
     \label{fig:all_vprom_sobre_F_le}
 \end{figure}
@@ -72,14 +43,14 @@ Se puede apreciar que, usando la ecuaci\'on \ref{ec1_LE}, al variar $\vert\left<
 
 \begin{figure}[h!]
     \centering
-            \includegraphics[width=0.75\linewidth]{../../CODIGOS/solsobreBeta_Mathieu_f_a_0.63_f_b_0.66_f_c_0.75_f_d_0.84.png}
+            \includegraphics[width=0.84\linewidth]{../../CODIGOS/solsobreBeta_Mathieu_f_a_0.63_f_b_0.66_f_c_0.75_f_d_0.84.png}
     \caption{Valores de $\vert\left<v\right>\vert$ respecto a $\beta$ con $2 \pi f = 0.63 \text{ (a), } 0.66 \text{ (b), } 0.75 \text{ (c), } 0.84 \text{ (d)}$}
     \label{fig:all_vprom_sobre_beta_mat}
 \end{figure}
 
 \begin{figure}[h!]
     \centering
-            \includegraphics[width=0.65\linewidth]{../../CODIGOS/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8]_Mathieu.png}
+            \includegraphics[width=0.80\linewidth]{../../CODIGOS/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8]_Mathieu.png}
     \caption{Valores de $\vert\left<v\right>\vert$ respecto a $2 \pi f$ con $x_o = -1.668$ rad}
     \label{fig:all_vprom_sobre_F_mat}
 \end{figure}
@@ -88,5 +59,3 @@ Se puede apreciar que, usando la ecuaci\'on \ref{ec1_LE}, al variar $\vert\left<
 
 Estos resultados no preservan la tendencia lineal de $\vert\left<v\right>\vert$ respecto de $2 \pi f$ que se pudo recuperar usando la ecuaci\'on \ref{ec1}, pero s\'i fue posible observar convergencia en una regi\'on de $\beta$ de tamaño similar a la vista para el caso original, teniendo en promedio valores 3 \'ordenes de magnitud menores que los obtenidos usando la ecuaci\'on \ref{ec1}. 
 
-
-%\subsection{Obtenci\'on experimental de regiones de estabilidad en las soluciones para la ecuaci\'on \ref{ec1}}

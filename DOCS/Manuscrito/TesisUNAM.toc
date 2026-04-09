@@ -15,46 +15,43 @@
 \contentsline {subsubsection}{Fronteras de estabilidad para la ecuaci\'on \ref {mathieu}}{10}{section*.6}%
 \contentsline {subsection}{\numberline {2.3.2}Ecuaci\'on de Mathieu amortiguada}{14}{subsection.2.3.2}%
 \contentsline {section}{\numberline {2.4}Amortiguamiento en sistemas din\'amicos}{14}{section.2.4}%
-\contentsline {subsection}{\numberline {2.4.1}Formas de amortiguamiento viscoso}{16}{subsection.2.4.1}%
-\contentsline {subsection}{\numberline {2.4.2}Influencia en la estabilidad y la amplitud}{17}{subsection.2.4.2}%
-\contentsline {section}{\numberline {2.5}M\'etodos anal\'iticos y M\'etodos Num\'ericos}{18}{section.2.5}%
-\contentsline {subsection}{\numberline {2.5.1}Impacto en soluciones ca\'oticas de los par\'ametros fijos}{19}{subsection.2.5.1}%
-\contentsline {subsubsection}{Caso particular: presencia de dos campos peri\'odicos}{19}{section*.7}%
-\contentsline {subsubsection}{Dependencia de frecuencia $\Omega $ para el control de soluciones ca\'oticas}{20}{section*.8}%
-\contentsline {subsubsection}{Rol del par\'ametro de atenuaci\'on $\alpha $ para el control de soluciones ca\'oticas}{21}{section*.9}%
-\contentsline {subsubsection}{Rol de las simetr\'ias del sistema \ref {gitterman1} para la presencia de caos}{22}{section*.10}%
-\contentsline {subsubsection}{Rol de la difusi\'on en p\'endulos ca\'oticos}{23}{section*.11}%
-\contentsline {subsection}{\numberline {2.5.2}M\'etodos Anal\'iticos}{23}{subsection.2.5.2}%
-\contentsline {subsubsection}{Bifurcaciones que duplican periodos}{23}{section*.12}%
-\contentsline {subsubsection}{M\'etodo de Melinkov}{24}{section*.13}%
-\contentsline {subsubsection}{Funciones de Melinkov}{25}{section*.14}%
-\contentsline {section}{\numberline {2.6}Sistemas no lineales y Caos}{25}{section.2.6}%
-\contentsline {subsection}{\numberline {2.6.1}¿Cómo se define al caos en el contexto de este trabajo?}{25}{subsection.2.6.1}%
-\contentsline {subsection}{\numberline {2.6.2}Sensibilidad a condiciones iniciales}{27}{subsection.2.6.2}%
-\contentsline {subsubsection}{Coeficientes de Lyapunov}{27}{section*.15}%
-\contentsline {subsection}{\numberline {2.6.3}Mapas de Poincar\'e y caracterizaci\'on cualitativa}{28}{subsection.2.6.3}%
-\contentsline {chapter}{\numberline {3}An\'alisis fenomenol\'ogico}{30}{chapter.3}%
-\contentsline {section}{\numberline {3.1}Comportamiento del par\'ametro $\beta $ en el espacio fase}{30}{section.3.1}%
-\contentsline {subsection}{\numberline {3.1.1}An\'alisis Energ\'etico}{31}{subsection.3.1.1}%
-\contentsline {subsection}{\numberline {3.1.2}Estad\'istica de las variables din\'amicas}{32}{subsection.3.1.2}%
-\contentsline {chapter}{\numberline {4}Resultados}{33}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Comparaci\'on en el promedio de $v$}{33}{section.4.1}%
-\contentsline {chapter}{\numberline {5}Conclusiones}{37}{chapter.5}%
-\contentsline {chapter}{\numberline {6}Código de Simulación del Sistema Dinámico}{39}{chapter.6}%
-\contentsline {section}{\numberline {6.1}Descripción General}{39}{section.6.1}%
-\contentsline {section}{\numberline {6.2}Parámetros y Configuración Inicial}{39}{section.6.2}%
-\contentsline {subsection}{\numberline {6.2.1}Configuración Temporal}{39}{subsection.6.2.1}%
-\contentsline {subsection}{\numberline {6.2.2}Parámetros del Sistema}{40}{subsection.6.2.2}%
-\contentsline {subsection}{\numberline {6.2.3}Rangos de Parámetros}{40}{subsection.6.2.3}%
-\contentsline {section}{\numberline {6.3}Implementación del Sistema Dinámico}{40}{section.6.3}%
-\contentsline {subsection}{\numberline {6.3.1}Función del Espacio de Fases}{40}{subsection.6.3.1}%
-\contentsline {section}{\numberline {6.4}Configuración de la Simulación}{41}{section.6.4}%
-\contentsline {subsection}{\numberline {6.4.1}Condiciones Específicas}{41}{subsection.6.4.1}%
-\contentsline {subsection}{\numberline {6.4.2}Condición de Terminación}{41}{subsection.6.4.2}%
-\contentsline {section}{\numberline {6.5}Ejecución y Solución}{41}{section.6.5}%
-\contentsline {subsection}{\numberline {6.5.1}Resolución Numérica}{41}{subsection.6.5.1}%
-\contentsline {subsection}{\numberline {6.5.2}Extracción de Resultados}{42}{subsection.6.5.2}%
-\contentsline {section}{\numberline {6.6}Visualización de Resultados}{42}{section.6.6}%
-\contentsline {subsection}{\numberline {6.6.1}Generación del Gráfico}{42}{subsection.6.6.1}%
-\contentsline {section}{\numberline {6.7}Paquetes y Dependencias}{42}{section.6.7}%
-\contentsline {section}{\numberline {6.8}Consideraciones Numéricas}{43}{section.6.8}%
+\contentsline {subsection}{\numberline {2.4.1}Influencia en la estabilidad y la amplitud}{16}{subsection.2.4.1}%
+\contentsline {section}{\numberline {2.5}M\'etodos anal\'iticos y M\'etodos Num\'ericos}{17}{section.2.5}%
+\contentsline {subsection}{\numberline {2.5.1}Impacto en soluciones ca\'oticas de los par\'ametros fijos}{18}{subsection.2.5.1}%
+\contentsline {subsubsection}{Caso particular: presencia de dos campos peri\'odicos}{18}{section*.7}%
+\contentsline {subsubsection}{Dependencia de frecuencia $\Omega $ para el control de soluciones ca\'oticas}{18}{section*.8}%
+\contentsline {subsubsection}{Rol del par\'ametro de atenuaci\'on $\alpha $ para el control de soluciones ca\'oticas}{20}{section*.9}%
+\contentsline {subsubsection}{Rol de las simetr\'ias del sistema \ref {gitterman1} para la presencia de caos}{21}{section*.10}%
+\contentsline {subsubsection}{Rol de la difusi\'on en p\'endulos ca\'oticos}{22}{section*.11}%
+\contentsline {subsection}{\numberline {2.5.2}M\'etodos Anal\'iticos}{22}{subsection.2.5.2}%
+\contentsline {subsubsection}{Bifurcaciones que duplican periodos}{22}{section*.12}%
+\contentsline {subsubsection}{M\'etodo de Melinkov}{23}{section*.13}%
+\contentsline {subsubsection}{Funciones de Melinkov}{23}{section*.14}%
+\contentsline {section}{\numberline {2.6}Sistemas no lineales y Caos}{24}{section.2.6}%
+\contentsline {subsection}{\numberline {2.6.1}¿Cómo se define al caos en el contexto de este trabajo?}{24}{subsection.2.6.1}%
+\contentsline {subsection}{\numberline {2.6.2}Sensibilidad a condiciones iniciales}{25}{subsection.2.6.2}%
+\contentsline {subsubsection}{Coeficientes de Lyapunov}{26}{section*.15}%
+\contentsline {subsection}{\numberline {2.6.3}Mapas de Poincar\'e y caracterizaci\'on cualitativa}{26}{subsection.2.6.3}%
+\contentsline {chapter}{\numberline {3}An\'alisis fenomenol\'ogico}{28}{chapter.3}%
+\contentsline {subsection}{\numberline {3.0.1}An\'alisis Energ\'etico}{28}{subsection.3.0.1}%
+\contentsline {subsection}{\numberline {3.0.2}C\'alculo del promedio de la velocidad}{30}{subsection.3.0.2}%
+\contentsline {chapter}{\numberline {4}Resultados}{31}{chapter.4}%
+\contentsline {chapter}{\numberline {5}Conclusiones}{35}{chapter.5}%
+\contentsline {chapter}{\numberline {A}Código de Simulación del Sistema Dinámico}{36}{appendix.Alph1}%
+\contentsline {section}{\numberline {A.1}Descripción General}{36}{section.Alph1.1}%
+\contentsline {section}{\numberline {A.2}Parámetros y Configuración Inicial}{36}{section.Alph1.2}%
+\contentsline {subsection}{\numberline {A.2.1}Configuración Temporal}{36}{subsection.Alph1.2.1}%
+\contentsline {subsection}{\numberline {A.2.2}Parámetros del Sistema}{37}{subsection.Alph1.2.2}%
+\contentsline {subsection}{\numberline {A.2.3}Rangos de Parámetros}{37}{subsection.Alph1.2.3}%
+\contentsline {section}{\numberline {A.3}Implementación del Sistema Dinámico}{37}{section.Alph1.3}%
+\contentsline {subsection}{\numberline {A.3.1}Función del Espacio de Fases}{37}{subsection.Alph1.3.1}%
+\contentsline {section}{\numberline {A.4}Configuración de la Simulación}{38}{section.Alph1.4}%
+\contentsline {subsection}{\numberline {A.4.1}Condiciones Específicas}{38}{subsection.Alph1.4.1}%
+\contentsline {subsection}{\numberline {A.4.2}Condición de Terminación}{38}{subsection.Alph1.4.2}%
+\contentsline {section}{\numberline {A.5}Ejecución y Solución}{38}{section.Alph1.5}%
+\contentsline {subsection}{\numberline {A.5.1}Resolución Numérica}{38}{subsection.Alph1.5.1}%
+\contentsline {subsection}{\numberline {A.5.2}Extracción de Resultados}{39}{subsection.Alph1.5.2}%
+\contentsline {section}{\numberline {A.6}Visualización de Resultados}{39}{section.Alph1.6}%
+\contentsline {subsection}{\numberline {A.6.1}Generación del Gráfico}{39}{subsection.Alph1.6.1}%
+\contentsline {section}{\numberline {A.7}Paquetes y Dependencias}{39}{section.Alph1.7}%
+\contentsline {section}{\numberline {A.8}Consideraciones Numéricas}{40}{section.Alph1.8}%

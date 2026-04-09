@@ -384,63 +384,21 @@ a = \frac{8}{m^2-1}\left(m!\left(m-1\right)!\frac{\beta}{4}\right)^{\frac{2}{m}}
 \end{split}\right.
 \end{equation}
 
-pero si $m = 1,\ a = 0$. Este analisis cumple el objetivo de brindar las condiciones m\'inimas que debe de cumplir el par\'ametro $\omega$ para inducir inestabilidad cerca de $\lambda = m^2$. para cualquier $m \geq 1$. Al reparametrizar la ecuaci\'on de la manera siguiente
+mientras que si $m = 1$, entonces $a = 0$. Este analisis cumple el objetivo de brindar las condiciones m\'inimas que debe de cumplir el par\'ametro $\omega$ para inducir inestabilidad cerca de $\lambda = m^2$. para cualquier $m \geq 1$. Al reparametrizar la ecuaci\'on de la manera siguiente
 
 \begin{equation}
-2 t = \Omega \tau
+2 t = \Omega \tau - \frac{\pi}{2}
 \end{equation}
 
 con $\Omega \equiv 2 \pi f$, y utilizando la regla de la cadena, es posible transformar la ecuaci\'on \ref{matAm} en 
 \begin{equation}
- \left(\frac{2}{\Omega}\right)^2 \frac{d^2 x}{d\tau^2} + \beta\frac{2}{\Omega} \frac{d x}{d\tau} + \left(\lambda + \omega \sin(\Omega \tau)\sin(x)\right) = 0
+ \left(\frac{2}{\Omega}\right)^2 \frac{d^2 x}{d\tau^2} + \beta\frac{2}{\Omega} \frac{d x}{d\tau} + \left(\lambda + \omega \sin(\Omega \tau)\right)x = 0
  \label{mathieuconomega}
 \end{equation}
 
 permitiendo as\'i acoplar la frecuencia al sistema. Las soluciones a la ecuaci\'on \ref{mathieuconomega} son comparadas con las soluciones a la ecuaci\'on \ref{ec1} y su aproximaci\'on lineal.
 
 \section{Amortiguamiento en sistemas din\'amicos}
-
-Seg\'un \cite{atkins2013dictionary}, el amortiguamiento se define como la perdida de energ\'ia en un sistema din\'amico generada mediante disipaci\'on.  La disipaci\'on, como es descrita en \cite{strogatz2024nonlinear}, es visible mediante los cambios de volumen del espacio fase del sistema a modelar. Las secciones que le siguen a esta introducci\'on servir\'an para brindar detalles y derivaciones importantes que permiten entender mejor la conexi\'on entre el comportamiento disipativo de un sistema y la geometr\'ia de su espacio fase.
-
-Consid\'erese que todas las posibles condiciones iniciales de posici\'on y velocidad para un sistema din\'amico generan una variedad n-dimensional. Al evaluar los cambios en su volumen respecto del tiempo, $\dot{\Theta}$, es posible deliberar la forma en la que este sistema puede evolucionar revisando un conjunto dado de condiciones iniciales de manera simult\'anea, de manera que si $\dot{\Theta} < 0$, el sistema sufre disipaci\'on. 
-
-\begin{theorem}
-	Para un sistema din\'amico en alg\'un volumen $\Theta$ del espacio fase de un campo vectorial $\textbf{f}$ de clase $\mathcal{C}^2$, se cumple que $\int_{\Theta} \nabla \cdot \textbf{f}\ dV = \dot{\Theta}$.
-\end{theorem}
-\begin{proof}
-Consideremos un volumen $\Theta(t)$ perteneciente a la imagen del espacio fase de alg\'un sistema $\dot{\textbf{x}}(t) = \textbf{f}\left(\textbf{x}(t)\right)$, acotado por una superficie cerrada $\Sigma(t)$, en adelante descrita como $\Sigma_0$. Luego de un periodo de tiempo de longitud infinitesimal $dt$, $\Sigma(t)$ se convierte en $\Sigma(t + dt)$, en adelante descrita como $\Sigma_1$, mientras que $\Theta$ se calcula al multiplicar el \'area $A$ recorrida por las condiciones iniciales en $\Theta$ por la longitud que recorren para llegar a $\Sigma_1$
-
-\begin{equation}
-\Theta(t + dt) = \Theta(t) + A\ d\ell.
-\label{cambioVol0}
-\end{equation} 
-
-Podemos obsevar que $d\ell = \textbf{f} \cdot \textbf{n}\ dt$, donde $\textbf{n}$ es un vector normal a un pedazo infinitesimal de \'area perteneciente a $\Sigma_1$. Al ser $A = \int_{\Sigma_1} dA$, podemos reescribir a \ref{cambioVol0} como:
-
-\begin{equation}
-\Theta(t + dt) = \Theta(t) + \int_{\Sigma_1} \textbf{f}\cdot \textbf{n}\ dt\ dA.
-\label{cambioVol}
-\end{equation} 
-
-Reordenando los t\'erminos de la ecuaci\'on \ref{cambioVol}, es posible obtener:
-
-\begin{equation}
-\dot{\Theta} = \int_{\Sigma_1} \textbf{f}\cdot \textbf{n}\ dA.
-\label{cambioVol2}
-\end{equation}
-
-Aplicando el teorema de la divergencia en la ecuaci\'on \ref{cambioVol2} obtenemos:
-
-\begin{equation}
-\dot{\Theta} = \int_{\Theta} \nabla \cdot \textbf{f}\ dV.
-\label{cambioVol3}
-\end{equation}
-
-\end{proof}
-
-La ecuaci\'on \ref{cambioVol3} nos permite evaluar los efectos disipativos cualitativamente, ya que, si $\int_{\Theta} \nabla \cdot \textbf{f}\ dV<0$, el sistema es disipativo. 
-
-\subsection{Formas de amortiguamiento viscoso}
 
 Para la evaluaci\'on de sistemas de una dimensi\'on, es posible evaluar la presencia de amortiguamiento viscoso partiendo de una fuerza proporcional a la velocidad de movimiento siguiente:
 
