@@ -18,10 +18,10 @@ const x_o = rand(Uniform(-1,1), Dom) .* (π)
 const y_o::Float64 = 0
 const w::Float64 = 1
 #const b = range(0.01, 0.9, length = F).*w
-const f = range(0.8, 1.01, length = F)
+const f = range(0.01, 1.5, length = F)
 const x_oLE = rand(Uniform(-1,1), Dom) .* (sqrt(6)-1)
-b = [0.2, 0.25, 0.3, 0.4].+0.2
-t_end = 200
+b = [0.2, 0.25, 0.3, 0.4].+0.6
+t_end = 1000
 
 
 @inline function PhaseSpace!(du::Vector{Float64}, u::Vector{Float64}, Ω::Vector{Float64}, t::Float64)
@@ -31,6 +31,7 @@ t_end = 200
     du[2] = -(b*y + w^2 * sin(p*t) * sin(x))
     
 end
+
 
 @inline function PhaseSpaceLE2!(du::Vector{Float64}, u::Vector{Float64}, Ω::Vector{Float64}, t::Float64, m::Int64)
     x, y = u
@@ -45,8 +46,8 @@ end
         a = m^2
         w = hm
     end
-    du[1] = y
-    du[2] = -(b*y + (a + w * sin(p*t)) * x)
+    du[1] = y*p/2
+    du[2] = -(p)/2*(b*y + (a + w * sin(p*t)) * x)
 end
 
 @inline function PhaseSpaceLE!(du::Vector{Float64}, u::Vector{Float64}, Ω::Vector{Float64}, t::Float64)
@@ -55,6 +56,15 @@ end
     du[1] = y
     du[2] = -(b*y + w^2 * sin(p*t) * x)
 end
+
+@inline function PhaseSpaceLEmod2pi!(du::Vector{Float64}, u::Vector{Float64}, Ω::Vector{Float64}, t::Float64)
+    x, y = u
+    b, w, p = Ω
+    du[1] = y
+    du[2] = -(b*y + w^2 * sin(p*t) * (x % (2 * π)))
+end
+
+
 
 diff_LEx = Vector{Vector{Float64}}()
 diff_LEy = Vector{Vector{Float64}}()
@@ -72,7 +82,7 @@ for i in b
         time_def = range(t_start, t_end, length=12*t_end)
         tspan = (t_start, t_end)
         probl = ODEProblem(PhaseSpace!, incond, tspan, Ω)
-        probLE = ODEProblem(PhaseSpaceLE!, incond, tspan, Ω)
+        probLE = ODEProblem(PhaseSpaceLEmod2pi!, incond, tspan, Ω)
         sol_ = solve(probl, Tsit5(), reltol=1e-8, abstol=1e-8, saveat=time_def)
         soLE_ = solve(probLE, Tsit5(), reltol=1e-8, abstol=1e-8, saveat=time_def)
         difx[j] = rmsd([w[1] for w in sol_.u], [w[1] for w in soLE_.u])

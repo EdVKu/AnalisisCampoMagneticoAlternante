@@ -1,3 +1,5 @@
+
+
 \chapter{Código de Simulación del Sistema Dinámico}
 \label{anexo:A}
 
@@ -5,105 +7,187 @@
 Este anexo contiene el código completo utilizado para la simulación de los distintos sistemas dinámicos no lineales utilizados en el trabajo de tesis. El sistema está descrito por ecuaciones diferenciales en el espacio de fases y se resuelve numéricamente utilizando el método Tsit5, de la paquetería \textit{DifferentialEquations.jl} del lenguaje de programación \textit{Julia} \cite{rackauckas2017differentialequations}.
 
 \section{Parámetros y Configuración Inicial}
-
 \subsection{Configuración Temporal}
 \begin{align*}
 &t_{\text{inicio}} = 0 \\
-&t_{\text{final}} = 6000 \\
+&t_{\text{final}} = 1000 \\
 &t_{\text{span}} = (t_{\text{inicio}}, t_{\text{final}})
 \end{align*}
 
 \subsection{Parámetros del Sistema}
 \begin{align*}
-&D = 900 \quad \text{(Dimensión del sistema)} \\
-&F = 800 \quad \text{(Número de frecuencias)} \\
+&D = 110 \quad \text{(Dimensión del sistema)} \\
+&F = 1000 \quad \text{(Número de frecuencias)} \\
+&X_f = 5000 \quad \text{(Número de coeficientes de amortiguamiento)} \\
 &\omega = 1 \quad \text{(Frecuencia natural)} \\
-&x_o \sim \mathcal{U}(0,\pi)^D \quad \text{(Condiciones iniciales aleatorias)} \\
+&x_o \sim \mathcal{U}(-1,1)^D \cdot \pi \quad \text{(Condiciones iniciales aleatorias)} \\
 &y_o = 0 \quad \text{(Velocidad inicial)}
 \end{align*}
 
 \subsection{Rangos de Parámetros}
 \begin{align*}
-&\beta = [0.01, 0.7] \cdot \omega \quad \text{(Coeficiente de amortiguamiento)} \\
+&\beta = [0.01, 0.9] \cdot \omega \quad \text{(Coeficiente de amortiguamiento)} \\
 &f = [0.1, 1.5] \cdot 2\pi \quad \text{(Frecuencias de excitación)}
 \end{align*}
 
 \section{Implementación del Sistema Dinámico}
 
-\subsection{Función del Espacio de Fases}
-\begin{lstlisting}[language=C++, caption={Implementación de las ecuaciones del espacio de fases}, label=code:phasespace]
+\subsection{Función del Espacio de Fases asociada a la ecuaci\'on \ref{ec1}}
+\begin{verbatim}
 @inline function PhaseSpace!(du::Vector{Float64}, 
                            u::Vector{Float64}, 
                            Omega::Vector{Float64}, 
                            t::Float64)
     x, y = u
-    $beta, omega, phi = Omega$
+    beta, w, p = Omega
     du[1] = y
-    du[2] = -(beta*y + omega^2 * sin(phi*t) * sin(x))
+    du[2] = -(beta*y + w^2 * sin(p*t) * sin(x))
 end
-\end{lstlisting}
+\end{verbatim}
+
+\subsection{Aproximaci\'on linealizada sin acotamiento}
+\begin{verbatim}
+@inline function PhaseSpaceLE2!(du::Vector{Float64}, 
+                              u::Vector{Float64}, 
+                              Omega::Vector{Float64}, 
+                              t::Float64)
+    x, y = u
+    beta, w, p = Omega
+    du[1] = y*p/2
+    du[2] = -(p)/2*(beta*y + w * (1 + sin(p*t)) * x)
+end
+\end{verbatim}
+
+\subsection{Aproximaci\'on linealizada acotada m\'odulo $2 \pi$}
+
+\begin{verbatim}
+
+@inline function PhaseSpaceLE!(du::Vector{Float64}, 
+                             u::Vector{Float64}, 
+                             Omega::Vector{Float64}, 
+                             t::Float64)
+    x, y = u
+    beta, w, p = Omega
+    du[1] = y
+    du[2] = -(beta*y + w^2 * sin(p*t) * x)
+end
+
+\end{verbatim}
+
+\subsection{Propuesta para la ecuaci\'on de Mathieu Amortiguada}
+
+\begin{verbatim}
+
+@inline function PhaseSpaceLEmod2pi!(du::Vector{Float64}, 
+                                   u::Vector{Float64}, 
+                                   Omega::Vector{Float64}, 
+                                   t::Float64)
+    x, y = u
+    beta, w, p = Omega
+    du[1] = y
+    du[2] = -(beta*y + w^2 * sin(p*t) * (x % (2 * pi)))
+end
+\end{verbatim}
 
 \section{Configuración de la Simulación}
 
-\subsection{Condiciones Específicas}
-\begin{lstlisting}[language=C++, caption={Configuración de parámetros para la simulación}, label=code:config]
-# Parametros para sistema con amortiguamiento negativo
-Omega1 = [-0.5, omega, f[10]]
+\subsection{Condiciones Iniciales Específicas}
+\begin{verbatim}
+# Selección de 5 condiciones iniciales diferentes
+xos = [i*20 for i in 1:5]  # Índices: 20, 40, 60, 80, 100
+# Valores correspondientes de x_o
+# x_o[xos[1]], x_o[xos[2]], ..., x_o[xos[5]]
+\end{verbatim}
 
-# Condicion inicial
-incond1 = [x_o[5], y_o]
+\subsection{Función de Promediado Temporal}
+\begin{verbatim}
+function vprom(b_, xo::Float64, w_::Float64, f_, yo::Float64, func)
+    yr = zeros(length(b_))
+    incond = [xo, yo]
+    for i in eachindex(b_)
+        Omega = [b_[i], w_, f_]
+        probl = ODEProblem(func, incond, tspan, Omega)
+        sol = solve(probl, Tsit5(), reltol=1e-8, abstol=1e-8)
+        Ymean = trapz(sol.t, [u[2] for u in sol.u]) / (t_end - t_start)
+        yr[i] = Ymean
+    end
+    return yr
+end
+\end{verbatim}
 
-# Definicion del problema de valores iniciales
-prob1 = ODEProblem(PhaseSpace!, incond1, tspan, Omega1)
-\end{lstlisting}
-
-\subsection{Condición de Terminación}
-\begin{lstlisting}[language=C++, caption={Condición para terminar la simulación por divergencia}, label=code:termination]
-condition(u, t, integrator) = any(x -> abs(x) > 1e10, u)
-affect!(integrator) = terminate!(integrator)
-cb = DiscreteCallback(condition, affect!)
-\end{lstlisting}
+Se utiliza un m\'etodo de integraci\'on trapezoidal para aproximar la integral asociada al promedio temporal.
 
 \section{Ejecución y Solución}
 
-\subsection{Resolución Numérica}
-\begin{lstlisting}[language=C++, caption={Solución del sistema diferencial}, label=code:solution]
-sol = solve(prob1, Tsit5(), callback = cb, 
-            reltol=1e-8, abstol=1e-8)
-\end{lstlisting}
-
-\subsection{Extracción de Resultados}
-\begin{lstlisting}[language=C++, caption={Procesamiento de la solución}, label=code:processing]
-# Extraer trayectorias
-y_ = [u[2] for u in sol.u]  # Velocidades
-x_ = [u[1] for u in sol.u]  # Posiciones
-t_ = sol.t                  # Tiempos
-
-# Calcular condicion para el grafico
-cond_plot = [w^2 - Omega1[1]*i for i in y_]
-\end{lstlisting}
+\subsection{Resolución Numérica para Diferentes Frecuencias}
+\begin{verbatim}
+for j in eachindex(1:5)
+    # Frecuencia f = 0.63
+    vtot[j,:] = abs.(vprom(b, x_o[xos[j]], w, 0.63, y_o, PhaseSpaceLE2!) .+ 1e-10)
+    # Frecuencia f = 0.66
+    vtot2[j,:] = abs.(vprom(b, x_o[xos[j]], w, 0.66, y_o, PhaseSpaceLE2!) .+ 1e-10)
+    # Frecuencia f = 0.75
+    vtot3[j,:] = abs.(vprom(b, x_o[xos[j]], w, 0.75, y_o, PhaseSpaceLE2!) .+ 1e-10)
+    # Frecuencia f = 0.84
+    vtot4[j,:] = abs.(vprom(b, x_o[xos[j]], w, 0.84, y_o, PhaseSpaceLE2!) .+ 1e-10)
+    println("listo ", j)
+end
+\end{verbatim}
 
 \section{Visualización de Resultados}
 
-\subsection{Generación del Gráfico}
-\begin{lstlisting}[language=C++, caption={Código para generar la figura de resultados}, label=code:plotting]
-plot(t_, y_, 
-     xlabel="tiempo (s)", 
-     ylabel="v(t)",
-     label="v(t)", 
-     title="Velocidad del sistema con beta negativo ($(Omega1[1]))")
+\subsection{Generación de los Gráficos}
+\begin{verbatim}
+# Etiquetas para las diferentes condiciones iniciales
+labels = [string(L"$x_o =$ ", round(x_o[xos[i]]; digits = 2)) for i in 1:5]
 
-plot!(t_, cond_plot, 
-      label="omega_o^2 - betav")
+# Figura (a): f = 0.63
+f1 = scatter(b, [vtot[1,:] vtot[2,:] vtot[3,:] vtot[4,:] vtot[5,:]], 
+    label = false,
+    xlabel = L"$\beta$",
+    ylabel = L"$\vert\left<v\right>\vert$",
+    annotation = (0.95, 0.95, text("(a)", :right, 10)))
 
-savefig("betaneg_0_1.png")
-\end{lstlisting}
+# Figura (b): f = 0.66
+f2 = scatter(b, [vtot2[1,:] vtot2[2,:] vtot2[3,:] vtot2[4,:] vtot2[5,:]], 
+    label = false,
+    xlabel = L"$\beta$",
+    ylabel = L"$\vert\left<v\right>\vert$",
+    annotation = (0.95, 0.95, text("(b)", :right, 10)))
+
+# Figura (c): f = 0.75
+f3 = scatter(b, [vtot3[1,:] vtot3[2,:] vtot3[3,:] vtot3[4,:] vtot3[5,:]], 
+    label = false,
+    xlabel = L"$\beta$",
+    ylabel = L"$\vert\left<v\right>\vert$",
+    annotation = (0.95, 0.95, text("(c)", :right, 10)))
+
+# Figura (d): f = 0.84
+f4 = scatter(b, [vtot4[1,:] vtot4[2,:] vtot4[3,:] vtot4[4,:] vtot4[5,:]], 
+    label = [labels[1] labels[2] labels[3] labels[4] labels[5]],
+    xlabel = L"$\beta$",
+    ylabel = L"$\vert\left<v\right>\vert$", 
+    annotation = (0.95, 0.95, text("(d)", :right, 10)))
+
+# Composición de las cuatro figuras
+plot(f1, f2, f3, f4, 
+    layout = (2,2),
+    size = (900, 500),
+    top_margin = 15mm,
+    right_margin = 15mm,
+    left_margin = 5mm,
+    bottom_margin = 5mm)  
+
+savefig("solsobreBeta_Mathieu_2_f_a_0.63_f_b_0.66_f_c_0.75_f_d_0.84.png")
+\end{verbatim}
 
 \section{Paquetes y Dependencias}
 \begin{itemize}
-\item \texttt{Random}: Generación de números aleatorios
+\item \texttt{Random}: Generación de números aleatorios (semilla: 5678)
+\item \texttt{Trapz}: Integración numérica mediante método trapezoidal
+\item \texttt{Distributions}: Distribuciones de probabilidad
 \item \texttt{Plots}: Visualización de resultados
-\item \texttt{FFTW}: Transformadas de Fourier
+\item \texttt{LaTeXStrings}: Soporte para notación LaTeX en gráficos
 \item \texttt{Statistics}: Análisis estadístico
 \item \texttt{DifferentialEquations}: Resolución de ecuaciones diferenciales
 \end{itemize}
@@ -113,7 +197,20 @@ savefig("betaneg_0_1.png")
 \item Tolerancia relativa: $10^{-8}$
 \item Tolerancia absoluta: $10^{-8}$
 \item Método de integración: Tsit5 (método de Runge-Kutta de orden 5/4)
-\item Semilla aleatoria: 5678 (para reproducibilidad)
+\item Dominio espacial: $D = 110$ condiciones iniciales
+\item Rango de $\beta$: 5000 valores entre 0.01 y 0.9
+\item Rango de $f$: 1000 valores entre 0.1 y 1.5 (en unidades de $2\pi$)
+\item Pequeña constante añadida: $10^{-10}$ (para evitar singularidades)
 \end{itemize}
 
-Este código genera los resultados presentados en la Sección \ref{cap:res}, mostrando el comportamiento del sistema con coeficiente de amortiguamiento negativo.
+\section{Interpretación de Resultados}
+Las figuras generadas muestran el valor absoluto de la velocidad media temporal $\vert\langle v \rangle\vert$ en función del coeficiente de amortiguamiento $\beta$, para diferentes condiciones iniciales $x_o$ y frecuencias de excitación $f$:
+
+\begin{itemize}
+\item Figura (a): $f = 0.63$ (en unidades de $2\pi f$)
+\item Figura (b): $f = 0.66$
+\item Figura (c): $f = 0.75$
+\item Figura (d): $f = 0.84$
+\end{itemize}
+
+Cada figura contiene 5 curvas correspondientes a diferentes condiciones iniciales $x_o$, permitiendo analizar la sensibilidad del sistema a las condiciones iniciales para diferentes parámetros de control.

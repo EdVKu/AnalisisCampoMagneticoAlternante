@@ -2,6 +2,72 @@
 \label{cap:res}
 %\cite{GREBOGI1983181}
 
+\section{M\'etodo num\'erico utilizado para la obtenci\'on de resultados}
+
+A partir del trabajo de Tsitouras \cite{tsitouras2011runge} se desarroll\'o una variaci\'on al algoritmo de Runge Kutta, implementado mediante la biblioteca \textit{DifferentialEquations.jl}. Una descripci\'on del proceso de generaci\'on del algoritmo, en adelante descrito como \textit{algoritmo 5(4) de Tsitouras}, se describe a continuaci\'on.
+
+Considerando la soluci\'on del problema de valores iniciales siguiente
+
+\begin{equation}
+\dot{y} = f(t,y),\ y(t_o) = y_o \in \mathbb{R}^m,\ t \in [t_o,t_f]
+\label{tsit1}
+\end{equation}
+
+suponiendo que la funci\'on $f : \mathbb{R} \times \mathbb{R}^m \to \mathbb{R}^m$ es suficientemente suave, consid\'erese la s-\' esima etapa de un par Runge Kuta de orden $p(p-1)$ usado para aproximar la soluci\'on de la ecuaci\'on \ref{tsit1}, su tabla de Butcher tiene la forma siguiente
+
+$$
+\begin{array}{c|c}
+\textbf{c} & \textbf{A}\\
+\hline
+ & \hat{\textbf{b}} \\
+  & \textbf{b}
+\end{array}
+$$
+
+donde $\textbf{A} \in \mathbb{R}^{s \times s}$ es estr\'ictamente triangular hacia abajo, $\textbf{b},\ \hat{\textbf{b}}$ son los vectores de coeficientes de la aproximaci\'on Runge-Kutta de orden $p$, y $p-1$ respectivamente, para la ecuaci\'on \ref{tsit1}, $\textbf{c}= \textbf{A} \cdot \textbf{e}$ y $\textbf{e}= \left[1, 1, \dots, 1\right]^T \in \mathbb{R}^s$
+
+ el autor primero desarrolla un proceso de estimaci\'on de error din\'amico en el mallado temporal $t_o < t_1 < \dots < t_f$, exaluando dos aproximaciones en cada punto $t_n \to t_{n+1} = t_n + h_n$, las cuales son
+
+\begin{equation}
+\hat{y}_{n+1} = y_n + h_n\sum_{j = 1}^s \hat{b}_j f_j,\ {y}_{n+1} = y_n + h_n\sum_{j = 1}^s {b}_j f_j
+\end{equation}
+
+donde
+
+\begin{equation}
+f_i = f(t_n + c_i h_n, y_n + h_n \sum_{j = 1}^{i-1}a_{ij}f_j),\ i = 1, 2, \dots, s
+\end{equation}
+
+y $a_{ij} \in \textbf{A}$. Se elige el tamaño del paso a utilizar para la en\'esima parte del mallado utilizando la estimaci\'on $E_n = \|y_n - \hat{y}_n\|$ del par Runge Kutta de orden $p-1$, y eligendo un valor de tolerancia $TOL > E_n$. El algoritmo para elegir a $h_{n+1}$ es definido por
+
+\begin{equation}
+h_{n+1} = 0.9 \cdot h_n \cdot \left(\frac{TOL}{E_n}\right)^{\frac{1}{p}}
+\label{hnp1}
+\end{equation}
+
+Si $TOL < E_n$ el valor de $h_{n+1}$ se rechaza y se vuelve a aplicar la ecuaci\'on \ref{hnp1} cambiando a $h_{n+1}$ por $h_n$.
+
+Para el caso donde $c_s = 1$, $a_{s,j} = b_j$ para $1, 2, \dots, s-1$ y $b_s = 0 \neq \hat{b}_s$ entonces la primera etapa de cada paso es la misma que el \'ultimo paso de la etapa anterior. Esta tecnolog\'ia, descrita como \textit{FSAL} por sus siglas en ingl\'es, es construida con 6 etapas en este trabajo para el caso $p = 5$ necesita la soluci\'on de un sistema lineal con 25 condiciones de orden, 17 para la f\'ormula de orden mayor y 8 para la de orden menor, resultando en un sistema con los valores desconocidos $c_2 - c_6, b_1 - b_6, \hat{b}_1 - \hat{b}_7, a_{32},a_{42},a_{43},a_{52},a_{53},a_{54},a_{62} - a_{65}$. Se procede fijando a $c_6 = 1$ y a $\hat{b}_7$ con un valor arbitrario, con la \'unica suposici\'on siendo
+
+\begin{equation}
+\textbf{b} \cdot (\textbf{A} + \textbf{C} - \textbf{I}_s) = 0 \in \mathbb{R}^{1 \times s}
+\end{equation}
+
+Donde $\textbf{C} = diag(\textbf{c})$ e $\textbf{I}_s$ es la identidad de $\mathbb{R}^{s \times s}$. As\'i pues, se puede llevar a cabo el algoritmo para producir los nuevos coeficientes, dado que se fija a $c_6 = 0$, $\hat{b}_7 \neq 0$:
+
+\begin{enumerate}
+	\item Se eligen los par\'ametros $c_2, c_3, c_4$ y $b_2 \neq 0$.
+	\item Se resuelven $\textbf{b}\cdot\textbf{e} = 1, \textbf{b}\cdot\textbf{c} = \frac{1}{2},\ \textbf{b}\cdot\textbf{c}^2 = \frac{1}{3},\ \textbf{b}\cdot\textbf{c}^3 = \frac{1}{4},\ \textbf{b}\cdot\textbf{c}^4 = \frac{1}{5}$ para $b_1, b_3, b_4, b_5, b_6$.
+	\item Se resuelve $\textbf{b} \cdot (\textbf{A} + \textbf{C} - \textbf{I}_s) = 0$ para $a_{62},a_{63},a_{64},a_{65}$.
+	\item Se resuelve $\textbf{b} \cdot \textbf{A}^3 \textbf{c} = \frac{1}{120}$, $\textbf{b} \cdot \textbf{A}^2 \cdot \textbf{c}^2 = \frac{1}{60}$, $\textbf{b} \cdot \textbf{C}^2 \textbf{A} \textbf{c} = \frac{1}{10}$, $\textbf{b} \cdot \textbf{A} \textbf{C}\textbf{A} \textbf{c} = \frac{1}{40}$ para $a_{52}, a_{53}, a_{54}$ y $a_{43}$, ajustando los valores de $a_{62}, a_{63}$ y $a_{64}$.
+	\item Se resuelve $\hat{\textbf{b}} \cdot \textbf{A}^2 \textbf{c} = \frac{1}{24}, \hat{\textbf{b}} \cdot \textbf{A} \textbf{c}^2 = \frac{1}{12}, \hat{\textbf{b}} \cdot \textbf{A}\textbf{c} = \frac{1}{6}$ para $\hat{b}_2, \hat{b}_6$ y $a_{42}$. Se ajustan los valores de $a_{52}, a_{53}, a_{43}$ y $a_{62}, a_{63}, a_{64}$ y se reeval\'uan todas las entradas de $\hat{\textbf{b}}$.
+	\item Se resuelve $\hat{\textbf{b}} \cdot \textbf{C} \textbf{A}\textbf{c} = \frac{1}{8}$ para $c_5$. Se reeval\'uan a $a_{52}, a_{53}, a_{54}, a_{43}, \hat{b}_5, \hat{b}_6$ y $a_{42}$. Se ajustan todas las entradas de $\textbf{b}$.
+	\item Se resuelve $\textbf{b}\cdot\left(\textbf{A}\textbf{c}\right)^2 = \frac{1}{20}$ para $a_{32}$. Se calculan los valores finales para los coeficientes.
+	\item Se calculan $a_{21}, a_{31}, a_{41}, a_{51}, a_{61}$ a partir de la ecuaci\'on $\textbf{c}= \textbf{A} \cdot \textbf{e}$.
+\end{enumerate}
+
+
+\section{Resultados para $\vert \left<v\right>\vert$}
 
 A continuaci\'on se presenta el c\'alculo de $\vert\left<v\right>\vert$ al modular el par\'ametro de amortiguaci\'on $\beta$ y la frecuencia $2 \pi f$ de la ecuaci\'on $\ref{ec1}$:
 

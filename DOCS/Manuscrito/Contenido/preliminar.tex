@@ -1,8 +1,8 @@
 \chapter{An\'alisis fenomenol\'ogico}
 
-En esta secci\'on se demuestra que el sistema a estudiar no preserva la energ\'ia, lo cual permite justificar la elecci\'on del proceso de soluci\'on num\'erica utilizado. 
+En esta secci\'on se demuestra que el sistema a estudiar no preserva la energ\'ia, lo cual permite justificar el algoritmo de soluci\'on num\'erica utilizado. 
 
-Igualmente se estudia las ecuaciones \ref{ec1}, \ref{ec1_LE}, y \ref{mathieuconomega} para obtener una expresi\'on para $\left \langle x \right \rangle$ en t\'erminos de $x, y, t$ y predecir posibles condiciones de divergencia.
+Igualmente se estudia las ecuaciones \ref{ec1}, \ref{ec1_LE}, y \ref{mathieuconomega} para obtener una expresi\'on para $\left \langle v \right \rangle$ en t\'erminos de $x, y, t$.
      
 %\cite{chen2024nonlinear}
 
@@ -38,7 +38,7 @@ Igualmente se estudia las ecuaciones \ref{ec1}, \ref{ec1_LE}, y \ref{mathieucono
  			&= -m r^2 \left(\beta\dot{x}^2\right) - \frac{\omega_o^2}{2} \left[\cos(2 \pi f t - x)\left(\dot{x}\left[mr^2 -1\right] - 2 \pi f\right) - \cos(2 \pi f t + x)\left(\dot{x}\left[mr^2 -1\right] + 2 \pi f\right)\right]
  \end{align*}
  
- Esto nos permite concluir que la energ\'ia no se conserva, por lo que no es necesario utilizar m\'etodos simpl\'ecticos de soluci\'on de ecuaciones diferenciales de segundo orden, debido a que en ellos se garantiza la conservaci\'on de la energ\'ia. As\'i, utilizando un m\'etodo del tipo Runge-Kutta nos permite simular este sistema, ya que las p\'erdidas de energ\'ia que suceden son esperadas para las soluciones reales del sistema.
+ Esto nos permite concluir que la energ\'ia no se conserva, por lo que no es necesario utilizar m\'etodos simpl\'ecticos de soluci\'on de ecuaciones diferenciales de segundo orden, debido a que en ellos se garantiza la conservaci\'on de la energ\'ia. As\'i, utilizando un m\'etodo del tipo Runge-Kutta nos permite simular este sistema, ya que las p\'erdidas de energ\'ia generadas por m\'etodos iterativos son esperadas en el sistema.
   
  Para poder determinar las condiciones que permiten definir las \textit{bajas energ\'ias}, basta con utilizar la descripci\'on en series de la funci\'on $\sin(x)$, y asegurando que se cumpla la condici\'on $\frac{\vert x\vert^3}{6} \ll \vert x\vert$, concluyendo que $-\epsilon < x < \epsilon$ donde $\epsilon \ll \sqrt{6}$. En este caso, se acotan las energías para que sea posible utilizar la aproximaci\'on a primer orden de la funci\'on $\sin(x)$. 
 
@@ -97,15 +97,15 @@ Para la ecuaci\'on \ref{ec1_LE}, el valor de $\left\langle v \right\rangle$ es
  
   \begin{align}
  \nonumber
-   \left\langle v \right\rangle &= -\frac{\pi f}{\beta}\left(\left< \dot{v} + \left(\lambda + \omega_o^2 \sin(2\pi f t)\right)x\right>\right) \\
+   \left\langle v \right\rangle &= -\frac{1}{\beta}\left(\left< \frac{1}{\pi f} \dot{v} + \left(\lambda + \omega_o^2 \sin(2\pi f t)\right)x\right>\right) \\
   \nonumber
-  &= -\frac{\pi f}{\beta} \left\langle \dot{v} \right\rangle - \frac{\pi f}{\beta} \left<\left(\lambda + \omega_o^2\sin(2\pi f t)\right)x\right> \\
+  &= -\frac{1}{\pi f \beta} \left\langle \dot{v} \right\rangle - \frac{1}{\beta} \left<\left(\lambda + \omega_o^2\sin(2\pi f t)\right)x\right> \\
   \nonumber
-  &= -\frac{\pi f}{\beta T} v(T) - \frac{\pi f}{\beta T} \int dt \left(\lambda + \omega_o^2\sin(2 \pi f t)\right) x.\\
+  &= -\frac{1}{\beta\pi f T} v(T) - \frac{1}{\beta T} \int dt \left(\lambda + \omega_o^2\sin(2 \pi f t)\right) x.\\
   \label{defvprom_mathieu}
  \end{align}
  
- Es posible observar que en la ecuaci\'on \ref{defvprom_LE} y \ref{defvprom_mathieu} es posible acotar el resultado de $\left\langle v \right\rangle$ a $-\frac{1}{\beta}\left(\omega_o^2 \left\langle x \right\rangle + \frac{v(T)}{T}\right)$ y $-\frac{\pi f}{\beta}\left(\left(\omega_o^2 + \lambda\right) \left\langle x \right\rangle + \frac{v(T)}{T}\right)$, mientras que en \ref{defvprom} est\'a acotada a $-\frac{1}{\beta}\left(\omega_o^2+ \frac{v(T)}{T}\right)$. En la secci\'on de resultados se obtienen los valores de $\left\langle v \right\rangle$ para distintos valores de $\beta$ y $2 \pi f$ obtenidos num\'ericamente.
+ Es posible acotar superiormente a $\left\langle v \right\rangle$, obteniendo $-\frac{1}{\beta}\left(\omega_o^2 \left\langle x \right\rangle + \frac{v(T)}{T}\right)$ para la ecuaci\'on \ref{defvprom_LE}, $-\frac{1}{\beta}\left(\left(\omega_o^2 + \lambda\right) \left\langle x \right\rangle + \frac{v(T)}{T\pi f}\right)$ para la ecuaci\'on \ref{defvprom_mathieu}, mientras que para la ecuaci\'on \ref{defvprom} es posible acotarlo a $-\frac{1}{\beta}\left(\omega_o^2+ \frac{v(T)}{T}\right)$. En la secci\'on siguiente se obtienen los resultados de $\left\langle v \right\rangle$, obtenidos num\'ericamente, para distintos valores de $\beta$ y $2 \pi f$.
  
     
   %  \subsection{Teorema de recurrencia de Poincar\'e}

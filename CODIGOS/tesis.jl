@@ -38,6 +38,13 @@ tspan = (t_start, t_end)
     du[2] = -(b*y + w^2 * sin(p*t) * sin(x))
 end
 
+@inline function Mathieu!(du::Vector{Float64}, u::Vector{Float64}, Ω::Vector{Float64}, t::Float64)
+    x, y = u
+    b, w, p = Ω
+    du[1] = y*p/2
+    du[2] = -(p)/2*(b*y +  (1 +  sin(p*t)) * x * w)
+end
+
 @inline function PhaseSpaceLE2!(du::Vector{Float64}, u::Vector{Float64}, Ω::Vector{Float64}, t::Float64, m::Int64)
     x, y = u
     b, w, p = Ω
@@ -55,13 +62,18 @@ end
     du[2] = -(p)/2*(b*y + (a + w * sin(p*t)) * x)
 end
 
-Mathieu = (du, u, Ω, t) -> PhaseSpaceLE2!(du, u, Ω, t, 2)
-
 @inline function PhaseSpaceLE!(du::Vector{Float64}, u::Vector{Float64}, Ω::Vector{Float64}, t::Float64)
     x, y = u
     b, w, p = Ω
     du[1] = y
     du[2] = -(b*y + w^2 * sin(p*t) * x)
+end
+
+@inline function PhaseSpaceLEmod2pi!(du::Vector{Float64}, u::Vector{Float64}, Ω::Vector{Float64}, t::Float64)
+    x, y = u
+    b, w, p = Ω
+    du[1] = y
+    du[2] = -(b*y + w^2 * sin(p*t) * (x % (2 * π)))
 end
 
 vtot, vtot2, vtot3, vtot4 = zeros(5, length(b)), zeros(5, length(b)), zeros(5, length(b)), zeros(5, length(b))
@@ -81,10 +93,10 @@ function vprom(b_,xo::Float64,w_::Float64,f_,yo::Float64, func)
 end
 
 for j in eachindex(1:5)
-    vtot[j,:] = log.(abs.(vprom(b,x_o[xos[j]],w,0.63,y_o, PhaseSpaceLE!).+ 1e-10))
-    vtot2[j,:] = log.(abs.(vprom(b,x_o[xos[j]],w,0.66,y_o, PhaseSpaceLE!).+1e-10))
-    vtot4[j,:] = log.(abs.(vprom(b,x_o[xos[j]],w,0.84,y_o, PhaseSpaceLE!).+1e-10))
-    vtot3[j,:] = log.(abs.(vprom(b,x_o[xos[j]],w,0.75,y_o, PhaseSpaceLE!).+1e-10))
+    vtot[j,:] = log.(abs.(vprom(b,x_o[xos[j]],w,0.63,y_o, Mathieu!)).+1e-10)
+    vtot2[j,:] = log.(abs.(vprom(b,x_o[xos[j]],w,0.66,y_o, Mathieu!)).+1e-10)
+    vtot4[j,:] = log.(abs.(vprom(b,x_o[xos[j]],w,0.84,y_o, Mathieu!)).+1e-10)
+    vtot3[j,:] = log.(abs.(vprom(b,x_o[xos[j]],w,0.75,y_o, Mathieu!)).+1e-10)
     println("listo ", j)
 end
 labels = [string(L"$x_o =$ ", round(x_o[xos[i]]; digits = 2)) for i in 1:5]
@@ -121,7 +133,7 @@ plot(f1, f2, f3, f4,
     left_margin = 5mm,
     bottom_margin = 5mm)  
 
-savefig("solsobreBeta_LE_f_a_0.63_f_b_0.66_f_c_0.75_f_d_0.84.png")
+savefig("solsobreBeta_Mathieu_2_f_a_0.63_f_b_0.66_f_c_0.75_f_d_0.84.png")
 println("todo listo")
 
 #=

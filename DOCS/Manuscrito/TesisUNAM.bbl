@@ -15,7 +15,7 @@ J.~R. Chasnov, ``scientific-computing,'' pp.~64--66, 2022.
 
 \bibitem{Rothman2006}
 D.~Rothman, ``2.050j nonlinear dynamics i: Chaos,'' Fall 2006.
-\newblock Lecture 6.
+\newblock Lecture 6. Parametric Oscillator.
 
 \bibitem{bender2013advanced}
 C.~M. Bender and S.~A. Orszag, {\em Advanced mathematical methods for
@@ -76,40 +76,9 @@ T.~Schwalger, A.~Dzhanoev, and A.~Loskutov, ``May chaos always be suppressed by
   parametric perturbations?,'' {\em Chaos: An Interdisciplinary Journal of
   Nonlinear Science}, vol.~16, no.~2, 2006.
 
-\bibitem{magnitskii2012universality}
-N.~A. Magnitskii, ``Universality of transition to chaos in all kinds of
-  nonlinear differential equations,'' {\em Nonlinearity, Bifurcation and
-  Chaos-Theory and Applications}, pp.~133--174, 2012.
-
-\bibitem{sharkovskii1964cycles}
-A.~Sharkovskii, ``Cycles coexistence of continuous transformation of line in
-  itself,'' {\em Ukr. Math. Journal}, vol.~26, no.~1, pp.~61--71, 1964.
-
-\bibitem{magnitskii2006new}
-N.~A. Magnitskii and S.~V. Sidorov, {\em New methods for chaotic dynamics},
-  vol.~58.
-\newblock World Scientific, 2006.
-
-\bibitem{magnitskii2007universal}
-N.~Magnitskii, ``Universal theory of dynamical and spatio-temporal chaos in
-  complex systems,'' {\em Dynamics of complex systems}, vol.~1, no.~1,
-  pp.~18--39, 2007.
-
-\bibitem{magnitskii2008new}
-N.~Magnitskii, ``New approach to the analysis of hamiltonian and conservative
-  systems,'' {\em Differential Equations}, vol.~44, no.~12, pp.~1682--1690,
-  2008.
-
-\bibitem{magnitskii2008universal}
-N.~A. Magnitskii, ``Universal theory of dynamical chaos in nonlinear
-  dissipative systems of differential equations,'' {\em Communications in
-  Nonlinear Science and Numerical Simulation}, vol.~13, no.~2, pp.~416--433,
-  2008.
-
-\bibitem{magnitskii2010topological}
-N.~Magnitskii, ``On the topological structure of singular attractors of
-  nonlinear systems of differential equations,'' {\em Differential Equations},
-  vol.~46, no.~11, pp.~1552--1560, 2010.
+\bibitem{Stewart2014}
+I.~Stewart, ``8.09 classical mechanics iii,'' Fall 2014.
+\newblock Chapter 7. Chaos and Non Linear Dynamics.
 
 \bibitem{strogatz2024nonlinear}
 S.~H. Strogatz, {\em Nonlinear dynamics and chaos: with applications to
@@ -123,6 +92,11 @@ G.~Chen, {\em Nonlinear Systems: Stability, Dynamics and Control}.
 \bibitem{jackson2021classical}
 J.~D. Jackson, {\em Classical electrodynamics}.
 \newblock John Wiley \& Sons, 2021.
+
+\bibitem{tsitouras2011runge}
+C.~Tsitouras, ``Runge--kutta pairs of order 5 (4) satisfying only the first
+  column simplifying assumption,'' {\em Computers \& mathematics with
+  applications}, vol.~62, no.~2, pp.~770--775, 2011.
 
 \bibitem{rackauckas2017differentialequations}
 C.~Rackauckas and Q.~Nie, ``Differential{E}quations.jl--a performant and

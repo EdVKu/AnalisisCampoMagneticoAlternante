@@ -693,23 +693,22 @@ Así, en la definici\'on de $\dot{v}$ en la ecuaci\'on \ref{espfase} observamos 
     \dot{\textbf{x}} = \textbf{F}(\textbf{x}) 
 \end{equation}
 
-siendo $\textbf{x} = (v, x, t)$ el vector de estados, es posible deliberar que la ecuación es no autónoma. Las condiciones que se usarán en el presente trabajo de tesis para deliberar la posibilidad de soluciones caóticas fueron descritas por Magnitskii \cite{magnitskii2012universality}, basadas en trabajos hechos por Feigenbaum \cite{feigenbaum1978quantitative}, Sharkovskii \cite{sharkovskii1964cycles}, Magnitskii \& Sidorov \cite{magnitskii2006new}, y Magnitskii \cite{magnitskii2007universal}, \cite{magnitskii2008new}, \cite{magnitskii2008universal}, \cite{magnitskii2010topological}, y se explorarán en el resto del capítulo.
-
-En particular, se usan los criterios siguientes, obtenidos de \cite{magnitskii2012universality}:
+siendo $\textbf{x} = (v, x, t)$ el vector de estados, es posible deliberar que la ecuación es no autónoma. En este trabajo se define al \textbf{caos} como es estudiado en \cite{Stewart2014}, como un comportamiento aperi\'odico a largo plazo que exhibe dependencia sensible en sus condiciones iniciales
 
 \begin{itemize}
-    \item La existencia de un ciclo, pero no un punto, singular es una condición necesaria para generar atractores singulares en sistemas autónomos de Ecuaciones Diferenciales Ordinarias
-    \item Los exponentes de Lyapunov de cualquier atractor singular de un sistema autónomo tridimensional deberían de satisfacer las condiciones $\lambda_1 < 0,\ \lambda_2 = 0,\ \lambda_3 > 0$
-    \item La dimensión fractal de cualquier atractor singular no es mayor a 2
+	\item El comportamiento aperi\'odico se define como la condici\'on de no convergencia a un punto u \'orbita peri\'odica de las trayectorias del espacio fase, presentando irregularidades y mezcla topol\'ogica (definida m\'as adelante).
+	\item La sensibilidad a condiciones iniciales se define como la separaci\'on exponencialmente r\'apida de trayectorias que inician arbitrariamente cerca, esta cercan\'ia o lejan\'ia puede ser cuantificada con los coeficientes de Lyapunov de las ecuaciones del sistema.
 \end{itemize}
 
-La razón por la que se usaron estas condiciones es porque es posible aplicarlas a ecuaciones del mismo tipo que la ecuación \ref{ec1}. 
+\subsection{Mezcla topol\'ogica}
 
-Antes de trabajar en el sistema de la ecuaci\'on \ref{ec1} directamente, y por simplicidad, comenzaremos evaluando t\'ecnicas para demostrar la presencia de atractores ca\'oticos en sistemas de una dimensi\'on.
+
 
 \subsection{Sensibilidad a condiciones iniciales}
 
 Una caracter\'istica particular de los sistemas ca\'oticos es la sensibilidad en las condiciones iniciales. Esto quiere decir que, tomando una vecindad centrada en alguna condici\'on inicial v\'alida $x_o$, cualquier par de elementos de esta vecindad (sean estos $x_1,\ x_2$ tales que $0 < d(x_1, x_2) < \epsilon \forall \epsilon >0$), al aplicarse al sistema, generar\'an soluciones cuyas distancias aumenten monot\'onicamente a lo largo del tiempo. Es posible encontrar metodolog\'ias que nos permitan cuantificar el comportamiento de estas separaciones mediante la generaci\'on de coeficientes de Lyapunov.
+
+
 
 \subsubsection{Coeficientes de Lyapunov}
 
