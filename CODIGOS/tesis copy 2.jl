@@ -55,7 +55,19 @@ end
     du[2] = -(p)/2*(b*y + (a + w * sin(p*t)) * x)
 end
 
-Mathieu = (du, u, Ω, t) -> PhaseSpaceLE2!(du, u, Ω, t, 2)
+@inline function Mathieu!(du::Vector{Float64}, u::Vector{Float64}, Ω::Vector{Float64}, t::Float64)
+    x, y = u
+    b, w, p = Ω
+    du[1] = y*p/2
+    du[2] = -(p)/2*(b*y +  (1 +  sin(p*t)) * x * w)
+end
+
+@inline function PhaseSpaceLEmod2pi!(du::Vector{Float64}, u::Vector{Float64}, Ω::Vector{Float64}, t::Float64)
+    x, y = u
+    b, w, p = Ω
+    du[1] = y
+    du[2] = -(b*y + w^2 * sin(p*t) * (x % (2 * π)))
+end
 
 @inline function PhaseSpaceLE!(du::Vector{Float64}, u::Vector{Float64}, Ω::Vector{Float64}, t::Float64)
     x, y = u
@@ -87,7 +99,7 @@ end
 beta_ = [0.05, 0.1, 0.5, 0.7, 0.8]
 
 for j in eachindex(1:5)
-    vtot[j,:] = log.(abs.(vprom(beta_[j],x_o[xos[1]],w,f,y_o, PhaseSpaceLE!)))
+    vtot[j,:] = log.(abs.(vprom(beta_[j],x_o[xos[1]],w,f,y_o, Mathieu!)))
     println("listo ", j)
 end
 #labels = [string(L"$x_o =$ ", round(x_o[xos[i]]; digits = 2)) for i in 1:5]
@@ -147,7 +159,7 @@ plot(b1, b2, b3, b4, b5,
     left_margin = 5mm,
     bottom_margin = 5mm)  
 
-savefig("solsobref_b_$(beta_)_LE.png")
+savefig("solsobref_b_$(beta_)_Mathieu_2.png")
 println("todo listo")
 
 #=

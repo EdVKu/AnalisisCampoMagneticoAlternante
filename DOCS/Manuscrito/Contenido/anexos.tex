@@ -26,7 +26,7 @@ Este anexo contiene el código completo utilizado para la simulación de los dis
 
 \subsection{Rangos de Parámetros}
 \begin{align*}
-&\beta = [0.01, 0.9] \cdot \omega \quad \text{(Coeficiente de amortiguamiento)} \\
+&\beta = [0.01, 0.9] \quad \text{(Coeficiente de amortiguamiento)} \\
 &f = [0.1, 1.5] \cdot 2\pi \quad \text{(Frecuencias de excitación)}
 \end{align*}
 
@@ -45,20 +45,19 @@ Este anexo contiene el código completo utilizado para la simulación de los dis
 end
 \end{verbatim}
 
-\subsection{Aproximaci\'on linealizada sin acotamiento}
+\subsection{Propuesta para la ecuaci\'on de Mathieu Amortiguada}
+
 \begin{verbatim}
-@inline function PhaseSpaceLE2!(du::Vector{Float64}, 
-                              u::Vector{Float64}, 
-                              Omega::Vector{Float64}, 
-                              t::Float64)
+@inline function Mathieu!(du::Vector{Float64}, 
+u::Vector{Float64}, Omega::Vector{Float64}, t::Float64)
     x, y = u
-    beta, w, p = Omega
+    b, w, p = Omega
     du[1] = y*p/2
-    du[2] = -(p)/2*(beta*y + w * (1 + sin(p*t)) * x)
+    du[2] = -(p)/2*(b*y +  (1 +  sin(p*t)) * x * w)
 end
 \end{verbatim}
 
-\subsection{Aproximaci\'on linealizada acotada m\'odulo $2 \pi$}
+\subsection{Aproximaci\'on linealizada}
 
 \begin{verbatim}
 
@@ -74,7 +73,7 @@ end
 
 \end{verbatim}
 
-\subsection{Propuesta para la ecuaci\'on de Mathieu Amortiguada}
+\subsection{Aproximaci\'on linealizada acotada m\'odulo $2 \pi$}
 
 \begin{verbatim}
 
@@ -85,7 +84,7 @@ end
     x, y = u
     beta, w, p = Omega
     du[1] = y
-    du[2] = -(beta*y + w^2 * sin(p*t) * (x % (2 * pi)))
+    du[2] = -(beta*y + w^2 * sin(p*t) * (x \% (2 * pi)))
 end
 \end{verbatim}
 

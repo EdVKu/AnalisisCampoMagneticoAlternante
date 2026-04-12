@@ -38,7 +38,19 @@ Igualmente se estudia las ecuaciones \ref{ec1}, \ref{ec1_LE}, y \ref{mathieucono
  			&= -m r^2 \left(\beta\dot{x}^2\right) - \frac{\omega_o^2}{2} \left[\cos(2 \pi f t - x)\left(\dot{x}\left[mr^2 -1\right] - 2 \pi f\right) - \cos(2 \pi f t + x)\left(\dot{x}\left[mr^2 -1\right] + 2 \pi f\right)\right]
  \end{align*}
  
- Esto nos permite concluir que la energ\'ia no se conserva, por lo que no es necesario utilizar m\'etodos simpl\'ecticos de soluci\'on de ecuaciones diferenciales de segundo orden, debido a que en ellos se garantiza la conservaci\'on de la energ\'ia. As\'i, utilizando un m\'etodo del tipo Runge-Kutta nos permite simular este sistema, ya que las p\'erdidas de energ\'ia generadas por m\'etodos iterativos son esperadas en el sistema.
+ Utilizando los potenciales magn\'eticos $U_m = \omega_o^2\sin(2 \pi f t) \frac{x^2}{2}$ para el caso linealizado y $U_m = \left(\lambda + \omega_o^2\sin(2 \pi f t) \right) \frac{x^2}{2}$ para la ecuaci\'on de Mathieu, se puede concluir que
+ 
+\begin{equation}
+ 	\dot{E} = -m r^2 \beta\dot{x}^2 - \left(\dot{x} m r^2 + 1\right)\left(\omega_o^2 \sin(2 \pi f t) \right)\dot{x}x
+ \end{equation}
+ 
+ para el caso linealizado, y que
+ 
+ \begin{equation}
+ 	\dot{E} = -m r^2 \beta\dot{x}^2 - \left(\dot{x} m r^2 + 1\right)\left(\lambda + \omega_o^2\sin(2 \pi f t)\right) \dot{x}x
+ \end{equation}
+ 
+ para la ecuaci\'on de Mathieu. Esto nos permite concluir que la energ\'ia no se conserva, por lo que no es necesario utilizar m\'etodos simpl\'ecticos de soluci\'on de ecuaciones diferenciales de segundo orden, debido a que en ellos se garantiza la conservaci\'on de la energ\'ia. As\'i, utilizando un m\'etodo del tipo Runge-Kutta nos permite simular este sistema, ya que las p\'erdidas de energ\'ia generadas por m\'etodos iterativos son esperadas en el sistema.
   
  Para poder determinar las condiciones que permiten definir las \textit{bajas energ\'ias}, basta con utilizar la descripci\'on en series de la funci\'on $\sin(x)$, y asegurando que se cumpla la condici\'on $\frac{\vert x\vert^3}{6} \ll \vert x\vert$, concluyendo que $-\epsilon < x < \epsilon$ donde $\epsilon \ll \sqrt{6}$. En este caso, se acotan las energías para que sea posible utilizar la aproximaci\'on a primer orden de la funci\'on $\sin(x)$. 
 

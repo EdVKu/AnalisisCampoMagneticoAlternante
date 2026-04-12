@@ -220,3 +220,34 @@ La ecuaci\'on \ref{cambioVol3} nos permite evaluar los efectos disipativos cuali
     Podemos notar que si $\beta>0$, el t\'ermino proporcional a $v$ es de amortiguaci\'on (las condiciones iniciales pertenecientes a $\Theta$ convergen a un punto), mientras que, si $\beta < 0$, el volumen diverge (las condiciones iniciales en $\Theta$ se alejan entre s\'i conforme $t\to \infty$). Podemos igualmente observar que la amortiguaci\'on est\'a regulada exclusivamente por $\beta$.
     
 Es posible concluir, mediante lo expuesto anteriormente y utilizando la segunda ley de Newton para describir a $\ddot{x} = \frac{F}{m}$ en la ecuaci\'on \ref{ec1} que el par\'ametro $\beta v$ es interpretable f\'iscamente como una fuerza provocada por los efectos de fricci\'on en el sistema.
+
+Turyn \cite{turyn1993damped} analiza la ecuaci\'on de Mathieu amortiguada, de la forma
+
+\begin{equation}
+\ddot{x} + \beta \dot{x} + \left(\lambda + \omega \cos(2t)\right) x
+\label{matAm}
+\end{equation}
+
+con $\lambda = m^2 + a$, con $m \in \{1,2,3,\dots\}$. El autor desarrolla condiciones para $\omega,\ a$ como funciones de $m,\ \beta$ para $m \geq 2$, generando las ecuaciones
+
+\begin{equation}
+\centering
+\left \{\begin{split}
+\omega = 8m!\left(\left(m-1\right)!\frac{\beta}{4}\right)^{\frac{1}{m}}\\
+a = \frac{8}{m^2-1}\left(m!\left(m-1\right)!\frac{\beta}{4}\right)^{\frac{2}{m}} + \left(\frac{\beta}{2}\right)^2
+\end{split}\right.
+\end{equation}
+
+mientras que si $m = 1$, entonces $a = 0$. Este analisis cumple el objetivo de brindar las condiciones m\'inimas que debe de cumplir el par\'ametro $\omega$ para inducir inestabilidad cerca de $\lambda = m^2$. para cualquier $m \geq 1$. Al reparametrizar la ecuaci\'on de la manera siguiente
+
+\begin{equation}
+2 t = \Omega \tau - \frac{\pi}{2}
+\end{equation}
+
+con $\Omega \equiv 2 \pi f$, y utilizando la regla de la cadena, es posible transformar la ecuaci\'on \ref{matAm} en 
+\begin{equation}
+ \left(\frac{2}{\Omega}\right)^2 \frac{d^2 x}{d\tau^2} + \beta\frac{2}{\Omega} \frac{d x}{d\tau} + \left(\lambda + \omega \sin(\Omega \tau)\right)x = 0
+ \label{mathieuconomega}
+\end{equation}
+
+permitiendo as\'i acoplar la frecuencia al sistema. Las soluciones a la ecuaci\'on \ref{mathieuconomega} son comparadas con las soluciones a la ecuaci\'on \ref{ec1} y su aproximaci\'on lineal.

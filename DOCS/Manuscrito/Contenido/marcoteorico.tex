@@ -367,24 +367,21 @@ Es posible continuar este proceso para \'ordenes mayores o iguales a $\varphi^2$
 
 \subsection{Ecuaci\'on de Mathieu amortiguada}
 
-Turyn \cite{turyn1993damped} analiza la ecuaci\'on de Mathieu amortiguada, de la forma
+La ecuaci\'on de Mathieu amortiguada, como su nombre lo indica, es una modificaci\'on a la ecuaci\'on de Mathieu con un t\'ermino de amortiguamiento acoplado, dando origen a la ecuaci\'on
 
 \begin{equation}
-\ddot{x} + \beta \dot{x} + \left(\lambda + \omega \cos(2t)\right) x
+\ddot{x} + \beta \dot{x} + \left(\lambda + \omega_o^2 \cos(2t)\right) x.
 \label{matAm}
 \end{equation}
 
-con $\lambda = m^2 + a$, con $m \in \{1,2,3,\dots\}$. El autor desarrolla condiciones para $\omega,\ a$ como funciones de $m,\ \beta$ para $m \geq 2$, generando las ecuaciones
+Se propone utilizar $\lambda = \omega_o^2$ para reducir la dimensionalidad del sistema, resultando en
 
 \begin{equation}
-\centering
-\left \{\begin{split}
-\omega = 8m!\left(\left(m-1\right)!\frac{\beta}{4}\right)^{\frac{1}{m}}\\
-a = \frac{8}{m^2-1}\left(m!\left(m-1\right)!\frac{\beta}{4}\right)^{\frac{2}{m}} + \left(\frac{\beta}{2}\right)^2
-\end{split}\right.
+\ddot{x} + \beta \dot{x} + \left(1 +  \cos(2t)\right) \omega_o^2 x.
+\label{matAm2}
 \end{equation}
 
-mientras que si $m = 1$, entonces $a = 0$. Este analisis cumple el objetivo de brindar las condiciones m\'inimas que debe de cumplir el par\'ametro $\omega$ para inducir inestabilidad cerca de $\lambda = m^2$. para cualquier $m \geq 1$. Al reparametrizar la ecuaci\'on de la manera siguiente
+Al reparametrizar la ecuaci\'on de la manera siguiente
 
 \begin{equation}
 2 t = \Omega \tau - \frac{\pi}{2}
@@ -693,16 +690,12 @@ Así, en la definici\'on de $\dot{v}$ en la ecuaci\'on \ref{espfase} observamos 
     \dot{\textbf{x}} = \textbf{F}(\textbf{x}) 
 \end{equation}
 
-siendo $\textbf{x} = (v, x, t)$ el vector de estados, es posible deliberar que la ecuación es no autónoma. En este trabajo se define al \textbf{caos} como es estudiado en \cite{Stewart2014}, como un comportamiento aperi\'odico a largo plazo que exhibe dependencia sensible en sus condiciones iniciales
+siendo $\textbf{x} = (v, x, t)$ el vector de estados, es posible deliberar que la ecuación es no autónoma. En este trabajo se define al \textbf{caos} como es estudiado en \cite{Stewart2014}, como un comportamiento aperi\'odico a largo plazo que exhibe dependencia sensible en sus condiciones iniciales y requiere dos condiciones b\'asicas
 
 \begin{itemize}
-	\item El comportamiento aperi\'odico se define como la condici\'on de no convergencia a un punto u \'orbita peri\'odica de las trayectorias del espacio fase, presentando irregularidades y mezcla topol\'ogica (definida m\'as adelante).
-	\item La sensibilidad a condiciones iniciales se define como la separaci\'on exponencialmente r\'apida de trayectorias que inician arbitrariamente cerca, esta cercan\'ia o lejan\'ia puede ser cuantificada con los coeficientes de Lyapunov de las ecuaciones del sistema.
+	\item Las ecuaciones de movimiento son no lineales
+	\item Requiere de al menos 3 variables (en este caso $x, v, 2 \pi f t$).
 \end{itemize}
-
-\subsection{Mezcla topol\'ogica}
-
-
 
 \subsection{Sensibilidad a condiciones iniciales}
 

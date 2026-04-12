@@ -23,7 +23,7 @@ const Xf::Int64 = 5000
 const x_o = rand(Uniform(-1,1), Dom) .* (π)
 const y_o::Float64 = 0
 const w::Float64 = 1
-const b = range(0.01, 0.9, length = Xf).*w
+const b = range(0.1, 0.9, length = Xf).*w
 const f = range(0.1, 1.5, length = F).*(2*π)
 tspan = (t_start, t_end)
 
@@ -93,10 +93,10 @@ function vprom(b_,xo::Float64,w_::Float64,f_,yo::Float64, func)
 end
 
 for j in eachindex(1:5)
-    vtot[j,:] = log.(abs.(vprom(b,x_o[xos[j]],w,0.63,y_o, Mathieu!)).+1e-10)
-    vtot2[j,:] = log.(abs.(vprom(b,x_o[xos[j]],w,0.66,y_o, Mathieu!)).+1e-10)
-    vtot4[j,:] = log.(abs.(vprom(b,x_o[xos[j]],w,0.84,y_o, Mathieu!)).+1e-10)
-    vtot3[j,:] = log.(abs.(vprom(b,x_o[xos[j]],w,0.75,y_o, Mathieu!)).+1e-10)
+    vtot[j,:] = abs.(vprom(b,x_o[xos[j]],w,0.63,y_o, PhaseSpaceLEmod2pi!))
+    vtot2[j,:] = abs.(vprom(b,x_o[xos[j]],w,0.66,y_o, PhaseSpaceLEmod2pi!))
+    vtot4[j,:] = abs.(vprom(b,x_o[xos[j]],w,0.84,y_o, PhaseSpaceLEmod2pi!))
+    vtot3[j,:] = abs.(vprom(b,x_o[xos[j]],w,0.75,y_o, PhaseSpaceLEmod2pi!))
     println("listo ", j)
 end
 labels = [string(L"$x_o =$ ", round(x_o[xos[i]]; digits = 2)) for i in 1:5]
@@ -104,25 +104,25 @@ labels = [string(L"$x_o =$ ", round(x_o[xos[i]]; digits = 2)) for i in 1:5]
 f1 = scatter(b, [vtot[1,:] vtot[2,:] vtot[3,:] vtot[4,:] vtot[5,:]], 
     label = false,
     xlabel = L"$\beta$",
-    ylabel = L"$\vert\left<v\right>\vert$, escala $\ln$",
+    ylabel = L"$\vert\left<v\right>\vert$",
     annotation = (0.95, 0.95, text("(a)", :right, 10)))
 
 f2 = scatter(b, [vtot2[1,:] vtot2[2,:] vtot2[3,:] vtot2[4,:] vtot2[5,:]], 
     label = false,
     xlabel = L"$\beta$",
-    ylabel = L"$\vert\left<v\right>\vert$, escala $\ln$",
+    ylabel = L"$\vert\left<v\right>\vert$",
     annotation = (0.95, 0.95, text("(b)", :right, 10)))
 
 f3 = scatter(b, [vtot3[1,:] vtot3[2,:] vtot3[3,:] vtot3[4,:] vtot3[5,:]], 
     label = false,
     xlabel = L"$\beta$",
-    ylabel = L"$\vert\left<v\right>\vert$, escala $\ln$",
+    ylabel = L"$\vert\left<v\right>\vert$",
     annotation = (0.95, 0.95, text("(c)", :right, 10)))
 
 f4 = scatter(b, [vtot4[1,:] vtot4[2,:] vtot4[3,:] vtot4[4,:] vtot4[5,:]], 
     label = [labels[1] labels[2] labels[3] labels[4] labels[5]],
     xlabel = L"$\beta$",
-    ylabel = L"$\vert\left<v\right>\vert$, escala $\ln$", 
+    ylabel = L"$\vert\left<v\right>\vert$", 
     annotation = (0.95, 0.95, text("(d)", :right, 10)))
 
 plot(f1, f2, f3, f4, 
@@ -133,7 +133,7 @@ plot(f1, f2, f3, f4,
     left_margin = 5mm,
     bottom_margin = 5mm)  
 
-savefig("solsobreBeta_Mathieu_2_f_a_0.63_f_b_0.66_f_c_0.75_f_d_0.84.png")
+savefig("solsobreBeta_Mathieu_2_f_a_0.63_f_b_0.66_f_c_0.75_f_d_0.84-dominio2.png")
 println("todo listo")
 
 #=
