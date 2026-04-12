@@ -2,9 +2,136 @@
 \label{cap:res}
 %\cite{GREBOGI1983181}
 
+
+
+ \section{An\'alisis Energ\'etico}
+ 
+ La energ\'ia del sistema descrito por la ecuaci\'on \ref{ec1}, en coordenadas polares, para el sistema a considerar es definida como:
+ 
+ \begin{equation}
+ 	E = \frac{1}{2}m r^2 \dot{x}^2 + U(t)
+ \end{equation}
+ 
+ Donde $U(t)$ es la energ\'ia potencial creada por la presencia del campo magn\'etico oscilante y el vector de momento magn\'etico de la part\'icula, definido como \cite{jackson2021classical}:
+ 
+ \begin{align}
+ \nonumber
+ U_m &= \textbf{m} \cdot \textbf{B}\\
+ &= \omega_o^2 \sin(2 \pi f t) \cos(x)
+ \end{align}
+ 
+ Sabiendo que 
+ 
+ \begin{equation}
+ \sum F = -m \left(\beta v + \omega_o^2 \sin(2 \pi f t) \sin(x)\right)
+ \end{equation}
+ 
+ y que 
+
+\begin{equation}
+-\partial_x U_m = -\omega_o^2 \sin(2 \pi f t) \sin(x)
+ \end{equation}
+ 
+ es posible corroborar que la energ\'ia potencial es 
+ 
+ \begin{equation}
+ U_m = - \omega_o^2 \sin(2 \pi f t) \cos(x)
+ \end{equation}
+ por lo que la expresi\'on de la energ\'ia total es
+  
+  \begin{equation}
+ 	E = \frac{1}{2}m r^2 \dot{x}^2 - \omega_o^2\sin(2 \pi f t) \cos(x).
+ \end{equation}
+ 
+ Observemos que
+ 
+   \begin{align*}
+ 	\dot{E} &= m r^2 \dot{x} \ddot{x} - \omega_o^2\left(2 \pi f \cos(2 \pi f t) \cos(x) - \dot{x} \sin(2 \pi f t) \sin(x)\right)\\
+ 			&= -m r^2 \dot{x} \left(\beta\dot{x} + \omega_o^2 \sin(2 \pi f t) \sin(x)\right) - \omega_o^2\left(2 \pi f \cos(2 \pi f t) \cos(x) - \dot{x} \sin(2 \pi f t) \sin(x)\right)\\ 
+ 			&= -m r^2 \left(\beta\dot{x}^2 + \omega_o^2 \dot{x}\sin(2 \pi f t) \sin(x)\right) - \omega_o^2\left(2 \pi f \cos(2 \pi f t) \cos(x) - \dot{x} \sin(2 \pi f t) \sin(x)\right)\\ 
+ 			&= -m r^2 \left(\beta\dot{x}^2\right) - \omega_o^2 \dot{x}\sin(2 \pi f t) \sin(x)\left(mr^2 -1\right) - \omega_o^2\left(2 \pi f \cos(2 \pi f t) \cos(x)\right)\\ 
+ 			&= -m r^2 \left(\beta\dot{x}^2\right) \\
+ 			&-\frac{\omega_o^2}{2} \left[\dot{x}\left(\cos(2 \pi f t - x)-\cos(2 \pi f t + x)\right)\left(mr^2 -1\right) + 2 \pi f \left(\cos(2 \pi f t-x) + \cos(2 \pi f t + x)\right)\right]\\
+ 			&= -m r^2 \left(\beta\dot{x}^2\right) - \frac{\omega_o^2}{2} \left[\cos(2 \pi f t - x)\left(\dot{x}\left[mr^2 -1\right] + 2 \pi f\right) - \cos(2 \pi f t + x)\left(\dot{x}\left[mr^2 -1\right] - 2 \pi f\right)\right]
+ \end{align*}
+ 
+ Utilizando los potenciales magn\'eticos $U_m = -\omega_o^2\sin(2 \pi f t) \frac{x^2}{2}$ para el caso linealizado y $U_m = -\left(\lambda + \omega_o^2\sin(2 \pi f t) \right) \frac{x^2}{2}$ para la ecuaci\'on de Mathieu, se puede concluir que
+ 
+\begin{equation}
+ 	\dot{E} = -m r^2 \beta\dot{x}^2 - \left(\dot{x} m r^2 + 1\right)\left(\omega_o^2 \sin(2 \pi f t) \right)\dot{x}x - \pi f \omega_o^2 \cos(2 \pi f t) x^2
+ \end{equation}
+ 
+ para el caso linealizado, y que
+ 
+ \begin{equation}
+ 	\dot{E} = -m r^2 \beta\dot{x}^2 - \left(\dot{x} m r^2 + 1\right)\left(\lambda + \omega_o^2\sin(2 \pi f t)\right) \dot{x}x - \pi f \omega_o^2 \cos(2 \pi f t) x^2
+ \end{equation}
+ 
+ para la ecuaci\'on de Mathieu. Esto nos permite concluir que en ninguno de los casos analizados se conserva la energ\'ia, por lo que no es necesario utilizar m\'etodos simpl\'ecticos de soluci\'on de ecuaciones diferenciales de segundo orden, debido a que en ellos se garantiza la conservaci\'on de la energ\'ia. As\'i, utilizando un m\'etodo del tipo Runge-Kutta nos permite simular este sistema, ya que las p\'erdidas de energ\'ia generadas por m\'etodos iterativos son esperadas en el sistema.
+  
+ Para poder determinar las condiciones que permiten definir las \textit{bajas energ\'ias}, basta con utilizar la descripci\'on en series de la funci\'on $\sin(x)$, y asegurando que se cumpla la condici\'on $\frac{\vert x\vert^3}{6} \ll \vert x\vert$, concluyendo que $-\epsilon < x < \epsilon$ donde $\epsilon \ll \sqrt{6}$. En este caso, se acotan las energías para que sea posible utilizar la aproximaci\'on a primer orden de la funci\'on $\sin(x)$. 
+
+ Es posible considerar las soluciones de la ecuaci\'on \ref{ec1} para la transformaci\'on $x \to \epsilon x$ donde $\epsilon$ es tal que $\epsilon^n \to 0\ n \geq 2, \epsilon \neq 0$. Aplicando esta transformaci\'on a la ecuaci\'on \ref{ec1} obtenemos:
+ 
+ \begin{equation}
+ \epsilon \ddot{x} + \beta \epsilon \dot{x} + \omega_o^2 \sin\left(2 \pi f t\right) \sin\left(\epsilon x\right)
+ \end{equation}
+ 
+ Donde es posible expandir en series el t\'ermino $\sin(\epsilon x)$ para obtener
+ 
+ \begin{equation}
+ \ddot{x} + \beta \dot{x} + \omega_o^2  \sin\left(2 \pi f t\right)x = 0
+ \label{ec1_LE}
+ \end{equation}
+ 
+ Con $\vert x \vert \in [0, 2 \pi]$. Al programar el espacio fase correspondiente a la ecuaci\'on \ref{ec1_LE} se garantiz\'o que se mantuviera esta restricci\'on al dominio de $x$.
+
+ \section{C\'alculo del promedio de la velocidad}
+
+Usando la ecuaci\'on \ref{ec1}, es posible obtener el valor de $\left\langle v \right\rangle$ respecto de un tiempo T, fijando la condici\'on inicial $v(0) = 0$
+
+ \begin{align}
+ \nonumber
+   \left\langle v \right\rangle &= -\frac{1}{\beta}\left(\left< \dot{v} + \omega_o^2 \sin(2\pi f t)\sin(x)\right>\right) \\
+  \nonumber
+  &= -\frac{1}{\beta} \left\langle \dot{v} \right\rangle - \frac{\omega_o^2}{\beta} \left<\sin(2\pi f t)\sin(x)\right> \\
+  \nonumber
+  &= -\frac{1}{\beta T} v(T) - \frac{\omega_o^2}{\beta T} \int dt \sin(2 \pi f t) \sin(x).\\
+  \label{defvprom}
+ \end{align}
+ 
+Para la ecuaci\'on \ref{ec1_LE}, el valor de $\left\langle v \right\rangle$ es
+ 
+ \begin{align}
+ \nonumber
+   \left\langle v \right\rangle &= -\frac{1}{\beta}\left(\left< \dot{v} + \omega_o^2 \sin(2\pi f t)x \right>\right) \\
+  \nonumber
+  &= -\frac{1}{\beta} \left\langle \dot{v} \right\rangle - \frac{\omega_o^2}{\beta} \left<\sin(2\pi f t)x\right> \\
+  \nonumber
+  &= -\frac{1}{\beta T} v(T) - \frac{\omega_o^2}{\beta T} \int dt \sin(2 \pi f t) x.\\
+  \label{defvprom_LE}
+ \end{align}
+ 
+ Y para la ecuaci\'on \ref{mathieuconomega}, este valor es
+ 
+  \begin{align}
+ \nonumber
+   \left\langle v \right\rangle &= -\frac{1}{\beta}\left(\left< \frac{1}{\pi f} \dot{v} + \left(\lambda + \omega_o^2 \sin(2\pi f t)\right)x\right>\right) \\
+  \nonumber
+  &= -\frac{1}{\pi f \beta} \left\langle \dot{v} \right\rangle - \frac{1}{\beta} \left<\left(\lambda + \omega_o^2\sin(2\pi f t)\right)x\right> \\
+  \nonumber
+  &= -\frac{1}{\beta\pi f T} v(T) - \frac{1}{\beta T} \int dt \left(\lambda + \omega_o^2\sin(2 \pi f t)\right) x.\\
+  \label{defvprom_mathieu}
+ \end{align}
+ 
+ Es posible acotar superiormente a $\left\langle v \right\rangle$, obteniendo $-\frac{1}{\beta}\left(\omega_o^2 \left\langle x \right\rangle + \frac{v(T)}{T}\right)$ para la ecuaci\'on \ref{defvprom_LE}, $-\frac{1}{\beta}\left(\left(\omega_o^2 + \lambda\right) \left\langle x \right\rangle + \frac{v(T)}{T\pi f}\right)$ para la ecuaci\'on \ref{defvprom_mathieu}, mientras que para la ecuaci\'on \ref{defvprom} es posible acotarlo a $-\frac{1}{\beta}\left(\omega_o^2+ \frac{v(T)}{T}\right)$. En la secci\'on siguiente se obtienen los resultados de $\left\langle v \right\rangle$, obtenidos num\'ericamente, para distintos valores de $\beta$ y $2 \pi f$.
+ 
+    
+
+
 \section{M\'etodo num\'erico utilizado para la obtenci\'on de resultados}
 
-A partir del trabajo de Tsitouras \cite{tsitouras2011runge} se desarroll\'o una variaci\'on al algoritmo de Runge Kutta, implementado mediante la biblioteca \textit{DifferentialEquations.jl}. Una descripci\'on del proceso de generaci\'on del algoritmo, en adelante descrito como \textit{algoritmo 5(4) de Tsitouras}, se describe a continuaci\'on.
+A partir del trabajo de Tsitouras \cite{tsitouras2011runge} se desarroll\'o una variaci\'on al algoritmo de Runge Kutta, implementado mediante la biblioteca \textit{DifferentialEquations.jl}. Una descripci\'on del proceso de generaci\'on del algoritmo, en adelante descrito como \textit{m\'etodo de orden 5(4) de Tsitouras}, se describe a continuaci\'on.
 
 Considerando la soluci\'on del problema de valores iniciales siguiente
 
@@ -66,6 +193,8 @@ Donde $\textbf{C} = diag(\textbf{c})$ e $\textbf{I}_s$ es la identidad de $\math
 	\item Se calculan $a_{21}, a_{31}, a_{41}, a_{51}, a_{61}$ a partir de la ecuaci\'on $\textbf{c}= \textbf{A} \cdot \textbf{e}$.
 \end{enumerate}
 
+Es importante aclarar que en esta secci\'on, el operador \textit{exponente} visto en $\left(\textbf{Ac}\right)^2$, en $\textbf{c}^2$, o en $\textbf{A}^3$, es definido mediante la exponenciaci\'on de las entradas del vector o matriz correspondiente. As\'i que la entrada i,j-\'esima de $\textbf{A}^3$ es $a_{ij}^3$, y la entrada i-\'esima de $\left(\textbf{A}\textbf{c}\right)^2$ es $(\sum a_{it}c_t)^2$, por ejemplo.
+
 
 \section{Resultados para $\vert \left<v\right>\vert$}
 
@@ -80,7 +209,7 @@ A continuaci\'on se presenta el c\'alculo de $\vert\left<v\right>\vert$ al modul
 
 \begin{figure}[h!]
     \centering
-            \includegraphics[width=0.75\linewidth]{../../CODIGOS/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8]_original.png}
+            \includegraphics[width=0.75\linewidth]{../../CODIGOS/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8]_original_2.png}
     \caption{Valores de $\vert\left<v\right>\vert$ respecto a $2 \pi f$ con $x_o = -1.668$ rad}
     \label{fig:all_vprom_sobre_beta_original}
 \end{figure}
@@ -91,37 +220,36 @@ Se puede apreciar una regi\'on de valores de $\beta$, dependiente de $2 \pi f$, 
 
 \begin{figure}[h!]
     \centering
-            \includegraphics[width=0.80\linewidth]{../../CODIGOS/solsobreBeta_LE_f_a_0.63_f_b_0.66_f_c_0.75_f_d_0.84.png}
+            \includegraphics[width=0.80\linewidth]{../../CODIGOS/solsobreBeta_LE_2pi_f_a_0.63_f_b_0.66_f_c_0.75_f_d_0.84-dominio2.png}
     \caption{Valores de $\vert\left<v\right>\vert$ respecto a $\beta$ con $2 \pi f = 0.63 \text{ (a), } 0.66 \text{ (b), } 0.75 \text{ (c), } 0.84 \text{ (d)}$}
     \label{fig:all_vprom_sobre_beta_LE}
 \end{figure}
 
 \begin{figure}[h!]
     \centering
-            \includegraphics[width=0.75\linewidth]{../../CODIGOS/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8]_LE.png}
+            \includegraphics[width=0.75\linewidth]{../../CODIGOS/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8]_LE-2pi.png}
     \caption{Valores de $\vert\left<v\right>\vert$ respecto a $2 \pi f$ con $x_o = -1.668$ rad}
     \label{fig:all_vprom_sobre_F_le}
 \end{figure}
 
 \newpage
 
-Se puede apreciar que, usando la ecuaci\'on \ref{ec1_LE}, al variar $\vert\left<v\right>\vert$r con $2 \pi f$, se presentan valores considerablemente m\'as altos respecto a lo visto en \ref{ec1}, de entre 100 y 400 \'ordenes de magnitud mayores, con regiones donde el promedio converge a 0. Sin embargo, al aumentar el valor de $\beta$, el valor m\'aximo de $\vert\left<v\right>\vert$ baja. Finalmente los valores de $\vert\left<v\right>\vert$ presentan un atenuamiento exponencial respecto de $\beta$. Finalmente se presentan los resultados obtenidos usando la ecuaci\'on \ref{mathieuconomega}:
+Se puede apreciar que, usando la ecuaci\'on \ref{ec1_LE}, al variar $\vert\left<v\right>\vert$ con $\beta$, se presentan valores similares a los vistos en \ref{ec1}, con un comportamiento similar al observado al modelar la ecuaci\'on \ref{ec1}, con regiones con ruptura de simetr\'ia. Igualmente, al obtener $\vert\left<v\right>\vert$ como funci\'on de $2 \pi f$, los valores m\'aximo de $\vert\left<v\right>\vert$ parecen seguir una tendencia lineal a partir de $\beta = 0.5$, presentando un comportamiento similar al presente cuando se calcula este valor usando la ecuaci\'on \ref{ec1}. 
 
 \begin{figure}[h!]
     \centering
-            \includegraphics[width=0.84\linewidth]{../../CODIGOS/solsobreBeta_Mathieu_f_a_0.63_f_b_0.66_f_c_0.75_f_d_0.84.png}
+            \includegraphics[width=0.7\linewidth]{../../CODIGOS/solsobreBeta_Mathieu_2_f_a_0.63_f_b_0.66_f_c_0.75_f_d_0.84.png}
     \caption{Valores de $\vert\left<v\right>\vert$ respecto a $\beta$ con $2 \pi f = 0.63 \text{ (a), } 0.66 \text{ (b), } 0.75 \text{ (c), } 0.84 \text{ (d)}$}
     \label{fig:all_vprom_sobre_beta_mat}
 \end{figure}
 
 \begin{figure}[h!]
     \centering
-            \includegraphics[width=0.80\linewidth]{../../CODIGOS/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8]_Mathieu.png}
+            \includegraphics[width=0.7\linewidth]{../../CODIGOS/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8]_Mathieu_2.png}
     \caption{Valores de $\vert\left<v\right>\vert$ respecto a $2 \pi f$ con $x_o = -1.668$ rad}
     \label{fig:all_vprom_sobre_F_mat}
 \end{figure}
 
 \newpage
 
-Estos resultados no preservan la tendencia lineal de $\vert\left<v\right>\vert$ respecto de $2 \pi f$ que se pudo recuperar usando la ecuaci\'on \ref{ec1}, pero s\'i fue posible observar convergencia en una regi\'on de $\beta$ de tamaño similar a la vista para el caso original, teniendo en promedio valores 3 \'ordenes de magnitud menores que los obtenidos usando la ecuaci\'on \ref{ec1}. 
-
+Se puede apreciar que, obteniendo el valor de $\vert\left<v\right>\vert$ como funci\'on de $2 \pi f$, es posible observar dos tendencias, dependientes del valor de $\beta$ elegido. Para valores menores a $\beta = 0.5$, es posible notar que $\vert\left<v\right>\vert \propto \exp(a (2\pi f))$, mientras que para valores mayores o iguales a $\beta = 0.5$ es posible observar que los resultados para $\vert\left<v\right>\vert$ parecen converger a $\vert\left<v\right>\vert \propto \exp(\frac{b}{2 \pi f + 1} - c)$, siendo $a,\ b, c$ constantes. Si se obtiene el valor de $\vert\left<v\right>\vert$ como funci\'on de $\beta$ se observan tambi\'en dos tendencias que dependen de $\beta$, siendo $\beta = 0.5$ el punto donde hay una transici\'on entre $\vert\left<v\right>\vert \propto \exp(-k \beta)$ y $\vert\left<v\right>\vert = \exp(C)$, con $k,\ C$ constantes y $c \approx 0$. El comportamiento observado en ambos casos se aleja considerablemente de los resultados obtenidos tanto para la ecuaci\'on \ref{ec1} como para la ecuaci\'on \ref{ec1_LE}.

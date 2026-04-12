@@ -1,13 +1,13 @@
 \chapter{Marco Te\'orico}
 
-En este cap\'itulo se revisa el p\'endulo simple. Este fen\'omeno es modelado con una ecuaci\'on similar a la ecuaci\'on \ref{ec1}, con la distinci\'on de que la ecuaci\'on del p\'endulo simple no es dependiente del tiempo. Sin embargo, es posible modificarla, agregando una fuerza dependiente del tiempo, para poder obtener una ecuaci\'on que logre integrar la dependencia temporal vista en la linealizaci\'on de la ecuaci\'on \ref{ec1}. El fen\'omeno que modela a esta ecuaci\'on lleva el nombre de Oscilador Param\'etrico. Este sistema tambi\'en presenta no linealidad y los par\'ametros fijos, que pueden asociarse a aquellos presentes en la ecuaci\'on \ref{ec1}, sirven para entender la estabilidad de sus soluciones.
+En este cap\'itulo se revisa el p\'endulo simple. Este fen\'omeno es modelado con una ecuaci\'on similar a la ecuaci\'on \ref{ec1}, con la distinci\'on de que la ecuaci\'on del p\'endulo simple no es dependiente del tiempo. Sin embargo, es posible modificarla, agregando una fuerza dependiente del tiempo, para poder obtener una ecuaci\'on que logre integrar la dependencia temporal vista en la linealizaci\'on de la ecuaci\'on \ref{ec1}. El fen\'omeno que modela a esta ecuaci\'on lleva el nombre de Oscilador Param\'etrico. Un tipo particular de Oscilador Param\'etrico est\'a descrito por una ecuaci\'on conocida como Ecuaci\'on de Mathieu. El sistema modelado por esta ecuaci\'on presenta no linealidad y sus par\'ametros fijos pueden asociarse a aquellos presentes en la ecuaci\'on \ref{ec1}. Se espera que el estudio de los par\'ametros fijos de la ecuaci\'on de Mathieu sirva para entender la estabilidad de las soluciones de la ecuaci\'on \ref{ec1}.
 
 %explicar el caos, cómo es posible que emerja 
 
 %incluir efectos de la amplitud modulante dependiente del tiempo.
 \section{El p\'endulo simple}
 
-El p\'endulo simple consiste en un sistema compuesto por un objeto masivo acoplado a un trozo de hilo u otro material que pueda mantener su longitud al someterse a la carga extra del objeto masivo, y que sea comparativamente mucho m\'as ligero que la carga, para as\'i poder ignorar su peso a la hora de obtener las ecuaciones de movimiento. Considerando estas simplificaciones y asumiendo que el movimiento es coplanar a alg\'un plano $z = t$ con t un valor constante, y con la suposici\'on de que $r$ tiene un valor constante, el sistema se rige por el Lagrangiano siguiente, descrito en coordenadas esf\'ericas (r,$\theta$),
+El p\'endulo simple consiste en un sistema compuesto por un objeto masivo acoplado a un trozo de hilo u otro material que pueda mantener su longitud al someterse a la carga extra del objeto masivo, y que sea comparativamente mucho m\'as ligero que la carga, para as\'i poder ignorar su peso a la hora de obtener las ecuaciones de movimiento. Considerando estas simplificaciones y asumiendo que el movimiento es coplanar a alg\'un plano $z = t$ con t un valor constante, y con la suposici\'on de que $r$ tiene un valor constante, el sistema se rige por el Lagrangiano siguiente, descrito en coordenadas esf\'ericas (r,$\theta$)
 
 \begin{equation}
 	\mathcal{L}(\theta, \dot{\theta}) = \frac{1}{2}m r^2\dot{\theta}^2 - mgr(1-\cos(\theta)).
@@ -105,21 +105,13 @@ Para poder argumentar la validez de la aproximaci\'on de \'angulos pequeños, va
 \sin(x) = \sum_{n=0}^{\infty} \frac{\left(-1\right)^{n}}{\left(2n + 1\right)!}x^{2n + 1}.
 \end{equation}
 
-Uno puede percatarse que, al ser una serie infinita, es posible acotar el dominio de la funci\'on seno de tal manera que permite el truncamiento de la serie hasta donde sea conveniente para el an\'alisis. As\'i, eligiendo un mapeo $x \to x\epsilon$ de manera que $\epsilon^n \to 0\ n \geq 2,\ \epsilon = 1$, efectivamente acotando a $x$, es posible truncar la funci\'on seno. Este truncamiento hasta primer orden se le conoce como \textit{Aproximaci\'on de \'Angulos Pequeños}. Esta aproximaci\'on es \'util debido a que la funci\'on seno es no lineal, como podemos observar a continuaci\'on:
-
-\begin{theorem}
-La funci\'on $\sin(x) \colon \mathbb{R} \to [-1, 1]$ es no lineal
-\end{theorem}
-
-\begin{proof}
-Considera una perturbaci\'on a $x$, tal que $x \to x + \delta$. As\'i, tenemos que $\sin(x + \delta) = \sin(x)\cos(\delta) + \cos(x)\sin(\delta)$. Esto discrepa con la definici\'on de mapeo lineal, ya que $\sin(x + \delta) \neq \sin(x) + \sin(\delta)$ para ning\'un valor de $\delta$ en el dominio.
-\end{proof}
+Uno puede percatarse que, al ser una serie infinita, es posible acotar el dominio de la funci\'on seno de tal manera que permite el truncamiento de la serie hasta donde sea conveniente para el an\'alisis. As\'i, eligiendo un mapeo $x \to x\epsilon$ de manera que $\epsilon^n \to 0\ n \geq 2,\ \epsilon = 1$, efectivamente acotando a $x$, es posible truncar la funci\'on seno. Este truncamiento hasta primer orden se le conoce como \textit{Aproximaci\'on de \'Angulos Pequeños}. 
 
 \section{Osciladores Param\'etricos}
 
 \subsection{Definiciones y tipos de osciladores param\'etricos}
 Consid\'erese un p\'endulo sometido a un movimiento arbitrario generado por el pivote que lo sostiene. Este fen\'omeno forma parte de una familia de sistemas conocidos como \textit{P\'endulos param\'etricos}, debido a que existe un movimiento regulado por par\'ametros dependientes del tiempo, y el movimiento al que se somete el pivote se le conoce como \textit{excitaci\'on param\'etrica}. 
-Considere que la excitaci\'on param\'etrica descrita para el pivote genera un campo gravitacional de la forma:
+Considere que la excitaci\'on param\'etrica descrita para el pivote modifica la fuerza generada por la gravedad de la manera siguiente
 
 \begin{equation}
 g(t) = g_0 + \beta(t).
@@ -148,7 +140,7 @@ es decir, el movimiento del pivote es peri\'odico. Sustituyendo en la ecuaci\'on
 \label{mathieu}
 \end{equation}
 
-definiendo a $g_0=ga$ y $h = \frac{\varphi}{g}>{}>0$. La ecuaci\'on \ref{mathieu}, se le conoce como \textit{Ecuaci\'on de Mathieu} \cite{Rothman2006}.
+definiendo a $g_0=ga$ y $h = \frac{\varphi}{g}>0$. La ecuaci\'on \ref{mathieu}, se le conoce como \textit{Ecuaci\'on de Mathieu} \cite{Rothman2006}.
 
 Es posible modular los par\'ametros $a, \varphi$ de la ecuaci\'on \ref{mathieu} para generar tanto soluciones inestables como soluciones estables para todo t. Utilizando teor\'ia de perturbaci\'on es posible encontrar las fronteras para las regiones en el espacio de configuraciones $(a, \varphi)$ para generar soluciones inestables para la ecuaci\'on \ref{mathieu} \cite{bender2013advanced}.
 
@@ -389,11 +381,23 @@ Al reparametrizar la ecuaci\'on de la manera siguiente
 
 con $\Omega \equiv 2 \pi f$, y utilizando la regla de la cadena, es posible transformar la ecuaci\'on \ref{matAm} en 
 \begin{equation}
- \left(\frac{2}{\Omega}\right)^2 \frac{d^2 x}{d\tau^2} + \beta\frac{2}{\Omega} \frac{d x}{d\tau} + \left(\lambda + \omega \sin(\Omega \tau)\right)x = 0
+ \left(\frac{2}{\Omega}\right)^2 \frac{d^2 x}{d\tau^2} + \beta\frac{2}{\Omega} \frac{d x}{d\tau} + \left(1 +  \sin(\Omega \tau)\right)\omega_o^2  = 0
  \label{mathieuconomega}
 \end{equation}
 
-permitiendo as\'i acoplar la frecuencia al sistema. Las soluciones a la ecuaci\'on \ref{mathieuconomega} son comparadas con las soluciones a la ecuaci\'on \ref{ec1} y su aproximaci\'on lineal.
+permitiendo as\'i acoplar la frecuencia al sistema, pudiendo generar el sistema de ecuaciones siguiente
+
+\begin{equation}
+    \centering
+\left\{\begin{split}
+\frac{dx}{d\tau}&=\frac{\Omega}{2}v \\
+\frac{dv}{d\tau} &= -\frac{\Omega}{2}\left(\beta v + \left(1 + \sin(t) \right)\omega_o^2 x\right) \\ 
+\frac{dt}{d\tau} &= \frac{\Omega}{2}
+\end{split}\right.
+\label{espfaseMat}
+\end{equation}
+
+ Las soluciones a la ecuaci\'on \ref{mathieuconomega} son comparadas con las soluciones a la ecuaci\'on \ref{ec1} y su aproximaci\'on lineal.
 
 \section{Amortiguamiento en sistemas din\'amicos}
 

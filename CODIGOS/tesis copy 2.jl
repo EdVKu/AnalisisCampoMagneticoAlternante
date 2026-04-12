@@ -99,7 +99,7 @@ end
 beta_ = [0.05, 0.1, 0.5, 0.7, 0.8]
 
 for j in eachindex(1:5)
-    vtot[j,:] = log.(abs.(vprom(beta_[j],x_o[xos[1]],w,f,y_o, Mathieu!)))
+    vtot[j,:] = abs.(vprom(beta_[j],x_o[xos[1]],w,f,y_o, PhaseSpace!))
     println("listo ", j)
 end
 #labels = [string(L"$x_o =$ ", round(x_o[xos[i]]; digits = 2)) for i in 1:5]
@@ -108,7 +108,7 @@ b1 = scatter(f, vtot[1,:],
     label = false,
     title = L"$\beta = 0.05$",
     xlabel = L"$2 \pi f$",
-    ylabel = L"$\vert\left<v\right>\vert$, escala $\ln$",
+    ylabel = L"$\vert\left<v\right>\vert$",
     titleloc = :right,
     titlefontsize = 10,               
     margin = 7mm)
@@ -117,7 +117,7 @@ b2 = scatter(f, vtot[2,:],
     label = false,
     title = L"$\beta = 0.1$",
     xlabel = L"$2 \pi f$",
-    ylabel = L"$\vert\left<v\right>\vert$, escala $\ln$",
+    ylabel = L"$\vert\left<v\right>\vert$",
     titleloc = :right,
     titlefontsize = 10,               
     margin = 7mm)
@@ -128,7 +128,7 @@ b3 = scatter(f, vtot[3,:],
     label = false,
     title = L"$\beta = 0.5$",
     xlabel = L"$2 \pi f$",
-    ylabel = L"$\vert\left<v\right>\vert$, escala $\ln$",
+    ylabel = L"$\vert\left<v\right>\vert$",
     titleloc = :right,
     titlefontsize = 10,               
     margin = 7mm)
@@ -137,7 +137,7 @@ b4 = scatter(f, vtot[4,:],
     label = false,
     title = L"$\beta = 0.7$",
     xlabel = L"$2 \pi f$",
-    ylabel = L"$\vert\left<v\right>\vert$, escala $\ln$",
+    ylabel = L"$\vert\left<v\right>\vert$",
     titleloc = :right,
     titlefontsize = 10,               
     margin = 7mm)
@@ -146,7 +146,7 @@ b5 = scatter(f, vtot[5,:],
     label = false,
     title = L"$\beta = 0.8$",
     xlabel = L"$2 \pi f$",
-    ylabel = L"$\vert\left<v\right>\vert$, escala $\ln$",
+    ylabel = L"$\vert\left<v\right>\vert$",
     titleloc = :right,
     titlefontsize = 10,               
     margin = 7mm)
@@ -159,7 +159,7 @@ plot(b1, b2, b3, b4, b5,
     left_margin = 5mm,
     bottom_margin = 5mm)  
 
-savefig("solsobref_b_$(beta_)_Mathieu_2.png")
+savefig("solsobref_b_$(beta_)_original_2.png")
 println("todo listo")
 
 #=

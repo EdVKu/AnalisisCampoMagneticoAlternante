@@ -4,7 +4,7 @@
 \label{anexo:A}
 
 \section{Descripción General}
-Este anexo contiene el código completo utilizado para la simulación de los distintos sistemas dinámicos no lineales utilizados en el trabajo de tesis. El sistema está descrito por ecuaciones diferenciales en el espacio de fases y se resuelve numéricamente utilizando el método Tsit5, de la paquetería \textit{DifferentialEquations.jl} del lenguaje de programación \textit{Julia} \cite{rackauckas2017differentialequations}.
+Este anexo contiene el código completo utilizado para la simulación de los distintos sistemas dinámicos no lineales utilizados en el trabajo de tesis. El sistema está descrito por ecuaciones diferenciales en el espacio de fases y se resuelve numéricamente utilizando el m\'etodo de Tsitouras de orden 5(4), de la paquetería \textit{DifferentialEquations.jl} del lenguaje de programación \textit{Julia} \cite{rackauckas2017differentialequations}.
 
 \section{Parámetros y Configuración Inicial}
 \subsection{Configuración Temporal}
@@ -53,7 +53,7 @@ u::Vector{Float64}, Omega::Vector{Float64}, t::Float64)
     x, y = u
     b, w, p = Omega
     du[1] = y*p/2
-    du[2] = -(p)/2*(b*y +  (1 +  sin(p*t)) * x * w)
+    du[2] = -(p)/2*(b*y +  (1 +  sin(p*t)) * x * w^2)
 end
 \end{verbatim}
 
@@ -195,21 +195,10 @@ savefig("solsobreBeta_Mathieu_2_f_a_0.63_f_b_0.66_f_c_0.75_f_d_0.84.png")
 \begin{itemize}
 \item Tolerancia relativa: $10^{-8}$
 \item Tolerancia absoluta: $10^{-8}$
-\item Método de integración: Tsit5 (método de Runge-Kutta de orden 5/4)
+\item Método de integración: Tsit5 (método de Tsitouras de orden 5(4))
 \item Dominio espacial: $D = 110$ condiciones iniciales
 \item Rango de $\beta$: 5000 valores entre 0.01 y 0.9
 \item Rango de $f$: 1000 valores entre 0.1 y 1.5 (en unidades de $2\pi$)
 \item Pequeña constante añadida: $10^{-10}$ (para evitar singularidades)
 \end{itemize}
 
-\section{Interpretación de Resultados}
-Las figuras generadas muestran el valor absoluto de la velocidad media temporal $\vert\langle v \rangle\vert$ en función del coeficiente de amortiguamiento $\beta$, para diferentes condiciones iniciales $x_o$ y frecuencias de excitación $f$:
-
-\begin{itemize}
-\item Figura (a): $f = 0.63$ (en unidades de $2\pi f$)
-\item Figura (b): $f = 0.66$
-\item Figura (c): $f = 0.75$
-\item Figura (d): $f = 0.84$
-\end{itemize}
-
-Cada figura contiene 5 curvas correspondientes a diferentes condiciones iniciales $x_o$, permitiendo analizar la sensibilidad del sistema a las condiciones iniciales para diferentes parámetros de control.
