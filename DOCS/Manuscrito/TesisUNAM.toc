@@ -35,27 +35,27 @@
 \contentsline {subsection}{\numberline {2.6.3}Mapas de Poincar\'e y caracterizaci\'on cualitativa}{26}{subsection.2.6.3}%
 \contentsline {chapter}{\numberline {3}Resultados}{28}{chapter.3}%
 \contentsline {section}{\numberline {3.1}An\'alisis Energ\'etico}{28}{section.3.1}%
-\contentsline {section}{\numberline {3.2}C\'alculo del promedio de la velocidad}{30}{section.3.2}%
-\contentsline {section}{\numberline {3.3}M\'etodo num\'erico utilizado para la obtenci\'on de resultados}{31}{section.3.3}%
-\contentsline {section}{\numberline {3.4}Resultados para $\vert \left <v\right >\vert $}{33}{section.3.4}%
+\contentsline {section}{\numberline {3.2}M\'etodo num\'erico utilizado para la obtenci\'on de resultados}{30}{section.3.2}%
+\contentsline {section}{\numberline {3.3}C\'alculo del promedio de la velocidad}{32}{section.3.3}%
+\contentsline {section}{\numberline {3.4}Resultados para $\vert \left <v\right >\vert $}{34}{section.3.4}%
 \contentsline {chapter}{\numberline {4}Conclusiones}{39}{chapter.4}%
-\contentsline {chapter}{\numberline {A}Código de Simulación del Sistema Dinámico}{40}{appendix.Alph1}%
-\contentsline {section}{\numberline {A.1}Descripción General}{40}{section.Alph1.1}%
-\contentsline {section}{\numberline {A.2}Parámetros y Configuración Inicial}{40}{section.Alph1.2}%
-\contentsline {subsection}{\numberline {A.2.1}Configuración Temporal}{40}{subsection.Alph1.2.1}%
-\contentsline {subsection}{\numberline {A.2.2}Parámetros del Sistema}{41}{subsection.Alph1.2.2}%
-\contentsline {subsection}{\numberline {A.2.3}Rangos de Parámetros}{41}{subsection.Alph1.2.3}%
-\contentsline {section}{\numberline {A.3}Implementación del Sistema Dinámico}{41}{section.Alph1.3}%
-\contentsline {subsection}{\numberline {A.3.1}Función del Espacio de Fases asociada a la ecuaci\'on \ref {ec1}}{41}{subsection.Alph1.3.1}%
-\contentsline {subsection}{\numberline {A.3.2}Propuesta para la ecuaci\'on de Mathieu Amortiguada}{41}{subsection.Alph1.3.2}%
-\contentsline {subsection}{\numberline {A.3.3}Aproximaci\'on linealizada}{42}{subsection.Alph1.3.3}%
-\contentsline {subsection}{\numberline {A.3.4}Aproximaci\'on linealizada acotada m\'odulo $2 \pi $}{42}{subsection.Alph1.3.4}%
-\contentsline {section}{\numberline {A.4}Configuración de la Simulación}{43}{section.Alph1.4}%
-\contentsline {subsection}{\numberline {A.4.1}Condiciones Iniciales Específicas}{43}{subsection.Alph1.4.1}%
-\contentsline {subsection}{\numberline {A.4.2}Función de Promediado Temporal}{43}{subsection.Alph1.4.2}%
-\contentsline {section}{\numberline {A.5}Ejecución y Solución}{44}{section.Alph1.5}%
-\contentsline {subsection}{\numberline {A.5.1}Resolución Numérica para Diferentes Frecuencias}{44}{subsection.Alph1.5.1}%
-\contentsline {section}{\numberline {A.6}Visualización de Resultados}{44}{section.Alph1.6}%
-\contentsline {subsection}{\numberline {A.6.1}Generación de los Gráficos}{44}{subsection.Alph1.6.1}%
-\contentsline {section}{\numberline {A.7}Paquetes y Dependencias}{46}{section.Alph1.7}%
-\contentsline {section}{\numberline {A.8}Consideraciones Numéricas}{46}{section.Alph1.8}%
+\contentsline {chapter}{\numberline {A}Código de Simulación del Sistema Dinámico}{41}{appendix.Alph1}%
+\contentsline {section}{\numberline {A.1}Descripción General}{41}{section.Alph1.1}%
+\contentsline {section}{\numberline {A.2}Parámetros y Configuración Inicial}{41}{section.Alph1.2}%
+\contentsline {subsection}{\numberline {A.2.1}Configuración Temporal}{41}{subsection.Alph1.2.1}%
+\contentsline {subsection}{\numberline {A.2.2}Parámetros del Sistema}{42}{subsection.Alph1.2.2}%
+\contentsline {subsection}{\numberline {A.2.3}Rangos de Parámetros}{42}{subsection.Alph1.2.3}%
+\contentsline {section}{\numberline {A.3}Implementación del Sistema Dinámico}{42}{section.Alph1.3}%
+\contentsline {subsection}{\numberline {A.3.1}Función del Espacio de Fases asociada a la ecuaci\'on \ref {ec1}}{42}{subsection.Alph1.3.1}%
+\contentsline {subsection}{\numberline {A.3.2}Propuesta para la ecuaci\'on de Mathieu Amortiguada}{42}{subsection.Alph1.3.2}%
+\contentsline {subsection}{\numberline {A.3.3}Aproximaci\'on linealizada}{43}{subsection.Alph1.3.3}%
+\contentsline {subsection}{\numberline {A.3.4}Aproximaci\'on linealizada acotada m\'odulo $2 \pi $}{43}{subsection.Alph1.3.4}%
+\contentsline {section}{\numberline {A.4}Configuración de la Simulación}{44}{section.Alph1.4}%
+\contentsline {subsection}{\numberline {A.4.1}Condiciones Iniciales Específicas}{44}{subsection.Alph1.4.1}%
+\contentsline {subsection}{\numberline {A.4.2}Función de Promediado Temporal}{44}{subsection.Alph1.4.2}%
+\contentsline {section}{\numberline {A.5}Ejecución y Solución}{45}{section.Alph1.5}%
+\contentsline {subsection}{\numberline {A.5.1}Resolución Numérica para Diferentes Frecuencias}{45}{subsection.Alph1.5.1}%
+\contentsline {section}{\numberline {A.6}Visualización de Resultados}{45}{section.Alph1.6}%
+\contentsline {subsection}{\numberline {A.6.1}Generación de los Gráficos}{45}{subsection.Alph1.6.1}%
+\contentsline {section}{\numberline {A.7}Paquetes y Dependencias}{47}{section.Alph1.7}%
+\contentsline {section}{\numberline {A.8}Consideraciones Numéricas}{47}{section.Alph1.8}%

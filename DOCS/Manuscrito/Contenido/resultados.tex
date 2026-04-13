@@ -85,48 +85,8 @@
  \end{equation}
  
  Con $\vert x \vert \in [0, 2 \pi]$. Al programar el espacio fase correspondiente a la ecuaci\'on \ref{ec1_LE} se garantiz\'o que se mantuviera esta restricci\'on al dominio de $x$.
-
- \section{C\'alculo del promedio de la velocidad}
-
-Usando la ecuaci\'on \ref{ec1}, es posible obtener el valor de $\left\langle v \right\rangle$ respecto de un tiempo T, fijando la condici\'on inicial $v(0) = 0$
-
- \begin{align}
- \nonumber
-   \left\langle v \right\rangle &= -\frac{1}{\beta}\left(\left< \dot{v} + \omega_o^2 \sin(2\pi f t)\sin(x)\right>\right) \\
-  \nonumber
-  &= -\frac{1}{\beta} \left\langle \dot{v} \right\rangle - \frac{\omega_o^2}{\beta} \left<\sin(2\pi f t)\sin(x)\right> \\
-  \nonumber
-  &= -\frac{1}{\beta T} v(T) - \frac{\omega_o^2}{\beta T} \int dt \sin(2 \pi f t) \sin(x).\\
-  \label{defvprom}
- \end{align}
  
-Para la ecuaci\'on \ref{ec1_LE}, el valor de $\left\langle v \right\rangle$ es
- 
- \begin{align}
- \nonumber
-   \left\langle v \right\rangle &= -\frac{1}{\beta}\left(\left< \dot{v} + \omega_o^2 \sin(2\pi f t)x \right>\right) \\
-  \nonumber
-  &= -\frac{1}{\beta} \left\langle \dot{v} \right\rangle - \frac{\omega_o^2}{\beta} \left<\sin(2\pi f t)x\right> \\
-  \nonumber
-  &= -\frac{1}{\beta T} v(T) - \frac{\omega_o^2}{\beta T} \int dt \sin(2 \pi f t) x.\\
-  \label{defvprom_LE}
- \end{align}
- 
- Y para la ecuaci\'on \ref{mathieuconomega}, este valor es
- 
-  \begin{align}
- \nonumber
-   \left\langle v \right\rangle &= -\frac{1}{\beta}\left(\left< \frac{1}{\pi f} \dot{v} + \left(\lambda + \omega_o^2 \sin(2\pi f t)\right)x\right>\right) \\
-  \nonumber
-  &= -\frac{1}{\pi f \beta} \left\langle \dot{v} \right\rangle - \frac{1}{\beta} \left<\left(\lambda + \omega_o^2\sin(2\pi f t)\right)x\right> \\
-  \nonumber
-  &= -\frac{1}{\beta\pi f T} v(T) - \frac{1}{\beta T} \int dt \left(\lambda + \omega_o^2\sin(2 \pi f t)\right) x.\\
-  \label{defvprom_mathieu}
- \end{align}
- 
- Es posible acotar superiormente a $\left\langle v \right\rangle$, obteniendo $-\frac{1}{\beta}\left(\omega_o^2 \left\langle x \right\rangle + \frac{v(T)}{T}\right)$ para la ecuaci\'on \ref{defvprom_LE}, $-\frac{1}{\beta}\left(\left(\omega_o^2 + \lambda\right) \left\langle x \right\rangle + \frac{v(T)}{T\pi f}\right)$ para la ecuaci\'on \ref{defvprom_mathieu}, mientras que para la ecuaci\'on \ref{defvprom} es posible acotarlo a $-\frac{1}{\beta}\left(\omega_o^2+ \frac{v(T)}{T}\right)$. En la secci\'on siguiente se obtienen los resultados de $\left\langle v \right\rangle$, obtenidos num\'ericamente, para distintos valores de $\beta$ y $2 \pi f$.
- 
-    
+     
 
 
 \section{M\'etodo num\'erico utilizado para la obtenci\'on de resultados}
@@ -196,6 +156,48 @@ Donde $\textbf{C} = diag(\textbf{c})$ e $\textbf{I}_s$ es la identidad de $\math
 Es importante aclarar que en esta secci\'on, el operador \textit{exponente} visto en $\left(\textbf{Ac}\right)^2$, en $\textbf{c}^2$, o en $\textbf{A}^3$, es definido mediante la exponenciaci\'on de las entradas del vector o matriz correspondiente. As\'i que la entrada i,j-\'esima de $\textbf{A}^3$ es $a_{ij}^3$, y la entrada i-\'esima de $\left(\textbf{A}\textbf{c}\right)^2$ es $(\sum a_{it}c_t)^2$, por ejemplo.
 
 
+ \section{C\'alculo del promedio de la velocidad}
+
+Usando la ecuaci\'on \ref{ec1}, es posible obtener el valor de $\left\langle v \right\rangle$ respecto de un tiempo T, fijando la condici\'on inicial $v(0) = 0$
+
+ \begin{align}
+ \nonumber
+   \left\langle v \right\rangle &= -\frac{1}{\beta}\left(\left< \dot{v} + \omega_o^2 \sin(2\pi f t)\sin(x)\right>\right) \\
+  \nonumber
+  &= -\frac{1}{\beta} \left\langle \dot{v} \right\rangle - \frac{\omega_o^2}{\beta} \left<\sin(2\pi f t)\sin(x)\right> \\
+  \nonumber
+  &= -\frac{1}{\beta T} v(T) - \frac{\omega_o^2}{\beta T} \int dt \sin(2 \pi f t) \sin(x).\\
+  \label{defvprom}
+ \end{align}
+ 
+Para la ecuaci\'on \ref{ec1_LE}, el valor de $\left\langle v \right\rangle$ es
+ 
+ \begin{align}
+ \nonumber
+   \left\langle v \right\rangle &= -\frac{1}{\beta}\left(\left< \dot{v} + \omega_o^2 \sin(2\pi f t)x \right>\right) \\
+  \nonumber
+  &= -\frac{1}{\beta} \left\langle \dot{v} \right\rangle - \frac{\omega_o^2}{\beta} \left<\sin(2\pi f t)x\right> \\
+  \nonumber
+  &= -\frac{1}{\beta T} v(T) - \frac{\omega_o^2}{\beta T} \int dt \sin(2 \pi f t) x.\\
+  \label{defvprom_LE}
+ \end{align}
+ 
+ Y para la ecuaci\'on \ref{mathieuconomega}, este valor es
+ 
+  \begin{align}
+ \nonumber
+   \left\langle v \right\rangle &= -\frac{1}{\beta}\left(\left< \frac{1}{\pi f} \dot{v} + \left(\lambda + \omega_o^2 \sin(2\pi f t)\right)x\right>\right) \\
+  \nonumber
+  &= -\frac{1}{\pi f \beta} \left\langle \dot{v} \right\rangle - \frac{1}{\beta} \left<\left(\lambda + \omega_o^2\sin(2\pi f t)\right)x\right> \\
+  \nonumber
+  &= -\frac{1}{\beta\pi f T} v(T) - \frac{1}{\beta T} \int dt \left(\lambda + \omega_o^2\sin(2 \pi f t)\right) x.\\
+  \label{defvprom_mathieu}
+ \end{align}
+ 
+ Es posible acotar a $\left\langle v \right\rangle$, entre $-\frac{1}{\beta}\left(-\omega_o^2 \left\langle x \right\rangle + \frac{v(T)}{T}\right)$ y $-\frac{1}{\beta}\left(\omega_o^2 \left\langle x \right\rangle + \frac{v(T)}{T}\right)$ para la ecuaci\'on \ref{defvprom_LE}, entre $-\frac{1}{\beta}\left(\frac{v(T)}{T\pi f}\right)$ y $-\frac{1}{\beta}\left(2\omega_o^2 \left\langle x \right\rangle + \frac{v(T)}{T\pi f}\right)$ para la ecuaci\'on \ref{defvprom_mathieu}, mientras que para la ecuaci\'on \ref{defvprom} el valor se encuentra entre $-\frac{1}{\beta}\left(-\omega_o^2+ \frac{v(T)}{T}\right)$ y $-\frac{1}{\beta}\left(\omega_o^2+ \frac{v(T)}{T}\right)$. En la secci\'on siguiente se obtienen los resultados de $\left\langle v \right\rangle$, obtenidos num\'ericamente, descritos como funci\'on de $\beta$ y $2 \pi f$.
+ 
+
+
 \section{Resultados para $\vert \left<v\right>\vert$}
 
 A continuaci\'on se presenta el c\'alculo de $\vert\left<v\right>\vert$ al modular el par\'ametro de amortiguaci\'on $\beta$ y la frecuencia $2 \pi f$ de la ecuaci\'on $\ref{ec1}$:
@@ -234,7 +236,7 @@ Se puede apreciar una regi\'on de valores de $\beta$, dependiente de $2 \pi f$, 
 
 \newpage
 
-Se puede apreciar que, usando la ecuaci\'on \ref{ec1_LE}, al variar $\vert\left<v\right>\vert$ con $\beta$, se presentan valores similares a los vistos en \ref{ec1}, con un comportamiento similar al observado al modelar la ecuaci\'on \ref{ec1}, con regiones con ruptura de simetr\'ia. Igualmente, al obtener $\vert\left<v\right>\vert$ como funci\'on de $2 \pi f$, los valores m\'aximo de $\vert\left<v\right>\vert$ parecen seguir una tendencia lineal a partir de $\beta = 0.5$, presentando un comportamiento similar al presente cuando se calcula este valor usando la ecuaci\'on \ref{ec1}. 
+Se puede apreciar que, usando la ecuaci\'on \ref{ec1_LE}, al variar $\vert\left<v\right>\vert$ con $\beta$, se presentan valores similares a los vistos en \ref{ec1}, con un comportamiento similar al observado al modelar la ecuaci\'on \ref{ec1}, con regiones con ruptura de simetr\'ia. Igualmente, al obtener $\vert\left<v\right>\vert$ como funci\'on de $2 \pi f$, los valores m\'aximo de $\vert\left<v\right>\vert$ parecen seguir una tendencia lineal a partir de $\beta = 0.5$, presentando un comportamiento similar a cuando se calcula este valor usando la ecuaci\'on \ref{ec1}. 
 
 \begin{figure}[h!]
     \centering
