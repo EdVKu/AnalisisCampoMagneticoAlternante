@@ -59,7 +59,7 @@ end
     x, y = u
     b, w, p = Ω
     du[1] = y*p/2
-    du[2] = -(p)/2*(b*y +  (1 +  sin(p*t)) * x * w)
+    du[2] = -(p)/2*(b*y +  (0.5 +  sin(p*t)) * (x % (2 * π)) * w)
 end
 
 @inline function PhaseSpaceLEmod2pi!(du::Vector{Float64}, u::Vector{Float64}, Ω::Vector{Float64}, t::Float64)
@@ -98,8 +98,9 @@ end
 
 beta_ = [0.05, 0.1, 0.5, 0.7, 0.8]
 
+
 for j in eachindex(1:5)
-    vtot[j,:] = abs.(vprom(beta_[j],x_o[xos[1]],w,f,y_o, PhaseSpace!))
+    vtot[j,:] = abs.(vprom(beta_[j],x_o[xos[1]],w,f,y_o, Mathieu!))
     println("listo ", j)
 end
 #labels = [string(L"$x_o =$ ", round(x_o[xos[i]]; digits = 2)) for i in 1:5]
@@ -108,19 +109,13 @@ b1 = scatter(f, vtot[1,:],
     label = false,
     title = L"$\beta = 0.05$",
     xlabel = L"$2 \pi f$",
-    ylabel = L"$\vert\left<v\right>\vert$",
-    titleloc = :right,
-    titlefontsize = 10,               
-    margin = 7mm)
+    ylabel = L"$\vert\left<v\right>\vert$")
 
 b2 = scatter(f, vtot[2,:], 
     label = false,
     title = L"$\beta = 0.1$",
     xlabel = L"$2 \pi f$",
-    ylabel = L"$\vert\left<v\right>\vert$",
-    titleloc = :right,
-    titlefontsize = 10,               
-    margin = 7mm)
+    ylabel = L"$\vert\left<v\right>\vert$")
 
 #label = [L"$\beta = 0.05$" L"$\beta = $0.1" L"$\beta = $0.5" L"$\beta = $0.7" L"$\beta = $0.8"],
 
@@ -128,28 +123,19 @@ b3 = scatter(f, vtot[3,:],
     label = false,
     title = L"$\beta = 0.5$",
     xlabel = L"$2 \pi f$",
-    ylabel = L"$\vert\left<v\right>\vert$",
-    titleloc = :right,
-    titlefontsize = 10,               
-    margin = 7mm)
+    ylabel = L"$\vert\left<v\right>\vert$")
 
 b4 = scatter(f, vtot[4,:], 
     label = false,
     title = L"$\beta = 0.7$",
     xlabel = L"$2 \pi f$",
-    ylabel = L"$\vert\left<v\right>\vert$",
-    titleloc = :right,
-    titlefontsize = 10,               
-    margin = 7mm)
+    ylabel = L"$\vert\left<v\right>\vert$")
 
 b5 = scatter(f, vtot[5,:], 
     label = false,
     title = L"$\beta = 0.8$",
     xlabel = L"$2 \pi f$",
-    ylabel = L"$\vert\left<v\right>\vert$",
-    titleloc = :right,
-    titlefontsize = 10,               
-    margin = 7mm)
+    ylabel = L"$\vert\left<v\right>\vert$")
 
 plot(b1, b2, b3, b4, b5, 
     layout = (3,2),
@@ -159,7 +145,7 @@ plot(b1, b2, b3, b4, b5,
     left_margin = 5mm,
     bottom_margin = 5mm)  
 
-savefig("solsobref_b_$(beta_)_original_2.png")
+savefig("solsobref_b_$(beta_)_Mathieu_2pi.png")
 println("todo listo")
 
 #=

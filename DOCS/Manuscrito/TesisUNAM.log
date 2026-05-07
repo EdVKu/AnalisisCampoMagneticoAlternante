@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.3.12)  13 APR 2026 10:58
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.3.12)  13 APR 2026 19:44
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1120,7 +1120,7 @@ c file (type png)
 <use ../../CODIGOS/solsobreBeta_f_a_0.63_f_b_0.66_f_c_0.75_f_d_0.84.png>
 Package pdftex.def Info: ../../CODIGOS/solsobreBeta_f_a_0.63_f_b_0.66_f_c_0.75_
 f_d_0.84.png  used on input line 207.
-(pdftex.def)             Requested size: 367.13335pt x 203.96278pt.
+(pdftex.def)             Requested size: 435.96779pt x 242.20677pt.
 LaTeX Info: Redefining \. on input line 210.
 LaTeX Info: Redefining \% on input line 210.
 [33]
@@ -1131,7 +1131,7 @@ ic file (type png)
 <use ../../CODIGOS/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8]_original_2.png>
 Package pdftex.def Info: ../../CODIGOS/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8]_o
 riginal_2.png  used on input line 214.
-(pdftex.def)             Requested size: 344.1862pt x 344.18741pt.
+(pdftex.def)             Requested size: 321.23906pt x 321.24615pt.
 
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
@@ -1146,8 +1146,8 @@ inio2.png Graphic file (type png)
 <use ../../CODIGOS/solsobreBeta_LE_2pi_f_a_0.63_f_b_0.66_f_c_0.75_f_d_0.84-domi
 nio2.png>
 Package pdftex.def Info: ../../CODIGOS/solsobreBeta_LE_2pi_f_a_0.63_f_b_0.66_f_
-c_0.75_f_d_0.84-dominio2.png  used on input line 225.
-(pdftex.def)             Requested size: 367.13335pt x 203.96278pt.
+c_0.75_f_d_0.84-dominio2.png  used on input line 227.
+(pdftex.def)             Requested size: 435.96779pt x 242.20677pt.
 
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
@@ -1158,19 +1158,19 @@ File: ../../CODIGOS/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8]_LE-2pi.png Graphic f
 ile (type png)
 <use ../../CODIGOS/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8]_LE-2pi.png>
 Package pdftex.def Info: ../../CODIGOS/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8]_L
-E-2pi.png  used on input line 232.
-(pdftex.def)             Requested size: 344.1862pt x 344.18741pt.
+E-2pi.png  used on input line 234.
+(pdftex.def)             Requested size: 321.23906pt x 321.24615pt.
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-LaTeX Info: Redefining \. on input line 237.
-LaTeX Info: Redefining \% on input line 237.
+LaTeX Info: Redefining \. on input line 239.
+LaTeX Info: Redefining \% on input line 239.
 [35 <../../CODIGOS/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8]_original_2.png>]
 
 LaTeX Warning: Text page 36 contains only floats.
 
-LaTeX Info: Redefining \. on input line 237.
-LaTeX Info: Redefining \% on input line 237.
+LaTeX Info: Redefining \. on input line 239.
+LaTeX Info: Redefining \% on input line 239.
 [36 <../../CODIGOS/solsobreBeta_LE_2pi_f_a_0.63_f_b_0.66_f_c_0.75_f_d_0.84-domi
 nio2.png> <../../CODIGOS/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8]_LE-2pi.png>]
 <../../CODIGOS/solsobreBeta_Mathieu_2_f_a_0.63_f_b_0.66_f_c_0.75_f_d_0.84.png, 
@@ -1180,22 +1180,22 @@ png Graphic file (type png)
 <use ../../CODIGOS/solsobreBeta_Mathieu_2_f_a_0.63_f_b_0.66_f_c_0.75_f_d_0.84.p
 ng>
 Package pdftex.def Info: ../../CODIGOS/solsobreBeta_Mathieu_2_f_a_0.63_f_b_0.66
-_f_c_0.75_f_d_0.84.png  used on input line 243.
-(pdftex.def)             Requested size: 321.23906pt x 178.46936pt.
+_f_c_0.75_f_d_0.84.png  used on input line 245.
+(pdftex.def)             Requested size: 435.96779pt x 242.20677pt.
 <../../CODIGOS/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8]_Mathieu_2.png, id=773, 90
 1.3675pt x 901.3675pt>
 File: ../../CODIGOS/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8]_Mathieu_2.png Graphi
 c file (type png)
 <use ../../CODIGOS/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8]_Mathieu_2.png>
 Package pdftex.def Info: ../../CODIGOS/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8]_M
-athieu_2.png  used on input line 250.
+athieu_2.png  used on input line 252.
 (pdftex.def)             Requested size: 321.23906pt x 321.24615pt.
 
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-LaTeX Info: Redefining \. on input line 255.
-LaTeX Info: Redefining \% on input line 255.
+LaTeX Info: Redefining \. on input line 257.
+LaTeX Info: Redefining \% on input line 257.
 [37 <../../CODIGOS/solsobreBeta_Mathieu_2_f_a_0.63_f_b_0.66_f_c_0.75_f_d_0.84.p
 ng>]) (./Contenido/conclusiones.tex
 LaTeX Info: Redefining \. on input line 1.
@@ -1323,7 +1323,7 @@ c/cm-super/sfrm1440.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfsl
 1200.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfti1200.pfb></usr/
 share/texmf-dist/fonts/type1/public/cm-super/sftt1200.pfb></usr/share/texmf-dis
 t/fonts/type1/public/cm-super/sfxc1200.pfb>
-Output written on TesisUNAM.pdf (56 pages, 1343763 bytes).
+Output written on TesisUNAM.pdf (56 pages, 1343656 bytes).
 PDF statistics:
  1007 PDF objects out of 1200 (max. 8388607)
  877 compressed objects within 9 object streams
