@@ -3,7 +3,7 @@ using Distributions
 using Plots, Measures
 gr()
 using LaTeXStrings
-using Statistics
+using Statistics, StatsBase
 using DifferentialEquations
 
 Random.seed!(5678)
@@ -13,13 +13,17 @@ const t_end::Int64 = 1000
 const Dom::Int64 = 110*3
 const F::Int64 = 1000
 const Xf::Int64 = 5000
-const x_o = range(-2*pi, 2*pi, length = Dom)
+const x_o = range(-1*pi, 1*pi, length = Dom)
 const y_o::Float64 = 0
 const w::Float64 = 1
 const b = range(0.01, 0.9, length = Xf).*w
 const f = range(0.1, 1.5, length = F).*(2)
+const n0::Int64 = 50000
+const t1 = range(0, 1*pi, length=n0)
+const t2 = range(t_start, t_end, length=n0)
 tspan = (t_start, t_end)
 
+# Ecuación general del péndulo amortiguado y accionado
 
 @inline function PhaseSpace!(du::Vector{Float64}, u::Vector{Float64}, p::Vector{Float64}, t::Float64)
     x, y = u
@@ -28,34 +32,9 @@ tspan = (t_start, t_end)
     du[2] = -(b*y + w^2 * cos(p_forcing * t) + c * sin(x))
 end
 
-Ω1 = [0.0, 0.0, 1.0, 100.0]
-Ω2 = [1.0, 0.0, 1.0, 100.0]
-Ω3 = [20.0, 0.0, 1.0, 100.0]
-Ω4 = [35.0, 0.0, 1.0, 100.0]
-Ω5 = [1.0, 3.0, 9.0, 100.0]
-Ω6 = [20.0, 3.0, 9.0, 100.0]
-Ω7 = [35.0, 3.0, 9.0, 100.0]
+# Caso kappa = 0, omega = 0
 
-Q = [Ω2, Ω3, Ω4, Ω5, Ω6, Ω7]
-
-soluciones_guardadas = []
-
-for i in Q  
-    u0 = [x_o[15], y_o]
-    probl = ODEProblem(PhaseSpace!, u0, tspan, i)
-    println("Resolviendo con parámetros: ", i, ", ", u0)
-    sol = solve(probl, Tsit5(), reltol=1e-8, abstol=1e-8)
-    push!(soluciones_guardadas, sol)  # Guardo la solución completa, no solo sol.u
-    println("listo ", i)
-end
-
-solucion00_x = []
-solucion00_y = []
-
-N_puntos = 1000 
-t_salida = range(t_start, t_end, length=N_puntos)
-
-E = [10, 50, 100, 150, 250]
+# Planteamiento de las órbitas con valor E constante
 
 function Thetadot(e, x)
     argumento = 2 * (e + 100 * cos(x))
@@ -66,12 +45,80 @@ function Thetadot(e, x)
     end
 end
 
-p = plot(xlabel = L"$\theta$",ylabel = L"$\dot{\theta}$", title=string(L"Caso $\kappa = 0,\ \omega^2 = 0$"),
-         legend=:topleft, grid=true, size = (1000, 500),
-    top_margin = 5mm,
-    right_margin = 2mm,
-    left_margin = 5mm,
-    bottom_margin = 8mm)
+function ellipse_points(center, a, b)
+    t = t2
+    x = center[1] .+ a * cos.(t)
+    y = center[2] .+ b * sin.(t)
+    return x, y
+end
+
+function exp_points(xo, b, c, n=n0)
+    t = t2
+    cc = 4 * c
+    bsq = b^2
+    if bsq < cc
+        
+        l1 = -1/2 * (b)
+        lj = sqrt(cc-bsq)
+        int = t .* l1
+        intj = t .* (lj / 2)
+        x =  xo .* exp.(int) .* (cos.(intj) .+ (b)/(lj) .* sin.(intj)) 
+        y = - xo .* exp.(int) .* (((2 * c) / (lj)) .* sin.(intj))
+    elseif bsq == cc
+        int = t .* sqrt(c)
+        int2 = t .* c
+        theta2 = (int .+ 1)
+        x = xo .* exp.(-int) .* theta2 
+        y = -xo .* (exp.(-int)) .* int2    
+    else 
+        lj = sqrt(bsq - cc)
+        Aplus = xo * (lj - b)/(2 * lj)
+        Aminus = xo * (lj + b)/(2 * lj)
+        intplus = -1/2*(b + lj)
+        intminus = -1/2*(b - lj)
+        int1 = t .* intplus
+        int2 = t .* intminus
+        x = (Aplus .* exp.(int1) + Aminus .* exp.(int2)) 
+        y = ((Aplus * intplus) .* exp.(int1) + (Aminus * intminus) .* exp.(int2)) 
+    end
+    return x , y 
+end
+
+
+Ω1 = [0.0, 0.0, 1.0, 100.0]
+
+
+Ω2 = [1.0, 0.0, 1.0, 100.0]
+Ω3 = [20.0, 0.0, 1.0, 100.0]
+Ω4 = [35.0, 0.0, 1.0, 100.0]
+
+
+Ω5 = [1.0, 3.0, 9.0, 100.0]
+Ω6 = [5.0, 3.0, 9.0, 100.0]
+Ω7 = [20.0, 3.0, 9.0, 100.0]
+
+rho0 = (k, om, gr) -> sqrt((k*om)^2 + (gr - om^2)^2)
+rho05 = rho0(Ω5[1], Ω5[3], Ω5[4])
+rho06 = rho0(Ω6[1], Ω6[3], Ω6[4])
+rho07 = rho0(Ω7[1], Ω7[3], Ω7[4])
+
+Q = [Ω2, Ω3, Ω4, Ω5, Ω6, Ω7]
+
+
+solucion00_x = []
+solucion00_y = []
+
+N_puntos = 1000 
+
+E = [10, 50, 100, 150, 250]
+
+p = plot(xlabel = L"$\theta$", ylabel = L"$\dot{\theta}$", 
+         legend = :topleft, grid = true, size = (1000, 500),
+         legendspacing = 9,              # Cambios en espaciado vertical
+         legendfontsize = 10,            # Tamaño de fuente
+         legendmarkerspacing = 10,       # Espacio marcador-texto
+         top_margin = 5mm, right_margin = 2mm,
+         left_margin = 5mm, bottom_margin = 8mm)
 colores = [:red, :blue, :green, :purple, :orange]
 
 for (idx, i) in enumerate(E)
@@ -84,77 +131,421 @@ for (idx, i) in enumerate(E)
     
     # Graficar ambas ramas con el MISMO color
     scatter!(p, theta_valid, omega_pos_valid, 
-             label="E = $(round(i; digits = 3))", 
-             linewidth=1, color=color_actual)
+             label=string(L"E = ",round(i/100; digits = 3),L" $\frac{g}{r}$"), 
+             linewidth=1, color=color_actual, markersize = 5)
     scatter!(p, theta_valid, -omega_pos_valid, 
-             label=false, linewidth=1, color=color_actual)
+             label=false, linewidth=1, color=color_actual, markersize = 5)
 end
 
 savefig(p, "espacio_fase_energias.png")
 
-PS4_3 = plot(soluciones_guardadas[1],    
-    idxs=(1,2),
-    label = L"$\kappa = 1$",
-    xlabel = L"$\theta$",
-    ylabel = L"$\dot{\theta}$",
-    xguidefontsize = 20,
-    yguidefontsize = 15)
-PS4_4 = plot(soluciones_guardadas[2],    
-    idxs=(1,2),
-    label = L"$\kappa = 20$",
-    xlabel = L"$\theta$",
-    ylabel = L"$\dot{\theta}$",
-    xguidefontsize = 20,
-    yguidefontsize = 15)
-PS4_5 = plot(soluciones_guardadas[3],    
-    idxs=(1,2),
-    label = L"$\kappa = 35$",
-    xlabel = L"$\theta$",
-    ylabel = L"$\dot{\theta}$",
-    xguidefontsize = 20,
-    yguidefontsize = 15)
 
-PS2_3 = plot(soluciones_guardadas[4],
-    idxs=(1,2),  
-    label = L"$\kappa = 1,\ \omega^2 = 3$",
-    xlabel = L"$\theta$",
-    ylabel = L"$\dot{\theta}$",
-    xguidefontsize = 20,
-    yguidefontsize = 20)
-PS2_4 = plot(soluciones_guardadas[5],
-    idxs=(1,2),  
-    label = L"$\kappa = 20,\ \omega^2 = 3$",
-    xlabel = L"$\theta$",
-    ylabel = L"$\dot{\theta}$",
-    xguidefontsize = 20,
-    yguidefontsize = 20)
-PS2_5 = plot(soluciones_guardadas[6],
-    idxs=(1,2),  
-    label = L"$\kappa = 35,\ \omega^2 = 3$",
-    xlabel = L"$\theta$",
-    ylabel = L"$\dot{\theta}$",
-    xguidefontsize = 20,
-    yguidefontsize = 20)
+soluciones_guardadas = []
 
+for i in Q  
+    u0 = [x_o[214], y_o]
+    probl = ODEProblem(PhaseSpace!, u0, tspan, i)
+    println("Resolviendo con parámetros: ", i, ", ", u0)
+    sol = solve(probl, Tsit5(), reltol=1e-8, abstol=1e-8)
+    push!(soluciones_guardadas, sol)  # Guardo la solución completa, no solo sol.u
+    println("listo ", i)
+end
+
+
+Rmsd_x = []
+Rmsd_y = []
+mediax_1 = []
+mediax_2 = []
+mediax_3 = []
+mediay_1 = []
+mediay_2 = []
+mediay_3 = []
+#media_1_ell = []
+#media_2_ell = []
+#media_3_ell = []
+for h in x_o
+
+    soluciones_guardadas0 = []
+    for i in Q
+        u0 = [h, y_o]
+        probl = ODEProblem(PhaseSpace!, u0, tspan, i)
+    
+        sol = solve(probl, Tsit5(), saveat = t2, reltol=1e-8, abstol=1e-8)
+        push!(soluciones_guardadas0, sol)  # Guardo la solución completa, no solo sol.u
+        
+    end
+    # Unificar usando NamedTuples
+    datos_exp = []
+    datos_ell = []
+    params_exp = [1, 20, 35]
+
+    for param in params_exp
+        x_exp, y_exp = exp_points(h, param, 100)
+        #x_ell, y_ell = ellipse_points(h,param,100)
+        
+        # Crear un NamedTuple con la información
+        exp_data = (
+            param = param,
+            t = t2,
+            u = [[x_exp[i], y_exp[i]] for i in 1:min(length(x_exp), length(t2))],  # Asegurar misma longitud
+            x = x_exp,
+            y = y_exp
+        )
+    
+
+    
+        push!(datos_exp, exp_data)
+
+        #push!(datos_ell, ell_data)
+    end
+    x_num = [[j[1] for j in soluciones_guardadas0[k].u] for k in eachindex([1,2,3])]
+    y_num = [[j[2] for j in soluciones_guardadas0[k].u] for k in eachindex([1,2,3])]
+    correcciones_x = [rmsd(x_num[i], datos_exp[i].x) for i in eachindex([1,2,3])]
+    correcciones_y = [rmsd(y_num[i], datos_exp[i].y) for i in eachindex([1,2,3])]
+    x_1 = mean([j[1] for j in soluciones_guardadas0[4].u])
+    x_2 = mean([j[1] for j in soluciones_guardadas0[5].u])
+    x_3 = mean([j[1] for j in soluciones_guardadas0[6].u])
+    y_1 = mean([j[2] for j in soluciones_guardadas0[4].u])
+    y_2 = mean([j[2] for j in soluciones_guardadas0[5].u])
+    y_3 = mean([j[2] for j in soluciones_guardadas0[6].u])
+    # obtener RMSE entre la solución numérica y la aproximación de ángulos cortos para el ángulo inicial theta_t dado (entre -2pi y 2pi)
+    push!(Rmsd_x, correcciones_x)
+    push!(Rmsd_y, correcciones_y)
+    #push!(media_1, num_1)
+    #push!(media_2, num_2)
+    #push!(media_3, num_3)
+
+
+    push!(mediax_1, x_1)
+    push!(mediax_2, x_2)
+    push!(mediax_3, x_3)
+    push!(mediay_1, y_1)
+    push!(mediay_2, y_2)
+    push!(mediay_3, y_3)
+
+end
+
+mx1 = plot(x_o[5:end], mediax_1[5:end], label = L"$\theta$", ylabel = "promedio", xlabel = L"\theta_o", title = L"$\kappa = 0.1\ \sqrt{\frac{g}{r}}$",
+    xguidefontsize = 20,
+    xtickfontsize = 12,
+    ytickfontsize = 12,
+    yguidefontsize = 15,
+    linewidth = 3,
+    linecolor = :orange,
+    titlefontsize = 19,
+    legendspacing = 9,              # Cambios en espaciado vertical
+    legendfontsize = 20,           # Tamaño de fuente
+    legendmarkerspacing = 7       # Espacio marcador-texto
+    )
+mx2 = plot(x_o[5:end], mediax_2[5:end], label = L"$\theta$", ylabel = "promedio", xlabel = L"\theta_o", title = L"$\kappa = 2\ \sqrt{\frac{g}{r}}$",
+    xguidefontsize = 20,
+    xtickfontsize = 12,
+    ytickfontsize = 12,
+    yguidefontsize = 15,
+    linewidth = 3,
+    linecolor = :green,
+    titlefontsize = 19,
+    legendspacing = 9,              # Cambios en espaciado vertical
+    legendfontsize = 20,           # Tamaño de fuente
+    legendmarkerspacing = 7       # Espacio marcador-texto
+    )
+mx3 = plot(x_o[5:end], mediax_3[5:end], label = L"$\theta$", ylabel = "promedio", xlabel = L"\theta_o", title = L"$\kappa = 3.5\ \sqrt{\frac{g}{r}}$",
+    xguidefontsize = 20,
+    xtickfontsize = 12,
+    ytickfontsize = 12,
+    linewidth = 3,
+    linecolor = :red,
+    yguidefontsize = 15,
+    titlefontsize = 19,
+    legendspacing = 9,              # Cambios en espaciado vertical
+    legendfontsize = 20,           # Tamaño de fuente
+    legendmarkerspacing = 7       # Espacio marcador-texto
+    )
+my1 = plot(x_o[5:end], mediay_1[5:end], label = L"$\dot{\theta}$", ylabel = "promedio", xlabel = L"\theta_o",
+    xguidefontsize = 20,
+    xtickfontsize = 12,
+    ytickfontsize = 12,
+    linewidth = 3,
+    linecolor = :orange,
+    yguidefontsize = 15,
+    titlefontsize = 19,
+    legendspacing = 9,              # Cambios en espaciado vertical
+    legendfontsize = 20,           # Tamaño de fuente
+    legendmarkerspacing = 7       # Espacio marcador-texto
+    )
+my2 = plot(x_o[5:end], mediay_2[5:end], label = L"$\dot{\theta}$", ylabel = "promedio", xlabel = L"\theta_o",
+    xguidefontsize = 20,
+    xtickfontsize = 12,
+    ytickfontsize = 12,
+    linewidth = 3,
+    linecolor = :green,
+    yguidefontsize = 15,
+    titlefontsize = 19,
+    legendspacing = 9,              # Cambios en espaciado vertical
+    legendfontsize = 20,           # Tamaño de fuente
+    legendmarkerspacing = 7       # Espacio marcador-texto
+    )
+my3 = plot(x_o[5:end], mediay_3[5:end], label = L"$\dot{\theta}$", ylabel = "promedio", xlabel = L"\theta_o",
+    xguidefontsize = 20,
+    xtickfontsize = 12,
+    ytickfontsize = 12,
+    linewidth = 3,
+    linecolor = :red,
+    yguidefontsize = 15,
+    titlefontsize = 19,
+    legendspacing = 9,              # Cambios en espaciado vertical
+    legendfontsize = 20,           # Tamaño de fuente
+    legendmarkerspacing = 7       # Espacio marcador-texto
+    )
+
+plot(mx1,mx2,mx3,
+my1,my2,my3,
+layout = (2,3),
+size = (1800, 1500),
+top_margin = 5mm,
+right_margin = 2mm,
+left_margin = 8mm,
+bottom_margin = 5mm)
+savefig("promedios_forzado.png")
+
+errores_1_x = [Rmsd_x[j][1] for j in eachindex(Rmsd_x)]
+errores_2_x = [Rmsd_x[j][2] for j in eachindex(Rmsd_x)]
+errores_3_x = [Rmsd_x[j][3] for j in eachindex(Rmsd_x)]
+errores_1_y = [Rmsd_y[j][1] for j in eachindex(Rmsd_y)]
+errores_2_y = [Rmsd_y[j][2] for j in eachindex(Rmsd_y)]
+errores_3_y = [Rmsd_y[j][3] for j in eachindex(Rmsd_y)]
+
+errores_1_plot = plot(x_o, [errores_1_x errores_1_y],
+    xlabel = L"$\theta_o$ (rad)",
+    ylabel = "RMSD",
+    label = [L"$\theta$" L"$\frac{d \theta}{dt}$"], 
+    title = L"$\kappa = 0.1\ \sqrt{\frac{g}{r}}$",
+    xguidefontsize = 20,
+    yguidefontsize = 15,
+    xtickfontsize = 13,
+    ytickfontsize = 15,
+    linewidth = 4,
+    markersize = 5,     
+    legendspacing = 11,              # Cambios en espaciado vertical
+    legendfontsize = 14,            # Tamaño de fuente
+    legendmarkerspacing = 9       # Espacio marcador-texto    
+    )
+
+errores_2_plot = plot(x_o, [errores_2_x errores_2_y], 
+    xlabel = L"$\theta_o$ (rad)",
+    ylabel = "RMSD",
+    label = [L"$\theta$" L"$\frac{d \theta}{dt}$"], 
+    title = L"$\kappa = 2\ \sqrt{\frac{g}{r}}$",
+    xguidefontsize = 20,
+    yguidefontsize = 15,
+    xtickfontsize = 13,
+    ytickfontsize = 15,
+    linewidth = 4,
+    markersize = 5,
+    legendspacing = 11,              # Cambios en espaciado vertical
+    legendfontsize = 14,            # Tamaño de fuente
+    legendmarkerspacing = 9       # Espacio marcador-texto    
+    )
+
+errores_3_plot = plot(x_o, [errores_3_x errores_3_y], 
+    xlabel = L"$\theta_o$ (rad)",
+    ylabel = "RMSD",
+    label = [L"$\theta$" L"$\frac{d \theta}{dt}$"], 
+    title = L"$\kappa = 3.5\ \sqrt{\frac{g}{r}}$",
+    xguidefontsize = 20,
+    yguidefontsize = 15,
+    xtickfontsize = 13,
+    ytickfontsize = 15,
+    linewidth = 4,
+    markersize = 5,
+    legendspacing = 11,              # Cambios en espaciado vertical
+    legendfontsize = 14,            # Tamaño de fuente
+    legendmarkerspacing = 9       # Espacio marcador-texto    
+    )
+
+plot(errores_1_plot, errores_2_plot, errores_3_plot,
+layout = (1,3),
+size = (1800, 990),
+    top_margin = 5mm,
+    right_margin = 2mm,
+    left_margin = 8mm,
+    bottom_margin = 5mm)
+
+#savefig("errores_plot.png")
+
+
+x_exp1, y_exp1 = exp_points(x_o[214], 1, 100)
+x_exp2, y_exp2 = exp_points(x_o[214], 20, 100)
+x_exp3, y_exp3 = exp_points(x_o[214], 35, 100)
+
+PS4_3 = scatter(soluciones_guardadas[1],    
+    idxs=(1,2),
+    title = L"$\kappa = 0.1\ \sqrt{\frac{g}{r}}$",
+    label = "Sol. Numérica",
+    xlabel = L"$\theta$",
+    ylabel = L"$\dot{\theta}$",
+    xguidefontsize = 20,
+    yguidefontsize = 15,
+    color = :red,
+    markersize = 3,
+    legendspacing = 9,              # Cambios en espaciado vertical
+    legendfontsize = 12,            # Tamaño de fuente
+    legendmarkerspacing = 7       # Espacio marcador-texto
+    )
+plot!(x_exp1, y_exp1,    
+    idxs=(1,2),
+    label = "Sol. Ángulos cortos",
+    xlabel = L"$\theta$",
+    ylabel = L"$\dot{\theta}$",
+    xguidefontsize = 20,
+    yguidefontsize = 15,
+    titlefontsize = 12,
+    color = :orange,
+    linewidth = 3,
+    markersize = 3,
+    legendspacing = 9,              # Cambios en espaciado vertical
+    legendfontsize = 12,            # Tamaño de fuente
+    legendmarkerspacing = 7       # Espacio marcador-texto
+    )
+
+PS4_4 = scatter(soluciones_guardadas[2],    
+    idxs=(1,2),
+    title = L"$\kappa = 2\ \sqrt{\frac{g}{r}}$",
+    label = "Sol. Numérica",
+    xlabel = L"$\theta$",
+    ylabel = L"$\dot{\theta}$",
+    xguidefontsize = 20,
+    yguidefontsize = 15,
+    color = :red,
+    markersize = 3,
+    legendspacing = 9,              # Cambios en espaciado vertical
+    legendfontsize = 12,            # Tamaño de fuente
+    legendmarkerspacing = 10       # Espacio marcador-texto
+    )
+plot!(x_exp2, y_exp2,    
+    idxs=(1,2),
+    label = "Sol. Ángulos cortos",
+    xlabel = L"$\theta$",
+    ylabel = L"$\dot{\theta}$",
+    xguidefontsize = 20,
+    yguidefontsize = 15,
+    titlefontsize = 12,
+    color = :orange,
+    linewidth = 3,
+    markersize = 3,
+    legendspacing = 9,              # Cambios en espaciado vertical
+    legendfontsize = 12,            # Tamaño de fuente
+    legendmarkerspacing = 7       # Espacio marcador-texto
+    )
+
+PS4_5 = scatter(soluciones_guardadas[3],    
+    idxs=(1,2),
+    title = L"$\kappa = 3.5\ \sqrt{\frac{g}{r}}$",
+    label = "Sol. Numérica",
+    xlabel = L"$\theta$",
+    ylabel = L"$\dot{\theta}$",
+    xguidefontsize = 20,
+    yguidefontsize = 15,
+    titlefontsize = 12,
+    color = :red,
+    markersize = 3,
+    legendspacing = 9,              # Cambios en espaciado vertical
+    legendfontsize = 12,            # Tamaño de fuente
+    legendmarkerspacing = 10       # Espacio marcador-texto
+    )
+plot!(x_exp3, y_exp3,    
+    idxs=(1,2),
+    label = "Sol. Ángulos cortos",
+    xlabel = L"$\theta$",
+    ylabel = L"$\dot{\theta}$",
+    xguidefontsize = 20,
+    yguidefontsize = 15,
+    titlefontsize = 12,
+    color = :orange,
+    linewidth = 3,
+    markersize = 3,
+    legendspacing = 9,              # Cambios en espaciado vertical
+    legendfontsize = 12,            # Tamaño de fuente
+    legendmarkerspacing = 7       # Espacio marcador-texto
+    )
+
+
+x_ellipse, y_ellipse = ellipse_points((0,0), round(9/rho05;digits = 4), 9*round(9/rho05;digits = 4))
+
+PS2_3 = scatter(soluciones_guardadas[4],
+    idxs=(1,2),  
+    title = string(L"$\kappa = 0.1\ \sqrt{\frac{g}{r}},\ \omega^2 =$",round(9/rho05;digits = 2),L"$\ \rho_o$"),
+    label = "Sol. Numérica",
+    xlabel = L"$\theta$",
+    ylabel = L"$\dot{\theta}$",
+    xtickfontsize = 15,
+    ytickfontsize = 13,
+    xguidefontsize = 26,
+    yguidefontsize = 24,
+    titlefontsize = 20,
+    color = :green,
+    markersize = 3,
+    legendspacing = 9,              # Cambios en espaciado vertical
+    legendfontsize = 17,            # Tamaño de fuente
+    legendmarkerspacing = 10       # Espacio marcador-texto
+    )
+plot!(x_ellipse, y_ellipse, linewidth=4,  linecolor=:orange, label="Sol. de ángulos cortos")
+x_ellipse, y_ellipse = ellipse_points((0,0), round(9/rho06;digits = 2), 9*round(9/rho06;digits = 2))
+
+PS2_4 = scatter(soluciones_guardadas[5],
+    idxs=(1,2),  
+    title = string(L"$\kappa = 2\ \sqrt{\frac{g}{r}},\ \omega^2 =$",round(9/rho06;digits = 2),L"$\ \rho_o$"),    xlabel = L"$\theta$",
+    label = "Sol. Numérica",
+    ylabel = L"$\dot{\theta}$",
+    xtickfontsize = 15,
+    ytickfontsize = 13,
+    xguidefontsize = 26,
+    yguidefontsize = 24,
+    titlefontsize = 20,
+    color = :green,
+    markersize = 3,
+    legendspacing = 9,              # Cambios en espaciado vertical
+    legendfontsize = 17,            # Tamaño de fuente
+    legendmarkerspacing = 10      # Espacio marcador-texto
+    )
+plot!(x_ellipse, y_ellipse, linewidth=4,  linecolor=:orange, label="Sol. de ángulos cortos")
+x_ellipse, y_ellipse = ellipse_points((0, 0), round(9/rho07;digits = 2), 9*round(9/rho07;digits = 2))
+
+PS2_5 = scatter(soluciones_guardadas[6],
+    idxs=(1,2),  
+    title = string(L"$\kappa = 0.5\ \sqrt{\frac{g}{r}},\ \omega^2=$",round(9/rho07;digits = 2),L"$\ \rho_o$"),
+    label = "Sol. Numérica",
+    xlabel = L"$\theta$",
+    ylabel = L"$\dot{\theta}$",
+    xtickfontsize = 15,
+    ytickfontsize = 13,
+    xguidefontsize = 26,
+    yguidefontsize = 24,
+    titlefontsize = 20,
+    color = :green,
+    markersize = 3,
+    legendspacing = 9,              # Cambios en espaciado vertical
+    legendfontsize = 17,            # Tamaño de fuente
+    legendmarkerspacing = 10       # Espacio marcador-texto
+    )
+plot!(x_ellipse, y_ellipse, linewidth=4,  linecolor=:orange, label="Sol. de ángulos cortos")
 
 plot(PS4_3,PS4_4,PS4_5,
     layout = (1, 3),
-    size = (1300, 500),
+    size = (1800, 900),
     top_margin = 5mm,
     right_margin = 2mm,
     left_margin = 8mm,
-    bottom_margin = 5mm,
-    plot_title = L"Caso $\kappa \neq 0,\ \omega^2 = 0$")
-savefig("espacios_fase_pendulos_4.png")
+    bottom_margin = 5mm)
+#savefig("espacios_fase_pendulos_4.png")
 
 plot(PS2_3,PS2_4,PS2_5,
     layout = (1, 3),
-    size = (1300, 500),
-    top_margin = 5mm,
-    right_margin = 2mm,
-    left_margin = 8mm,
-    bottom_margin = 5mm,
-    plot_title = L"Caso $\kappa \neq 0,\ \omega^2 \neq 0$")
+    size = (2250, 1050),
+    top_margin = 6mm,
+    right_margin = 6mm,
+    left_margin = 15mm,
+    bottom_margin = 15mm)
 savefig("espacios_fase_pendulos_2.png")
 
 println("todo listo")
