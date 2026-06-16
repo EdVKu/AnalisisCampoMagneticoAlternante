@@ -23,8 +23,8 @@ const Xf::Int64 = 5000
 const x_o = rand(Uniform(-1,1), Dom) .* (π)
 const y_o::Float64 = 0
 const w::Float64 = 1
-const b = range(0.01, 0.9, length = Xf).*w
-const f = range(0.01, 1.5, length = F)
+const a = range(0.01, 0.9, length = Xf).*(2*pi)
+const q = range(0.01, 1.5, length = F).*(2*pi)
 tspan = (t_start, t_end)
 
 # xo = sort(x_o)
@@ -33,11 +33,12 @@ tspan = (t_start, t_end)
 
 @inline function PhaseSpace!(du::Vector{Float64}, u::Vector{Float64}, Ω::Vector{Float64}, t::Float64)
     x, y = u
-    b, w, p = Ω
+    a, q = Ω
     du[1] = y
-    du[2] = -(b*y + w^2 * sin(p*t) * sin(x))
+    du[2] = -(a*y + q * sin(t) * sin(x))
 end
 
+#=
 @inline function PhaseSpaceLE2!(du::Vector{Float64}, u::Vector{Float64}, Ω::Vector{Float64}, t::Float64, m::Int64)
     x, y = u
     b, w, p = Ω
@@ -54,6 +55,7 @@ end
     du[1] = y*p/2
     du[2] = -(p)/2*(b*y + (a + w * sin(p*t)) * x)
 end
+=#
 
 Mathieu = (du, u, Ω, t) -> PhaseSpaceLE2!(du, u, Ω, t, 2)
 
@@ -64,14 +66,14 @@ Mathieu = (du, u, Ω, t) -> PhaseSpaceLE2!(du, u, Ω, t, 2)
     du[2] = -(b*y + w^2 * sin(p*t) * x)
 end
 
-vtot, vtot2, vtot3, vtot4 = zeros(5, length(f)), zeros(5, length(f)), zeros(5, length(f)), zeros(5, length(f))
-xos = [i*20 for i in 1:5]
+vtot = zeros(6, length(q))
+xos = [i*15 for i in 1:6]
 # [b[i],w,f[1,5,15,25]]
-function vprom(b_,xo::Float64,w_::Float64,f_,yo::Float64, func)
+function vprom(b_,xo::Float64,f_,yo::Float64, func)
     yr = zeros(length(f_))
     incond = [xo,yo]
     for i in eachindex(f_)
-        Ω = [b_,w_,f_[i]]
+        Ω = [b_,f_[i]]
         probl = ODEProblem(func, incond, tspan, Ω)
         sol = solve(probl, Tsit5(), reltol=1e-8, abstol=1e-8)
         Ymean = trapz(sol.t,[t[2] for t in sol.u])/(t_end-t_start)
@@ -84,20 +86,20 @@ function vprom(b_,xo::Float64,w_::Float64,f_,yo::Float64, func)
     return yr
 end
 
-beta_ = [0.05, 0.1, 0.5, 0.7, 0.8]
+beta_ = [0.05, 0.1, 0.5, 0.7, 0.8,1].*2
 
-for j in eachindex(1:5)
-    vtot[j,:] = log.(abs.(vprom(beta_[j],x_o[xos[1]],w,f,y_o, PhaseSpace!)))
+for j in eachindex(1:6)
+    vtot[j,:] = log.(abs.(vprom(beta_[j],x_o[xos[1]],q,y_o, PhaseSpace!)))
     println("listo ", j)
 end
 #labels = [string(L"$x_o =$ ", round(x_o[xos[i]]; digits = 2)) for i in 1:5]
 
-scatter(f, [vtot[1,:] vtot[2,:] vtot[3,:] vtot[4,:] vtot[5,:]], 
-    label = [L"$\beta = 0.05$" L"$\beta = $0.1" L"$\beta = $0.5" L"$\beta = $0.7" L"$\beta = $0.8"],
-    xlabel = L"$2 \pi f$",
+scatter(q, [vtot[1,:] vtot[2,:] vtot[3,:] vtot[4,:] vtot[5,:] vtot[6,:]], 
+    label = [L"$\frac{\beta}{ f} = 0.1$" L"$\frac{\beta}{ f} = $0.2" L"$\frac{\beta}{ f} = $1" L"$\frac{\beta}{ f} = $1.4" L"$\frac{\beta}{ f} = $1.6" L"$\frac{\beta}{ f} = $2"],
+    xlabel = L"$\frac{\omega_o^2}{ f}$",
     ylabel = L"$\vert\left<v\right>\vert$")
 
-savefig("solsobref_b_$(beta_)_original.png")
+savefig("solsobreq_a_$(beta_)_original.png")
 println("todo listo")
 
 #=

@@ -9,7 +9,7 @@ using DifferentialEquations
 Random.seed!(5678)
 
 const t_start::Int64 = 0
-const t_end::Int64 = 1000
+const t_end::Int64 =550
 const Dom::Int64 = 110*3
 const F::Int64 = 1000
 const Xf::Int64 = 5000
@@ -18,19 +18,20 @@ const y_o::Float64 = 0
 const w::Float64 = 1
 const b = range(0.01, 0.9, length = Xf).*w
 const f = range(0.1, 1.5, length = F).*(2)
-const n0::Int64 = 50000
+const n0::Int64 = 9000
 const t1 = range(0, 1*pi, length=n0)
 const t2 = range(t_start, t_end, length=n0)
 tspan = (t_start, t_end)
 
 # Ecuación general del péndulo amortiguado y accionado
 
-@inline function PhaseSpace!(du::Vector{Float64}, u::Vector{Float64}, p::Vector{Float64}, t::Float64)
+@inline function PhaseSpace!(du, u, p, t)
     x, y = u
     b, w, p_forcing, c = p  # Renombro p_forcing para no confundir con tiempo
     du[1] = y
-    du[2] = -(b*y + w^2 * cos(p_forcing * t) + c * sin(x))
+    du[2] = -(b*y + w * cos(p_forcing * t) + c * sin(x)) 
 end
+rho0 = (k, om, gr) -> sqrt((k*om)^2 + (gr - om^2)^2)
 
 # Caso kappa = 0, omega = 0
 
@@ -45,10 +46,23 @@ function Thetadot(e, x)
     end
 end
 
-function ellipse_points(center, a, b)
+function Laplace_points(xo, om2, om, gr, k)
+    rhoo = rho0(k, om, gr)
+    A = (gr-om^2)/(rhoo^2)
+    B = (k*om^2)/(rhoo^2)
+    a = k/2
+    b = sqrt(gr-a^2)
     t = t2
-    x = center[1] .+ a * cos.(t)
-    y = center[2] .+ b * sin.(t)
+    
+    arg1 = a.*t
+    arg2 = b.*t
+    arg3 = om.*t
+    argexp = (xo.*(cos.(arg2) + (a/b).*sin.(arg2))) .- om2 .* (-A.*(cos.(arg2) + a/b .* sin.(arg2)) .+ ((B*gr)/(om^2*b)).*sin.(arg2))
+    argexpdif2 = (xo.*((a/b).*sin.(arg2))) .- om2 .* (-A.*(a/b .* sin.(arg2)) .+((B*gr)/(om^2*b)).*sin.(arg2))
+    argexpdif = ((xo*b).*sin.(arg2)+om2.*((-A*b).*sin.(arg2).+((B*gr)/(om^2)).*cos.(arg2)))
+    x = exp.(-arg1).*(argexp) .- (om2).*(A.*cos.(arg3)+ (B/om).*(sin.(arg3)))
+    y = exp.(-arg1).*(-a.*argexpdif2 .- argexpdif) .- (om2).*(-(A*om).*sin.(arg3)+ (B).*(cos.(arg3)))
+    y[1] = 0
     return x, y
 end
 
@@ -88,19 +102,22 @@ end
 Ω1 = [0.0, 0.0, 1.0, 100.0]
 
 
-Ω2 = [1.0, 0.0, 1.0, 100.0]
-Ω3 = [20.0, 0.0, 1.0, 100.0]
-Ω4 = [35.0, 0.0, 1.0, 100.0]
+Ω2 = [1.0, 0.0, 0.0, 100.0]
+Ω3 = [20.0, 0.0, 0.0, 100.0]
+Ω4 = [35.0, 0.0, 0.0, 100.0]
+Ω5 = [1.90, 0.01, 1.0, 1.0]
+Ω6 = [0.01, 1.90, 1.0, 1.0]
+Ω7 = [1.5, 0.95, 1.0, 1.0]
 
 
-Ω5 = [1.0, 3.0, 9.0, 100.0]
-Ω6 = [5.0, 3.0, 9.0, 100.0]
-Ω7 = [20.0, 3.0, 9.0, 100.0]
 
-rho0 = (k, om, gr) -> sqrt((k*om)^2 + (gr - om^2)^2)
+
 rho05 = rho0(Ω5[1], Ω5[3], Ω5[4])
 rho06 = rho0(Ω6[1], Ω6[3], Ω6[4])
 rho07 = rho0(Ω7[1], Ω7[3], Ω7[4])
+
+println(rho05," ", rho06," ",rho07, " xo = ", x_o[290])
+
 
 Q = [Ω2, Ω3, Ω4, Ω5, Ω6, Ω7]
 
@@ -141,15 +158,19 @@ savefig(p, "espacio_fase_energias.png")
 
 
 soluciones_guardadas = []
+soluciones_estrobo = []
 
-for i in Q  
-    u0 = [x_o[214], y_o]
+for i in Q
+    u0 = [x_o[290], y_o]
     probl = ODEProblem(PhaseSpace!, u0, tspan, i)
     println("Resolviendo con parámetros: ", i, ", ", u0)
-    sol = solve(probl, Tsit5(), reltol=1e-8, abstol=1e-8)
+    sol = solve(probl, Rodas5P(), reltol=1e-8, abstol=1e-8)
     push!(soluciones_guardadas, sol)  # Guardo la solución completa, no solo sol.u
     println("listo ", i)
+    
 end
+
+
 
 
 Rmsd_x = []
@@ -170,7 +191,7 @@ for h in x_o
         u0 = [h, y_o]
         probl = ODEProblem(PhaseSpace!, u0, tspan, i)
     
-        sol = solve(probl, Tsit5(), saveat = t2, reltol=1e-8, abstol=1e-8)
+        sol = solve(probl, Rodas5P(), saveat = t2, reltol=1e-8, abstol=1e-8)
         push!(soluciones_guardadas0, sol)  # Guardo la solución completa, no solo sol.u
         
     end
@@ -202,6 +223,9 @@ for h in x_o
     y_num = [[j[2] for j in soluciones_guardadas0[k].u] for k in eachindex([1,2,3])]
     correcciones_x = [rmsd(x_num[i], datos_exp[i].x) for i in eachindex([1,2,3])]
     correcciones_y = [rmsd(y_num[i], datos_exp[i].y) for i in eachindex([1,2,3])]
+    push!(Rmsd_x, correcciones_x)
+    push!(Rmsd_y, correcciones_y)
+
     x_1 = mean([j[1] for j in soluciones_guardadas0[4].u])
     x_2 = mean([j[1] for j in soluciones_guardadas0[5].u])
     x_3 = mean([j[1] for j in soluciones_guardadas0[6].u])
@@ -209,8 +233,7 @@ for h in x_o
     y_2 = mean([j[2] for j in soluciones_guardadas0[5].u])
     y_3 = mean([j[2] for j in soluciones_guardadas0[6].u])
     # obtener RMSE entre la solución numérica y la aproximación de ángulos cortos para el ángulo inicial theta_t dado (entre -2pi y 2pi)
-    push!(Rmsd_x, correcciones_x)
-    push!(Rmsd_y, correcciones_y)
+
     #push!(media_1, num_1)
     #push!(media_2, num_2)
     #push!(media_3, num_3)
@@ -325,7 +348,7 @@ errores_1_plot = plot(x_o, [errores_1_x errores_1_y],
     xtickfontsize = 13,
     ytickfontsize = 15,
     linewidth = 4,
-    markersize = 5,     
+    markersize = 3,     
     legendspacing = 11,              # Cambios en espaciado vertical
     legendfontsize = 14,            # Tamaño de fuente
     legendmarkerspacing = 9       # Espacio marcador-texto    
@@ -341,7 +364,7 @@ errores_2_plot = plot(x_o, [errores_2_x errores_2_y],
     xtickfontsize = 13,
     ytickfontsize = 15,
     linewidth = 4,
-    markersize = 5,
+    markersize = 3,
     legendspacing = 11,              # Cambios en espaciado vertical
     legendfontsize = 14,            # Tamaño de fuente
     legendmarkerspacing = 9       # Espacio marcador-texto    
@@ -357,7 +380,7 @@ errores_3_plot = plot(x_o, [errores_3_x errores_3_y],
     xtickfontsize = 13,
     ytickfontsize = 15,
     linewidth = 4,
-    markersize = 5,
+    markersize = 3,
     legendspacing = 11,              # Cambios en espaciado vertical
     legendfontsize = 14,            # Tamaño de fuente
     legendmarkerspacing = 9       # Espacio marcador-texto    
@@ -374,14 +397,14 @@ size = (1800, 990),
 #savefig("errores_plot.png")
 
 
-x_exp1, y_exp1 = exp_points(x_o[214], 1, 100)
-x_exp2, y_exp2 = exp_points(x_o[214], 20, 100)
-x_exp3, y_exp3 = exp_points(x_o[214], 35, 100)
+x_exp1, y_exp1 = exp_points(x_o[290], 1, 100)
+x_exp2, y_exp2 = exp_points(x_o[290], 20, 100)
+x_exp3, y_exp3 = exp_points(x_o[290], 35, 100)
 
 PS4_3 = scatter(soluciones_guardadas[1],    
     idxs=(1,2),
     title = L"$\kappa = 0.1\ \sqrt{\frac{g}{r}}$",
-    label = "Sol. Numérica",
+    label = "Sol. Ecuación (2.26)",
     xlabel = L"$\theta$",
     ylabel = L"$\dot{\theta}$",
     xguidefontsize = 20,
@@ -411,7 +434,7 @@ plot!(x_exp1, y_exp1,
 PS4_4 = scatter(soluciones_guardadas[2],    
     idxs=(1,2),
     title = L"$\kappa = 2\ \sqrt{\frac{g}{r}}$",
-    label = "Sol. Numérica",
+    label = "Sol. Ecuación (2.26)",
     xlabel = L"$\theta$",
     ylabel = L"$\dot{\theta}$",
     xguidefontsize = 20,
@@ -441,7 +464,7 @@ plot!(x_exp2, y_exp2,
 PS4_5 = scatter(soluciones_guardadas[3],    
     idxs=(1,2),
     title = L"$\kappa = 3.5\ \sqrt{\frac{g}{r}}$",
-    label = "Sol. Numérica",
+    label = "Sol. Ecuación (2.26)",
     xlabel = L"$\theta$",
     ylabel = L"$\dot{\theta}$",
     xguidefontsize = 20,
@@ -470,65 +493,97 @@ plot!(x_exp3, y_exp3,
     )
 
 
-x_ellipse, y_ellipse = ellipse_points((0,0), round(9/rho05;digits = 4), 9*round(9/rho05;digits = 4))
+x_Laplace, y_Laplace = Laplace_points(x_o[290], Ω5[2], Ω5[3], Ω5[4], Ω5[1])
+
+max1 = max((Ω5[1]*Ω5[3]), abs((Ω5[4]-Ω5[3]^2)))
+max2 = max((Ω6[1]*Ω6[3]), abs((Ω6[4]-Ω6[3]^2)))
+max3 = max((Ω7[1]*Ω7[3]), abs((Ω7[4]-Ω7[3]^2)))
 
 PS2_3 = scatter(soluciones_guardadas[4],
     idxs=(1,2),  
-    title = string(L"$\kappa = 0.1\ \sqrt{\frac{g}{r}},\ \omega^2 =$",round(9/rho05;digits = 2),L"$\ \rho_o$"),
-    label = "Sol. Numérica",
+    title = string(L"$\kappa\sqrt{\frac{r}{g}} \gg  \frac{\omega^2 r}{g}$"),
+    label = "Sol. Ecuación (2.26)",
     xlabel = L"$\theta$",
-    ylabel = L"$\dot{\theta}$",
+    ylabel = L"$\frac{d\theta}{d\tau}$",
     xtickfontsize = 15,
     ytickfontsize = 13,
     xguidefontsize = 26,
     yguidefontsize = 24,
     titlefontsize = 20,
-    color = :green,
-    markersize = 3,
+    legendspacing = 9,              # Cambios en espaciado vertical
+    legendfontsize = 17,            # Tamaño de fuente
+    legendmarkerspacing = 10       # Espacio marcador-texto
+   )
+PS2_3_LE = plot(x_Laplace, y_Laplace, linewidth=4,  linecolor=:orange, label="Sol. Ecuación (2.28)",
+    xlabel = L"$\theta$",
+    ylabel = L"$\frac{d\theta}{d\tau}$",
+    xtickfontsize = 15,
+    ytickfontsize = 13,
+    xguidefontsize = 26,
+    yguidefontsize = 24,
+    titlefontsize = 20,
     legendspacing = 9,              # Cambios en espaciado vertical
     legendfontsize = 17,            # Tamaño de fuente
     legendmarkerspacing = 10       # Espacio marcador-texto
     )
-plot!(x_ellipse, y_ellipse, linewidth=4,  linecolor=:orange, label="Sol. de ángulos cortos")
-x_ellipse, y_ellipse = ellipse_points((0,0), round(9/rho06;digits = 2), 9*round(9/rho06;digits = 2))
+x_Laplace, y_Laplace = Laplace_points(x_o[290], Ω6[2], Ω6[3], Ω6[4], Ω6[1])
 
 PS2_4 = scatter(soluciones_guardadas[5],
-    idxs=(1,2),  
-    title = string(L"$\kappa = 2\ \sqrt{\frac{g}{r}},\ \omega^2 =$",round(9/rho06;digits = 2),L"$\ \rho_o$"),    xlabel = L"$\theta$",
-    label = "Sol. Numérica",
-    ylabel = L"$\dot{\theta}$",
+    idxs=(1,2),      
+    title = string(L"$\kappa\sqrt{\frac{r}{g}} \ll  \frac{\omega^2 r}{g}$"),
+    xlabel = L"$\theta$",
+    label = "Sol. Ecuación (2.26)",   
+    ylabel = L"$\frac{d\theta}{d\tau}$",
     xtickfontsize = 15,
     ytickfontsize = 13,
     xguidefontsize = 26,
     yguidefontsize = 24,
     titlefontsize = 20,
-    color = :green,
-    markersize = 3,
     legendspacing = 9,              # Cambios en espaciado vertical
     legendfontsize = 17,            # Tamaño de fuente
     legendmarkerspacing = 10      # Espacio marcador-texto
     )
-plot!(x_ellipse, y_ellipse, linewidth=4,  linecolor=:orange, label="Sol. de ángulos cortos")
-x_ellipse, y_ellipse = ellipse_points((0, 0), round(9/rho07;digits = 2), 9*round(9/rho07;digits = 2))
-
-PS2_5 = scatter(soluciones_guardadas[6],
-    idxs=(1,2),  
-    title = string(L"$\kappa = 0.5\ \sqrt{\frac{g}{r}},\ \omega^2=$",round(9/rho07;digits = 2),L"$\ \rho_o$"),
-    label = "Sol. Numérica",
+PS2_4_LE = plot(x_Laplace, y_Laplace, linewidth=4,  linecolor=:orange, label="Sol. Ecuación (2.28)",
     xlabel = L"$\theta$",
-    ylabel = L"$\dot{\theta}$",
+    ylabel = L"$\frac{d\theta}{d\tau}$",
     xtickfontsize = 15,
     ytickfontsize = 13,
     xguidefontsize = 26,
     yguidefontsize = 24,
     titlefontsize = 20,
-    color = :green,
-    markersize = 3,
     legendspacing = 9,              # Cambios en espaciado vertical
     legendfontsize = 17,            # Tamaño de fuente
     legendmarkerspacing = 10       # Espacio marcador-texto
     )
-plot!(x_ellipse, y_ellipse, linewidth=4,  linecolor=:orange, label="Sol. de ángulos cortos")
+x_Laplace, y_Laplace = Laplace_points(x_o[290], Ω7[2], Ω7[3], Ω7[4], Ω7[1])
+
+PS2_5 = scatter(soluciones_guardadas[6],
+    idxs=(1,2),  
+    title = string(L"$\kappa\sqrt{\frac{r}{g}} \approx  \frac{\omega^2 r}{g}$"),
+    label = "Sol. Ecuación (2.26)",
+    xlabel = L"$\theta$",    
+    ylabel = L"$\frac{d\theta}{d\tau}$",
+    xtickfontsize = 15,
+    ytickfontsize = 13,
+    xguidefontsize = 26,
+    yguidefontsize = 24,
+    titlefontsize = 20,
+    legendspacing = 9,              # Cambios en espaciado vertical
+    legendfontsize = 17,            # Tamaño de fuente
+    legendmarkerspacing = 10       # Espacio marcador-texto
+    )
+PS2_5_LE = plot(x_Laplace, y_Laplace, linewidth=4,  linecolor=:orange, label="Sol. Ecuación (2.28)",
+    xlabel = L"$\theta$",
+    ylabel = L"$\frac{d\theta}{d\tau}$",
+    xtickfontsize = 15,
+    ytickfontsize = 13,
+    xguidefontsize = 26,
+    yguidefontsize = 24,
+    titlefontsize = 20,
+    legendspacing = 9,              # Cambios en espaciado vertical
+    legendfontsize = 17,            # Tamaño de fuente
+    legendmarkerspacing = 10       # Espacio marcador-texto
+    )
 
 plot(PS4_3,PS4_4,PS4_5,
     layout = (1, 3),
@@ -537,15 +592,16 @@ plot(PS4_3,PS4_4,PS4_5,
     right_margin = 2mm,
     left_margin = 8mm,
     bottom_margin = 5mm)
-#savefig("espacios_fase_pendulos_4.png")
+savefig("espacios_fase_pendulos_4.png")
 
-plot(PS2_3,PS2_4,PS2_5,
-    layout = (1, 3),
-    size = (2250, 1050),
+plot(PS2_3,PS2_4, PS2_5,
+PS2_3_LE, PS2_4_LE, PS2_5_LE,
+    layout = (2, 3),
+    size = (2500, 2200),
     top_margin = 6mm,
     right_margin = 6mm,
     left_margin = 15mm,
     bottom_margin = 15mm)
-savefig("espacios_fase_pendulos_2.png")
+savefig("espacios_fase_pendulos_2-comparacion-$(x_o[290])-2.png")
 
 println("todo listo")
