@@ -11,8 +11,8 @@ Random.seed!(5678)
 const t_start::Int64 = 0
 const t_end::Int64 = 1000
 const t_range = t_end - t_start
-const Dom::Int64 = 1000
-const F::Int64 = 20
+const Dom::Int64 = 500
+const F::Int64 = 50
 const x_o = LinRange(-π, π, Dom)
 const y_o::Float64 = 0
 const w = range(0.005, 0.6, length = F)
@@ -34,7 +34,6 @@ end
     du[2] = -(b*y + w^2 * sin(p*t) * (x % (2 * π)))
 end
 
-
 @inline function PhaseSpace!(du, u, Ω, t)
     x, y = u
     a, b, p = Ω
@@ -48,16 +47,17 @@ end
     du[1] = y
     du[2] = -(b*y + w * cos(p_forcing * t) + sin(x)) 
 end
+
 Sup_x = zeros(Float64, F, F)
 Sup_y = zeros(Float64, F, F)
 for j in eachindex(a)
     for i in eachindex(w)
         Lyap1 = Vector{Float64}()
         Lyap2 = Vector{Float64}()
-        Ω = [a[j], 1.0, w[i]]
+        Ω = [w[i], 1.0, a[j]]
         for xo in x_o
             incond = [xo, 0]
-            ds = CoupledODEs(PhaseSpaceLEmod2pi!, incond, Ω)
+            ds = CoupledODEs(Mathieu!, incond, Ω)
             lambd = lyapunovspectrum(ds, 1000; Ttr = 5.0, Δt = 0.01) 
             push!(Lyap1, lambd[1])
             push!(Lyap2, lambd[2])
@@ -70,7 +70,7 @@ end
 
 
 E1 = heatmap(a, w, Sup_x, label = L"$\theta$", 
-    xlabel = L"$\frac{\beta}{\omega^2}$", ylabel = L"$2 \pi f$",
+    ylabel = L"$\frac{\beta}{\omega}$", xlabel = L"$\frac{2 \pi f}{\omega^2}$",
     xtickfontsize = 15,
     ytickfontsize = 13,
     xguidefontsize = 26,
@@ -82,7 +82,7 @@ E1 = heatmap(a, w, Sup_x, label = L"$\theta$",
     )
 
 E2 = heatmap(a, w, Sup_y, label = L"$\frac{d\theta}{d \tau}$",   
-    xlabel = L"$\frac{\beta}{\omega^2}$", ylabel = L"$\max_{\theta_o}\left(\lambda\right)$",
+    ylabel = L"$\frac{\beta}{\omega}$", xlabel = L"$\frac{2 \pi f}{\omega^2}$",
     xtickfontsize = 15,
     ytickfontsize = 13,
     xguidefontsize = 26,
@@ -101,11 +101,13 @@ E2 = heatmap(a, w, Sup_y, label = L"$\frac{d\theta}{d \tau}$",
 # TOMAR EL VALOR MAXIMO SOBRE THETA_O
 plot(E1, E2,
     plot_title = L"$\max_{\theta_o}\left(\lambda\right)$",
+    plot_titlefontsize = 26,
     layout = (2,1),
     size = (2000, 1800),
-    top_margin = 6mm,
+    top_margin = 10mm,
     right_margin = 6mm,
     left_margin = 15mm,
-    bottom_margin = 15mm)  
+    bottom_margin = 15mm,
+    )  
 
-savefig("resultados_finales/Lyapunov/Lyapunov_LE_sobre_a_b.png")
+savefig("resultados_finales/Lyapunov/Lyapunov_Mathieu_sobre_a_b.png")
