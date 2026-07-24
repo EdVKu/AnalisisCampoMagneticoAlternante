@@ -11,12 +11,12 @@ Random.seed!(5678)
 const t_start::Int64 = 0
 const t_end::Int64 = 1000
 const t_range = t_end - t_start
-const Dom::Int64 =500   
+const Dom::Int64 = 350   
 const F::Int64 = 90
 const x_o = LinRange(-π, π, Dom)
 const y_o::Float64 = 0
-const w = range(0.31, 3.0, length = F)
-const a = range(0.005, 0.02, length = F)
+const w = range(0.005, 0.9, length = F)
+const a = range(0.005, 0.25, length = F)
 const b = range(0.005, 0.31, length = F)
 tspan = (t_start, t_end)
 
@@ -52,8 +52,8 @@ end
 end
 
 Sup_x = zeros(Float64, F, F)
-Sup_y = zeros(Float64, F, F)
-Sup_tau = zeros(Float64, F, F)
+#Sup_y = zeros(Float64, F, F)
+#Sup_tau = zeros(Float64, F, F)
 for j in eachindex(a)
 for i in eachindex(w)
         Lyap1 = Vector{Float64}()
@@ -73,7 +73,6 @@ for i in eachindex(w)
         #Sup_tau[j, i] = maximum(Lyap3)
     end
     println("listo ", j) 
-
 end
 
 heatmap(a, w, Sup_x, ylabel = L"$\frac{\beta}{\omega^2}\sqrt{\frac{g}{r}}$",
