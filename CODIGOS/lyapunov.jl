@@ -11,12 +11,12 @@ Random.seed!(5678)
 const t_start::Int64 = 0
 const t_end::Int64 = 1000
 const t_range = t_end - t_start
-const Dom::Int64 = 250   
-const F::Int64 = 90
+const Dom::Int64 = 150   
+const F::Int64 = 99
 const x_o = LinRange(-π, π, Dom)
 const y_o::Float64 = 0
-const w = range(0.005, 0.9, length = F)
-const a = range(0.05, 1.05, length = F)
+const w = range(0.2, 0.9, length = F)
+const a = range(0.005, 0.150, length = F)
 const b = range(0.005, 0.31, length = F)
 tspan = (t_start, t_end)
 
@@ -62,7 +62,7 @@ for i in eachindex(w)
         Ω = [w[i], 1.0, a[j]]
         for xo in x_o
             incond = [xo, 0, t_start]
-            ds = CoupledODEs(Pendulum!, incond, Ω)
+            ds = CoupledODEs(PhaseSpace!, incond, Ω)
             lambd = lyapunovspectrum(ds, 1000; Ttr = 500.0, Δt = 0.01) 
             push!(Lyap1, lambd[1])
             #push!(Lyap2, lambd[2])
@@ -73,13 +73,15 @@ for i in eachindex(w)
         #Sup_tau[j, i] = maximum(Lyap3)
     end
     println("listo ", j) 
+    
 end
 
-heatmap(a, w, Sup_x, ylabel = L"$\frac{\beta}{\omega^2}\sqrt{\frac{g}{r}}$",
-    xlabel = L"$\frac{\Omega}{\omega^2}$",
+heatmap(a, w, Sup_x, 
+    xlabel = L"$\frac{2 \pi f}{\omega^2}$",
+    ylabel = L"$\frac{\beta}{\omega}$",
     label = L"$\lambda_1$",
     plot_title = L"$\max_{\theta_o}\left(\lambda\right)$",
-    plot_titlefontsize = 35,
+    plot_titlefontsize = 35, 
     size = (2300, 1600),
     top_margin = 7mm,
     right_margin = 4mm,
@@ -89,12 +91,13 @@ heatmap(a, w, Sup_x, ylabel = L"$\frac{\beta}{\omega^2}\sqrt{\frac{g}{r}}$",
     ytickfontsize = 20,
     xguidefontsize = 26,
     yguidefontsize = 24,
-    titlefontsize = 26,
+    #titlefontsize = 26,
     legendspacing = 9,              # Cambios en espaciado vertical
     legendfontsize = 19,            # Tamaño de fuente
     legendmarkerspacing = 10       # Espacio marcador-texto
     )
 #vline!([1/190], label = L"$\frac{\kappa}{\omega^2}\sqrt{\frac{g}{r}}= \frac{1}{190}$", linestyle = :dash, color = :red)
+#hline!([0], label = L"$\max_{\theta_o}\left(\lambda\right) = 0$", linestyle = :dash, color = :blue)
 
 #=
 ET = heatmap(a, w, Sup_tau, label = L"$\frac{d t}{d \tau}$",   
@@ -138,4 +141,4 @@ plot(E1, ET, E2,
     bottom_margin = 15mm,
     )  
 =#
-savefig("resultados_finales/Lyapunov/Lyapunov_Pendulo_sobre_a_b.png")
+savefig("resultados_finales/Lyapunov/Lyapunov_sobre_a_b_2_9.png")
