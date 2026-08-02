@@ -11,12 +11,12 @@ Random.seed!(5678)
 const t_start::Int64 = 0
 const t_end::Int64 = 1000
 const t_range = t_end - t_start
-const Dom::Int64 = 150   
-const F::Int64 = 99
+const Dom::Int64 = 190   
+const F::Int64 = 90
 const x_o = LinRange(-π, π, Dom)
 const y_o::Float64 = 0
-const w = range(0.2, 0.9, length = F)
-const a = range(0.005, 0.150, length = F)
+const w = range(0.005, 0.9, length = F)
+const a = range(0.005, 1.50, length = F)
 const b = range(0.005, 0.31, length = F)
 tspan = (t_start, t_end)
 
@@ -141,4 +141,4 @@ plot(E1, ET, E2,
     bottom_margin = 15mm,
     )  
 =#
-savefig("resultados_finales/Lyapunov/Lyapunov_sobre_a_b_2_9.png")
+savefig("resultados_finales/Lyapunov/Lyapunov_sobre_a_b_.png")
