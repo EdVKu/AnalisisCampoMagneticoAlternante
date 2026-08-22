@@ -10,9 +10,6 @@ using Printf
 
 Random.seed!(5678)
 
-const t_start::Int64 = 0
-const t_end::Int64 = 2000
-const t_range = t_end - t_start
 const Dom::Int64 = 330
 const F::Int64 = 300
 const x_o = LinRange(-π, π, Dom)
@@ -20,7 +17,7 @@ const y_o::Float64 = 0
 const w::Float64 = 1
 const a = range(0.01, 2, length = F)
 const b = range(0.01, 2, length = F)
-tspan = (t_start, t_end)
+
 
 @inline function Pendulum!(du, u, p, t)
     x, y = u
@@ -35,26 +32,23 @@ end
     x, y = u
     p_force, a, b = p
     du[1] = y
-    du[2] = -(a*y + b * sin(t) * sin(x))
+    du[2] = -(a * y + sin(b*t) * sin(x))
 end
 
-function estrobo(xo, params_, t_end, yo, func)
-    omega = params_[1]
-    omegapi = 2*pi/omega
-    N = Int64(round(t_end/omegapi))
+function estrobo(xo, params_, yo, func, N)
     soluciones_estrobo = Float64[]
     estrobox = []
     estroboy = []
     u0 = [xo[290], yo]
-    for ti in 0:(N-1)
-        tspanE = (ti*omegapi, (ti+1)*omegapi)       
+    for i in 0:(N-1)
+        tspanE = (0, 2*pi)       
         probl = ODEProblem(func, u0, tspanE, params_)
         sol = solve(probl, Rodas5P(), reltol=1e-8, abstol=1e-8)
         x = [w[1] for w in sol.u]
         y = [w[2] for w in sol.u]
-        push!(estrobox, x[end])
+        push!(estrobox, x[end] % (2 * pi))
         push!(estroboy, y[end])
-        u0 = [x[end], y[end]]
+        u0 = [x[end] % (2 * pi), y[end]]
     end
     soluciones_estrobo = [estrobox, estroboy]
     return soluciones_estrobo
@@ -66,54 +60,53 @@ end
 Ω1 = [1.0, 1.90, 0.01]
 Ω2 = [1.0, 0.01, 1.90]
 Ω3 = [1.0, 1.5, 0.95]
-Estrobo1 = estrobo(x_o, Ω1, t_end, y_o, Pendulum!)
-Estrobo2 = estrobo(x_o, Ω2, t_end, y_o, Pendulum!)
-Estrobo3 = estrobo(x_o, Ω3, t_end, y_o, Pendulum!)
+Estrobo1 = estrobo(x_o, Ω1, y_o, Pendulum!, 10000)
+Estrobo2 = estrobo(x_o, Ω2, y_o, Pendulum!, 10000)
+Estrobo3 = estrobo(x_o, Ω3, y_o, Pendulum!, 10000)
 es1 = scatter(Estrobo1[1], Estrobo1[2], 
-    xlabel = L"$\theta$",
-    ylabel = L"$\frac{d\theta}{d\tau}$",
-    xtickfontsize = 15,
-    ytickfontsize = 13,
-    xguidefontsize = 26,
-    yguidefontsize = 24,
+    label = L"\beta = {190} \omega^2",
+    xtickfontsize = 22,
+    ytickfontsize = 22,
+    xguidefontsize = 35,
+    yguidefontsize = 33,
     titlefontsize = 20,
     legendspacing = 9,              # Cambios en espaciado vertical
-    legendfontsize = 17,            # Tamaño de fuente
+    legendfontsize = 22,            # Tamaño de fuente
     legendmarkerspacing = 10       # Espacio marcador-texto
     )
 es2 = scatter(Estrobo2[1], Estrobo2[2], 
-    xlabel = L"$\theta$",
-    ylabel = L"$\frac{d\theta}{d\tau}$",
-    xtickfontsize = 15,
-    ytickfontsize = 13,
-    xguidefontsize = 26,
-    yguidefontsize = 24,
+    label = L"\beta = \frac{1}{190} \omega^2",
+    xtickfontsize = 22,
+    ytickfontsize = 22,
+    xguidefontsize = 35,
+    yguidefontsize = 33,
     titlefontsize = 20,
     legendspacing = 9,              # Cambios en espaciado vertical
-    legendfontsize = 17,            # Tamaño de fuente
+    legendfontsize = 22,            # Tamaño de fuente
     legendmarkerspacing = 10       # Espacio marcador-texto
 )
 es3 = scatter(Estrobo3[1], Estrobo3[2],
-    xlabel = L"$\theta$",
-    ylabel = L"$\frac{d\theta}{d\tau}$",
-    xtickfontsize = 15,
-    ytickfontsize = 13,
-    xguidefontsize = 26,
-    yguidefontsize = 24,
+    label = L"\beta = \frac{150}{95} \omega^2",
+    xtickfontsize = 22,
+    ytickfontsize = 22,
+    xguidefontsize = 35,
+    yguidefontsize = 33,
     titlefontsize = 20,
     legendspacing = 9,              # Cambios en espaciado vertical
-    legendfontsize = 17,            # Tamaño de fuente
+    legendfontsize = 22,            # Tamaño de fuente
     legendmarkerspacing = 10       # Espacio marcador-texto
 )
 
 plot(es1,es2, es3,
+    xlabel = L"$\theta$",
+    ylabel = L"$\frac{d\theta}{d\tau}$",
     layout = (3, 1),
-    size = (2500, 2200),
-    top_margin = 6mm,
-    right_margin = 6mm,
-    left_margin = 15mm,
-    bottom_margin = 15mm)
-savefig("resultados_finales/Poincare/pendulos.png")
+    size = (2300, 2100),
+    top_margin = 10mm,
+    right_margin = 8mm,
+    left_margin = 20mm,
+    bottom_margin = 20mm)
+savefig("poincare/pendulos.png")
 
 #=
 
