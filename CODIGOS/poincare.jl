@@ -10,7 +10,7 @@ using Printf
 
 Random.seed!(5678)
 
-const Dom::Int64 = 330
+const Dom::Int64 = 5
 const F::Int64 = 300
 const x_o = LinRange(-π, π, Dom)
 const y_o::Float64 = 0
@@ -30,67 +30,92 @@ end
 
 @inline function PhaseSpace!(du, u, p, t)
     x, y = u
-    p_force, a, b = p
+    a, b, w = p
     du[1] = y
-    du[2] = -(a * y + sin(b*t) * sin(x))
+    du[2] = -(b * y + w * sin(a*t) * sin(x))
+end
+
+@inline function PhaseSpaceLEMod2pi!(du, u, p, t)
+    x, y = u
+    a, b, w = p
+    du[1] = y
+    du[2] = -(a * y + w * sin(b*t) * mod(x, 2*pi))
+end
+
+@inline function Mathieu!(du, u, Ω, t)
+    x, y, tau = u
+    p, b, w = Ω
+    du[1] = y*p/2
+    du[2] = -(p)/2*(b*y + w * (0.5 +  sin(tau)) * (mod(x, 2*pi)))
+    du[3] = p
 end
 
 function estrobo(xo, params_, yo, func, N)
-    soluciones_estrobo = Float64[]
-    estrobox = []
-    estroboy = []
-    u0 = [xo[290], yo]
-    for i in 0:(N-1)
-        tspanE = (0, 2*pi)       
-        probl = ODEProblem(func, u0, tspanE, params_)
-        sol = solve(probl, Rodas5P(), reltol=1e-8, abstol=1e-8)
-        x = [w[1] for w in sol.u]
-        y = [w[2] for w in sol.u]
-        push!(estrobox, x[end] % (2 * pi))
-        push!(estroboy, y[end])
-        u0 = [x[end] % (2 * pi), y[end]]
-    end
-    soluciones_estrobo = [estrobox, estroboy]
-    return soluciones_estrobo
+    soluciones_estrobox = Vector{Vector{Float64}}(undef, length(xo))
+    soluciones_estroboy = Vector{Vector{Float64}}(undef, length(xo))
+    for (idx, x_) in enumerate(xo)
+        estrobox = zeros(Float64, N)
+        estroboy = zeros(Float64, N)
+        u0 = [x_, yo]
+        for i in 1:N
+            tspanE = (0.0, 2.0*pi/params_[1])       
+            probl = ODEProblem(func, u0, tspanE, params_)
+            sol = solve(probl, Rodas5P(), reltol=1e-8, abstol=1e-8)
+            x = Float64[w[1] for w in sol.u]
+            y = Float64[w[2] for w in sol.u]
+            x_end = mod(x[end], 2.0*pi)
+            y_end = y[end]
+            estrobox[i] = x_end
+            estroboy[i] = y_end
+            u0 = [x_end, y_end]
+        end
+        soluciones_estrobox[idx] = estrobox
+        soluciones_estroboy[idx] = estroboy
 
+    end 
+    return (soluciones_estrobox, soluciones_estroboy)
 end
 #xformatter = val -> @sprintf("%.7f", val),
 #yformatter = val -> @sprintf("%.7f", val),
 
-Ω1 = [1.0, 1.90, 0.01]
-Ω2 = [1.0, 0.01, 1.90]
-Ω3 = [1.0, 1.5, 0.95]
-Estrobo1 = estrobo(x_o, Ω1, y_o, Pendulum!, 10000)
-Estrobo2 = estrobo(x_o, Ω2, y_o, Pendulum!, 10000)
-Estrobo3 = estrobo(x_o, Ω3, y_o, Pendulum!, 10000)
+Ω1 = [1.0, 0.01, 2.0]
+Ω2 = [1.0, 2.0, 0.01]
+Ω3 = [1.0, 0.6, 1.1]
+Estrobo1 = estrobo(x_o, Ω1, y_o, PhaseSpace!, 50000)
+Estrobo2 = estrobo(x_o, Ω2, y_o, PhaseSpace!, 50000)
+Estrobo3 = estrobo(x_o, Ω3, y_o, PhaseSpace!, 50000)
 es1 = scatter(Estrobo1[1], Estrobo1[2], 
-    label = L"\beta = {190} \omega^2",
+    label = L"\beta_1, \omega^2_1",
     xtickfontsize = 22,
     ytickfontsize = 22,
-    xguidefontsize = 35,
-    yguidefontsize = 33,
+    xguidefontsize = 30,
+    yguidefontsize = 28,
+    markersize = 10,
     titlefontsize = 20,
     legendspacing = 9,              # Cambios en espaciado vertical
     legendfontsize = 22,            # Tamaño de fuente
     legendmarkerspacing = 10       # Espacio marcador-texto
     )
 es2 = scatter(Estrobo2[1], Estrobo2[2], 
-    label = L"\beta = \frac{1}{190} \omega^2",
+    label = L"\beta_2, \omega^2_2",
+    ylims = (-0.2, 0.2),
     xtickfontsize = 22,
     ytickfontsize = 22,
-    xguidefontsize = 35,
-    yguidefontsize = 33,
+    xguidefontsize = 30,
+    markersize = 10,
+    yguidefontsize = 28,
     titlefontsize = 20,
     legendspacing = 9,              # Cambios en espaciado vertical
     legendfontsize = 22,            # Tamaño de fuente
     legendmarkerspacing = 10       # Espacio marcador-texto
 )
 es3 = scatter(Estrobo3[1], Estrobo3[2],
-    label = L"\beta = \frac{150}{95} \omega^2",
+    label = L"\beta_3, \omega^2_3",
+    markersize = 10,
     xtickfontsize = 22,
     ytickfontsize = 22,
-    xguidefontsize = 35,
-    yguidefontsize = 33,
+    xguidefontsize = 30,
+    yguidefontsize = 28,
     titlefontsize = 20,
     legendspacing = 9,              # Cambios en espaciado vertical
     legendfontsize = 22,            # Tamaño de fuente
@@ -105,8 +130,8 @@ plot(es1,es2, es3,
     top_margin = 10mm,
     right_margin = 8mm,
     left_margin = 20mm,
-    bottom_margin = 20mm)
-savefig("poincare/pendulos.png")
+    bottom_margin = 15mm)
+savefig("poincare/ec1_3.png")
 
 #=
 
