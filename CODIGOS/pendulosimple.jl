@@ -349,7 +349,7 @@ errores_1_plot = plot(x_o, [errores_1_x errores_1_y],
     xtickfontsize = 13,
     ytickfontsize = 15,
     linewidth = 4,
-    markersize = 3,     
+    markersize = 5,     
     legendspacing = 11,              # Cambios en espaciado vertical
     legendfontsize = 14,            # Tamaño de fuente
     legendmarkerspacing = 9       # Espacio marcador-texto    
@@ -365,7 +365,7 @@ errores_2_plot = plot(x_o, [errores_2_x errores_2_y],
     xtickfontsize = 13,
     ytickfontsize = 15,
     linewidth = 4,
-    markersize = 3,
+    markersize = 5,
     legendspacing = 11,              # Cambios en espaciado vertical
     legendfontsize = 14,            # Tamaño de fuente
     legendmarkerspacing = 9       # Espacio marcador-texto    
@@ -381,7 +381,7 @@ errores_3_plot = plot(x_o, [errores_3_x errores_3_y],
     xtickfontsize = 13,
     ytickfontsize = 15,
     linewidth = 4,
-    markersize = 3,
+    markersize = 5,
     legendspacing = 11,              # Cambios en espaciado vertical
     legendfontsize = 14,            # Tamaño de fuente
     legendmarkerspacing = 9       # Espacio marcador-texto    
@@ -408,12 +408,14 @@ PS4_3 = scatter(soluciones_guardadas[1],
     label = "Sol. Ecuación (2.26)",
     xlabel = L"$\theta$",
     ylabel = L"$\frac{d \theta}{d t}$",
-    xguidefontsize = 20,
-    yguidefontsize = 15,
+    xtickfontsize = 22,
+    ytickfontsize = 22,
+    xguidefontsize = 35,
+    yguidefontsize = 33,
     color = :red,
-    markersize = 3,
+    markersize = 5,
     legendspacing = 9,              # Cambios en espaciado vertical
-    legendfontsize = 12,            # Tamaño de fuente
+    legendfontsize = 22,            # Tamaño de fuente
     legendmarkerspacing = 7       # Espacio marcador-texto
     )
 plot!(x_exp1, y_exp1,    
@@ -421,14 +423,16 @@ plot!(x_exp1, y_exp1,
     label = "Sol. Ángulos cortos",
     xlabel = L"$\theta$",
     ylabel = L"$\frac{d \theta}{d t}$",
-    xguidefontsize = 20,
-    yguidefontsize = 15,
-    titlefontsize = 12,
+    xtickfontsize = 22,
+    ytickfontsize = 22,
+    xguidefontsize = 35,
+    yguidefontsize = 33,
+    titlefontsize = 30,
     color = :orange,
     linewidth = 3,
-    markersize = 3,
+    markersize = 5,
     legendspacing = 9,              # Cambios en espaciado vertical
-    legendfontsize = 12,            # Tamaño de fuente
+    legendfontsize = 22,            # Tamaño de fuente
     legendmarkerspacing = 7       # Espacio marcador-texto
     )
 
@@ -438,12 +442,14 @@ PS4_4 = scatter(soluciones_guardadas[2],
     label = "Sol. Ecuación (2.26)",
     xlabel = L"$\theta$",
     ylabel = L"$\frac{d \theta}{d t}$",
-    xguidefontsize = 20,
-    yguidefontsize = 15,
+    xtickfontsize = 22,
+    ytickfontsize = 22,
+    xguidefontsize = 35,
+    yguidefontsize = 33,
     color = :red,
-    markersize = 3,
+    markersize = 5,
     legendspacing = 9,              # Cambios en espaciado vertical
-    legendfontsize = 12,            # Tamaño de fuente
+    legendfontsize = 22,            # Tamaño de fuente
     legendmarkerspacing = 10       # Espacio marcador-texto
     )
 plot!(x_exp2, y_exp2,    
@@ -451,15 +457,17 @@ plot!(x_exp2, y_exp2,
     label = "Sol. Ángulos cortos",
     xlabel = L"$\theta$",
     ylabel = L"$\frac{d \theta}{d t}$",
-    xguidefontsize = 20,
-    yguidefontsize = 15,
-    titlefontsize = 12,
+    xtickfontsize = 22,
+    ytickfontsize = 22,
+    xguidefontsize = 35,
+    yguidefontsize = 33,
+    titlefontsize = 30,
     color = :orange,
     linewidth = 3,
-    markersize = 3,
+    markersize = 5,     
     legendspacing = 9,              # Cambios en espaciado vertical
-    legendfontsize = 12,            # Tamaño de fuente
-    legendmarkerspacing = 7       # Espacio marcador-texto
+    legendfontsize = 22,            # Tamaño de fuente
+    legendmarkerspacing = 10       # Espacio marcador-texto
     )
 
 PS4_5 = scatter(soluciones_guardadas[3],    
@@ -468,13 +476,15 @@ PS4_5 = scatter(soluciones_guardadas[3],
     label = "Sol. Ecuación (2.26)",
     xlabel = L"$\theta$",
     ylabel = L"$\frac{d \theta}{d t}$",
-    xguidefontsize = 20,
-    yguidefontsize = 15,
-    titlefontsize = 12,
+    xtickfontsize = 22,
+    ytickfontsize = 22,
+    xguidefontsize = 35,
+    yguidefontsize = 33,
+    titlefontsize = 30,
     color = :red,
-    markersize = 3,
+    markersize = 5,
     legendspacing = 9,              # Cambios en espaciado vertical
-    legendfontsize = 12,            # Tamaño de fuente
+    legendfontsize = 22,            # Tamaño de fuente
     legendmarkerspacing = 10       # Espacio marcador-texto
     )
 plot!(x_exp3, y_exp3,    
@@ -482,15 +492,17 @@ plot!(x_exp3, y_exp3,
     label = "Sol. Ángulos cortos",
     xlabel = L"$\theta$",
     ylabel = L"$\frac{d \theta}{d t}$",
-    xguidefontsize = 20,
-    yguidefontsize = 15,
-    titlefontsize = 12,
+    xtickfontsize = 22,
+    ytickfontsize = 22,
+    xguidefontsize = 35,
+    yguidefontsize = 33,
+    titlefontsize = 30,
     color = :orange,
     linewidth = 3,
-    markersize = 3,
+    markersize = 5,
     legendspacing = 9,              # Cambios en espaciado vertical
-    legendfontsize = 12,            # Tamaño de fuente
-    legendmarkerspacing = 7       # Espacio marcador-texto
+    legendfontsize = 22,            # Tamaño de fuente
+    legendmarkerspacing = 10      # Espacio marcador-texto
     )
 
 
@@ -503,25 +515,25 @@ PS2_3 = scatter(soluciones_guardadas[4],
     label = "Sol. Ecuación (2.26)",
     xlabel = L"$\theta$",
     ylabel = L"$\frac{d\theta}{d\tau}$",
-    xtickfontsize = 15,
-    ytickfontsize = 13,
-    xguidefontsize = 26,
-    yguidefontsize = 24,
-    titlefontsize = 20,
+    xtickfontsize = 22,
+    ytickfontsize = 22,
+    xguidefontsize = 35,
+    yguidefontsize = 33,
+    titlefontsize = 30,
     legendspacing = 9,              # Cambios en espaciado vertical
-    legendfontsize = 17,            # Tamaño de fuente
+    legendfontsize = 22,            # Tamaño de fuente
     legendmarkerspacing = 10       # Espacio marcador-texto
    )
 PS2_3_LE = plot(x_Laplace, y_Laplace, linewidth=4,  linecolor=:orange, label="Sol. Ecuación (2.28)",
     xlabel = L"$\theta$",
     ylabel = L"$\frac{d\theta}{d\tau}$",
-    xtickfontsize = 15,
-    ytickfontsize = 13,
-    xguidefontsize = 26,
-    yguidefontsize = 24,
-    titlefontsize = 20,
+    xtickfontsize = 22,
+    ytickfontsize = 22,
+    xguidefontsize = 35,
+    yguidefontsize = 33,
+    titlefontsize = 30,
     legendspacing = 9,              # Cambios en espaciado vertical
-    legendfontsize = 17,            # Tamaño de fuente
+    legendfontsize = 22,            # Tamaño de fuente
     legendmarkerspacing = 10       # Espacio marcador-texto
     )
 x_Laplace, y_Laplace = Laplace_points(x_o[290], Ω6[2], Ω6[3], Ω6[4], Ω6[1])
@@ -532,70 +544,70 @@ PS2_4 = scatter(soluciones_guardadas[5],
     xlabel = L"$\theta$",
     label = "Sol. Ecuación (2.26)",   
     ylabel = L"$\frac{d\theta}{d\tau}$",
-    xtickfontsize = 15,
-    ytickfontsize = 13,
-    xguidefontsize = 26,
-    yguidefontsize = 24,
-    titlefontsize = 20,
+    xtickfontsize = 22,
+    ytickfontsize = 22,
+    xguidefontsize = 35,
+    yguidefontsize = 33,
+    titlefontsize = 30,
     legendspacing = 9,              # Cambios en espaciado vertical
-    legendfontsize = 17,            # Tamaño de fuente
-    legendmarkerspacing = 10      # Espacio marcador-texto
+    legendfontsize = 22,            # Tamaño de fuente
+    legendmarkerspacing = 10       # Espacio marcador-texto
     )
 PS2_4_LE = plot(x_Laplace, y_Laplace, linewidth=4,  linecolor=:orange, label="Sol. Ecuación (2.28)",
     xlabel = L"$\theta$",
     ylabel = L"$\frac{d\theta}{d\tau}$",
-    xtickfontsize = 15,
-    ytickfontsize = 13,
-    xguidefontsize = 26,
-    yguidefontsize = 24,
-    titlefontsize = 20,
+    xtickfontsize = 22,
+    ytickfontsize = 22,
+    xguidefontsize = 35,
+    yguidefontsize = 33,
+    titlefontsize = 30,
     legendspacing = 9,              # Cambios en espaciado vertical
-    legendfontsize = 17,            # Tamaño de fuente
+    legendfontsize = 22,            # Tamaño de fuente
     legendmarkerspacing = 10       # Espacio marcador-texto
     )
 x_Laplace, y_Laplace = Laplace_points(x_o[290], Ω7[2], Ω7[3], Ω7[4], Ω7[1])
 
 PS2_5 = scatter(soluciones_guardadas[6],
     idxs=(1,2),  
-    title = string(L"$\beta= 1.58 \omega^2 \sqrt{\frac{r}{g}} $"),
+    title = L"\beta = \frac{150}{95} \omega^2\sqrt{\frac{r}{g}}",
     label = "Sol. Ecuación (2.26)",
     xlabel = L"$\theta$",    
     ylabel = L"$\frac{d\theta}{d\tau}$",
-    xtickfontsize = 15,
-    ytickfontsize = 13,
-    xguidefontsize = 26,
-    yguidefontsize = 24,
-    titlefontsize = 20,
+    xtickfontsize = 22,
+    ytickfontsize = 22,
+    xguidefontsize = 35,
+    yguidefontsize = 33,
+    titlefontsize = 30,
     legendspacing = 9,              # Cambios en espaciado vertical
-    legendfontsize = 17,            # Tamaño de fuente
+    legendfontsize = 22,            # Tamaño de fuente
     legendmarkerspacing = 10       # Espacio marcador-texto
     )
 PS2_5_LE = plot(x_Laplace, y_Laplace, linewidth=4,  linecolor=:orange, label="Sol. Ecuación (2.28)",
     xlabel = L"$\theta$",
     ylabel = L"$\frac{d\theta}{d\tau}$",
-    xtickfontsize = 15,
-    ytickfontsize = 13,
-    xguidefontsize = 26,
-    yguidefontsize = 24,
-    titlefontsize = 20,
+    xtickfontsize = 22,
+    ytickfontsize = 22,
+    xguidefontsize = 35,
+    yguidefontsize = 33,
+    titlefontsize = 30,
     legendspacing = 9,              # Cambios en espaciado vertical
-    legendfontsize = 17,            # Tamaño de fuente
+    legendfontsize = 22,            # Tamaño de fuente
     legendmarkerspacing = 10       # Espacio marcador-texto
     )
 
 plot(PS4_3,PS4_4,PS4_5,
     layout = (1, 3),
-    size = (2000, 900),
+    size = (2300, 1500),
     top_margin = 5mm,
     right_margin = 2mm,
     left_margin = 18mm,
-    bottom_margin = 5mm)
+    bottom_margin = 25mm)
 savefig("espacios_fase_pendulos_4.png")
 
 plot(PS2_3,PS2_4, PS2_5,
 PS2_3_LE, PS2_4_LE, PS2_5_LE,
     layout = (2, 3),
-    size = (2500, 2200),
+    size = (2300, 2100),
     top_margin = 6mm,
     right_margin = 6mm,
     left_margin = 15mm,

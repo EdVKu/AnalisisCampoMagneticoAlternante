@@ -12,7 +12,8 @@ Random.seed!(5678)
 
 const Dom::Int64 = 5
 const F::Int64 = 300
-const x_o = LinRange(-π, π, Dom)
+const x_o = LinRange(-pi, pi, Dom)
+x_o_round = [round(i; digits = 4) for i in x_o]
 const y_o::Float64 = 0
 const w::Float64 = 1
 const a = range(0.01, 2, length = F)
@@ -26,13 +27,14 @@ const b = range(0.01, 2, length = F)
     du[2] = -(b*y + w * cos(p_forcing * t) + sin(x)) 
 end
 
+# b = 0.19, f = 0.3
 # ylims = (-0.6308, -0.6302), xlims = (0.0327, 0.03285),
 
 @inline function PhaseSpace!(du, u, p, t)
     x, y = u
-    a, b, w = p
+    a, w, b = p
     du[1] = y
-    du[2] = -(b * y + w * sin(a*t) * sin(x))
+    du[2] = -(a * y + w * sin(b*t) * sin(x))
 end
 
 @inline function PhaseSpaceLEMod2pi!(du, u, p, t)
@@ -78,61 +80,114 @@ end
 #xformatter = val -> @sprintf("%.7f", val),
 #yformatter = val -> @sprintf("%.7f", val),
 
-Ω1 = [1.0, 0.01, 2.0]
-Ω2 = [1.0, 2.0, 0.01]
-Ω3 = [1.0, 0.6, 1.1]
-Estrobo1 = estrobo(x_o, Ω1, y_o, PhaseSpace!, 50000)
-Estrobo2 = estrobo(x_o, Ω2, y_o, PhaseSpace!, 50000)
-Estrobo3 = estrobo(x_o, Ω3, y_o, PhaseSpace!, 50000)
-es1 = scatter(Estrobo1[1], Estrobo1[2], 
-    label = L"\beta_1, \omega^2_1",
+Ω1 = [0.10, 1.0, 0.75]
+Ω2 = [0.12, 1.0, 0.5]
+Ω3 = [0.8, 1.0, 0.4]
+
+
+Estrobo1_x, Estrobo1_y = estrobo(x_o, Ω1, y_o, PhaseSpace!, 50000)
+Estrobo2_x, Estrobo2_y = estrobo(x_o, Ω2, y_o, PhaseSpace!, 50000)
+#Estrobo3_x, Estrobo3_y = estrobo(x_o, Ω3, y_o, PhaseSpace!, 50000)
+
+
+es1 = scatter(Estrobo1_x[1], Estrobo1_y[1], 
+    title = L"$\frac{\beta}{\omega} = 0.10, \frac{2 \pi f}{\omega^2} = 0.75$",
+    label = string(L"$x_o = $",x_o_round[1]),
+    xtickfontsize = 35,
+    ytickfontsize = 35,
+    xguidefontsize = 36,
+    yguidefontsize = 36,
+    legendspacing = 9,
+    legendfontsize = 25,
+    legendmarkerspacing = 10,
+    markersize = 10,
+    titlefontsize = 30
+    )
+
+
+#=
+for i in 2:Dom
+    scatter!(Estrobo1_x[i], Estrobo1_y[i], 
+    label = string(L"$x_o = $",x_o_round[i]),
     xtickfontsize = 22,
     ytickfontsize = 22,
     xguidefontsize = 30,
     yguidefontsize = 28,
     markersize = 10,
-    titlefontsize = 20,
+    titlefontsize = 30,
     legendspacing = 9,              # Cambios en espaciado vertical
     legendfontsize = 22,            # Tamaño de fuente
     legendmarkerspacing = 10       # Espacio marcador-texto
     )
-es2 = scatter(Estrobo2[1], Estrobo2[2], 
-    label = L"\beta_2, \omega^2_2",
-    ylims = (-0.2, 0.2),
+end
+=#
+
+
+
+
+
+
+
+es2 = scatter(Estrobo2_x[1], Estrobo2_y[1], 
+    title = L"$\frac{\beta}{\omega} = 0.12, \frac{2 \pi f}{\omega^2} = 0.5$",
+    label = string(L"$x_o = $",x_o_round[1]),
+    xtickfontsize = 35,
+    ytickfontsize = 35,
+    xguidefontsize = 36,
+    yguidefontsize = 36,
+    legendspacing = 9,
+    legendfontsize = 25,
+    legendmarkerspacing = 10,
+    markersize = 10,
+    titlefontsize = 30
+)
+
+#=
+for i in 2:Dom
+    scatter!(Estrobo2_x[i], Estrobo2_y[i], 
+    label = string(L"$x_o = $",x_o_round[i]),
     xtickfontsize = 22,
     ytickfontsize = 22,
     xguidefontsize = 30,
-    markersize = 10,
     yguidefontsize = 28,
-    titlefontsize = 20,
+    markersize = 10,
+    titlefontsize = 30,
+    legendspacing = 9,              # Cambios en espaciado vertical
+    legendfontsize = 22,            # Tamaño de fuente
+    legendmarkerspacing = 10       # Espacio marcador-texto
+    )
+end
+
+
+es3 = scatter(Estrobo3_x[1], Estrobo3_y[1],
+    title = L"$\lambda_1 \approx 0$",
+    label = string(L"$x_o = $",x_o_round[1]),
+    xtickfontsize = 22,
+    ytickfontsize = 22,
+    xguidefontsize = 30,
+    yguidefontsize = 28,
+    markersize = 10,
+    titlefontsize = 30,
     legendspacing = 9,              # Cambios en espaciado vertical
     legendfontsize = 22,            # Tamaño de fuente
     legendmarkerspacing = 10       # Espacio marcador-texto
 )
-es3 = scatter(Estrobo3[1], Estrobo3[2],
-    label = L"\beta_3, \omega^2_3",
-    markersize = 10,
+for i in 2:Dom
+    scatter!(Estrobo3_x[i], Estrobo3_y[i], 
+    label = string(L"$x_o = $",x_o_round[i]),
     xtickfontsize = 22,
     ytickfontsize = 22,
     xguidefontsize = 30,
     yguidefontsize = 28,
-    titlefontsize = 20,
+    markersize = 10,
+    titlefontsize = 30,
     legendspacing = 9,              # Cambios en espaciado vertical
     legendfontsize = 22,            # Tamaño de fuente
     legendmarkerspacing = 10       # Espacio marcador-texto
-)
+    )
+end
 
-plot(es1,es2, es3,
-    xlabel = L"$\theta$",
-    ylabel = L"$\frac{d\theta}{d\tau}$",
-    layout = (3, 1),
-    size = (2300, 2100),
-    top_margin = 10mm,
-    right_margin = 8mm,
-    left_margin = 20mm,
-    bottom_margin = 15mm)
-savefig("poincare/ec1_3.png")
-
+=#
 #=
 
 Sup_x = Array{Float64, 2}(undef, Dom, F)
@@ -142,7 +197,7 @@ for i in eachindex(x_o)
     #Lyap1 = Vector{Float64}()
     #Lyap2 = Vector{Float64}()
     for j in eachindex(b)
-        incond = [x_o[i], 0]
+        incond = [x_o_round[i], 0]
         Ω = [a[60], b[j]]
         probl = ODEProblem(PhaseSpace!, incond, tspan, Ω)
         sol_ = solve(probl, Tsit5(), reltol=1e-8, abstol=1e-8)
@@ -169,3 +224,14 @@ plot(E1, E2,
 savefig("resultados_finales/Lyapunov/Lyapunov_sobre_b_xo.png")
 
 =#
+
+plot(es1, es2,
+    xlabel = L"$\theta$",
+    ylabel = L"$\frac{d\theta}{d\tau}$",
+    layout = (1, 2),
+    size = (4200, 2100),
+    top_margin = 30mm,
+    right_margin = 2mm,
+    left_margin = 30mm,
+    bottom_margin = 15mm)
+savefig("poincare/ec1_3____.png")
