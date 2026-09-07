@@ -16,7 +16,7 @@ const F::Int64 = 85
 const x_o = LinRange(-pi, pi, Dom)
 const y_o::Float64 = 0
 const w = range(0.005, 0.9, length = F)
-const a = range(0.001, 0.90, length = F)
+const a = range(0.001, 0.20, length = F)
 const a2 = range(0.20, 0.90, length = F)
 const b = range(0.001, 1.0, length = F)
 tspan = (t_start, t_end)
@@ -57,28 +57,24 @@ end
 end
 
 Sup_x = zeros(Float64, F, F)
-#Sup_x2 = zeros(Float64, F, F)
-#Sup_tau = zeros(Float64, F, F)
+Sup_x2 = zeros(Float64, F, F)
 for j in eachindex(a)
     for i in eachindex(b)
         Lyap1 = Vector{Float64}()
         Lyap2 = Vector{Float64}()
-        #Lyap3 = Vector{Float64}()
         Ω = [a[j], 1.0, b[i]]
-        #Ω2 = [a2[j], 1.0, b[i]]
+        Ω2 = [a2[j], 1.0, b[i]]
         for xo in x_o
             incond = [xo, 0, t_start]
             ds = CoupledODEs(PhaseSpaceLE!, incond, Ω)
-            #ds2 = CoupledODEs(PhaseSpace!, incond, Ω2)
+            ds2 = CoupledODEs(PhaseSpaceLE!, incond, Ω2)
             lambd1 = lyapunovspectrum(ds, 1000; Ttr = 500.0, Δt = 0.001) 
-            #lambd2 = lyapunovspectrum(ds2, 1000; Ttr = 500.0, Δt = 0.01) 
+            lambd2 = lyapunovspectrum(ds2, 1000; Ttr = 500.0, Δt = 0.01) 
             push!(Lyap1, lambd1[1])
-            #push!(Lyap2, lambd2[1])
-            #push!(Lyap3, lambd[3])
+            push!(Lyap2, lambd2[1])
         end
         Sup_x[i, j] = maximum(Lyap1)
-        #Sup_x2[j, i] = maximum(Lyap2)
-        #Sup_tau[j, i] = maximum(Lyap3)
+        Sup_x2[j, i] = maximum(Lyap2)
     end
 println("listo ", j)
 end
@@ -86,7 +82,7 @@ end
 #L"$\left(\frac{\omega}{\Omega}\right)^2$",
 
 
-heatmap(b, a, Sup_x, 
+s1 = heatmap(b, a, Sup_x, 
     ylabel = L"$\frac{\beta}{\omega}$",
     xlabel = L"$\frac{2 \pi f}{\omega^2}$",
     #label = L"$\lambda_1$",
@@ -106,6 +102,25 @@ heatmap(b, a, Sup_x,
     clim = (-maximum(abs.(Sup_x)), maximum(abs.(Sup_x)))  
 )
 
+s2 = heatmap(b, a2, Sup_x2, 
+    ylabel = L"$\frac{\beta}{\omega}$",
+    xlabel = L"$\frac{2 \pi f}{\omega^2}$",
+    #label = L"$\lambda_1$",
+    #size = (2300, 2100),
+    top_margin = 5mm,
+    right_margin = 10mm,
+    left_margin = 15mm,
+    bottom_margin = 10mm,
+    xtickfontsize = 25,
+    ytickfontsize = 25,
+    xguidefontsize = 33,
+    yguidefontsize = 33,
+    legendspacing = 9,
+    legendfontsize = 25,
+    legendmarkerspacing = 10,
+    color = :seismic,  # Azul → Blanco → Rojo
+    clim = (-maximum(abs.(Sup_x)), maximum(abs.(Sup_x)))  
+)
 
 #vline!([1/190], label = L"$\frac{\beta}{\omega^2}\sqrt{\frac{g}{r}}= \frac{1}{190}$", linestyle = :dash, color = :red)
 #hline!([0], label = L"$\max_{\theta_o}\left(\lambda\right) = 0$", linestyle = :dash, color = :blue)
@@ -165,6 +180,10 @@ E2 = heatmap(a, w, Sup_y, label = L"$\frac{d\theta}{d \tau}$",
 TOMAR EL VALOR MAXIMO SOBRE THETA_O
 
 
+
+
+=#
+
 plot(s1, s2,
     #plot_title = L"$\max_{\theta_o}\left(\lambda\right)$",
     #plot_titlefontsize = 26,
@@ -175,9 +194,5 @@ plot(s1, s2,
     left_margin = 20mm,
     bottom_margin = 17mm
     ) 
-
-=#
-
-
  
-savefig("Lyapunov/Lyapunov_Mathieu_sobre_a_b-2.png")
+savefig("resultados_finales/Lyapunov/Lyapunov_LE_sobre_a_b-2.png")

@@ -37,12 +37,14 @@ end
     du[2] = -(a * y + w * sin(b*t) * sin(x))
 end
 
-@inline function PhaseSpaceLEMod2pi!(du, u, p, t)
+@inline function Mathieu1!(du, u, p, t)
     x, y = u
     a, b, w = p
     du[1] = y
     du[2] = -(a * y + w * sin(b*t) * mod(x, 2*pi))
 end
+
+
 
 @inline function Mathieu!(du, u, Ω, t)
     x, y, tau = u
@@ -58,7 +60,7 @@ function estrobo(xo, params_, yo, func, N)
     for (idx, x_) in enumerate(xo)
         estrobox = zeros(Float64, N)
         estroboy = zeros(Float64, N)
-        u0 = [x_, yo]
+        u0 = [x_, yo, 0]
         for i in 1:N
             tspanE = (0.0, 2.0*pi/params_[1])       
             probl = ODEProblem(func, u0, tspanE, params_)
@@ -69,7 +71,7 @@ function estrobo(xo, params_, yo, func, N)
             y_end = y[end]
             estrobox[i] = x_end
             estroboy[i] = y_end
-            u0 = [x_end, y_end]
+            u0 = [x_end, y_end, tspanE[end]]
         end
         soluciones_estrobox[idx] = estrobox
         soluciones_estroboy[idx] = estroboy
@@ -80,28 +82,28 @@ end
 #xformatter = val -> @sprintf("%.7f", val),
 #yformatter = val -> @sprintf("%.7f", val),
 
-Ω1 = [0.10, 1.0, 0.75]
-Ω2 = [0.12, 1.0, 0.5]
-Ω3 = [0.8, 1.0, 0.4]
+Ω1 = [0.05, 1.0, 0.25]
+Ω2 = [0.39, 1.0, 1.0]
+Ω3 = [0.001, 1.0, 1.0]
 
 
-Estrobo1_x, Estrobo1_y = estrobo(x_o, Ω1, y_o, PhaseSpace!, 50000)
-Estrobo2_x, Estrobo2_y = estrobo(x_o, Ω2, y_o, PhaseSpace!, 50000)
-#Estrobo3_x, Estrobo3_y = estrobo(x_o, Ω3, y_o, PhaseSpace!, 50000)
-
+Estrobo2_x, Estrobo2_y = estrobo(x_o, Ω2, y_o, Mathieu!, 1000)
+Estrobo3_x, Estrobo3_y = estrobo(x_o, Ω3, y_o, Mathieu!, 1000)
+Estrobo1_x, Estrobo1_y = estrobo(x_o, Ω1, y_o, Mathieu!, 1000)
+println("Listos los resultados")
 
 es1 = scatter(Estrobo1_x[1], Estrobo1_y[1], 
-    title = L"$\frac{\beta}{\omega} = 0.10, \frac{2 \pi f}{\omega^2} = 0.75$",
+    title = L"$\frac{\beta}{\omega} = 0.05, \frac{2 \pi f}{\omega} = 0.25$",
     label = string(L"$x_o = $",x_o_round[1]),
-    xtickfontsize = 35,
-    ytickfontsize = 35,
-    xguidefontsize = 36,
-    yguidefontsize = 36,
+    xtickfontsize = 27,
+    ytickfontsize = 27,
+    xguidefontsize = 29,
+    yguidefontsize = 29,
     legendspacing = 9,
     legendfontsize = 25,
     legendmarkerspacing = 10,
     markersize = 10,
-    titlefontsize = 30
+    titlefontsize = 35
     )
 
 
@@ -109,12 +111,12 @@ es1 = scatter(Estrobo1_x[1], Estrobo1_y[1],
 for i in 2:Dom
     scatter!(Estrobo1_x[i], Estrobo1_y[i], 
     label = string(L"$x_o = $",x_o_round[i]),
-    xtickfontsize = 22,
-    ytickfontsize = 22,
+    xtickfontsize = 27,
+    ytickfontsize = 27,
     xguidefontsize = 30,
     yguidefontsize = 28,
     markersize = 10,
-    titlefontsize = 30,
+    titlefontsize = 35,
     legendspacing = 9,              # Cambios en espaciado vertical
     legendfontsize = 22,            # Tamaño de fuente
     legendmarkerspacing = 10       # Espacio marcador-texto
@@ -122,36 +124,45 @@ for i in 2:Dom
 end
 =#
 
-
-
-
-
-
-
 es2 = scatter(Estrobo2_x[1], Estrobo2_y[1], 
-    title = L"$\frac{\beta}{\omega} = 0.12, \frac{2 \pi f}{\omega^2} = 0.5$",
+    title = L"$\frac{\beta}{\omega} = 0.39, \frac{2 \pi f}{\omega} = 1.00$",
     label = string(L"$x_o = $",x_o_round[1]),
-    xtickfontsize = 35,
-    ytickfontsize = 35,
-    xguidefontsize = 36,
-    yguidefontsize = 36,
+    xtickfontsize = 27,
+    ytickfontsize = 27,
+    xguidefontsize = 29,
+    yguidefontsize = 29,
     legendspacing = 9,
     legendfontsize = 25,
     legendmarkerspacing = 10,
     markersize = 10,
-    titlefontsize = 30
+    titlefontsize = 35
+)
+
+es3 = scatter(Estrobo3_x[1], Estrobo3_y[1],
+    title = L"$\frac{\beta}{\omega} = 0.001, \frac{2 \pi f}{\omega} = 1.00$",
+    label = string(L"$x_o = $",x_o_round[1]),
+    xtickfontsize = 27,
+    ytickfontsize = 27,
+    xguidefontsize = 29,
+    yguidefontsize = 29,
+    legendspacing = 9,
+    legendfontsize = 25,
+    legendmarkerspacing = 10,
+    markersize = 10,
+    titlefontsize = 35
 )
 
 #=
+
 for i in 2:Dom
     scatter!(Estrobo2_x[i], Estrobo2_y[i], 
     label = string(L"$x_o = $",x_o_round[i]),
-    xtickfontsize = 22,
-    ytickfontsize = 22,
+    xtickfontsize = 27,
+    ytickfontsize = 27,
     xguidefontsize = 30,
     yguidefontsize = 28,
     markersize = 10,
-    titlefontsize = 30,
+    titlefontsize = 35,
     legendspacing = 9,              # Cambios en espaciado vertical
     legendfontsize = 22,            # Tamaño de fuente
     legendmarkerspacing = 10       # Espacio marcador-texto
@@ -159,28 +170,16 @@ for i in 2:Dom
 end
 
 
-es3 = scatter(Estrobo3_x[1], Estrobo3_y[1],
-    title = L"$\lambda_1 \approx 0$",
-    label = string(L"$x_o = $",x_o_round[1]),
-    xtickfontsize = 22,
-    ytickfontsize = 22,
-    xguidefontsize = 30,
-    yguidefontsize = 28,
-    markersize = 10,
-    titlefontsize = 30,
-    legendspacing = 9,              # Cambios en espaciado vertical
-    legendfontsize = 22,            # Tamaño de fuente
-    legendmarkerspacing = 10       # Espacio marcador-texto
-)
+
 for i in 2:Dom
     scatter!(Estrobo3_x[i], Estrobo3_y[i], 
     label = string(L"$x_o = $",x_o_round[i]),
-    xtickfontsize = 22,
-    ytickfontsize = 22,
+    xtickfontsize = 27,
+    ytickfontsize = 27,
     xguidefontsize = 30,
     yguidefontsize = 28,
     markersize = 10,
-    titlefontsize = 30,
+    titlefontsize = 35,
     legendspacing = 9,              # Cambios en espaciado vertical
     legendfontsize = 22,            # Tamaño de fuente
     legendmarkerspacing = 10       # Espacio marcador-texto
@@ -225,13 +224,15 @@ savefig("resultados_finales/Lyapunov/Lyapunov_sobre_b_xo.png")
 
 =#
 
-plot(es1, es2,
+plot(es1, es2, es3,
     xlabel = L"$\theta$",
     ylabel = L"$\frac{d\theta}{d\tau}$",
-    layout = (1, 2),
-    size = (4200, 2100),
-    top_margin = 30mm,
-    right_margin = 2mm,
-    left_margin = 30mm,
-    bottom_margin = 15mm)
-savefig("poincare/ec1_3____.png")
+    ylabelfontsize = 30,
+    xlabelfontsize = 40,
+    layout = (1, 3),
+    size = (3900, 2000),
+    top_margin = 35mm,
+    right_margin = 20mm,
+    left_margin = 40mm,
+    bottom_margin = 30mm)
+savefig("resultados_finales/Poincare/poincare/ec1_comparaciones_Mathieu.png")
