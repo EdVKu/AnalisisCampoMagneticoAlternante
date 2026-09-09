@@ -106,7 +106,7 @@ end
 Ω3 = [20.0, 0.0, 0.0, 100.0]
 Ω4 = [35.0, 0.0, 0.0, 100.0]
 Ω5 = [1.90, 0.01, 1.0, 1.0]
-Ω6 = [0.01, 1.90, 1.0, 1.0]
+Ω6 = [0.001, 1.90, 1.0, 1.0]
 Ω7 = [1.5, 0.95, 1.0, 1.0]
 
 
@@ -160,7 +160,7 @@ savefig(p, "espacio_fase_energias.png")
 soluciones_guardadas = []
 soluciones_estrobo = []
 
-for i in Q
+for i in Q[1:3]
     u0 = [x_o[290], y_o]
     probl = ODEProblem(PhaseSpace!, u0, tspan, i)
     println("Resolviendo con parámetros: ", i, ", ", u0)
@@ -509,6 +509,7 @@ plot!(x_exp3, y_exp3,
 x_Laplace, y_Laplace = Laplace_points(x_o[290], Ω5[2], Ω5[3], Ω5[4], Ω5[1])
 
 
+#=
 PS2_3 = scatter(soluciones_guardadas[4],
     idxs=(1,2),  
     title = string(L"$\beta = 190 \omega^2 \sqrt{\frac{r}{g}}$"),
@@ -524,20 +525,6 @@ PS2_3 = scatter(soluciones_guardadas[4],
     legendfontsize = 22,            # Tamaño de fuente
     legendmarkerspacing = 10       # Espacio marcador-texto
    )
-PS2_3_LE = plot(x_Laplace, y_Laplace, linewidth=4,  linecolor=:orange, label="Sol. Ecuación (2.28)",
-    xlabel = L"$\theta$",
-    ylabel = L"$\frac{d\theta}{d\tau}$",
-    xtickfontsize = 22,
-    ytickfontsize = 22,
-    xguidefontsize = 35,
-    yguidefontsize = 33,
-    titlefontsize = 30,
-    legendspacing = 9,              # Cambios en espaciado vertical
-    legendfontsize = 22,            # Tamaño de fuente
-    legendmarkerspacing = 10       # Espacio marcador-texto
-    )
-x_Laplace, y_Laplace = Laplace_points(x_o[290], Ω6[2], Ω6[3], Ω6[4], Ω6[1])
-
 PS2_4 = scatter(soluciones_guardadas[5],
     idxs=(1,2),      
     title = string(L"$\beta = \frac{1}{190} \omega^2 \sqrt{\frac{r}{g}}$"),
@@ -553,19 +540,6 @@ PS2_4 = scatter(soluciones_guardadas[5],
     legendfontsize = 22,            # Tamaño de fuente
     legendmarkerspacing = 10       # Espacio marcador-texto
     )
-PS2_4_LE = plot(x_Laplace, y_Laplace, linewidth=4,  linecolor=:orange, label="Sol. Ecuación (2.28)",
-    xlabel = L"$\theta$",
-    ylabel = L"$\frac{d\theta}{d\tau}$",
-    xtickfontsize = 22,
-    ytickfontsize = 22,
-    xguidefontsize = 35,
-    yguidefontsize = 33,
-    titlefontsize = 30,
-    legendspacing = 9,              # Cambios en espaciado vertical
-    legendfontsize = 22,            # Tamaño de fuente
-    legendmarkerspacing = 10       # Espacio marcador-texto
-    )
-x_Laplace, y_Laplace = Laplace_points(x_o[290], Ω7[2], Ω7[3], Ω7[4], Ω7[1])
 
 PS2_5 = scatter(soluciones_guardadas[6],
     idxs=(1,2),  
@@ -582,7 +556,43 @@ PS2_5 = scatter(soluciones_guardadas[6],
     legendfontsize = 22,            # Tamaño de fuente
     legendmarkerspacing = 10       # Espacio marcador-texto
     )
+
+=#
+PS2_3_LE = plot(x_Laplace, y_Laplace, linewidth=4,  linecolor=:orange, label="Sol. Ecuación (2.28)",
+    title = string(L"$\beta = 190 \omega^2 \sqrt{\frac{r}{g}}$"),
+    xlabel = L"$\theta$",
+    ylabel = L"$\frac{d\theta}{d\tau}$",
+    xtickfontsize = 22,
+    ytickfontsize = 22,
+    xguidefontsize = 35,
+    yguidefontsize = 33,
+    titlefontsize = 30,
+    legendspacing = 9,              # Cambios en espaciado vertical
+    legendfontsize = 22,            # Tamaño de fuente
+    legendmarkerspacing = 10       # Espacio marcador-texto
+    )
+x_Laplace, y_Laplace = Laplace_points(x_o[290], Ω6[2], Ω6[3], Ω6[4], Ω6[1])
+
+
+
+PS2_4_LE = plot(x_Laplace, y_Laplace, linewidth=4,  linecolor=:orange, label="Sol. Ecuación (2.28)",
+    title = string(L"$\beta = \frac{1}{1900} \omega^2 \sqrt{\frac{r}{g}}$"),
+    xlabel = L"$\theta$",
+    ylabel = L"$\frac{d\theta}{d\tau}$",
+    xtickfontsize = 22,
+    ytickfontsize = 22,
+    xguidefontsize = 35,
+    yguidefontsize = 33,
+    titlefontsize = 30,
+    legendspacing = 9,              # Cambios en espaciado vertical
+    legendfontsize = 22,            # Tamaño de fuente
+    legendmarkerspacing = 10       # Espacio marcador-texto
+    )
+x_Laplace, y_Laplace = Laplace_points(x_o[290], Ω7[2], Ω7[3], Ω7[4], Ω7[1])
+
+
 PS2_5_LE = plot(x_Laplace, y_Laplace, linewidth=4,  linecolor=:orange, label="Sol. Ecuación (2.28)",
+    title = L"\beta = \frac{150}{95} \omega^2\sqrt{\frac{r}{g}}",
     xlabel = L"$\theta$",
     ylabel = L"$\frac{d\theta}{d\tau}$",
     xtickfontsize = 22,
@@ -604,14 +614,13 @@ plot(PS4_3,PS4_4,PS4_5,
     bottom_margin = 25mm)
 savefig("espacios_fase_pendulos_4.png")
 
-plot(PS2_3,PS2_4, PS2_5,
-PS2_3_LE, PS2_4_LE, PS2_5_LE,
-    layout = (2, 3),
-    size = (2300, 2100),
+plot(PS2_3_LE, PS2_4_LE, PS2_5_LE,
+    layout = (1, 3),
+    size = (2100, 2300),
     top_margin = 6mm,
     right_margin = 6mm,
     left_margin = 15mm,
     bottom_margin = 15mm)
-savefig("espacios_fase_pendulos_2-comparacion-$(x_o[290])-2.png")
+savefig("espacios_fase_pendulos_2-comparacion-$(x_o[290])-sin-nolineal.png")
 
 println("todo listo")

@@ -14,96 +14,156 @@ const Dom::Int64 = 5
 const F::Int64 = 300
 const x_o = LinRange(-pi, pi, Dom)
 x_o_round = [round(i; digits = 4) for i in x_o]
-const y_o::Float64 = 0
+const y_o::Float64 = 0.0
 const w::Float64 = 1
 const a = range(0.01, 2, length = F)
 const b = range(0.01, 2, length = F)
 
 
-@inline function Pendulum!(du, u, p, t)
+@inline function Pendulum!(du, u, Ω, t)
     x, y = u
-    p_forcing, b, w = p  # Renombro p_forcing para no confundir con tiempo
+    a, b, p = Ω  # Renombro p_forcing para no confundir con tiempo
     du[1] = y
-    du[2] = -(b*y + w * cos(p_forcing * t) + sin(x)) 
+    du[2] = -(a*y + b * cos(p * t) + sin(x)) 
 end
 
 # b = 0.19, f = 0.3
 # ylims = (-0.6308, -0.6302), xlims = (0.0327, 0.03285),
 
-@inline function PhaseSpace!(du, u, p, t)
-    x, y = u
-    a, w, b = p
+@inline function PhaseSpace!(du, u, Ω, t)
+    x, y, tau = u
+    a, b, p = Ω
     du[1] = y
-    du[2] = -(a * y + w * sin(b*t) * sin(x))
+    du[2] = -(a*y + b * sin(tau) * sin(x))
+    du[3] = p
+end
+
+@inline function PhaseSpaceLE!(du, u, Ω, t)
+    x, y, tau = u   
+    a, b, p = Ω
+    du[1] = y
+    du[2] = -(a*y + b * sin(tau) * mod(x, 2*pi))
+    du[3] = p
 end
 
 @inline function Mathieu1!(du, u, p, t)
     x, y = u
-    a, b, w = p
+    a, b, p = Ω
     du[1] = y
-    du[2] = -(a * y + w * sin(b*t) * mod(x, 2*pi))
+    du[2] = -(a * y + b * sin(p*t) * mod(x, 2*pi))
 end
 
 
 
 @inline function Mathieu!(du, u, Ω, t)
     x, y, tau = u
-    p, b, w = Ω
+    a, b, p = Ω
     du[1] = y*p/2
-    du[2] = -(p)/2*(b*y + w * (0.5 +  sin(tau)) * (mod(x, 2*pi)))
+    du[2] = -(p)/2*(a*y + b * (0.5 +  sin(tau)) * (mod(x, 2*pi)))
     du[3] = p
 end
+rho0 = (b, om, gr) -> sqrt((b*om)^2 + (gr - om^2)^2)
 
-function estrobo(xo, params_, yo, func, N)
-    soluciones_estrobox = Vector{Vector{Float64}}(undef, length(xo))
-    soluciones_estroboy = Vector{Vector{Float64}}(undef, length(xo))
-    for (idx, x_) in enumerate(xo)
+function Laplace_points(xo, yo, om2, om, gr, b, t2)
+    rhoo = rho0(b, om, gr)
+    A = (gr-om^2)/(rhoo^2)
+    B = (b*om^2)/(rhoo^2)
+    a = b/2
+    b = sqrt(gr-a^2)
+    t = t2
+    
+    
+    arg1 = a.*t
+    arg2 = b.*t
+    arg3 = om.*t
+    argexp = (xo.*(cos.(arg2) + (a/b).*sin.(arg2))) .- om2 .* (-A.*(cos.(arg2) + a/b .* sin.(arg2)) .+ ((B*gr)/(om^2*b)).*sin.(arg2))
+    argexpdif2 = (xo.*((a/b).*sin.(arg2))) .- om2 .* (-A.*(a/b .* sin.(arg2)) .+((B*gr)/(om^2*b)).*sin.(arg2))
+    argexpdif = ((xo*b).*sin.(arg2)+om2.*((-A*b).*sin.(arg2).+((B*gr)/(om^2)).*cos.(arg2)))
+    x = exp.(-arg1).*(argexp) .- (om2).*(A.*cos.(arg3)+ (B/om).*(sin.(arg3)))
+    y = exp.(-arg1).*(-a.*argexpdif2 .- argexpdif) .- (om2).*(-(A*om).*sin.(arg3)+ (B).*(cos.(arg3)))
+    y[1] = yo
+    return x, y
+end
+
+
+
+function estrobo2(params_, yo, N)
+    soluciones_estrobox = Vector{Vector{Float64}}(undef, 1)
+    soluciones_estroboy = Vector{Vector{Float64}}(undef, 1)
+    for (idx, x_) in enumerate([2.3776795463339164])
         estrobox = zeros(Float64, N)
         estroboy = zeros(Float64, N)
-        u0 = [x_, yo, 0]
-        for i in 1:N
-            tspanE = (0.0, 2.0*pi/params_[1])       
-            probl = ODEProblem(func, u0, tspanE, params_)
-            sol = solve(probl, Rodas5P(), reltol=1e-8, abstol=1e-8)
-            x = Float64[w[1] for w in sol.u]
-            y = Float64[w[2] for w in sol.u]
+        u0 = [x_, yo]
+        for i in 1:N     
+            x, y = Laplace_points(u0[1], u0[2], params_[2], params_[3], 1.0, params_[1], LinRange(0, 2.0*pi/params_[3], 60000))
             x_end = mod(x[end], 2.0*pi)
             y_end = y[end]
             estrobox[i] = x_end
             estroboy[i] = y_end
-            u0 = [x_end, y_end, tspanE[end]]
+            u0 = [x_end, y_end]
         end
         soluciones_estrobox[idx] = estrobox
         soluciones_estroboy[idx] = estroboy
 
     end 
     return (soluciones_estrobox, soluciones_estroboy)
+    
+end
+
+function estrobo(xo, params_, yo, func, N)
+    soluciones_estrobox = Vector{Vector{Float64}}(undef, length(xo))
+    soluciones_estroboy = Vector{Vector{Float64}}(undef, length(xo))
+    for (idx, x_) in enumerate([2.3776795463339164])
+        estrobox = zeros(Float64, N)
+        estroboy = zeros(Float64, N)
+        u0 = [x_, yo]
+        for i in 1:N
+            tspanE = (0.0, 2.0*pi/params_[3])       
+            probl = ODEProblem(func, u0, tspanE, params_)
+            sol = solve(probl, Tsit5(), reltol=1e-8, abstol=1e-8)
+            x = Float64[w[1] for w in sol.u]
+            y = Float64[w[2] for w in sol.u]
+            x_end = mod(x[end], 2.0*pi)
+            y_end = y[end]
+            estrobox[i] = x_end
+            estroboy[i] = y_end
+            u0 = [x_end, y_end]
+        end
+        soluciones_estrobox[idx] = estrobox
+        soluciones_estroboy[idx] = estroboy
+
+    end 
+    return (soluciones_estrobox, soluciones_estroboy)
+    
 end
 #xformatter = val -> @sprintf("%.7f", val),
 #yformatter = val -> @sprintf("%.7f", val),
 
-Ω1 = [0.05, 1.0, 0.25]
-Ω2 = [0.39, 1.0, 1.0]
-Ω3 = [0.001, 1.0, 1.0]
+Ω1 = [1.90, 1.0, 0.01]
+Ω2 = [0.001, 1.0, 1.90]
+Ω3 = [1.5, 1.0, 0.95]
 
-
-Estrobo2_x, Estrobo2_y = estrobo(x_o, Ω2, y_o, Mathieu!, 1000)
-Estrobo3_x, Estrobo3_y = estrobo(x_o, Ω3, y_o, Mathieu!, 1000)
-Estrobo1_x, Estrobo1_y = estrobo(x_o, Ω1, y_o, Mathieu!, 1000)
+Estrobo2_x, Estrobo2_y = estrobo2(Ω2, y_o, 1000)
+Estrobo3_x, Estrobo3_y = estrobo2(Ω3, y_o, 1000)
+Estrobo1_x, Estrobo1_y = estrobo2(Ω1, y_o, 1000)
+#Estrobo2_x, Estrobo2_y = estrobo(x_o, Ω2, y_o, Pendulum!, 10000)
+#Estrobo3_x, Estrobo3_y = estrobo(x_o, Ω3, y_o, Pendulum!, 10000)
+#Estrobo1_x, Estrobo1_y = estrobo(x_o, Ω1, y_o, Pendulum!, 10000)
 println("Listos los resultados")
 
 es1 = scatter(Estrobo1_x[1], Estrobo1_y[1], 
-    title = L"$\frac{\beta}{\omega} = 0.05, \frac{2 \pi f}{\omega} = 0.25$",
-    label = string(L"$x_o = $",x_o_round[1]),
+    title = L"\beta = 190 \omega^2\sqrt{\frac{r}{g}}",
+    label = "",
     xtickfontsize = 27,
     ytickfontsize = 27,
     xguidefontsize = 29,
     yguidefontsize = 29,
     legendspacing = 9,
-    legendfontsize = 25,
+    legendfontsize = 30,
     legendmarkerspacing = 10,
-    markersize = 10,
-    titlefontsize = 35
+    markersize = 20,
+    titlefontsize = 35,
+    legend = false
     )
 
 
@@ -115,7 +175,7 @@ for i in 2:Dom
     ytickfontsize = 27,
     xguidefontsize = 30,
     yguidefontsize = 28,
-    markersize = 10,
+    markersize = 20,
     titlefontsize = 35,
     legendspacing = 9,              # Cambios en espaciado vertical
     legendfontsize = 22,            # Tamaño de fuente
@@ -124,31 +184,35 @@ for i in 2:Dom
 end
 =#
 
+#L"$\frac{\beta}{\omega} = 0.001, \frac{2 \pi f}{\omega} = 1.00$"
+
 es2 = scatter(Estrobo2_x[1], Estrobo2_y[1], 
-    title = L"$\frac{\beta}{\omega} = 0.39, \frac{2 \pi f}{\omega} = 1.00$",
-    label = string(L"$x_o = $",x_o_round[1]),
+    title = L"\beta = \frac{1}{1900} \omega^2\sqrt{\frac{r}{g}}",
+    label = "",
+    yformatter = v -> string(round(v, digits=3)),
     xtickfontsize = 27,
     ytickfontsize = 27,
     xguidefontsize = 29,
     yguidefontsize = 29,
     legendspacing = 9,
-    legendfontsize = 25,
+    legendfontsize = 30,
     legendmarkerspacing = 10,
-    markersize = 10,
+    markersize = 20,
     titlefontsize = 35
 )
 
 es3 = scatter(Estrobo3_x[1], Estrobo3_y[1],
-    title = L"$\frac{\beta}{\omega} = 0.001, \frac{2 \pi f}{\omega} = 1.00$",
-    label = string(L"$x_o = $",x_o_round[1]),
+    title = L"\beta = \frac{150}{95} \omega^2\sqrt{\frac{r}{g}}",
+    label = string(L"$\theta_o = $",2.378),
+    yformatter = v -> string(round(v, digits=3)),
     xtickfontsize = 27,
     ytickfontsize = 27,
     xguidefontsize = 29,
     yguidefontsize = 29,
     legendspacing = 9,
-    legendfontsize = 25,
+    legendfontsize = 30,
     legendmarkerspacing = 10,
-    markersize = 10,
+    markersize = 20,
     titlefontsize = 35
 )
 
@@ -161,7 +225,7 @@ for i in 2:Dom
     ytickfontsize = 27,
     xguidefontsize = 30,
     yguidefontsize = 28,
-    markersize = 10,
+    markersize = 20,
     titlefontsize = 35,
     legendspacing = 9,              # Cambios en espaciado vertical
     legendfontsize = 22,            # Tamaño de fuente
@@ -178,7 +242,7 @@ for i in 2:Dom
     ytickfontsize = 27,
     xguidefontsize = 30,
     yguidefontsize = 28,
-    markersize = 10,
+    markersize = 20,
     titlefontsize = 35,
     legendspacing = 9,              # Cambios en espaciado vertical
     legendfontsize = 22,            # Tamaño de fuente
@@ -230,9 +294,9 @@ plot(es1, es2, es3,
     ylabelfontsize = 30,
     xlabelfontsize = 40,
     layout = (1, 3),
-    size = (3900, 2000),
+    size = (3900, 1500),
     top_margin = 35mm,
     right_margin = 20mm,
     left_margin = 40mm,
     bottom_margin = 30mm)
-savefig("resultados_finales/Poincare/poincare/ec1_comparaciones_Mathieu.png")
+savefig("resultados_finales/Poincare/poincare/pendulosLin.png")

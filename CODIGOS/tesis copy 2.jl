@@ -100,7 +100,7 @@ beta_ = [0.05, 0.1, 0.5, 0.7, 0.8]
 
 
 for j in eachindex(1:5)
-    vtot[j,:] = abs.(vprom(beta_[j],x_o[xos[1]],w,f,y_o, Mathieu!))
+    vtot[j,:] = abs.(vprom(beta_[j],x_o[xos[1]],w,f,y_o, PhaseSpaceLEmod2pi!))
     println("listo ", j)
 end
 #labels = [string(L"$x_o =$ ", round(x_o[xos[i]]; digits = 2)) for i in 1:5]
@@ -109,12 +109,32 @@ b1 = scatter(f, vtot[1,:],
     label = false,
     title = L"$\beta = 0.05$",
     xlabel = L"$2 \pi f$",
+    titlefontsize = 24,
+    xlabelfontsize = 25,
+    ylabelfontsize = 25,
+    xtickfontsize = 20,
+    ytickfontsize = 20,
+    xguidefontsize = 25,
+    yguidefontsize = 25,
+    legendspacing = 9,
+    legendfontsize = 25,
+    legendmarkerspacing = 10,
     ylabel = L"$\vert\left<v\right>\vert$")
 
 b2 = scatter(f, vtot[2,:], 
     label = false,
     title = L"$\beta = 0.1$",
     xlabel = L"$2 \pi f$",
+    titlefontsize = 24,
+    xlabelfontsize = 25,
+    ylabelfontsize = 25,
+    xtickfontsize = 20,
+    ytickfontsize = 20,
+    xguidefontsize = 25,
+    yguidefontsize = 25,
+    legendspacing = 9,
+    legendfontsize = 25,
+    legendmarkerspacing = 10,
     ylabel = L"$\vert\left<v\right>\vert$")
 
 #label = [L"$\beta = 0.05$" L"$\beta = $0.1" L"$\beta = $0.5" L"$\beta = $0.7" L"$\beta = $0.8"],
@@ -123,29 +143,59 @@ b3 = scatter(f, vtot[3,:],
     label = false,
     title = L"$\beta = 0.5$",
     xlabel = L"$2 \pi f$",
+    titlefontsize = 24,
+    xlabelfontsize = 25,
+    ylabelfontsize = 25,
+    xtickfontsize = 20,
+    ytickfontsize = 20,
+    xguidefontsize = 25,
+    yguidefontsize = 25,
+    legendspacing = 9,
+    legendfontsize = 25,
+    legendmarkerspacing = 10,
     ylabel = L"$\vert\left<v\right>\vert$")
 
 b4 = scatter(f, vtot[4,:], 
     label = false,
     title = L"$\beta = 0.7$",
     xlabel = L"$2 \pi f$",
+    titlefontsize = 24,
+    xlabelfontsize = 25,
+    ylabelfontsize = 25,
+    xtickfontsize = 20,
+    ytickfontsize = 20,
+    xguidefontsize = 25,
+    yguidefontsize = 25,
+    legendspacing = 9,
+    legendfontsize = 25,
+    legendmarkerspacing = 10,
     ylabel = L"$\vert\left<v\right>\vert$")
 
 b5 = scatter(f, vtot[5,:], 
     label = false,
     title = L"$\beta = 0.8$",
     xlabel = L"$2 \pi f$",
+    titlefontsize = 24,
+    xlabelfontsize = 25,
+    ylabelfontsize = 25,
+    xtickfontsize = 20,
+    ytickfontsize = 20,
+    xguidefontsize = 25,
+    yguidefontsize = 25,
+    legendspacing = 9,
+    legendfontsize = 25,
+    legendmarkerspacing = 10,
     ylabel = L"$\vert\left<v\right>\vert$")
 
 plot(b1, b2, b3, b4, b5, 
-    layout = (3,2),
-    size = (900, 900),
-    top_margin = 15mm,
+    layout = (3, 2),
+    size = (1560, 1200),
+    top_margin = 20mm,
     right_margin = 15mm,
-    left_margin = 5mm,
+    left_margin = 25mm,
     bottom_margin = 5mm)  
 
-savefig("solsobref_b_$(beta_)_Mathieu_2pi.png")
+savefig("solsobref_b_$(beta_)_LE-2pi.png")
 println("todo listo")
 
 #=
