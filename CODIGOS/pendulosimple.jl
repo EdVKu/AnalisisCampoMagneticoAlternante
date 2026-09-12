@@ -13,7 +13,7 @@ const t_end::Int64 =1000
 const Dom::Int64 = 110*3
 const F::Int64 = 1000
 const Xf::Int64 = 5000
-const x_o = range(-1*pi, 1*pi, length = Dom)
+const x_o = range(-1.0*pi, 1.0*pi, length = Dom)
 const y_o::Float64 = 0
 const w::Float64 = 1
 const b = range(0.01, 0.9, length = Xf).*w
@@ -129,13 +129,20 @@ N_puntos = 1000
 
 E = [10, 50, 100, 150, 250]
 
-p = plot(xlabel = L"$\theta$", ylabel = L"$\frac{d \theta}{d t}$", 
-         legend = :topleft, grid = true, size = (1000, 500),
-         legendspacing = 9,              # Cambios en espaciado vertical
-         legendfontsize = 10,            # Tamaño de fuente
-         legendmarkerspacing = 10,       # Espacio marcador-texto
+p = plot(xlabel = L"$\theta$", ylabel = L"$\frac{d \theta}{dt}$", 
+         legend = :topleft, 
+         grid = true, 
+         size = (1300, 500),
+        xtickfontsize = 17,
+        ytickfontsize = 17,
+        xguidefontsize = 20,
+        yguidefontsize = 20,
+        legendspacing = 9,
+        legendfontsize = 12,
+        legendmarkerspacing = 10,
+        markersize = 10,
          top_margin = 5mm, right_margin = 2mm,
-         left_margin = 5mm, bottom_margin = 8mm)
+         left_margin = 11mm, bottom_margin = 8mm)
 colores = [:red, :blue, :green, :purple, :orange]
 
 for (idx, i) in enumerate(E)
@@ -171,9 +178,6 @@ for i in Q[1:3]
 end
 
 
-#=
-
-
 Rmsd_x = []
 Rmsd_y = []
 mediax_1 = []
@@ -185,6 +189,7 @@ mediay_3 = []
 #media_1_ell = []
 #media_2_ell = []
 #media_3_ell = []
+
 for h in x_o
 
     soluciones_guardadas0 = []
@@ -200,7 +205,7 @@ for h in x_o
     datos_exp = []
     datos_ell = []
     params_exp = [1, 20, 35]
-
+#=
     for param in params_exp
         x_exp, y_exp = exp_points(h, param, 100)
         #x_ell, y_ell = ellipse_points(h,param,100)
@@ -220,6 +225,7 @@ for h in x_o
 
         #push!(datos_ell, ell_data)
     end
+    =#
     x_num = [[j[1] for j in soluciones_guardadas0[k].u] for k in eachindex([1,2,3])]
     y_num = [[j[2] for j in soluciones_guardadas0[k].u] for k in eachindex([1,2,3])]
     correcciones_x = [rmsd(x_num[i], datos_exp[i].x) for i in eachindex([1,2,3])]
@@ -227,12 +233,12 @@ for h in x_o
     push!(Rmsd_x, correcciones_x)
     push!(Rmsd_y, correcciones_y)
 
-    x_1 = mean([j[1] for j in soluciones_guardadas0[4].u])
-    x_2 = mean([j[1] for j in soluciones_guardadas0[5].u])
-    x_3 = mean([j[1] for j in soluciones_guardadas0[6].u])
-    y_1 = mean([j[2] for j in soluciones_guardadas0[4].u])
-    y_2 = mean([j[2] for j in soluciones_guardadas0[5].u])
-    y_3 = mean([j[2] for j in soluciones_guardadas0[6].u])
+    #x_1 = mean([j[1] for j in soluciones_guardadas0[4].u])
+    #x_2 = mean([j[1] for j in soluciones_guardadas0[5].u])
+    #x_3 = mean([j[1] for j in soluciones_guardadas0[6].u])
+    #y_1 = mean([j[2] for j in soluciones_guardadas0[4].u])
+    #y_2 = mean([j[2] for j in soluciones_guardadas0[5].u])
+    #y_3 = mean([j[2] for j in soluciones_guardadas0[6].u])
     # obtener RMSE entre la solución numérica y la aproximación de ángulos cortos para el ángulo inicial theta_t dado (entre -2pi y 2pi)
 
     #push!(media_1, num_1)
@@ -240,14 +246,86 @@ for h in x_o
     #push!(media_3, num_3)
 
 
-    push!(mediax_1, x_1)
-    push!(mediax_2, x_2)
-    push!(mediax_3, x_3)
-    push!(mediay_1, y_1)
-    push!(mediay_2, y_2)
-    push!(mediay_3, y_3)
+    #push!(mediax_1, x_1)
+    #push!(mediax_2, x_2)
+    #push!(mediax_3, x_3)
+    #push!(mediay_1, y_1)
+    #push!(mediay_2, y_2)
+    #push!(mediay_3, y_3)
 
 end
+
+
+errores_1_x = [Rmsd_x[j][1] for j in eachindex(Rmsd_x)]
+errores_2_x = [Rmsd_x[j][2] for j in eachindex(Rmsd_x)]
+errores_3_x = [Rmsd_x[j][3] for j in eachindex(Rmsd_x)]
+errores_1_y = [Rmsd_y[j][1] for j in eachindex(Rmsd_y)]
+errores_2_y = [Rmsd_y[j][2] for j in eachindex(Rmsd_y)]
+errores_3_y = [Rmsd_y[j][3] for j in eachindex(Rmsd_y)]
+
+errores_1_plot = plot(x_o, [errores_1_x errores_1_y],
+    xlabel = L"$\theta_o$ (rad)",
+    ylabel = "RMSD",
+    label = [L"$\theta$" L"$\frac{d \theta}{dt}$"], 
+    title = L"$\beta = 0.1\ \sqrt{\frac{g}{r}}$",
+    xguidefontsize = 20,
+    yguidefontsize = 20,
+    legendfontsize = 12,
+    legendmarkerspacing = 10,
+    markersize = 15,
+    xtickfontsize = 13,
+    ytickfontsize = 15,
+    linewidth = 10,    
+    legendspacing = 11,              # Cambios en espaciado vertical
+    legendfontsize = 14,            # Tamaño de fuente 
+    )
+
+errores_2_plot = plot(x_o, [errores_2_x errores_2_y], 
+    xlabel = L"$\theta_o$ (rad)",
+    ylabel = "RMSD",
+    label = [L"$\theta$" L"$\frac{d \theta}{dt}$"], 
+    title = L"$\beta = 2\ \sqrt{\frac{g}{r}}$",
+    xguidefontsize = 20,
+    yguidefontsize = 20,
+    legendfontsize = 12,
+    legendmarkerspacing = 10,
+    markersize = 15,
+    xtickfontsize = 13,
+    ytickfontsize = 15,
+    linewidth = 10,    
+    legendspacing = 11,              # Cambios en espaciado vertical
+    legendfontsize = 14,            # Tamaño de fuente 
+    )
+
+errores_3_plot = plot(x_o, [errores_3_x errores_3_y], 
+    xlabel = L"$\theta_o$ (rad)",
+    ylabel = "RMSD",
+    label = [L"$\theta$" L"$\frac{d \theta}{dt}$"], 
+    title = L"$\beta = 3.5\ \sqrt{\frac{g}{r}}$",
+    xguidefontsize = 20,
+    yguidefontsize = 20,
+    legendfontsize = 12,
+    legendmarkerspacing = 10,
+    markersize = 15,
+    xtickfontsize = 13,
+    ytickfontsize = 15,
+    linewidth = 10,    
+    legendspacing = 11,              # Cambios en espaciado vertical
+    legendfontsize = 14,            # Tamaño de fuente   
+    )
+
+plot(errores_1_plot, errores_2_plot, errores_3_plot,
+layout = (1,3),
+    size = (3900, 1500),
+    top_margin = 35mm,
+    right_margin = 20mm,
+    left_margin = 40mm,
+    bottom_margin = 30mm)
+
+savefig("errores_plot.png")
+
+#=
+
 
 mx1 = plot(x_o[5:end], mediax_1[5:end], label = L"$\theta$", ylabel = "promedio", xlabel = L"\theta_o", title = L"$\beta = 0.1\ \sqrt{\frac{g}{r}}$",
     xguidefontsize = 20,
@@ -332,70 +410,6 @@ left_margin = 8mm,
 bottom_margin = 5mm)
 savefig("promedios_forzado.png")
 
-errores_1_x = [Rmsd_x[j][1] for j in eachindex(Rmsd_x)]
-errores_2_x = [Rmsd_x[j][2] for j in eachindex(Rmsd_x)]
-errores_3_x = [Rmsd_x[j][3] for j in eachindex(Rmsd_x)]
-errores_1_y = [Rmsd_y[j][1] for j in eachindex(Rmsd_y)]
-errores_2_y = [Rmsd_y[j][2] for j in eachindex(Rmsd_y)]
-errores_3_y = [Rmsd_y[j][3] for j in eachindex(Rmsd_y)]
-
-errores_1_plot = plot(x_o, [errores_1_x errores_1_y],
-    xlabel = L"$\theta_o$ (rad)",
-    ylabel = "RMSD",
-    label = [L"$\theta$" L"$\frac{d \theta}{dt}$"], 
-    title = L"$\beta = 0.1\ \sqrt{\frac{g}{r}}$",
-    xguidefontsize = 20,
-    yguidefontsize = 15,
-    xtickfontsize = 13,
-    ytickfontsize = 15,
-    linewidth = 4,
-    markersize = 5,     
-    legendspacing = 11,              # Cambios en espaciado vertical
-    legendfontsize = 14,            # Tamaño de fuente
-    legendmarkerspacing = 9       # Espacio marcador-texto    
-    )
-
-errores_2_plot = plot(x_o, [errores_2_x errores_2_y], 
-    xlabel = L"$\theta_o$ (rad)",
-    ylabel = "RMSD",
-    label = [L"$\theta$" L"$\frac{d \theta}{dt}$"], 
-    title = L"$\beta = 2\ \sqrt{\frac{g}{r}}$",
-    xguidefontsize = 20,
-    yguidefontsize = 15,
-    xtickfontsize = 13,
-    ytickfontsize = 15,
-    linewidth = 4,
-    markersize = 5,
-    legendspacing = 11,              # Cambios en espaciado vertical
-    legendfontsize = 14,            # Tamaño de fuente
-    legendmarkerspacing = 9       # Espacio marcador-texto    
-    )
-
-errores_3_plot = plot(x_o, [errores_3_x errores_3_y], 
-    xlabel = L"$\theta_o$ (rad)",
-    ylabel = "RMSD",
-    label = [L"$\theta$" L"$\frac{d \theta}{dt}$"], 
-    title = L"$\beta = 3.5\ \sqrt{\frac{g}{r}}$",
-    xguidefontsize = 20,
-    yguidefontsize = 15,
-    xtickfontsize = 13,
-    ytickfontsize = 15,
-    linewidth = 4,
-    markersize = 5,
-    legendspacing = 11,              # Cambios en espaciado vertical
-    legendfontsize = 14,            # Tamaño de fuente
-    legendmarkerspacing = 9       # Espacio marcador-texto    
-    )
-
-plot(errores_1_plot, errores_2_plot, errores_3_plot,
-layout = (1,3),
-size = (1800, 990),
-    top_margin = 5mm,
-    right_margin = 2mm,
-    left_margin = 8mm,
-    bottom_margin = 5mm)
-
-#savefig("errores_plot.png")
 =#
 
 x_exp1, y_exp1 = exp_points(x_o[290], 1, 100)

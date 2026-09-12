@@ -143,17 +143,19 @@ end
 Ω2 = [0.001, 1.0, 1.90]
 Ω3 = [1.5, 1.0, 0.95]
 
-Estrobo2_x, Estrobo2_y = estrobo2(Ω2, y_o, 1000)
-Estrobo3_x, Estrobo3_y = estrobo2(Ω3, y_o, 1000)
-Estrobo1_x, Estrobo1_y = estrobo2(Ω1, y_o, 1000)
-#Estrobo2_x, Estrobo2_y = estrobo(x_o, Ω2, y_o, Pendulum!, 10000)
-#Estrobo3_x, Estrobo3_y = estrobo(x_o, Ω3, y_o, Pendulum!, 10000)
-#Estrobo1_x, Estrobo1_y = estrobo(x_o, Ω1, y_o, Pendulum!, 10000)
+#Estrobo2_x, Estrobo2_y = estrobo2(Ω2, y_o, 1000)
+#Estrobo3_x, Estrobo3_y = estrobo2(Ω3, y_o, 1000)
+#Estrobo1_x, Estrobo1_y = estrobo2(Ω1, y_o, 1000)
+Estrobo2_x, Estrobo2_y = estrobo(x_o, Ω2, y_o, Pendulum!, 10000)
+Estrobo3_x, Estrobo3_y = estrobo(x_o, Ω3, y_o, Pendulum!, 10000)
+Estrobo1_x, Estrobo1_y = estrobo(x_o, Ω1, y_o, Pendulum!, 10000)
 println("Listos los resultados")
 
 es1 = scatter(Estrobo1_x[1], Estrobo1_y[1], 
-    title = L"\beta = 190 \omega^2\sqrt{\frac{r}{g}}",
+    #title = L"\beta = 190 \omega^2\sqrt{\frac{r}{g}}",
     label = "",
+    ylims =(-0.01, 0),
+    xlims = (4.5, 5),
     xtickfontsize = 27,
     ytickfontsize = 27,
     xguidefontsize = 29,
@@ -187,7 +189,7 @@ end
 #L"$\frac{\beta}{\omega} = 0.001, \frac{2 \pi f}{\omega} = 1.00$"
 
 es2 = scatter(Estrobo2_x[1], Estrobo2_y[1], 
-    title = L"\beta = \frac{1}{1900} \omega^2\sqrt{\frac{r}{g}}",
+    #title = L"\beta = \frac{1}{1900} \omega^2\sqrt{\frac{r}{g}}",
     label = "",
     yformatter = v -> string(round(v, digits=3)),
     xtickfontsize = 27,
@@ -202,7 +204,7 @@ es2 = scatter(Estrobo2_x[1], Estrobo2_y[1],
 )
 
 es3 = scatter(Estrobo3_x[1], Estrobo3_y[1],
-    title = L"\beta = \frac{150}{95} \omega^2\sqrt{\frac{r}{g}}",
+    #title = L"\beta = \frac{150}{95} \omega^2\sqrt{\frac{r}{g}}",
     label = string(L"$\theta_o = $",2.378),
     yformatter = v -> string(round(v, digits=3)),
     xtickfontsize = 27,
@@ -299,4 +301,4 @@ plot(es1, es2, es3,
     right_margin = 20mm,
     left_margin = 40mm,
     bottom_margin = 30mm)
-savefig("resultados_finales/Poincare/poincare/pendulosLin.png")
+savefig("resultados_finales/Poincare/poincare/pendulos.png")
