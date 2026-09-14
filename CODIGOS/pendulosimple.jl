@@ -138,9 +138,9 @@ p = plot(xlabel = L"$\theta$", ylabel = L"$\frac{d \theta}{dt}$",
         xguidefontsize = 20,
         yguidefontsize = 20,
         legendspacing = 9,
-        legendfontsize = 12,
+        legendfontsize = 13,
         legendmarkerspacing = 10,
-        markersize = 10,
+        markersize = 17,
          top_margin = 5mm, right_margin = 2mm,
          left_margin = 11mm, bottom_margin = 8mm)
 colores = [:red, :blue, :green, :purple, :orange]
@@ -193,8 +193,9 @@ mediay_3 = []
 for h in x_o
 
     soluciones_guardadas0 = []
+    u0 = [h, y_o]
     for i in Q
-        u0 = [h, y_o]
+        
         probl = ODEProblem(PhaseSpace!, u0, tspan, i)
     
         sol = solve(probl, Tsit5(), saveat = t2, reltol=1e-8, abstol=1e-8)
@@ -205,7 +206,7 @@ for h in x_o
     datos_exp = []
     datos_ell = []
     params_exp = [1, 20, 35]
-#=
+
     for param in params_exp
         x_exp, y_exp = exp_points(h, param, 100)
         #x_ell, y_ell = ellipse_points(h,param,100)
@@ -225,7 +226,7 @@ for h in x_o
 
         #push!(datos_ell, ell_data)
     end
-    =#
+    
     x_num = [[j[1] for j in soluciones_guardadas0[k].u] for k in eachindex([1,2,3])]
     y_num = [[j[2] for j in soluciones_guardadas0[k].u] for k in eachindex([1,2,3])]
     correcciones_x = [rmsd(x_num[i], datos_exp[i].x) for i in eachindex([1,2,3])]
@@ -268,16 +269,15 @@ errores_1_plot = plot(x_o, [errores_1_x errores_1_y],
     ylabel = "RMSD",
     label = [L"$\theta$" L"$\frac{d \theta}{dt}$"], 
     title = L"$\beta = 0.1\ \sqrt{\frac{g}{r}}$",
-    xguidefontsize = 20,
-    yguidefontsize = 20,
-    legendfontsize = 12,
+    titlefontsize = 52,
+
     legendmarkerspacing = 10,
-    markersize = 15,
-    xtickfontsize = 13,
-    ytickfontsize = 15,
+    markersize = 14,
+    xtickfontsize = 37,
+    ytickfontsize = 37,
     linewidth = 10,    
-    legendspacing = 11,              # Cambios en espaciado vertical
-    legendfontsize = 14,            # Tamaño de fuente 
+    legendspacing = 15,              # Cambios en espaciado vertical
+    legendfontsize = 29           # Tamaño de fuente 
     )
 
 errores_2_plot = plot(x_o, [errores_2_x errores_2_y], 
@@ -285,16 +285,15 @@ errores_2_plot = plot(x_o, [errores_2_x errores_2_y],
     ylabel = "RMSD",
     label = [L"$\theta$" L"$\frac{d \theta}{dt}$"], 
     title = L"$\beta = 2\ \sqrt{\frac{g}{r}}$",
-    xguidefontsize = 20,
-    yguidefontsize = 20,
-    legendfontsize = 12,
+    titlefontsize = 52,
+
     legendmarkerspacing = 10,
-    markersize = 15,
-    xtickfontsize = 13,
-    ytickfontsize = 15,
+    markersize = 14,
+    xtickfontsize = 37,
+    ytickfontsize = 37,
     linewidth = 10,    
-    legendspacing = 11,              # Cambios en espaciado vertical
-    legendfontsize = 14,            # Tamaño de fuente 
+    legendspacing = 15,              # Cambios en espaciado vertical
+    legendfontsize = 29           # Tamaño de fuente 
     )
 
 errores_3_plot = plot(x_o, [errores_3_x errores_3_y], 
@@ -302,21 +301,22 @@ errores_3_plot = plot(x_o, [errores_3_x errores_3_y],
     ylabel = "RMSD",
     label = [L"$\theta$" L"$\frac{d \theta}{dt}$"], 
     title = L"$\beta = 3.5\ \sqrt{\frac{g}{r}}$",
-    xguidefontsize = 20,
-    yguidefontsize = 20,
-    legendfontsize = 12,
+    titlefontsize = 52,
+
     legendmarkerspacing = 10,
-    markersize = 15,
-    xtickfontsize = 13,
-    ytickfontsize = 15,
+    markersize = 14,
+    xtickfontsize = 37,
+    ytickfontsize = 37,
     linewidth = 10,    
-    legendspacing = 11,              # Cambios en espaciado vertical
-    legendfontsize = 14,            # Tamaño de fuente   
+    legendspacing = 15,              # Cambios en espaciado vertical
+    legendfontsize = 29           # Tamaño de fuente 
     )
 
 plot(errores_1_plot, errores_2_plot, errores_3_plot,
 layout = (1,3),
-    size = (3900, 1500),
+ylabelfontsize = 40,
+    xlabelfontsize = 45,
+    size = (3467, 1600),
     top_margin = 35mm,
     right_margin = 20mm,
     left_margin = 40mm,
@@ -334,7 +334,7 @@ mx1 = plot(x_o[5:end], mediax_1[5:end], label = L"$\theta$", ylabel = "promedio"
     yguidefontsize = 15,
     linewidth = 3,
     linecolor = :orange,
-    titlefontsize = 19,
+    titlefontsize = 52,
     legendspacing = 9,              # Cambios en espaciado vertical
     legendfontsize = 20,           # Tamaño de fuente
     legendmarkerspacing = 7       # Espacio marcador-texto
@@ -346,7 +346,7 @@ mx2 = plot(x_o[5:end], mediax_2[5:end], label = L"$\theta$", ylabel = "promedio"
     yguidefontsize = 15,
     linewidth = 3,
     linecolor = :green,
-    titlefontsize = 19,
+    titlefontsize = 52,
     legendspacing = 9,              # Cambios en espaciado vertical
     legendfontsize = 20,           # Tamaño de fuente
     legendmarkerspacing = 7       # Espacio marcador-texto
@@ -358,7 +358,7 @@ mx3 = plot(x_o[5:end], mediax_3[5:end], label = L"$\theta$", ylabel = "promedio"
     linewidth = 3,
     linecolor = :red,
     yguidefontsize = 15,
-    titlefontsize = 19,
+    titlefontsize = 52,
     legendspacing = 9,              # Cambios en espaciado vertical
     legendfontsize = 20,           # Tamaño de fuente
     legendmarkerspacing = 7       # Espacio marcador-texto
@@ -370,7 +370,7 @@ my1 = plot(x_o[5:end], mediay_1[5:end], label = L"$\frac{d \theta}{d t}$", ylabe
     linewidth = 3,
     linecolor = :orange,
     yguidefontsize = 15,
-    titlefontsize = 19,
+    titlefontsize = 52,
     legendspacing = 9,              # Cambios en espaciado vertical
     legendfontsize = 20,           # Tamaño de fuente
     legendmarkerspacing = 7       # Espacio marcador-texto
@@ -382,7 +382,7 @@ my2 = plot(x_o[5:end], mediay_2[5:end], label = L"$\frac{d \theta}{d t}$", ylabe
     linewidth = 3,
     linecolor = :green,
     yguidefontsize = 15,
-    titlefontsize = 19,
+    titlefontsize = 52,
     legendspacing = 9,              # Cambios en espaciado vertical
     legendfontsize = 20,           # Tamaño de fuente
     legendmarkerspacing = 7       # Espacio marcador-texto
@@ -394,7 +394,7 @@ my3 = plot(x_o[5:end], mediay_3[5:end], label = L"$\frac{d \theta}{d t}$", ylabe
     linewidth = 3,
     linecolor = :red,
     yguidefontsize = 15,
-    titlefontsize = 19,
+    titlefontsize = 52,
     legendspacing = 9,              # Cambios en espaciado vertical
     legendfontsize = 20,           # Tamaño de fuente
     legendmarkerspacing = 7       # Espacio marcador-texto
@@ -422,12 +422,12 @@ PS4_3 = scatter(soluciones_guardadas[1],
     label = "Sol. Ecuación (2.26)",
     xlabel = L"$\theta$",
     ylabel = L"$\frac{d \theta}{d t}$",
-    xtickfontsize = 22,
-    ytickfontsize = 22,
+    xtickfontsize = 37,
+    ytickfontsize = 37,
     xguidefontsize = 35,
     yguidefontsize = 33,
     color = :red,
-    markersize = 5,
+    markersize = 14,
     legendspacing = 9,              # Cambios en espaciado vertical
     legendfontsize = 22,            # Tamaño de fuente
     legendmarkerspacing = 7       # Espacio marcador-texto
@@ -437,14 +437,14 @@ plot!(x_exp1, y_exp1,
     label = "Sol. Ángulos cortos",
     xlabel = L"$\theta$",
     ylabel = L"$\frac{d \theta}{d t}$",
-    xtickfontsize = 22,
-    ytickfontsize = 22,
+    xtickfontsize = 37,
+    ytickfontsize = 37,
     xguidefontsize = 35,
     yguidefontsize = 33,
-    titlefontsize = 30,
+    titlefontsize = 52,
     color = :orange,
-    linewidth = 3,
-    markersize = 5,
+    linewidth = 10,
+    markersize = 14,
     legendspacing = 9,              # Cambios en espaciado vertical
     legendfontsize = 22,            # Tamaño de fuente
     legendmarkerspacing = 7       # Espacio marcador-texto
@@ -456,12 +456,12 @@ PS4_4 = scatter(soluciones_guardadas[2],
     label = "Sol. Ecuación (2.26)",
     xlabel = L"$\theta$",
     ylabel = L"$\frac{d \theta}{d t}$",
-    xtickfontsize = 22,
-    ytickfontsize = 22,
+    xtickfontsize = 37,
+    ytickfontsize = 37,
     xguidefontsize = 35,
     yguidefontsize = 33,
     color = :red,
-    markersize = 5,
+    markersize = 14,
     legendspacing = 9,              # Cambios en espaciado vertical
     legendfontsize = 22,            # Tamaño de fuente
     legendmarkerspacing = 10       # Espacio marcador-texto
@@ -471,14 +471,11 @@ plot!(x_exp2, y_exp2,
     label = "Sol. Ángulos cortos",
     xlabel = L"$\theta$",
     ylabel = L"$\frac{d \theta}{d t}$",
-    xtickfontsize = 22,
-    ytickfontsize = 22,
-    xguidefontsize = 35,
-    yguidefontsize = 33,
-    titlefontsize = 30,
+    xtickfontsize = 37,
+    ytickfontsize = 37,
+    titlefontsize = 52,
     color = :orange,
-    linewidth = 3,
-    markersize = 5,     
+    linewidth = 10,    
     legendspacing = 9,              # Cambios en espaciado vertical
     legendfontsize = 22,            # Tamaño de fuente
     legendmarkerspacing = 10       # Espacio marcador-texto
@@ -490,13 +487,11 @@ PS4_5 = scatter(soluciones_guardadas[3],
     label = "Sol. Ecuación (2.26)",
     xlabel = L"$\theta$",
     ylabel = L"$\frac{d \theta}{d t}$",
-    xtickfontsize = 22,
-    ytickfontsize = 22,
-    xguidefontsize = 35,
-    yguidefontsize = 33,
-    titlefontsize = 30,
+    xtickfontsize = 37,
+    ytickfontsize = 37,
+    titlefontsize = 52,
     color = :red,
-    markersize = 5,
+    markersize = 14,
     legendspacing = 9,              # Cambios en espaciado vertical
     legendfontsize = 22,            # Tamaño de fuente
     legendmarkerspacing = 10       # Espacio marcador-texto
@@ -506,14 +501,11 @@ plot!(x_exp3, y_exp3,
     label = "Sol. Ángulos cortos",
     xlabel = L"$\theta$",
     ylabel = L"$\frac{d \theta}{d t}$",
-    xtickfontsize = 22,
-    ytickfontsize = 22,
-    xguidefontsize = 35,
-    yguidefontsize = 33,
-    titlefontsize = 30,
+    xtickfontsize = 37,
+    ytickfontsize = 37,
+    titlefontsize = 52,
     color = :orange,
-    linewidth = 3,
-    markersize = 5,
+    linewidth = 10,
     legendspacing = 9,              # Cambios en espaciado vertical
     legendfontsize = 22,            # Tamaño de fuente
     legendmarkerspacing = 10      # Espacio marcador-texto
@@ -530,11 +522,11 @@ PS2_3 = scatter(soluciones_guardadas[4],
     label = "Sol. Ecuación (2.26)",
     xlabel = L"$\theta$",
     ylabel = L"$\frac{d\theta}{d\tau}$",
-    xtickfontsize = 22,
-    ytickfontsize = 22,
+    xtickfontsize = 37,
+    ytickfontsize = 37,
     xguidefontsize = 35,
     yguidefontsize = 33,
-    titlefontsize = 30,
+    titlefontsize = 52,
     legendspacing = 9,              # Cambios en espaciado vertical
     legendfontsize = 22,            # Tamaño de fuente
     legendmarkerspacing = 10       # Espacio marcador-texto
@@ -545,11 +537,11 @@ PS2_4 = scatter(soluciones_guardadas[5],
     xlabel = L"$\theta$",
     label = "Sol. Ecuación (2.26)",   
     ylabel = L"$\frac{d\theta}{d\tau}$",
-    xtickfontsize = 22,
-    ytickfontsize = 22,
+    xtickfontsize = 37,
+    ytickfontsize = 37,
     xguidefontsize = 35,
     yguidefontsize = 33,
-    titlefontsize = 30,
+    titlefontsize = 52,
     legendspacing = 9,              # Cambios en espaciado vertical
     legendfontsize = 22,            # Tamaño de fuente
     legendmarkerspacing = 10       # Espacio marcador-texto
@@ -561,43 +553,44 @@ PS2_5 = scatter(soluciones_guardadas[6],
     label = "Sol. Ecuación (2.26)",
     xlabel = L"$\theta$",    
     ylabel = L"$\frac{d\theta}{d\tau}$",
-    xtickfontsize = 22,
-    ytickfontsize = 22,
+    xtickfontsize = 37,
+    ytickfontsize = 37,
     xguidefontsize = 35,
     yguidefontsize = 33,
-    titlefontsize = 30,
+    titlefontsize = 52,
     legendspacing = 9,              # Cambios en espaciado vertical
     legendfontsize = 22,            # Tamaño de fuente
     legendmarkerspacing = 10       # Espacio marcador-texto
     )
 
 =#
-PS2_3_LE = plot(x_Laplace, y_Laplace, linewidth=4,  linecolor=:orange, label="Sol. Ecuación (2.28)",
+PS2_3_LE = plot(x_Laplace, y_Laplace,   linecolor=:orange, label="Sol. Ecuación (2.28)",
     title = string(L"$\beta = 190 \omega^2 \sqrt{\frac{r}{g}}$"),
     xlabel = L"$\theta$",
     ylabel = L"$\frac{d\theta}{d\tau}$",
-    xtickfontsize = 22,
-    ytickfontsize = 22,
-    xguidefontsize = 35,
-    yguidefontsize = 33,
-    titlefontsize = 30,
+    xtickfontsize = 37,
+    linewidth = 10,
+    ytickfontsize = 37,
+    markersize = 4,
+    titlefontsize = 52,
     legendspacing = 9,              # Cambios en espaciado vertical
     legendfontsize = 22,            # Tamaño de fuente
     legendmarkerspacing = 10       # Espacio marcador-texto
+
     )
 x_Laplace, y_Laplace = Laplace_points(x_o[290], Ω6[2], Ω6[3], Ω6[4], Ω6[1])
 
 
 
-PS2_4_LE = plot(x_Laplace, y_Laplace, linewidth=4,  linecolor=:orange, label="Sol. Ecuación (2.28)",
+PS2_4_LE = plot(x_Laplace, y_Laplace,   linecolor=:orange, label="Sol. Ecuación (2.28)",
     title = string(L"$\beta = \frac{1}{1900} \omega^2 \sqrt{\frac{r}{g}}$"),
     xlabel = L"$\theta$",
     ylabel = L"$\frac{d\theta}{d\tau}$",
-    xtickfontsize = 22,
-    ytickfontsize = 22,
-    xguidefontsize = 35,
-    yguidefontsize = 33,
-    titlefontsize = 30,
+    xtickfontsize = 37,
+    linewidth = 10,
+    ytickfontsize = 37,
+    markersize = 4,
+    titlefontsize = 52,
     legendspacing = 9,              # Cambios en espaciado vertical
     legendfontsize = 22,            # Tamaño de fuente
     legendmarkerspacing = 10       # Espacio marcador-texto
@@ -605,15 +598,15 @@ PS2_4_LE = plot(x_Laplace, y_Laplace, linewidth=4,  linecolor=:orange, label="So
 x_Laplace, y_Laplace = Laplace_points(x_o[290], Ω7[2], Ω7[3], Ω7[4], Ω7[1])
 
 
-PS2_5_LE = plot(x_Laplace, y_Laplace, linewidth=4,  linecolor=:orange, label="Sol. Ecuación (2.28)",
+PS2_5_LE = plot(x_Laplace, y_Laplace,   linecolor=:orange, label="Sol. Ecuación (2.28)",
     title = L"\beta = \frac{150}{95} \omega^2\sqrt{\frac{r}{g}}",
     xlabel = L"$\theta$",
     ylabel = L"$\frac{d\theta}{d\tau}$",
-    xtickfontsize = 22,
-    ytickfontsize = 22,
-    xguidefontsize = 35,
-    yguidefontsize = 33,
-    titlefontsize = 30,
+    xtickfontsize = 37,
+    linewidth = 10,
+    markersize = 4,
+    ytickfontsize = 37,
+    titlefontsize = 52,
     legendspacing = 9,              # Cambios en espaciado vertical
     legendfontsize = 22,            # Tamaño de fuente
     legendmarkerspacing = 10       # Espacio marcador-texto
@@ -621,20 +614,24 @@ PS2_5_LE = plot(x_Laplace, y_Laplace, linewidth=4,  linecolor=:orange, label="So
 
 plot(PS4_3,PS4_4,PS4_5,
     layout = (1, 3),
-    size = (2300, 1500),
-    top_margin = 5mm,
-    right_margin = 2mm,
-    left_margin = 18mm,
-    bottom_margin = 25mm)
+    size = (3467, 1600),
+    ylabelfontsize = 45,
+    xlabelfontsize = 50,
+    top_margin = 35mm,
+    right_margin = 20mm,
+    left_margin = 40mm,
+    bottom_margin = 30mm)
 savefig("espacios_fase_pendulos_4.png")
 
 plot(PS2_3_LE, PS2_4_LE, PS2_5_LE,
     layout = (1, 3),
-    size = (2100, 2300),
-    top_margin = 6mm,
-    right_margin = 6mm,
-    left_margin = 15mm,
-    bottom_margin = 15mm)
+    size = (3467, 1600),
+    ylabelfontsize = 45,
+    xlabelfontsize = 50,
+    top_margin = 35mm,
+    right_margin = 20mm,
+    left_margin = 40mm,
+    bottom_margin = 30mm)
 savefig("espacios_fase_pendulos_2-comparacion-$(x_o[290])-sin-nolineal.png")
 
 println("todo listo")

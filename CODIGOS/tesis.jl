@@ -2,6 +2,9 @@
 # revisar lo que ocurre con las trayectorias en el espacio fase a baja frecuencias 
 # sacar periodos temporales
 # investigar diagramas de bifurcacion
+ENV["QT_QPA_PLATFORM"] = "xcb" # usado para resolver problemas de compatibilidad gráfica en Wayland, 
+                               # puede retirarse si se usa W11 (gracias totales al usuario
+                               # mkitti del blog de Julialang)
 using Random
 using Trapz
 using Distributions
@@ -19,11 +22,11 @@ const t_end::Int64 = 1000
 const t_range = t_end - t_start
 const Dom::Int64 = 110
 const F::Int64 = 1000
-const Xf::Int64 = 5000
+const Xf::Int64 = 2000
 const x_o = rand(Uniform(-1,1), Dom) .* (π)
 const y_o::Float64 = 0
 const w::Float64 = 1
-const a = range(0.01, 2, length = Xf).*(2*pi)
+const a = range(0.01, 0.9, length = Xf)
 const q = range(0.1, 2, length = F).*(2*pi)
 tspan = (t_start, t_end)
 
@@ -33,9 +36,9 @@ tspan = (t_start, t_end)
 
 @inline function PhaseSpace!(du::Vector{Float64}, u::Vector{Float64}, Ω::Vector{Float64}, t::Float64)
     x, y = u
-    a, q = Ω
+    a, b, p = Ω
     du[1] = y
-    du[2] = -(a*y + q * sin(t) * sin(x))
+    du[2] = -(a*y + b * sin(p*t) * sin(x))
 end
 
 @inline function Mathieu!(du::Vector{Float64}, u::Vector{Float64}, Ω::Vector{Float64}, t::Float64)
@@ -73,14 +76,14 @@ end
     x, y = u
     b, w, p = Ω
     du[1] = y
-    du[2] = -(b*y + w^2 * sin(p*t) * (x % (2 * π)))
+    du[2] = -(b*y + w * sin(p*t) * (x % (2 * π)))
 end
 
 function vprom(b_,xo::Float64,f_,yo::Float64, func)
     yr = zeros(length(b_))
     incond = [xo,yo]
     for i in eachindex(b_)
-        Ω = [b_[i],f_]
+        Ω = [b_[i],1.0,f_]
         probl = ODEProblem(func, incond, tspan, Ω)
         sol = solve(probl, Tsit5(), reltol=1e-8, abstol=1e-8)
         Ymean = trapz(sol.t,[t[2] for t in sol.u])/(t_end-t_start)
@@ -94,52 +97,61 @@ xos = [i*20 for i in 1:5]
 lambda_ = [-1,-0.5,-0.3,0.3,0.5,1]
 # [b[i],w,f[1,5,15,25]]
 for j in 1:5
-    vtot[j,:] =abs.(vprom(a,x_o[xos[j]],0.63,y_o, PhaseSpace!))
-    vtot2[j,:] = abs.(vprom(a,x_o[xos[j]],0.66,y_o, PhaseSpace!))
-    vtot4[j,:] = abs.(vprom(a,x_o[xos[j]],0.84,y_o, PhaseSpace!))
-    vtot3[j,:] = abs.(vprom(a,x_o[xos[j]],0.75,y_o, PhaseSpace!))
+    vtot[j,:] =abs.(vprom(a,x_o[xos[j]],0.63,y_o, Mathieu!))
+    vtot2[j,:] = abs.(vprom(a,x_o[xos[j]],0.66,y_o, Mathieu!))
+    vtot4[j,:] = abs.(vprom(a,x_o[xos[j]],0.84,y_o, Mathieu!))
+    vtot3[j,:] = abs.(vprom(a,x_o[xos[j]],0.75,y_o, Mathieu!))
     println("listo ", j)
 end
-labels = [string(L"$x_o =$ ", round(x_o[xos[i]]; digits = 2)) for i in 1:5]
+labels = [string(L"$\theta_o =$ ", round(x_o[xos[i]]; digits = 2)) for i in 1:5]
 
 f1 = scatter(a, [vtot[1,:] vtot[2,:] vtot[3,:] vtot[4,:] vtot[5,:]], 
     label = false,
-    xlabel = L"$\frac{\beta}{f}$",
+    xlabel = L"$\beta$",
     ylabel = L"$\vert\left<v\right>\vert$",
     title = "(a)")
 
 f2 = scatter(a, [vtot2[1,:] vtot2[2,:] vtot2[3,:] vtot2[4,:] vtot2[5,:]], 
     label = false,
-    xlabel = L"$\frac{\beta}{f}$",
+    xlabel = L"$\beta$",
     ylabel = L"$\vert\left<v\right>\vert$",
     title = "(b)")
 
 f3 = scatter(a, [vtot3[1,:] vtot3[2,:] vtot3[3,:] vtot3[4,:] vtot3[5,:]], 
     label = false,
-    xlabel = L"$\frac{\beta}{f}$",
+    xlabel = L"$\beta$",
     ylabel = L"$\vert\left<v\right>\vert$",
     title = "(c)")
 
 f4 = scatter(a, [vtot4[1,:] vtot4[2,:] vtot4[3,:] vtot4[4,:] vtot4[5,:]], 
     label = [labels[1] labels[2] labels[3] labels[4] labels[5]],
-    xlabel = L"$\frac{\beta}{f}$",
+    xlabel = L"$\beta$",
     ylabel = L"$\vert\left<v\right>\vert$", 
     title = "(d)")
 
 plot(f1, f2, f3, f4, 
+xtickfontsize = 35,
+    ytickfontsize = 35,
+    titlefontsize = 35,
+   xguidefontsize = 38,
+    yguidefontsize = 43,
+    legendspacing = 15,
+    legendfontsize = 29,
+    legendmarkerspacing = 15,
+    markersize = 15,
     layout = (2,2),
-    size = (900, 500),
-    top_margin = 15mm,
+    size = (3467, 1600),
+    top_margin = 25mm,
     right_margin = 15mm,
-    left_margin = 5mm,
-    bottom_margin = 5mm)  
+    left_margin = 30mm,
+    bottom_margin = 30mm)  
 
-savefig("solsobreBeta_original_qa_0.63_qb_0.66_qc_0.75_qd_0.84.png")
+savefig("solsobreBeta_Mathieu_qa_0.63_qb_0.66_qc_0.75_qd_0.84.png")
 println("todo listo")
 
 #=
 incond1 = [xo[end-20],y_o]
-probl = ODEProblem(PhaseSpace!, incond1, tspan, Ω1)
+probl = ODEProblem(PhaseSpaceLEmod2pi!, incond1, tspan, Ω1)
 sol = solve(probl, Tsit5(), reltol=1e-8, abstol=1e-8)
 xp = [i[1] for i in sol.u]
 yp = [i[2] for i in sol.u] 
@@ -210,11 +222,11 @@ incond1 = [x_o[10], y_o]
 incond2 = [x_o[15], y_o]
 incond3 = [x_o[20], y_o]
 om0 = (b, w, f[end])
-prob = ODEProblem(PhaseSpace!, incond1, tspan, om0)
+prob = ODEProblem(PhaseSpaceLEmod2pi!, incond1, tspan, om0)
 sol = solve(prob, Tsit5())
-prob2 = ODEProblem(PhaseSpace!, incond2, tspan, om0)
+prob2 = ODEProblem(PhaseSpaceLEmod2pi!, incond2, tspan, om0)
 sol2 = solve(prob2, Tsit5())
-prob3 = ODEProblem(PhaseSpace!, incond3, tspan, om0)
+prob3 = ODEProblem(PhaseSpaceLEmod2pi!, incond3, tspan, om0)
 sol3 = solve(prob3, Tsit5())
 
 x = [Q[1] for Q in sol.u]
@@ -272,7 +284,7 @@ for i in eachindex(x_o)
     incond = [x_o[i], y_o]
     for j in eachindex(f)
         Ω0 = (b, w, f[j])
-        probl = ODEProblem(PhaseSpace!, incond, tspan, Ω0)
+        probl = ODEProblem(PhaseSpaceLEmod2pi!, incond, tspan, Ω0)
         sol = solve(probl, Tsit5())
         θ_t[i,j] = mean([Q[1] for Q in sol.u])
         ω_t[i,j] = mean([Q[2] for Q in sol.u])
@@ -292,7 +304,7 @@ savefig("poin$(f[1])_$(f[end]).png")
 =#
 
 #=
-probl =ODEProblem(PhaseSpace!, incond, tspan, Ω0)
+probl =ODEProblem(PhaseSpaceLEmod2pi!, incond, tspan, Ω0)
 plot!(f, poin2
 , label = "<v>(t)")
 sol = solve(probl, Tsit5())

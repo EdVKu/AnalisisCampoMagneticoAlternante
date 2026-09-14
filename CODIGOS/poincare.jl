@@ -139,32 +139,29 @@ end
 #xformatter = val -> @sprintf("%.7f", val),
 #yformatter = val -> @sprintf("%.7f", val),
 
-Ω1 = [1.90, 1.0, 0.01]
-Ω2 = [0.001, 1.0, 1.90]
-Ω3 = [1.5, 1.0, 0.95]
+Ω1 = [0.1, 1.0, 0.75]
+Ω2 = [0.8, 1.0, 0.48]
+Ω3 = [0.4, 1.0, 0.80]
 
 #Estrobo2_x, Estrobo2_y = estrobo2(Ω2, y_o, 1000)
 #Estrobo3_x, Estrobo3_y = estrobo2(Ω3, y_o, 1000)
 #Estrobo1_x, Estrobo1_y = estrobo2(Ω1, y_o, 1000)
-Estrobo2_x, Estrobo2_y = estrobo(x_o, Ω2, y_o, Pendulum!, 10000)
-Estrobo3_x, Estrobo3_y = estrobo(x_o, Ω3, y_o, Pendulum!, 10000)
-Estrobo1_x, Estrobo1_y = estrobo(x_o, Ω1, y_o, Pendulum!, 10000)
+Estrobo2_x, Estrobo2_y = estrobo(x_o, Ω2, y_o, PhaseSpace!, 10000)
+Estrobo3_x, Estrobo3_y = estrobo(x_o, Ω3, y_o, PhaseSpace!, 10000)
+Estrobo1_x, Estrobo1_y = estrobo(x_o, Ω1, y_o, PhaseSpace!, 10000)
 println("Listos los resultados")
 
 es1 = scatter(Estrobo1_x[1], Estrobo1_y[1], 
-    #title = L"\beta = 190 \omega^2\sqrt{\frac{r}{g}}",
+    title = string(L"\frac{\beta}{\omega} = ",$(Ω1[1]),L" \frac{2 \pi f}{\omega} = ",$(Ω1[3])),
     label = "",
     ylims =(-0.01, 0),
     xlims = (4.5, 5),
-    xtickfontsize = 27,
-    ytickfontsize = 27,
-    xguidefontsize = 29,
-    yguidefontsize = 29,
+    xtickfontsize = 37,
+    ytickfontsize = 37,
     legendspacing = 9,
-    legendfontsize = 30,
     legendmarkerspacing = 10,
     markersize = 20,
-    titlefontsize = 35,
+    titlefontsize = 52,
     legend = false
     )
 
@@ -178,7 +175,7 @@ for i in 2:Dom
     xguidefontsize = 30,
     yguidefontsize = 28,
     markersize = 20,
-    titlefontsize = 35,
+    titlefontsize = 52,
     legendspacing = 9,              # Cambios en espaciado vertical
     legendfontsize = 22,            # Tamaño de fuente
     legendmarkerspacing = 10       # Espacio marcador-texto
@@ -189,34 +186,42 @@ end
 #L"$\frac{\beta}{\omega} = 0.001, \frac{2 \pi f}{\omega} = 1.00$"
 
 es2 = scatter(Estrobo2_x[1], Estrobo2_y[1], 
-    #title = L"\beta = \frac{1}{1900} \omega^2\sqrt{\frac{r}{g}}",
+    title = string(L"\frac{\beta}{\omega} = ",$(Ω2[1]),L" \frac{2 \pi f}{\omega} = ", $(Ω2[3])),
     label = "",
     yformatter = v -> string(round(v, digits=3)),
-    xtickfontsize = 27,
-    ytickfontsize = 27,
-    xguidefontsize = 29,
-    yguidefontsize = 29,
+    xtickfontsize = 37,
+    ytickfontsize = 37,
     legendspacing = 9,
-    legendfontsize = 30,
     legendmarkerspacing = 10,
     markersize = 20,
-    titlefontsize = 35
+    titlefontsize = 52,
+    legend = false
 )
 
 es3 = scatter(Estrobo3_x[1], Estrobo3_y[1],
-    #title = L"\beta = \frac{150}{95} \omega^2\sqrt{\frac{r}{g}}",
+    title = string(L"\frac{\beta}{\omega} = ",$(Ω3[1]),L" \frac{2 \pi f}{\omega} = ", $(Ω3[3])),
     label = string(L"$\theta_o = $",2.378),
     yformatter = v -> string(round(v, digits=3)),
-    xtickfontsize = 27,
-    ytickfontsize = 27,
-    xguidefontsize = 29,
-    yguidefontsize = 29,
+    xtickfontsize = 37,
+    ytickfontsize = 37,
     legendspacing = 9,
-    legendfontsize = 30,
+    legendfontsize = 40,
     legendmarkerspacing = 10,
     markersize = 20,
-    titlefontsize = 35
+    titlefontsize = 52
 )
+plot(es1, es2, es3,
+    xlabel = L"$\theta$",
+    ylabel = L"$\frac{d\theta}{d\tau}$",
+    ylabelfontsize = 45,
+    xlabelfontsize = 50,
+    layout = (1, 3),
+    size = (3467, 1600),
+    top_margin = 25mm,
+    right_margin = 15mm,
+    left_margin = 30mm,
+    bottom_margin = 30mm)
+savefig("resultados_finales/Poincare/poincare/ec1_comparaciones.png")
 
 #=
 
@@ -228,7 +233,7 @@ for i in 2:Dom
     xguidefontsize = 30,
     yguidefontsize = 28,
     markersize = 20,
-    titlefontsize = 35,
+    titlefontsize = 52,
     legendspacing = 9,              # Cambios en espaciado vertical
     legendfontsize = 22,            # Tamaño de fuente
     legendmarkerspacing = 10       # Espacio marcador-texto
@@ -245,7 +250,7 @@ for i in 2:Dom
     xguidefontsize = 30,
     yguidefontsize = 28,
     markersize = 20,
-    titlefontsize = 35,
+    titlefontsize = 52,
     legendspacing = 9,              # Cambios en espaciado vertical
     legendfontsize = 22,            # Tamaño de fuente
     legendmarkerspacing = 10       # Espacio marcador-texto
@@ -290,15 +295,4 @@ savefig("resultados_finales/Lyapunov/Lyapunov_sobre_b_xo.png")
 
 =#
 
-plot(es1, es2, es3,
-    xlabel = L"$\theta$",
-    ylabel = L"$\frac{d\theta}{d\tau}$",
-    ylabelfontsize = 30,
-    xlabelfontsize = 40,
-    layout = (1, 3),
-    size = (3900, 1500),
-    top_margin = 35mm,
-    right_margin = 20mm,
-    left_margin = 40mm,
-    bottom_margin = 30mm)
-savefig("resultados_finales/Poincare/poincare/pendulos.png")
+
