@@ -1,0 +1,3 @@
+lugares importantes
+manuscrito_tesis = "/home/edvku/Documentos/Tesis/DOCS/Manuscrito"
+tesis = "/home/edvku/Documentos/Tesis"

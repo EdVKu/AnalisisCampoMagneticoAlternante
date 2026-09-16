@@ -1,0 +1,253 @@
+\subsection{Energ\'ia y fases del p\'endulo no lineal}
+
+La aproximaci\'on de \'angulos cortos puede ser interpretada como una familia de soluciones a la ecuaci\'on \ref{pendulo1} para bajas energ\'ias. es posible desarrollar aproximaciones similares para distintos rangos de valores iniciales, generando familias de soluciones para distintos reg\'imenes energ\'eticos. A continuaci\'on se presentan otros de estos reg\'imenes, tambi\'en expresables como \textit{fases}, para el p\'endulo no lineal:
+
+\begin{enumerate}
+\item Fase de bajas energ\'ias:
+
+Recordando que las energ\'ias cin\'etica y potencial para un p\'endulo en coordenadas polares $\left(r, \theta\right)$ se describen como:
+
+\begin{align}
+K &= \frac{1}{2}m\left(r^2\dot{\theta}^2\right)\\
+U &= mgr\left(\cos(\theta) - \cos(\theta_0)\right),
+\end{align}
+
+con $\theta_0$ un valor constante. Argumentando que $\theta$ es lo suficientemente pequeño, uno puede truncar la serie de potencias para $\cos(\theta)$ al aplicar ecuaciones de Euler-Lagrange. Esto nos brinda la ecuaci\'on de movimiento siguiente:
+
+\begin{equation}
+r \ddot{\theta} - g \theta = 0.
+\end{equation}
+
+\item Fase de altas energ\'ias:
+
+Para esta fase, s\'olo es necesario dejar la funci\'on seno como est\'a, resultando en la siguiente ecuaci\'on de movimiento:
+
+\begin{equation}
+r \ddot{\theta} - g \sin(\theta) = 0
+\end{equation}
+
+\end{enumerate}
+
+\subsection{Amortiguamiento en sistemas forzados y param\'etricos}
+
+Ahora, consideremos sistemas param\'etricos y amortiguados. Es decir, sistemas que incluyen el t\'ermino de fuerza descrito en la subsecci\'on anterior, junto con aquellos que tienen un movimiento regido por un oscilador param\'etrico.  Su ecuaci\'on de movimiento es la siguiente:
+
+
+\section{Par\'ametro de amortiguación}
+	\label{cap:exp}
+
+    Utilizando la biblioteca \textit{DifferentialEquations.jl} del lenguaje de programación Julia\cite{rackauckas2017differentialequations} se resolvi\'o num\'ericamente el sistema correspondiente a la ecuaci\'on \ref{ec1}, rest\'andole la velocidad obtenida el valor de $\Theta(t)$ correspondiente, siendo esta una funci\'on que sirve de cota superior para la soluci\'on del sistema, aplic\'andose a distintos valores de $\beta$ menores a cero, imponiendo de l\'imite de ejecuci\'on para el resolvedor la condici\'on de que $v \leq 0.997 c$, y se llleva a cabo un ajuste lineal a los resultados obtenidos:
+    
+\newpage
+\begin{figure}[h!]
+    \centering
+    \begin{tabular}{ccc}
+        \begin{subfigure}{0.3\linewidth}
+            \includegraphics[width=\linewidth]{betaneg_0_01_cota.png}
+            \caption{Resultados de $v-\Theta$ para $\beta = -0.01$}
+            \label{fig:beta1}
+        \end{subfigure}
+        &
+        \begin{subfigure}{0.3\linewidth}
+            \includegraphics[width=\linewidth]{betaneg_0_5_cota.png}
+            \caption{Resultados de $v-\Theta$ para $\beta = -0.5$}
+            \label{fig:beta05}
+        \end{subfigure}
+        &
+        \begin{subfigure}{0.3\linewidth}
+            \includegraphics[width=\linewidth]{betaneg_1_cota.png}
+            \caption{Resultados de $v-\Theta$ para $\beta = -0.01$}
+            \label{fig:beta001}
+        \end{subfigure}
+    \end{tabular}
+    \caption{Resultados para $v-\Theta$ para distintos valores de $\beta$}
+    \label{fig:all_betas}
+\end{figure}
+
+Esto nos indica una tendencia lineal para los valores de $\ln(v-\Theta)$, de tal manera que es inmediato concluir que la forma de $v-\Theta \propto \exp(at + b)$ cuando $\beta < 0$, donde el sistema diverge si se asigna el par\'ametro $\beta < 0$, concluyendo que el t\'ermino $\beta v$ equivale a una fuerza de fricci\'on.
+
+\section{Comparaciones experimentales para r\'egimen de bajas energ\'ias}
+	Se resolvi\'o num\'ericamente la ecuaci\'on amortiguada de Mathieu y la ecuaci\'on \ref{ec1}, y se calcul\'o la ra\'iz de la diferencia cuadr\'atica media entre ambas soluciones tanto para su \'angulo como para su velocidad angular $\left(RMSD(x), RMSD(y)\right)$, fijando la frecuencia a $\frac{1.4}{2\pi}\ Hz$. A continuaci\'on presento los resultados:
+	
+\begin{figure}[h!]
+    \centering
+            \includegraphics[width=0.45\linewidth]{../../CODIGOS/resultados_finales/DifLLE/DifLLE_tfinal_x_o_200_[0.2, 0.25, 0.3, 0.4]_f-1.4.png}
+    \caption{Evoluci\'on de $RMSD(x),\ RMSD(y)$ para $\beta =  \text{a) 0.2 b) 0.25 c) 0.3 d) 0.4}\ \times 10^{-6} \frac{Ns}{m}$}
+    \label{fig:all_deltaLE1}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering
+            \includegraphics[width=0.45\linewidth]{../../CODIGOS/resultados_finales/DifLLE/DifLLE_tfinal_x_o_200_[0.4, 0.45, 0.5, 0.6]_f-1.4.png}
+    \caption{Evoluci\'on de $RMSD(x),\ RMSD(y)$ para $\beta =  \text{a) 0.4 b) 0.45 c) 0.5 d) 0.6}\ \times 10^{-6} \frac{Ns}{m}$}
+    \label{fig:all_deltaLE2}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering
+            \includegraphics[width=0.45\linewidth]{../../CODIGOS/resultados_finales/DifLLE/DifLLE_tfinal_x_o_200_[0.8, 0.85, 0.9, 1.0]_f-1.4.png}
+    \caption{Evoluci\'on de $RMSD(x),\ RMSD(y)$  para $\beta =  \text{a) 0.8 b) 0.85 c) 0.9 d) 1.0}\ \times 10^{-6} \frac{Ns}{m}$}
+    \label{fig:all_deltaLE3}
+\end{figure}
+%	\subsubsection{Trabajo}	
+%	A continuaci\'on es posible apreciar los resultados para la integraci\'on num\'erica definida por la ecuaci\'on \ref{defvT}:
+\newpage
+
+En los resultados con la distribuci\'on de $RMSD$ m\'as baja obtenida es posible discenrir un pico en los valores de $RMSD(x)$, el cual coincide con valores menores a $\sqrt{6}$, como se aprecia en las siguientes im\'agenes:
+
+\begin{figure}[h!]
+    \centering
+    \begin{tabular}{cc}
+        \begin{subfigure}{0.3\linewidth}
+            \includegraphics[width=\linewidth]{../../CODIGOS/resultados_finales/DifLLE/DifLLE_tfinal_x_o_200_0.40_f-1.4.png}
+            \caption{Resultados de $RMSD(x), RMSD(y)$ para $\beta = 0.4$}
+            \label{fig:beta04rmsd}
+        \end{subfigure}
+        &
+        \begin{subfigure}{0.3\linewidth}
+            \includegraphics[width=\linewidth]{../../CODIGOS/resultados_finales/DifLLE/DifLLE_tfinal_x_o_200_0.60_f-1.4.png}
+            \caption{Resultados de $RMSD(x), RMSD(y)$ para $\beta = 0.6$}
+            \label{fig:beta06rmsd}
+        \end{subfigure}\\
+        \begin{subfigure}{0.3\linewidth}
+            \includegraphics[width=\linewidth]{../../CODIGOS/resultados_finales/DifLLE/DifLLE_tfinal_x_o_200_0.80_f-1.4.png}
+            \caption{Resultados de $RMSD(x), RMSD(y)$ para $\beta = 0.8$}
+            \label{fig:beta08rmsd}
+        \end{subfigure}
+        &
+        \begin{subfigure}{0.3\linewidth}
+            \includegraphics[width=\linewidth]{../../CODIGOS/resultados_finales/DifLLE/DifLLE_tfinal_x_o_200_1.0_f-1.4.png}
+            \caption{Resultados de $RMSD(x), RMSD(y)$ para $\beta = 1.0$}
+            \label{fig:beta1rmsd}
+        \end{subfigure}
+    \end{tabular}
+    \caption{Resultados de $RMSD(x), RMSD(y)$ usando distintos valores de $\beta$, acoplando valores l\'imite en $x_o = \pm \left[\sqrt{6}-0.25\right]$ (apreciables como l\'ineas verticales verdes)}
+    \label{fig:all_rmsd_cutoffs}
+\end{figure}
+
+\newpage
+
+Los resultados presentes en la figura \ref{fig:all_rmsd_cutoffs} parecen corroborar que la regi\'on donde se obtiene el menor $RMSD$ entre los \'angulos generados por la ecuaci\'on \ref{ec1} y la ecuaci\'on amortiguada de Mathieu se encuentra acotada por $\left(-\left[\sqrt{6}-0.25\right], \sqrt{6}-0.25\right)$.
+
+
+Seg\'un \cite{atkins2013dictionary}, el amortiguamiento se define como la perdida de energ\'ia en un sistema din\'amico generada mediante disipaci\'on. La disipaci\'on, como es descrita en \cite{strogatz2024nonlinear}, es cuantificable al observar t\'erminos de fuerza proporcionales a la velocidad del sistema. Las secciones siguientes servir\'an para brindar detalles importantes que permiten entender mejor la conexi\'on entre el comportamiento disipativo de un sistema y la geometr\'ia de su espacio fase.
+
+Consid\'erese que todas las posibles condiciones iniciales de posici\'on y velocidad para un sistema din\'amico generan una variedad n-dimensional. Al evaluar los cambios en su volumen respecto del tiempo, $\dot{\Theta}$, es posible deliberar la forma en la que este sistema puede evolucionar revisando un conjunto dado de condiciones iniciales de manera simult\'anea, de manera que si $\dot{\Theta} < 0$, el sistema sufre disipaci\'on. 
+
+\begin{theorem}
+	Para un sistema din\'amico en alg\'un volumen $\Theta$ del espacio fase de un campo vectorial $\textbf{f}$ de clase $\mathcal{C}^2$, se cumple que $\int_{\Theta} \nabla \cdot \textbf{f}\ dV = \dot{\Theta}$.
+\end{theorem}
+\begin{proof}
+Consideremos un volumen $\Theta(t)$ perteneciente a la imagen del espacio fase de alg\'un sistema $\dot{\textbf{x}}(t) = \textbf{f}\left(\textbf{x}(t)\right)$, acotado por una superficie cerrada $\Sigma(t)$, en adelante descrita como $\Sigma_0$. Luego de un periodo de tiempo de longitud infinitesimal $dt$, $\Sigma(t)$ se convierte en $\Sigma(t + dt)$, en adelante descrita como $\Sigma_1$, mientras que $\Theta$ se calcula al multiplicar el \'area $A$ recorrida por las condiciones iniciales en $\Theta$ por la longitud que recorren para llegar a $\Sigma_1$
+
+\begin{equation}
+\Theta(t + dt) = \Theta(t) + A\ d\ell.
+\label{cambioVol0}
+\end{equation} 
+
+Podemos obsevar que $d\ell = \textbf{f} \cdot \textbf{n}\ dt$, donde $\textbf{n}$ es un vector normal a un pedazo infinitesimal de \'area perteneciente a $\Sigma_1$. Al ser $A = \int_{\Sigma_1} dA$, podemos reescribir a \ref{cambioVol0} como:
+
+\begin{equation}
+\Theta(t + dt) = \Theta(t) + \int_{\Sigma_1} \textbf{f}\cdot \textbf{n}\ dt\ dA.
+\label{cambioVol}
+\end{equation} 
+
+Reordenando los t\'erminos de la ecuaci\'on \ref{cambioVol}, es posible obtener:
+
+\begin{equation}
+\dot{\Theta} = \int_{\Sigma_1} \textbf{f}\cdot \textbf{n}\ dA.
+\label{cambioVol2}
+\end{equation}
+
+Aplicando el teorema de la divergencia en la ecuaci\'on \ref{cambioVol2} obtenemos:
+
+\begin{equation}
+\dot{\Theta} = \int_{\Theta} \nabla \cdot \textbf{f}\ dV.
+\label{cambioVol3}
+\end{equation}
+
+\end{proof}
+
+La ecuaci\'on \ref{cambioVol3} nos permite evaluar los efectos disipativos cualitativamente, ya que, si $\int_{\Theta} \nabla \cdot \textbf{f}\ dV<0$, el sistema es disipativo. 
+
+\subsection{Formas de amortiguamiento viscoso}
+
+%\section{An\'alisis de energ\'ias}
+%	A continuaci\'on presento los resultados de la simulaci\'on de la energ\'ia total del sistema, para  distintas condiciones iniciales y par\'ametros fijos:
+%	
+%	\begin{figure}[h!]
+   % \centering
+   % \begin{tabular}{ccc}
+  %      \begin{subfigure}{0.3\linewidth}
+   %         \includegraphics[width=\linewidth]{../../CODIGOS/resultados_finales/Energias/Energias_[0.01, 1.0, 0.6693823626688489].png}
+      %      \caption{Resultados de $E(t)$ para $\beta = 0.01$}
+    %        \label{fig:beta0001}
+     %   \end{subfigure}
+     %   &
+     %   \begin{subfigure}{0.3\linewidth}
+     %       \includegraphics[width=\linewidth]{../../CODIGOS/resultados_finales/Energias/Energias_[0.05, 1.0, 0.6693823626688489].png}
+     %       \caption{Resultados de $E(t)$ para $\beta = 0.05$}
+     %       \label{fig:beta005}
+     %   \end{subfigure}
+     %   &
+     %   \begin{subfigure}{0.3\linewidth}
+     %       \includegraphics[width=\linewidth]{../../CODIGOS/resultados_finales/Energias/Energias_[0.1, 1.0, 0.6693823626688489].png}
+     %       \caption{Resultados de $E(t)$ para $\beta = 0.1$}
+     %       \label{fig:beta01}
+     %   \end{subfigure}
+ %   \end{tabular}
+ %   \caption{Evoluci\'on de $E(t)$, en a) 100 b) 500 c) 1000 d) 5000 segundos}
+ %   \label{fig:all_energies}
+%\end{figure}
+
+
+%\subsection{Obtenci\'on experimental de regiones de estabilidad en las soluciones para la ecuaci\'on \ref{ec1}}
+
+    \section{Comportamiento del par\'ametro $\beta$ en el espacio fase}
+    \label{sec:beta}
+    
+    Tenemos el espacio fase del sistema de ecuaciones \ref{espfase}, integrando seg\'un lo obtenido en \ref{cambioVol3} para deliberar las condiciones que generan amortiguaci\'on, obtenemos que:
+    
+    \begin{equation}
+    		\dot{\Theta} = -\beta \Theta
+    \end{equation}
+    Cuya soluci\'on es:
+    
+    \begin{equation}
+		\Theta(t) = \Theta(0)\exp(-\beta t)
+    \end{equation}
+    
+    Podemos notar que si $\beta>0$, el t\'ermino proporcional a $v$ es de amortiguaci\'on (las condiciones iniciales pertenecientes a $\Theta$ convergen a un punto), mientras que, si $\beta < 0$, el volumen diverge (las condiciones iniciales en $\Theta$ se alejan entre s\'i conforme $t\to \infty$). Podemos igualmente observar que la amortiguaci\'on est\'a regulada exclusivamente por $\beta$.
+    
+Es posible concluir, mediante lo expuesto anteriormente y utilizando la segunda ley de Newton para describir a $\ddot{x} = \frac{F}{m}$ en la ecuaci\'on \ref{ec1} que el par\'ametro $\beta v$ es interpretable f\'iscamente como una fuerza provocada por los efectos de fricci\'on en el sistema.
+
+Turyn \cite{turyn1993damped} analiza la ecuaci\'on de Mathieu amortiguada, de la forma
+
+\begin{equation}
+\ddot{x} + \beta \dot{x} + \left(\lambda + \omega \cos(2t)\right) x
+\label{matAm}
+\end{equation}
+
+con $\lambda = m^2 + a$, con $m \in \{1,2,3,\dots\}$. El autor desarrolla condiciones para $\omega,\ a$ como funciones de $m,\ \beta$ para $m \geq 2$, generando las ecuaciones
+
+\begin{equation}
+\centering
+\left \{\begin{split}
+\omega = 8m!\left(\left(m-1\right)!\frac{\beta}{4}\right)^{\frac{1}{m}}\\
+a = \frac{8}{m^2-1}\left(m!\left(m-1\right)!\frac{\beta}{4}\right)^{\frac{2}{m}} + \left(\frac{\beta}{2}\right)^2
+\end{split}\right.
+\end{equation}
+
+mientras que si $m = 1$, entonces $a = 0$. Este analisis cumple el objetivo de brindar las condiciones m\'inimas que debe de cumplir el par\'ametro $\omega$ para inducir inestabilidad cerca de $\lambda = m^2$. para cualquier $m \geq 1$. Al reparametrizar la ecuaci\'on de la manera siguiente
+
+\begin{equation}
+2 t = \Omega \tau - \frac{\pi}{2}
+\end{equation}
+
+con $\Omega \equiv 2 \pi f$, y utilizando la regla de la cadena, es posible transformar la ecuaci\'on \ref{matAm} en 
+\begin{equation}
+ \left(\frac{2}{\Omega}\right)^2 \frac{d^2 x}{d\tau^2} + \beta\frac{2}{\Omega} \frac{d x}{d\tau} + \left(\lambda + \omega \sin(\Omega \tau)\right)x = 0
+ \label{mathieuconomega}
+\end{equation}
+
+permitiendo as\'i acoplar la frecuencia al sistema. Las soluciones a la ecuaci\'on \ref{mathieuconomega} son comparadas con las soluciones a la ecuaci\'on \ref{ec1} y su aproximaci\'on lineal.

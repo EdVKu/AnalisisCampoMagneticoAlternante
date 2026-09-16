@@ -1,0 +1,765 @@
+\chapter{Marco Te\'orico}
+
+En este cap\'itulo se revisa el p\'endulo simple. Este fen\'omeno es modelado con una ecuaci\'on similar a la ecuaci\'on \ref{ec1}, con la distinci\'on de que la ecuaci\'on del p\'endulo simple no es dependiente del tiempo. Sin embargo, es posible modificarla, agregando una fuerza dependiente del tiempo, para poder obtener una ecuaci\'on que logre integrar la dependencia temporal vista en la linealizaci\'on de la ecuaci\'on \ref{ec1}. El fen\'omeno que modela a esta ecuaci\'on lleva el nombre de Oscilador Param\'etrico. Un tipo particular de Oscilador Param\'etrico est\'a descrito por una ecuaci\'on conocida como Ecuaci\'on de Mathieu. El sistema modelado por esta ecuaci\'on presenta no linealidad y sus par\'ametros fijos pueden asociarse a aquellos presentes en la ecuaci\'on \ref{ec1}. Se espera que el estudio de los par\'ametros fijos de la ecuaci\'on de Mathieu sirva para entender la estabilidad de las soluciones de la ecuaci\'on \ref{ec1}.
+
+%explicar el caos, cómo es posible que emerja 
+
+%incluir efectos de la amplitud modulante dependiente del tiempo.
+\section{El p\'endulo simple}
+
+El p\'endulo simple consiste en un sistema compuesto por un objeto masivo acoplado a un trozo de hilo u otro material que pueda mantener su longitud al someterse a la carga extra del objeto masivo, y que sea comparativamente mucho m\'as ligero que la carga, para as\'i poder ignorar su peso a la hora de obtener las ecuaciones de movimiento. Considerando estas simplificaciones y asumiendo que el movimiento es coplanar a alg\'un plano $z = t$ con t un valor constante, y con la suposici\'on de que $r$ tiene un valor constante, el sistema se rige por el Lagrangiano siguiente, descrito en coordenadas esf\'ericas (r,$\theta$)
+
+\begin{equation}
+	\mathcal{L}(\theta, \dot{\theta}) = \frac{1}{2}m r^2\dot{\theta}^2 - mgr(1-\cos(\theta)).
+	\label{pendulo0}
+\end{equation} 
+
+Aplicando ecuaciones Euler Lagrange, uno obtiene
+
+\begin{equation}
+	\ddot{\theta} + \frac{g}{r}\sin(\theta) = 0.
+\end{equation}
+
+Si, por ejemplo, queremos agregar un t\'ermino de fricci\'on con el aire, proporcional a la velocidad angular, a la ecuaci\'on de movimiento, y un t\'ermino de fuerza accionada proporcional a $\cos(\Omega t)$ obtenemos la ecuaci\'on
+
+\begin{equation}
+	\ddot{\theta} + \kappa\dot{\theta} + \frac{g}{r}\sin(\theta) + \omega^2 \cos(\Omega t)= 0.
+\label{pendulo1}
+\end{equation}
+
+A la ecuaci\'on \ref{pendulo1} se le conoce como \textit{ecuaci\'on del p\'endulo amortiguada y accionada}.
+
+\subsubsection{Formas de solucionar algunos casos particulares de la ecuaci\'on \ref{pendulo1}}
+
+\begin{itemize}
+\item Caso $\omega^2 = 0$:
+
+Para este caso, huelga recordar la aproximaci\'on de \'angulo corto $ \sin(\theta) \approx \theta$ (obtenida al truncar la serie de potencias hasta $\theta^3$), por lo que es posible resolver la ecuaci\'on \ref{pendulo1} al proponer la soluci\'on de la forma:
+
+\begin{equation}
+	\theta = A \exp(\lambda t).
+\label{sol1}
+\end{equation}
+
+La anterior soluci\'on nos deja con la siguiente ecuaci\'on algebr\'aica
+
+\begin{align}
+	\lambda^2 + \kappa \lambda + \frac{g}{r} &=0.\\
+\end{align}
+
+La cual nos brinda las posibles soluciones para $\lambda$:
+
+\begin{align}
+	\lambda_+ &= \frac{1}{2}\left(-\kappa + \sqrt{\kappa^2 - \frac{4g}{r}}\right)\\
+	\lambda_- &= \frac{1}{2}\left(-\kappa - \sqrt{\kappa^2 - \frac{4g}{r}}\right).\\
+\end{align}
+Donde el signo del discriminante nos permite deliberar el tipo de soluci\'on a observar para casos donde $\theta$ sea pequeña. Para $\kappa^2 > \frac{4g}{r}$ tenemos que $\lambda \in \mathbb{R}$, y la ecuaci\'on \ref{sol1} es:
+
+\begin{equation}
+	\theta = A_+ \exp\left(-\frac{1}{2}\left(\kappa - \sqrt{\kappa^2 - \frac{4g}{r}}\right) t\right) + A_- \exp\left(-\frac{1}{2}\left(\kappa + \sqrt{\kappa^2 - \frac{4g}{r}}\right) t\right).
+\end{equation}
+
+Al ser $g, r$ los valores de la longitud del p\'endulo y la gravedad (ambos positivos), se cumple que $\kappa^2-4\frac{g}{r}<\kappa^2$, y por consiguiente, que $\kappa - \sqrt{\kappa^2-\frac{g}{r}}>0$, por lo que, para esta ocasi\'on, obtuvimos una soluci\'on amortiguada que en algunas fuentes (vease \cite{chasnov2022scientific}) se le denomina la soluci\'on \textit{sobreamortiguada} del sistema.
+
+Cuando $\kappa^2 < \frac{4g}{r}$, $\lambda \in \mathbb{C}$, es decir, las soluciones son de la forma.
+
+\begin{equation}
+	\theta = A_+ \exp\left(-\frac{1}{2}\left(\kappa - i\sqrt{\frac{4g}{r} - \kappa^2}\right) t\right) + A_- \exp\left(-\frac{1}{2}\left(\kappa + i\sqrt{\frac{4g}{r} - \kappa^2}\right) t\right),
+\end{equation}
+
+donde $i \in \mathbb{C}$ es tal que $i^{4n+2} = -1\ \forall\ n \in \mathbb{Z}$. Ahora, si $\kappa  < 0$ la soluci\'on diverge, lo cual provoca que se invalide la aproximaci\'on de \'angulos cortos necesaria para calcular la soluci\'on descrita para $\theta$, lo que permite concluir que $\kappa > 0$ para que la soluci\'on presente se mantenga en el rango requerido para validar la aproximaci\'on de \'angulos cortos. Si $\kappa = 0$, la soluci\'on se reduce a:
+
+\begin{equation}
+	\theta = A_+ \exp\left(\frac{1}{2}\left(i\sqrt{\frac{4g}{r}}\right) t\right) + A_- \exp\left(-\frac{1}{2}\left(i\sqrt{\frac{4g}{r}}\right) t\right),
+\end{equation}
+
+Lo que indica que el \'angulo cambia de manera peri\'odica si no existen fuerzas de fricci\'on, lo cual concuerda con lo observado experimentalmente para \'angulos cortos.
+
+\item Caso $\omega^2 \neq 0,\ \kappa \neq 0$:
+
+Para la ecuaci\'on:
+
+\begin{equation}
+	\ddot{\theta} + \kappa\dot{\theta} + \frac{g}{r}\sin(\theta) + \omega^2 \cos(\Omega t)= 0,
+\end{equation}
+
+es posible generar un cambio de variable
+
+\begin{equation}
+	\begin{cases}
+		\dot{\theta} = \beta \\
+		\dot{\beta} = - \left(\kappa \beta + \frac{g}{r}\sin(\theta) + \omega^2 \cos(\Omega t)\right),
+	\end{cases}
+\end{equation}
+
+lo cual nos permite crear un espacio fase bidimensional, cuyas soluciones pueden ser resueltas num\'ericamente. 
+
+\end{itemize}
+
+
+\subsection{Aproximaci\'on de \'angulos pequeños vs r\'egimen no lineal}
+
+Para poder argumentar la validez de la aproximaci\'on de \'angulos pequeños, vale la pena observar la expansi\'on en serie de MacLaurin de la funci\'on seno:
+
+\begin{equation}
+\sin(x) = \sum_{n=0}^{\infty} \frac{\left(-1\right)^{n}}{\left(2n + 1\right)!}x^{2n + 1}.
+\end{equation}
+
+Uno puede percatarse que, al ser una serie infinita, es posible acotar el dominio de la funci\'on seno de tal manera que permite el truncamiento de la serie hasta donde sea conveniente para el an\'alisis. As\'i, eligiendo un mapeo $x \to x\epsilon$ de manera que $\epsilon^n \to 0\ n \geq 2,\ \epsilon = 1$, efectivamente acotando a $x$, es posible truncar la funci\'on seno. Este truncamiento hasta primer orden se le conoce como \textit{Aproximaci\'on de \'Angulos Pequeños}. 
+
+\section{Osciladores Param\'etricos}
+
+\subsection{Definiciones y tipos de osciladores param\'etricos}
+Consid\'erese un p\'endulo sometido a un movimiento arbitrario generado por el pivote que lo sostiene. Este fen\'omeno forma parte de una familia de sistemas conocidos como \textit{P\'endulos param\'etricos}, debido a que existe un movimiento regulado por par\'ametros dependientes del tiempo, y el movimiento al que se somete el pivote se le conoce como \textit{excitaci\'on param\'etrica}. 
+Considere que la excitaci\'on param\'etrica descrita para el pivote modifica la fuerza generada por la gravedad de la manera siguiente
+
+\begin{equation}
+g(t) = g_0 + \beta(t).
+\end{equation}
+
+La aproximaci\'on de \'angulos cortos para el caso de amortiguaci\'on nula se vuelve
+
+\begin{equation}
+\ddot{\theta} + \frac{g(t)}{r}\theta = 0.
+\label{ecparam}
+\end{equation}
+
+\section{Ecuaciones cl\'asicas de osciladores param\'etricos} 
+\subsection{Ecuaci\'on de Mathieu}
+
+Analizaremos el caso particular donde:
+
+\begin{equation}
+g(t) = g_0 + \varphi \cos\left(2\pi\Omega t\right),
+\end{equation}
+
+es decir, el movimiento del pivote es peri\'odico. Sustituyendo en la ecuaci\'on \ref{ecparam} obtenemos
+
+\begin{equation}
+\ddot{\theta} + \frac{g}{r}\left(a + h\cos\left(2\pi\Omega t\right)\right)\theta = 0,
+\label{mathieu}
+\end{equation}
+
+definiendo a $g_0=ga$ y $h = \frac{\varphi}{g}>0$. La ecuaci\'on \ref{mathieu}, se le conoce como \textit{Ecuaci\'on de Mathieu} \cite{Rothman2006}.
+
+Es posible modular los par\'ametros $a, \varphi$ de la ecuaci\'on \ref{mathieu} para generar tanto soluciones inestables como soluciones estables para todo t. Utilizando teor\'ia de perturbaci\'on es posible encontrar las fronteras para las regiones en el espacio de configuraciones $(a, \varphi)$ para generar soluciones inestables para la ecuaci\'on \ref{mathieu} \cite{bender2013advanced}.
+
+La ecuaci\'on \ref{mathieu} tiene dos particularidades que se explotar\'an para trabajar con la estabilidad de sus soluciones:
+
+\begin{enumerate}
+	\item Es peri\'odica (cualquier soluci\'on en $\theta(t)$ tambi\'en es soluci\'on en $\theta(t + T)$), siendo $T = \frac{1}{\Omega}$
+	\item Es de segundo orden, y lineal
+\end{enumerate}
+
+El punto 2 nos indica que es posible encontrar una soluci\'on compuesta de una combinaci\'on lineal de dos funciones, de la forma
+
+\begin{equation}
+	\theta(t) = A \theta_1(t) + B\theta_2(t),
+	\label{decomp1}
+\end{equation}
+
+donde $\theta_1, \theta_2$ son peri\'odicas. Por tanto, $\theta_1(t + T)$ y $\theta_2(t + T)$ son soluciones que pueden ser tambi\'en descritas como combinaciones lineales de funciones siguiendo la misma estructura. Es decir, que
+
+\begin{equation}
+	\begin{cases}
+		\theta_1 (t + T) = \alpha\theta_1(t) + \beta\theta_2(t)\\
+		\theta_2(t + T) = \gamma\theta_1(t) + \delta\theta_2(t).
+	\end{cases}
+	\label{decomp2}
+\end{equation}
+
+Las ecuaciones \ref{decomp1} y \ref{decomp2} nos permiten generar una descripci\'on para $\theta(t + T)$, en t\'erminos de sus componentes $\theta_1(t), \theta_2(t)$
+
+\begin{equation}
+	\theta(t + T) = \left(A\alpha + B\gamma\right) \theta_1(t) + \left(A\beta + B\delta\right)  \theta_2(t).
+	\label{functheta0}
+\end{equation}
+
+Definamos $X,\ Y$ como
+
+\begin{equation}
+	\begin{cases}
+		X = A\alpha + B\gamma\\
+		Y = A\beta + B\delta
+	\end{cases}.
+	\label{decomp3}
+\end{equation}
+
+Esto nos permite describir el sistema presente en \ref{decomp3} como
+
+\begin{equation}
+ \begin{bmatrix} X \\ Y \end{bmatrix}
+ =
+  \begin{bmatrix}
+   \alpha & \gamma \\ 
+   \beta & \delta
+   \end{bmatrix}
+   \begin{bmatrix} A \\ B \end{bmatrix}.
+   \label{matriz}
+\end{equation}
+
+La descripci\'on presente en \ref{matriz} nos permite elegir a $(A, B)$ como vector propio de la matriz correspondiente, garantizando que $X = \tau A,\ Y = \tau B$, con $\tau$ uno de los valores propios de la matriz asociada al sistema \ref{matriz}. Sustituyendo en la ecuaci\'on \ref{functheta0} se puede describir a $\theta(t + T)$ como:
+
+\begin{equation}
+	\theta(t + T) = \tau \theta(t),
+	\label{functheta1}
+\end{equation}
+
+con los siguientes valores a elegir para $\tau$:
+
+\begin{equation}
+\begin{cases}
+\tau_1 = \frac{(\alpha + \delta) + \sqrt{(\alpha - \delta)^2 +4 \gamma\beta}}{2}\\
+\tau_2 = \frac{(\alpha + \delta) - \sqrt{(\alpha - \delta)^2 +4 \gamma\beta}}{2}
+\end{cases}.
+\end{equation}
+
+La ecuaci\'on \ref{functheta1} nos permite describir a $\theta$ de la siguiente, manera, induciendo el par\'ametro $ 2 \pi \xi = \ln( \tau)$:
+
+\begin{equation}
+	\theta(t) = \exp(2\pi \xi) \psi(t),
+\end{equation}
+
+con $\psi(t)$ una funci\'on peri\'odica de periodo T. Notemos que la estabilidad de la soluci\'on depende del valor de $\Re(\xi)$. Cuando este  par\'ametro es positivo, la soluci\'on es \textit{inestable}, porque $\theta$ diverge en el l\'imite $t \to \infty$, mientras que si no lo es, la soluci\'on es \textit{estable}, porque $\theta$ converge a cero en el l\'imite $t \to \infty$.
+
+La ecuaci\'on \ref{mathieu} presenta simetr\'ia en la traslaci\'on $t \to -t$, por lo que s\'olo es posible garantizar la estabilidad cuando $\Re(\xi) = 0$. Esto garantiza que las soluciones son peri\'odicas, con amplitud constante respecto del tiempo. 
+
+\subsubsection{Fronteras de estabilidad para la ecuaci\'on \ref{mathieu}}
+
+Se buscan aproximaciones para obtener las regiones donde se lleva a cabo una transici\'on de las soluciones, de estable a inestable, en el plano $\left(a, \varphi \right)$, en adelante referidas como \textit{fronteras de estabilidad}. 
+
+\begin{enumerate}
+	\item \textit{Revisi\'on perturbativa de soluciones estables}: Sea $a > 0$. Consideremos una expansi\'on perturbativa para $\theta$
+	
+	\begin{equation}
+		\theta(t) = \theta_0(t) + \varphi \theta_1(t) + \varphi^2 \theta_2(t) + \dots.
+		\label{expansion}
+	\end{equation}
+	
+	Sustituyendo \ref{expansion} en \ref{mathieu} se obtienen las ecuaciones:
+	\begin{equation}
+	\begin{cases}
+		\varphi^0: \ddot{\theta_0} + \frac{g}{r} a \theta_0 = 0\\
+		\varphi^1:\ddot{\theta_1} + \frac{g}{r} a \theta_1 = -2 \frac{g}{r} \cos\left(2\pi\Omega t\right)\theta_0\\
+		\varphi^2:\ddot{\theta_2} + \frac{g}{r}a \theta_2 = -2\frac{g}{r}\cos\left(2\pi \Omega t\right)\theta_1\\
+		\dots
+	\end{cases}.
+	\label{ecsphi}
+	\end{equation}
+	
+	Observamos que la soluci\'on para $\theta$ diverge si $a \neq 0$, por lo que para $a > 0$, tenemos que
+	
+	\begin{equation}
+	\theta_0(t) = A \exp\left( i \sqrt{\frac{g}{r}a} t\right) + A \exp\left(-i\sqrt{\frac{g}{r}a} t\right).
+	\label{soltheta0}
+	\end{equation}
+	
+	Utilizando la relaci\'on $2 \cos\left(bt\right) = \exp\left(i b t\right) + \exp\left(- i b t\right)$, es posible obtener una expresi\'on para la ecuaci\'on inducida por $\varphi^2$:
+	\begin{equation}
+	\begin{aligned}
+	\ddot{\theta}_1 + \frac{g}{r} a \theta_1 = -2 \frac{Ag}{r} \Bigg[ 
+		&\exp\left(i (\sqrt{\frac{g}{r}a} + 2\pi \Omega) t\right) + 
+		\exp\left(-i (\sqrt{\frac{g}{r}a} - 2\pi \Omega) t\right) \\
+		&+ \exp\left(i (\sqrt{\frac{g}{r}a} - 2\pi \Omega) t\right) + 
+		\exp\left(-i (\sqrt{\frac{g}{r}a} + 2\pi \Omega) t\right) \Bigg]
+	\end{aligned}.
+	\label{soltheta1}
+	\end{equation}	
+	Notamos que, para que $\theta_1$ se convierta en una soluci\'on divergente (es decir, que sea posible recuperar la relaci\'on $2 \cos\left(b t\right) = \exp\left(i b t\right) + \exp\left(- i b t\right)$), se tiene que cumplir la condici\'on $a = \left(\frac{r}{g}\pi \Omega\right)^2$. Este proceso puede ser repetido para \'ordenes de perturbaci\'on arbitrariamente grandes, dando como resultado que siempre es posible obtener soluciones divergentes para el en\'esimo orden de perturbaci\'on siempre y cuando se cumpla:
+	
+	\begin{equation}
+		\frac{g}{r}a \in \left(n\pi \Omega\right)^2\ \forall\ n \in \mathbb{N},\ n\geq 1.
+		\label{reso}
+	\end{equation}
+	
+	Es posible, mediante el cambio de variable $\frac{g}{r}a = \Omega_0^2$, $2 \pi \Omega = \Omega_p$, obtener que la condici\'on descrita por \ref{reso} se puede reescribir como $\Omega_p = \frac{2 \Omega_0}{n},\ n \in \{1,2,3,\dots\}$. Esta condici\'on da pie al fen\'omeno de \textit{resonancia param\'etrica} \cite{goldstein19801}.
+	
+	Esto nos indica que siempre y cuando, para la expansi\'on perturbativa de $\theta$, se cumpla que $\frac{g}{r}a \not \in \left(n\pi \Omega\right)^2$, es posible garantizar que la soluci\'on es inestable. Ahora, es necesario saber para qu\'e otros valores de $\frac{g}{r}a$ se mantiene la condici\'on de inestabilidad, as\'i como para qu\'e valores de $\frac{g}{r}a$ se presenta una transici\'on entre estabilidad e inestabilidad.
+	\item{Revisi\'on perturbativa para soluciones de $a$ cercanas a $\left(\pi \Omega\right)^2$}:
+	Empezaremos asumiendo que $a$ es una serie de potencias en $\varphi$:
+	
+	\begin{equation}
+		a = \frac{r}{g}\left(\left(\pi \Omega\right)^2 + a_1 \varphi + O(\varphi^2)\right).
+	\end{equation}
+	
+	Sustituyendo en \ref{mathieu} obtenemos lo siguiente:
+	
+	\begin{equation}
+		\ddot{\theta} + \frac{g}{r}\left( \left(\pi \Omega\right)^2 + \left(a_1 + \frac{\cos\left(2\pi\Omega t\right)}{g}\right) \varphi + a_2 \varphi^2 + \dots \right)\theta= 0.
+		\label{frontera}
+	\end{equation}
+	
+	Ahora, aplicando una expansi\'on de escala m\'ultiple para $\theta$ para la ecuaci\'on \ref{frontera}, de la forma
+	
+	\begin{equation}
+		\theta(t) = f_0(t, \tau) + \varphi f_1(t, \tau) + \varphi^2 f_2(t, \tau) + \dots,
+	\end{equation}
+	
+	siendo $\tau = \varphi t$. Esto resulta en las siguientes ecuaciones para la expansi\'on perturbativa en potencias de $\varphi$:
+
+	\begin{equation}
+	\begin{cases}
+		\varphi^0: \partial_t^2 f_0 + f_0\left(\pi \Omega\right)^2 = 0\\
+		\varphi^1: \partial_t^2 f_1 + f_1\left(\pi \Omega\right)^2 = -\left(a_1 + 2\cos\left(2 \pi \Omega t\right)\right) f_0 - 2 \frac{\partial^2 f_0}{\partial t \partial \tau}\\
+		\dots
+	\end{cases},
+	\label{ecsphi2}
+	\end{equation}	
+	
+para el t\'ermino $\varphi^0$, la soluci\'on es $f_0 = F(\tau) \exp\left(i \pi \Omega t\right) + F^{\ast}(\tau) \exp\left(-i \pi \Omega t\right)$. Al sustituir en \ref{ecsphi2}, para el t\'ermino proporcional a $\varphi^1$, se obtiene
+	\begin{equation}
+	\begin{aligned}
+	\frac{\partial^2 f_1}{\partial t^2} + f_1 \left(\pi \Omega\right)^2 = -\left[a_1 F + 2i\Omega \pi F' + F^{\ast} \right] \exp\left(i \pi \Omega t\right) - F\exp\left(i 3 \pi \Omega t\right) \\
+	- \left(F + 2 i \pi \Omega F^{\ast'} + F^{\ast} a_1\right) \exp\left(- i\pi\Omega t\right) + F^{\ast}\exp\left(- i3\pi\Omega t\right)
+	\end{aligned},
+	\end{equation}
+	
+	donde podemos concluir que la soluci\'on diverge cuando:
+	\begin{equation}
+	\begin{cases}
+		i F^{\ast '} = \frac{1}{2 \pi \Omega} \left(F + F^{\ast} a_1\right)\\
+		i F' = -\frac{1}{2 \pi \Omega} \left(Fa_1 + F^{\ast}\right)
+	\end{cases}.
+	\end{equation}
+	
+	Modificando el sistema al descomponer $F(\tau)$ en componentes real e imaginario de la forma:
+	\begin{equation}
+		F(\tau) = F_r(\tau) + i F_j(\tau)
+	\end{equation}
+	
+	podemos concluir que la soluci\'on diverge cuando las ecuaciones para $F_r$ y $F_j$ son:
+	\begin{equation}
+	\begin{cases}
+		F_r'(\tau) = \frac{F_j}{2\pi \Omega}\left(1-a_1\right)\\
+		F_j'(\tau) = \frac{F_r}{2\pi \Omega}\left(1+a_1\right).
+	\end{cases}
+	\end{equation}
+	
+	Es posible concluir que la parte real de F sigue la ecuaci\'on diferencial
+	
+	\begin{equation}
+		F_r"(\tau) = \frac{F_r}{\left(2 \pi \Omega\right)^2}\left(1-a_1^2\right)
+	\end{equation}
+	
+	que nos indica que
+	
+	\begin{equation}
+		F_r(\tau) = F_o \exp\left(\pm \frac{\sqrt{1-a_1^2}}{\left(2 \pi \Omega\right)} \tau\right).
+	\end{equation}
+	
+	Por lo tanto, las soluciones que inducen inestabilidad en la forma de crecimiento monotonico y no acotado ocurren para el caso donde  $a_1 \in (-1,1)$, y para obtener soluciones estables debe cumplirse que $a_1 \in\ )-1,1($ concluyendo as\'i que la frontera de estabilidad cercana a $\varphi = 0$ existe cuando $a_1 = \pm 1$. Por tanto, la expansi\'on en series de $a$ en la vecindad cercana a $\varphi = 0$ es
+	
+	\begin{equation}
+		a = \frac{r}{g}\left((\pi \Omega)^2 \pm \varphi + O(\varphi^2)\right).
+		\label{exporden2}
+	\end{equation}
+	Es decir, que para segundo orden la frontera de estabilidad consiste de dos rectas a $\frac{\pi}{2}$ radianes  y $-\frac{\pi}{2}$ radianes del eje a en el espacio $(a, \varphi)$. 	
+\end{enumerate}
+Es posible continuar este proceso para \'ordenes mayores o iguales a $\varphi^2$, pero el an\'alisis se va a truncar hasta este punto, por brevedad.
+
+\subsection{Ecuaci\'on de Mathieu amortiguada}
+
+La ecuaci\'on de Mathieu amortiguada, como su nombre lo indica, es una modificaci\'on a la ecuaci\'on de Mathieu con un t\'ermino de amortiguamiento acoplado, dando origen a la ecuaci\'on
+
+\begin{equation}
+\ddot{x} + \beta \dot{x} + \left(\lambda + \omega_o^2 \cos(2t)\right) x.
+\label{matAm}
+\end{equation}
+
+Se propone utilizar $\lambda = \omega_o^2$ para reducir la dimensionalidad del sistema, resultando en
+
+\begin{equation}
+\ddot{x} + \beta \dot{x} + \left(1 +  \cos(2t)\right) \omega_o^2 x.
+\label{matAm2}
+\end{equation}
+
+Al reparametrizar la ecuaci\'on de la manera siguiente
+
+\begin{equation}
+2 t = \Omega \tau - \frac{\pi}{2}
+\end{equation}
+
+con $\Omega \equiv 2 \pi f$, y utilizando la regla de la cadena, es posible transformar la ecuaci\'on \ref{matAm} en 
+\begin{equation}
+ \left(\frac{2}{\Omega}\right)^2 \frac{d^2 x}{d\tau^2} + \beta\frac{2}{\Omega} \frac{d x}{d\tau} + \left(1 +  \sin(\Omega \tau)\right)\omega_o^2  = 0
+ \label{mathieuconomega}
+\end{equation}
+
+permitiendo as\'i acoplar la frecuencia al sistema, pudiendo generar el sistema de ecuaciones siguiente
+
+\begin{equation}
+    \centering
+\left\{\begin{split}
+\frac{dx}{d\tau}&=\frac{\Omega}{2}v \\
+\frac{dv}{d\tau} &= -\frac{\Omega}{2}\left(\beta v + \left(1 + \sin(t) \right)\omega_o^2 x\right) \\ 
+\frac{dt}{d\tau} &= \frac{\Omega}{2}
+\end{split}\right.
+\label{espfaseMat}
+\end{equation}
+
+En general, las soluciones num\'ericas a la ecuaci\'on \ref{mathieuconomega} son comparadas con las soluciones a la ecuaci\'on \ref{ec1} y su aproximaci\'on lineal.
+
+\section{Amortiguamiento en sistemas din\'amicos}
+
+Para la evaluaci\'on de sistemas de una dimensi\'on, es posible evaluar la presencia de amortiguamiento viscoso partiendo de una fuerza proporcional a la velocidad de movimiento siguiente:
+
+\begin{equation}
+	F = w\dot{s}
+\end{equation}
+
+generando de esta forma la ecuaci\'on de movimiento para un resorte amortiguado (o cualquier sistema que tenga una fuerza restitutiva que dependa de la posici\'on)
+
+\begin{equation}
+m\ddot{s} + w\dot{s} + ks = 0.
+\label{ecamortiguamientoviscoso}
+\end{equation}
+
+La ecuaci\'on \ref{ecamortiguamientoviscoso} es soluble al proponer la familia de funciones de la forma $s(t) = A\exp(\xi t)$, permitiendo generar la ecuaci\'on algebr\'aica para resolver los posibles valores de $\xi$, los cuales son:
+
+\begin{equation}
+\xi_{1,2} = \frac{-w}{2m} \pm \sqrt{\left(\frac{w}{2m}\right)^2 - \frac{k}{m}}.
+\label{xi12}
+\end{equation}
+
+La presencia de dos posibles soluciones v\'alidas para $\xi$ nos indica que la soluci\'on incluir\'a una superposici\'on de las funciones propuestas, de la siguiente forma:
+
+\begin{equation}
+s(t) = A_1 \exp(\xi_1 t) + A_2\exp(\xi_2 t)
+\label{solamortiguamientogral}
+\end{equation}
+
+donde $A_1, A_2$ son obtenibles mediante la propoisic\'on de condiciones iniciales pertinentes a lo que se busque modelar.
+
+Ahora, notemos que es posible ajustar el par\'ametro $w$ en \ref{solamortiguamientogral} para que s\'olo haya un posible valor para $\xi$. Esto ocurre cuando se cumple la condici\'on:
+
+\begin{equation}
+	w_c = 2\sqrt{km}.
+	\label{amortcritico}
+\end{equation}
+
+La relaci\'on \ref{amortcritico} define al par\'ametro de \textit{amortiguamiento cr\'itico} para estos sistemas. Es posible describir a $w$ en relaci\'on a $w_c$ con la relaci\'on:
+
+\begin{equation}
+\nu = \frac{w}{w_c}
+\end{equation}
+
+que nos perimite reescribir a \ref{xi12} como:
+
+\begin{equation}
+\xi_{1,2} = \left(-\nu \pm \sqrt{\nu^2 -1}\right)\frac{w_c}{2m}.
+\end{equation}
+
+\subsection{Influencia en la estabilidad y la amplitud}
+
+El cambio de variable observado anteriormente no solamente permite simplificar la notaci\'on, el valor del par\'ametro de orden $\nu$ impacta en el tipo de soluciones que podremos observar. Para el caso trivial $\nu = 0$, el sistema carece de amortiguaci\'on, pero cuando se asume que $\nu \neq 0$, distintos sistemas pueden surgir \cite{rao2012vibrations}:
+
+\begin{enumerate}
+\item $\nu < 1$: 
+
+Este sistema es conocido como \textit{sistema no amortiguado}, teniendo de soluciones para $\xi$ los siguientes valores:
+
+\begin{equation}
+\xi_{1,2} = \left(-\nu \pm i\sqrt{1-\nu^2}\right)\frac{w_c}{2m}.
+\end{equation}
+
+Esto afecta a las soluciones para $s(t)$ de dos maneras cr\'iticas. Por un lado, al ser $\xi_{1,2} \in \mathbb{C}$ con coeficientes tanto reales como puramente imaginarios, las soluciones oscilan (usando la equivalencia $\exp(i at) = \cos(at) + i \sin(at)$) y por el otro, reducen exponencialmente su valor. 
+
+
+\item $\nu = 1$:
+
+Este sistema es conocido como \textit{sistema cr\'iticamente amortiguado}. Para este caso s\'olo es posible obtener una soluci\'on para $\xi$:
+
+\begin{equation}
+\xi = \left(-\nu\right)\frac{w_c}{2m}.
+\end{equation}
+
+Al ser una ra\'iz doble la soluci\'on para $s(t)$ se convierte en:
+
+ \begin{equation}
+ \left(A_1 + A_2 t\right) \exp(\xi t).
+ \end{equation}
+
+\item $\nu > 1$:
+
+Este sistema es conocido como \textit{sistema sobreamortiguado}. Para este caso, las soluciones de $\xi$ son de la forma:
+
+\begin{equation}
+\xi_{1,2} = \left(-\nu \pm \sqrt{\nu^2-1}\right)\frac{w_c}{2m}.
+\end{equation}
+
+Huelga notar que sin importar los valores particulares de $\xi_{1,2}$, sus valores son negativos. Esto indica que la soluci\'on general para $s(t)$ converge a cero. 
+\end{enumerate}
+
+\section{M\'etodos anal\'iticos y M\'etodos Num\'ericos}
+
+El estudio de soluciones ca\'oticas a sistemas regidos por oscilaciones se ha estudiado en trabajos como el de Gitterman \cite{gitterman2010chaotic}. En \'el, el autor presenta algunos resultados que permiten brindar cimientos para el estudio sistematico del sistema generado por la ecuaci\'on \ref{ec1}.
+
+Consideremos la ecuaci\'on
+
+\begin{equation}
+	\ddot{\phi} + \alpha \dot{\phi} + \sin(\phi) = f \sin(\Omega t)
+	\label{gitterman1}
+\end{equation}
+
+donde la frecuencia $\Omega$ est\'a normalizada respecto a la frecuencia linealizada $\omega_o$, y el tiempo $t$ est\'a normalizado respecto a $\omega_o^{-1}$. Observamos que la ecuaci\'on \ref{gitterman1} tiene tres par\'ametros:
+
+\begin{enumerate}
+\item La fuerza de amortiguamiento $\alpha$
+\item La amplitud del campo externo $f$
+\item La frecuencia del campo externo $\Omega$
+\end{enumerate}
+
+Gitterman describe dos condiciones para la existencia de caos, la no linealidad de la ecuaci\'on y la presencia de por lo menos tres par\'ametros, ambas condiciones se cumplen en \ref{gitterman1}, observando que es posible descomponerla en tres ecuaciones de primer orden
+
+\begin{equation}
+	\begin{cases}
+	\dot{x} = w\\
+	\dot{w} = -\left( \alpha w + \sin(x) - f \sin(\theta)\right)\\
+	\dot{\theta} = \Omega
+	\end{cases}
+\end{equation}
+
+tomando a $\theta = \Omega t$. 
+
+\subsection{Impacto en soluciones ca\'oticas de los par\'ametros fijos}
+
+Por lo anteriormente explicado, la existencia de soluciones ca\'oticas en el sistema descrito por \ref{gitterman1} depende de la magnitud de $f$ y $\alpha$. Para un valor de $\alpha$ lo suficientemente alto o un valor de $f$ lo suficientemente bajo, las soluciones convergen por distintas razones. Para la primera situaci\'on, la dimensionalidad del sistema pasa a ser de orden 2, mientras que para la segunda, se presentan oscilaciones en el regimen de amplitudes bajas donde es posible linearizar el t\'ermino sinusoidal.
+
+\subsubsection{Caso particular: presencia de dos campos peri\'odicos}
+
+Retomando lo visto en la secci\'on anterior, los p\'endulos sujetos a campos externos que oscilan (tal cono se ve en la ecuaci\'on \ref{gitterman1}) exhiben comportamiento ca\'otico para algunos par\'ametros externos. Tambi\'en es posible, como veremos a continuaci\'on, que al agregar una perturbaci\'on peri\'odica de baja amplpitud sea posible controlar la tendencia al caos de las soluciones. Consid\'erese la ecuaci\'on
+
+\begin{equation}
+\ddot{\phi} + \alpha \dot{\phi} + \sin(\phi) = A_1 \sin(\Omega_1 t) + A_2 \sin(\Omega_2 t).
+\label{gitterman2}
+\end{equation}
+
+Se han llevado a cabo c\'alculos num\'ericos \cite{ref48Gitterman} que permitieron concluir que, teniendo a $\alpha = 0.7,\ \Omega_1 = 0.25 $ fijos, se presenta comportamiento ca\'otico para $A_1 = 1.75,\ A_2 = 0$ y para $\Omega_2 = 0.1,\ A_2 = 0.0125$. Este movimiento es sustituido por rotaciones peri\'odicas cuando $A_2= 1$. 
+
+Si se acopla una fuerza constante $a$ a la ecuaci\'on \ref{gitterman2}, la presencia de caos vuelve, fijando a $a=0.905,\ A_2 = 0$. teniendo coeficientes de Lyapunov menores o iguales a $0.04$, aproximadamente \cite{ref49Gitterman}. Ahora pues, si $A_2 = 0.0125$, es posible observar coeficientes de Lyapunov negativos para ciertos valores de $\frac{\Omega_2}{\Omega_1}$, indicando que las soluciones que presentan esos reg\'imenes de frecuencia para los campos peri\'odicos son no ca\'oticos. 
+
+\subsubsection{Dependencia de frecuencia $\Omega$ para el control de soluciones ca\'oticas}
+
+En la ecuaci\'on \ref{gitterman1} existen tres par\'ametros con dimensi\'on de tiempo inverso:
+
+\begin{itemize}
+\item La frecuencia $\omega_o$ para pequeñas oscilaciones
+\item La frecuencia $\Omega$
+\item El coeficiente de amortiguamiento $\alpha$
+\end{itemize}
+
+Para inducir soluciones ca\'oticas, $\Omega$ debe ser menor a $\omega_o$. Si se busca adimensionalizar el sistema, entonces $\omega_o = 1$, por lo que $\Omega < 1$ para casos adimensionales. Esto ocurre debido a que $\Omega$ tiene que acercarse a la frecuencia caracter\'istica del p\'endulo, que se vuelve menor a $\omega_o$ debido a efectos no lineales. Al realizarse an\'alisis num\'ericos a \ref{gitterman1} \cite{ref40gitterman}, se puede concluir que si $f$ es mayor que el valor que permite rotaciones para el p\'endulo, el movimiento es una combinaci\'on de rotaciones a favor y en contra de las manecillas del reloj entre las cuales el p\'endulo se somete a oscilaciones amortiguadas, lo cual conduce a un estado de caos debido a la sensibilidad a condiciones iniciales que se presenta. Averiguar el valor $\Omega_{min}$ donde a\'un existe el caos es dif\'icil, pero algunos an\'alisis \cite{ref41gitterman} indican que $\Omega_{min} \approx \alpha$, y la regi\'on ca\'otica se extiende hasta $\Omega \ll 1$ \ref{ref40gitterman}. 
+
+Para el caso contrario, donde $\Omega \gg 1$, y con par\'ametros $\alpha = 0.2,\ \Omega = 2$ en la ecuaci\'on \ref{gitterman1}, las oscilaciones cerca de la posici\'on hacia arriba han sido encontradas, sin exponer reg\'imenes ca\'oticos lejos de la condici\'on de resonancia $\Omega = 1$ \cite{ref51Gitterman}.
+
+La soluci\'on estacionaria para \ref{gitterman1} es:
+
+\begin{equation}
+\phi(t) = A_1\cos\left(\theta_1\right) + A_3\cos\left(\theta_3\right) + A_5\cos\left(\theta_5\right) + \dots \quad \theta_j = j \omega t- \alpha_j \quad 0 < \alpha_j < \pi.
+\label{solestacionaria}
+\end{equation}
+
+El coeficiente $A_1$ aumenta fon $f$, y cuando $f > 8.77,\ A_1 > 2.425$, el cual se acerca al primer cero de la funci\'on de Bessel $J_0(A_1)$. Para esta condici\'on se rompe la simetr\'ia respecto de $\phi \to - \phi$, y la soluci\'on presente en \ref{solestacionaria} se transforma en la soluci\'on de ruptura de simetr\'ia:
+
+\begin{equation}
+\phi(t) = A_0 + A_1\cos\left(\theta_1\right) + A_2\cos\left(\theta_2\right) + A_3\cos\left(\theta_3\right) + \dots 
+\end{equation}
+
+a este punto, fen\'omenos similares al caos ocurren. Cambios en las condiciones iniciales del orden de $10^7$ son capaces de inducir cambios significativos en $A_0$. Esta sensibilidad depende fuertemente del valor de $f$, pero para fen\'omenos de caos determinista la sensibilidad a condiciones iniciales existen casi en todas partes, para una regi\'on dada del espacio de par\'ametros. Al aumentar $f$, $\vert A_0 \vert \approx \pi$ para $f = 10.58$, donde el p\'endulo viaja hacia arriba. Si $f$ sigue aumentando, $A_1$ aumenta hasta llegar al segundo cero de la funci\'on de Bessel, siendo $\vert A_0 \vert \approx \pi$, para luego bajar con $A_1$, hasta que $A_0$ llega a cero y el p\'endulo vuelve al r\'egimen descrito por \ref{solestacionaria}. Luego, $A_1$ aumenta hasta llegar al tercer cero de la funci\'on de Bessel, y as\'i sucesivamente. El par\'ametro $f$ manifiesta distintos estados para $\phi$ en distintos reg\'imenes. Por ejemplo, en el regimen $f \in (3.77, 11.40)$, ocurre un estado rotacional modelado mediante la estimaci\'on $\phi = A_0 + A_1 \cos(\omega t - \alpha_1) \pm \omega t$, con el $\pm$ correspondiendo a dos direcciones posibles de rotaci\'on. Al generar soluciones num\'ericas es posible observar un comportamiento similar a lo descubierto anal\'iticamente  \cite{ref51Gitterman}. 
+
+\subsubsection{Rol del par\'ametro de atenuaci\'on $\alpha$ para el control de soluciones ca\'oticas}
+
+La ecuaci\'on \ref{gitterman1} tambi\'en describe el comportamiento de uniones de Josephson y ciertas ondas de densidad de carga con distintos niveles de disipaci\'on. Sus soluciones num\'ericas se han obtenido para varios valores fijos de $\alpha$, y para una cantidad suficiente de valores para $f$ y $\Omega$. Para bajos valores de $\alpha (=0.5)$ se ha podido construir un diagrama de fase $f - \Omega$ que muestra duplicado de periodo y regiones para la transici\'on intermitente al caos, las cuales son muy delgadas. M\'as a\'un, para el regimen bajo, los estados ca\'oticos y peri\'odicos se acercan entre s\'i sin una regi\'on de transici\'on, dependiendo de ciertas propiedades de simetr\'ia que se discutir\'an m\'as adelante. 
+
+Adem\'as de la amortiguaci\'on lineal, algunas versiones del p\'endulo no lineal amortiguado se han analizado.  El t\'ermino amoriguado $\alpha \dot{\phi}$ en la ecuaci\'on \ref{gitterman1}, al ser reemplazado por $\left(1 + \gamma\cos(\phi)\right) \dot{\phi}$ y estudiando las soluciones para los par\'ametros $\alpha = 0.4,\ f = 0.8, \gamma = -0.8$ y regiones de frecuencias $0.718 \leq \Omega \leq 1.2$ se encontr\'o una soluci\'on sim\'etrica \cite{ref53Gitterman}. A partir del valor $\Omega \approx 0.718$ surge una bifurcaci\'on que rompe simetr\'ias, dejando dos soluciones que rompen simetr\'ias, las cuales son sim\'etricas respecto al origen en el diagrama del espacio fase. La primera duplicaci\'on de periodo ocurre para $\Omega \approx 0.685$ que lleva a dos atractores ca\'oticos independientes luego de pasar por duplicaciones de periodo adicionales. Para $\Omega$ que var\'ia de $0.73$ a $0.45$ ocurren intervalos alternantes de comportamiento peri\'odico y ca\'otico. Hay dos cambios s\'ubitos, o crisis, en comportamiento ca\'otico para los valores de $\Omega \approx 0.67,\ \Omega \approx 0.55$ donde un gran atractor ca\'otico es creado a partir de dos atractores ca\'oticos independientes (o de esos atractores y dos \'orbitas inestables distintas). 
+
+\subsubsection{Rol de las simetr\'ias del sistema \ref{gitterman1} para la presencia de caos}
+
+Es posible demostrar que la ecuaci\'on \ref{gitterman1} es invariante bajo las siguientes transformaciones:
+
+\begin{equation}
+\phi \to -\phi \quad t \to t + \left(2n+1\right)\frac{T}{2}
+\end{equation}
+
+siendo T el periodo de la fuerza que gu\'ia la din\'amica del sistema, y n un entero. Para estas traslaciones, hace falta revisar la simetr\'ia de funciones que llevan a cabo estas traslaciones, ya que si se cumple la ecuaci\'on
+
+\begin{equation}
+-\phi\left(t + \left(2n+1\right)\frac{T}{2}\right) = \phi(t) + 2\pi n
+\label{phisimetrica}
+\end{equation}
+
+estas soluciones se describen como \textit{sim\'etricas}. De otra forma, las soluciones se describen como \textit{sim\'etricas rotas}. Podemos observar lo siguiente, a partir de \ref{phisimetrica}:
+
+\begin{equation}
+\frac{d}{dt}\left[\phi\left(t + \left(2n+1\right)\frac{T}{2}\right) \right] = -\frac{d \phi}{dt}
+\label{dphidt}
+\end{equation}
+
+lo cual nos indica que una soluci\'on sim\'etrica es peri\'odica, con un periodo $T_s = \left(2n + 1\right) T$, un multiplo impar de $T$. Promediando \ref{dphidt} sobre $T_s$ nos encontramos con que para este caso
+
+\begin{equation}
+\left<\frac{d \phi}{dt}\right> = 0
+\end{equation}
+
+y los m\'ultiplos enteros de $\omega_s = \frac{2\pi}{T_s}$ faltan en el espectro de potencias de las soluciones sim\'etricas de \ref{gitterman1}.
+
+La soluci\'on num\'erica de \ref{gitterman1} muestra un cambio de simetr\'ia conforme aumentan monot\'onicamente los par\'ametros de contol. Por ejemplo, para condiciones iniciales $\phi = 0, \dot{\phi} = -3$ es posible encontrar bifurcaciones en su secci\'on de Poincar\'e de $\frac{d\phi}{dt}$ sobre $\alpha^{-1}$ favoreciendo la aparici\'on de atractores izquierdo y derecho, generando ruptura de simetr\'ia en $\alpha^{-1} = 1.245$. 
+
+\subsubsection{Rol de la difusi\'on en p\'endulos ca\'oticos}
+
+La propiedad distintiva de \textit{aos determinista}, definido como dependencia exponencial a condiciones iniciales, devuelve una serie de trayectorias que inician con condiciones ligeramente distintas. Estas trayectorias equivalen a caminatas aleatorias que presentan difusi\'on, la cual puede se normal, con amplitud media cuadrada que depende linealmente con el tiempo, o an\'omala, teniendo a $\left<\phi\right>^2 \approx t^{\mu}\ \mu \neq 1$.  
+
+
+\subsection{M\'etodos Anal\'iticos}
+
+No se han logrado descubrir m\'etodos anal\'iticos para obtener de manera expl\'icita las soluciones a las ecuaciones del p\'endulo descritas en esta secci\'on. Todo lo que se ha podido concluir sobre el c\'omo se ven estas soluciones ha surgido a partir de m\'etodos num\'ericos. No obstante, Feigenbaum y Melinkov describen dos m\'etodos anal\'iticos para entender el comportamiento de estas soluciones, sin llegar necesariamente a una descripci\'on cualitativa de estas.
+
+\subsubsection{Bifurcaciones que duplican periodos}
+
+En secciones anteriores se expusieron condiciones para observar cambios en el comportamiento de $\frac{d\phi}{dt}$ respecto de $\alpha^{-1}$ en el punto $\alpha^{-1} = 1.245$, cambiando la cantidad de atractores observados, as\'i como su simetr\'ia. Esto vuelve a ocurrir en $\alpha^{-1} = 1.348$ tanto para la ruptura de simetr\'ia que favorece trayectorias hacia la izquierda como la que favorece trayectorias hacia la derecha, para $\alpha^{-1} = 1.348$ en el caso izquierdo, como un valor cercano a $\alpha^{-1} = 1.348$ para el caso derecho. A estas bifurcaciones se le llaman \textit{Bifurcaciones que duplican periodos} porque para $\alpha^{-1} < 1.348$ el periodo de oscilaci\'on equivale al de la fuerza que genera la din\'amica y la trayectoria se cierra luego de una revoluci\'on, mientras que para $\alpha^{-1} > 1.348$, el periodo se duplica respecto al de la fuerza que genera la din\'amica y la trayectoria se cierra luego de dos revoluciones. Esta bifurcaci\'on es un ejemplo de ruptura de simetr\'ia temporal, complementaria a la ruptura de simetr\'ia espacial en $\alpha^{-1} = 1.245$. Es posible encontrar duplicaciones para m\'as valores de $\alpha^{-1}$ (describiendo a $\alpha^{-1}_n$ como el valor que induce la en\'esima bifurcaci\'on de este estilo).  
+
+Se logr\'o demostrar la presencia de una raz\'on universal de dos valores sucesivos de los par\'ametros que definen las duplicaciones de periodo \cite{feigenbaum1978quantitative}:
+
+\begin{equation}
+\frac{\alpha_{n-1}^{-1} - \alpha_{n-2}^{-1}}{\alpha_{n}^{-1} - \alpha_{n-1}^{-1}} = 4.6692...
+\end{equation}
+
+\subsubsection{M\'etodo de Melinkov}
+
+El m\'etodo de Melinkov consiste en la reescritura de la ecuaci\'on a estudiar (en este caso \ref{gitterman1}) en dos ecuaciones de primer orden:
+
+\begin{equation}
+\frac{d\phi}{dt} = y \quad \frac{dy}{dt} = -\sin(\phi) - \epsilon \alpha y - \epsilon A \sin\left(\Omega t\right)
+\label{melinkov1}
+\end{equation}
+
+donde \ref{gitterman1} es un caso particular de \ref{melinkov1} con $\epsilon = 1$, y con $\epsilon = 0$ se reducen al sistema:
+
+\begin{equation}
+\frac{d\phi}{dt} = y \quad \frac{dy}{dt} = -\sin(\phi).
+\label{melinkov2}
+\end{equation}
+
+Las ecuaciones en \ref{melinkov2} presentan equailibrio de tipo silla para $\phi = \pm \pi$, y equilibrio central para $\phi = 0$. Una trayectoria que empieza y termina en el punto silla uqe rodea al centro es conocida como \textit{trayectoria homocl\'inica}. Si un sistema din\'amico tiene 2 o m\'as atractores, la frontera entre cada uno de estos atractores es conocida como \textit{separatriz}. En el caso de 2 atractores, la separatriz es una curva simple, pero para distribuciones de atractores m\'as complicados, puede tener una topolog\'ia mucho m\'as compleja, con separaciones y regiones auto similares. Para las ecuaciones \ref{melinkov1} una de sus 3 posibles separatrices asociadas describe comportamiento ca\'otico, por ejemplo, m\'as adelante se explica por qu\'e. Primeramente, es necesario introducir las funciones de Melinkov.
+
+\subsubsection{Funciones de Melinkov}
+
+Las funciones de Melinkov \cite{ref64Gitterman} describen la distancia entre dos partes de una separatriz partida, donde si esa se desvanece ocurre caos. 
+
+Para usarlas es necesario obtener trayectorias heterocl\'inicas $\psi_h(t)$ para el problema sin perturbar, luego sustiturlas en la integral de Melinkov:
+
+\begin{equation}
+M(t_o) = \int_{-\infty}^{\infty} dt \psi_h(t-t_o)\Gamma(t-t_o)
+\end{equation}
+
+donde $\epsilon \Gamma$ es la perturbaci\'on descrita poor la ecuaci\'on \ref{melinkov1}. Para ese caso, se tienen:
+
+\begin{align}
+\psi_h(t) &= \pm 2\arctan(\sinh(t))\\
+M(t_o) &= \int_{-\infty}^{\infty} dt y_h(t-t_o)\left[A\sin(\Omega t - \alpha y_h(t-t_o)\right]
+\end{align}
+
+lo que nos devuelve lo siguiente
+
+\begin{equation}
+M(t_o) = -8\alpha \pm 2\pi A\sech\left(\frac{\pi \Omega}{2}\right)\sin(\Omega t_o).
+\label{melinkovfuncionfinal}
+\end{equation}
+
+Este m\'etodo es perturbativo, lo que nos indica que depende de comportamiento particular de $\epsilon$, donde se debe cumplir que $\epsilon \ll 1$. Es posible obtener garantizando este comportamiento, y con la ecuaci\'on \ref{melinkovfuncionfinal}, el criterio de Melinkov para presencia de caos
+
+\begin{equation}
+A \geq \frac{4\alpha}{\pi} \cosh\left(\frac{\pi \Omega}{2}\right)
+\end{equation}
+
+\section{Sistemas no lineales y Caos}
+\subsection{¿Cómo se define al caos en el contexto de este trabajo?}
+
+El sistema a analizar en la presente tesis es un ejemplo de un sistema dinámico, definido como un sistema que evoluciona con el tiempo, el cual est\'a descrito mediante una ecuación diferencial, cuyos componentes son aplicaciones de la derivada temporal, de segundo orden, no lineal, debido a que est\'a compuesta por funciones no lineales. Podemos notar la presencia de no linealidad si reducimos el grado de la ecuación al generar el sistema de ecuaciones siguiente:
+
+
+\begin{equation}
+    \centering
+\left\{\begin{split}
+\dot{x}&=v \\
+\dot{v} &= -\left(\beta v + \omega_o^2 \sin(\tau) \sin(x)\right) \\ 
+\dot{\tau} &= 2 \pi f
+\end{split}\right.
+\label{espfase}
+\end{equation}
+
+Así, en la definici\'on de $\dot{v}$ en la ecuaci\'on \ref{espfase} observamos la presencia de t\'erminos no lineales. Es posible observar que el sistema de ecuaciones tiene la forma:
+
+\begin{equation}
+    \dot{\textbf{x}} = \textbf{F}(\textbf{x}) 
+\end{equation}
+
+siendo $\textbf{x} = (v, x, t)$ el vector de estados, es posible deliberar que la ecuación es no autónoma. En este trabajo se define al \textbf{caos} como es estudiado en \cite{Stewart2014}, como un comportamiento aperi\'odico a largo plazo que exhibe dependencia sensible en sus condiciones iniciales y requiere dos condiciones b\'asicas
+
+\begin{itemize}
+	\item Las ecuaciones de movimiento son no lineales
+	\item Requiere de al menos 3 variables (en este caso $x, v, 2 \pi f t$).
+\end{itemize}
+
+\subsection{Sensibilidad a condiciones iniciales}
+
+Una caracter\'istica particular de los sistemas ca\'oticos es la sensibilidad en las condiciones iniciales. Esto quiere decir que, tomando una vecindad centrada en alguna condici\'on inicial v\'alida $x_o$, cualquier par de elementos de esta vecindad (sean estos $x_1,\ x_2$ tales que $0 < d(x_1, x_2) < \epsilon \forall \epsilon >0$), al aplicarse al sistema, generar\'an soluciones cuyas distancias aumenten monot\'onicamente a lo largo del tiempo. Es posible encontrar metodolog\'ias que nos permitan cuantificar el comportamiento de estas separaciones mediante la generaci\'on de coeficientes de Lyapunov.
+
+
+
+\subsubsection{Coeficientes de Lyapunov}
+
+Empezando con un par de condiciones iniciales $x_n, x_m$, donde $x_m = x_n + \delta$, siendo $\delta$ muy pequeño. Sea ahora $\delta_n$ la separaci\'on luego de n iteraciones de un mallado temporal dado (es decir, que $t_n = n\Delta t + t_o$, considerando $t_o = 0$). Si se cumple la condici\'on $\vert \delta_n \vert = \vert \delta \vert \exp(n\lambda)$, es posible definir a $\lambda$ como el \textit{coeficiente de Lyapunov} del sistema. Si $\lambda > 0$, es posible argumentar la presencia de caos.
+
+Notando que $\delta_n = f^n(x_o + \delta) - f^n(x_o)$ es posible obtener:
+
+\begin{align*}
+\lambda &\approx \frac{1}{n} \ln \left \vert \frac{\delta_n}{\delta}\right \vert\\
+&= \frac{1}{n} \ln \left \vert \frac{f^n(x_o + \delta) - f^n(x_o)}{\delta}\right \vert\\
+&= \frac{1}{n} \ln \left \vert f^n(x_o)'\right \vert.
+\end{align*}
+
+Tomando el l\'imite cuando $\delta \to 0$ para el \'ultimo paso. Aplicando regla de la cadena y propiedades de logaritmos, es posible reescribir $\lambda$ como:
+
+\begin{equation}
+\lambda \approx \frac{1}{n} \sum_{i=0}^{n-1}\ln \left \vert f'(x_i)\right \vert.
+\end{equation}
+
+Si nuestra expresi\'on $f$ converge, es posible definir a $\lambda$ de la siguiente forma:
+
+\begin{equation}
+\lambda = \lim_{n \to \infty} \frac{1}{n} \sum_{i=0}^{n-1}\ln \left \vert f'(x_i)\right \vert.
+\end{equation}
+
+Notemos que para cumplir que $\lambda < 0$, la suma de los logaritmos deber\'ia de ser menor a 0, lo que nos indica que $0<f'(x_i)<1$ para suficientes valores de $x_i$, o tiempos suficientemente largos, lo que nos indican puntos o ciclos fijos y estables. Si $f'(x_i)>1$ para suficientes valores de $x_i$ o tiempos suficientemente largos, es posible argumentar la presencia de atractores ca\'oticos, cuantificando la sensibilidad a condiciones iniciales mencionada anteriormente. 
+
+\subsection{Mapas de Poincar\'e y caracterizaci\'on cualitativa}
+
+Una estrategia para observar convergencia de soluciones num\'ericas involucra elegir una escala temporal arbitrariamente larga para acotar la simulaci\'on, lo que provoca la manipulaci\'on de grandes cantidades de informaci\'on. Sin embargo, si es posible demostrar la existencia de soluciones peri\'odicas, uno puede limitarse a analizar soluciones encontradas en la regi\'on acotada por $[0, 2\pi] \times [y_1, y_2]$ siendo $y_1, y_2$ las cotas de las soluciones peri\'odicas. 
+
+Consid\'erese una trayectoria que empieza en el punto $y \in [y_1, y_2]$, y contin\'ua hasta  el punto $P(y)$. El mapeo de $y$ a $P(y)$ es definido como \textit{Mapa de Poincar\'e}, y describen los cambios en $y$ para un periodo de las soluciones. 
+
+A pesar de que no sea posible hacer el c\'alculo exacto de $P(y)$, s\'i es posible demostrar lo siguiente:
+
+\begin{theorem}\label{teoremaptofijo}
+Si una trayectoria $P(y)$ como la descrita anteriormente genera una \'orbita cerrada, existe un punto $y^{\ast}$ tal que $P(y^{\ast}) = y^{\ast}$. El punto $y^{\ast}$ es definido como \textit{punto fijo}.
+\end{theorem}
+
+\begin{proof}
+Inmediata, aplicando el \textit{Teorema de Punto Fijo de Brouwer} al ser un mapeo de un conjunto compacto convexo a s\'i mismo.
+\end{proof}
+
+Es posible demostrar casos particulares para la contraposici\'on del teorema \ref{teoremaptofijo}, incluso demostrando la unicidad del punto fijo, siguiendo los argumentos expuestos por Strogatz \cite{strogatz2024nonlinear}.
+
+En dos dimensiones, autores como Chen  \cite{chen2024nonlinear} definen al mapeo de Poincar\'e como un mapeo $M_{\Delta} \colon (x_1, y_1) \to (x_2, y_2)$ donde $(x_1, y_1),\ (x_2, y_2)$ son puntos pertenecientes a una \'orbita de soluci\'on y que intersecan a una curva  $\Delta$ que inicia en un punto de equilibrio del sistema. Esta definici\'on nos permite argumentar que los puntos de equilibrio $P^{\ast}$ en \'orbitas peri\'odicas son tales que:
+
+\begin{equation}
+P^{\ast} = M^n_{\Delta}(P^{\ast})\ \forall n \in \mathbb{N}.
+\end{equation}
+
+M\'as a\'un si tenemos puntos $P_i$, $P_i'$ pertenecientes a \'orbitas distintas en lugares opuestos de $P^{\ast}$, y se cumple que ambas tienen de punto de equilibrio a $P^{\ast}$, entonces la \'orbita donde est\'a $P^{\ast}$ es un ciclo l\'imite estable.
+
+Es posible usar mapeos de Poincar\'e para encontrar regiones donde se puedan encontrar soluciones ca\'oticas.
+
+%\subsection{Transici\'on a caos en sistemas param\'etricos}
+

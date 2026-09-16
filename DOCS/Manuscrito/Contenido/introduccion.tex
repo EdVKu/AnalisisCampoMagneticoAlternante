@@ -1,0 +1,57 @@
+\chapter{Introducci\'on}
+
+\section{Motivaci\'on}
+
+El presente trabajo de tesis lleva a cabo un an\'alisis m\'as profundo de la parte te\'orica del trabajo realizado por Moctezuma y colaboradores \cite{Moctezuma_2025}. Este considera un bal\'in de metal ferromagn\'etico posicionado en una mesa de vidrio, el cual es perturbado por un campo magn\'etico oscilante inducido por un par de bobinas de Helmholz (ver figura \ref{fig1Moctezuma}) y tiene una din\'amica que puede ser modelada mediante la siguiente ecuaci\'on
+
+\begin{equation}
+    \ddot{x} + \beta \dot{x} + \omega_o^2\sin(2\pi f t)\sin(x) = 0,
+    \label{ec1}
+\end{equation}
+
+%poner la figura del diseño experimental del articulo
+
+donde $x = x(t)$ es el \'angulo polar formado entre el momento magn\'etico del bal\'in y la direcci\'on del campo magn\'etico orientado en el vector $\hat{\textbf{k}}$, usando los siguientes par\'ametros:
+
+\begin{enumerate}
+    \item $f$ es la frecuencia que modifica la intensidad y sentido del campo magn\'etico, considerando que este est\'a descrito por la funci\'on vectorial $\textbf{B}(t) = B_o \sin(2\pi f t) \hat{\textbf{k}}$.
+    \item $\omega_o^2 = \frac{mB_{ac}}{I}$, con I el momento de inercia del objeto, $B_{ac}$ la componente AC del campo magn\'etico y $m$ su masa. Fijada a la unidad para prop\'ositos de este an\'alisis.
+    \item $\beta$ es un par\'ametro de amortiguaci\'on provocado por el aporte de la energ\'ia de interacci\'on a la energ\'ia rotacional del bal\'in, generando p\'erdidas energ\'eticas correspondientes a un fen\'omeno comparable a la fricci\'on.
+\end{enumerate}
+
+\newpage
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{Fig1Moctezuma.png}
+    \caption{Arreglo experimental utilizado por Moctezuma y colaboradores \cite{Moctezuma_2025}. El \'angulo $\alpha$ est\'a asociado con $x$ en la ecuaci\'on \ref{ec1}}
+    \label{fig1Moctezuma}
+\end{figure}
+
+La ecuaci\'on \ref{ec1} modela un fen\'omeno similar al visto en el trabajo de Kim y colaboradores, donde describen el movimiento de un im\'an permanente con momento dipolar $m$, posicionado en un campo magn\'etico $B$ que var\'ia peri\'odicamente con el tiempo \cite{PhysRevE.56.6613}
+
+\begin{equation}
+    I \ddot{\theta} + b\dot{\theta} + m\left(B_{dc} + B_{ac}\sin(\omega t)\right)\sin(\theta) = 0,
+    \label{ec2}
+\end{equation}
+
+%explicar el experimento hecho por Kim y colaboradores
+donde $B_{dc}$ es la componente DC del campo magn\'etico. Para el trabajo de Moctezuma y colaboradores solamente se utiliza corriente alterna para activar el campo magn\'etico, por lo que \ref{ec1} es simplemente \ref{ec2} para el caso $B_{dc} = 0$.
+
+Partiendo del hecho de que la ecuaci\'on \ref{ec1} es no lineal, y las soluciones anal\'iticas para $x$ son dif\'iciles de obtener la hip\'otesis que se busca corroborar en el presente trabajo de tesis es que existen ciertos valores para la frecuencia y el par\'ametro de amortiguamiento para los cuales el promedio de la ecuaci\'on \ref{ec1} presenta un comportamiento similar al observado tanto en la aproximaci\'on lineal de la ecuaci\'on \ref{ec1} obtenida usando la aproximaci\'on de \'angulos cortos $\sin(x) \approx x$, como en la ecuaci\'on amortiguada de Mathieu de la forma $\ddot{x} + \beta \dot{x} + (\lambda + \omega_o^2 \cos(2t))x$. Para ello, se estudian tres regimenes de frecuencias:
+
+\begin{enumerate}
+    \item El r\'egimen de bajas frecuencias, donde $2 \pi f < \omega_o$. 
+    \item El r\'egimen de frecuencias medias, donde $2 \pi f \approx \omega_o$.
+    \item El r\'egimen de frecuencias altas, donde $2 \pi f > \omega_o$.
+\end{enumerate}
+
+Tambi\'en se estudian valores no negativos del par\'ametro de amortiguaci\'on $\beta$. 
+
+\section{Objetivo general}
+
+El trabajo de Moctezuma y colaboradores presenta algunas soluciones donde no se observa movimiento persistente, por lo que la velocidad angular del sistema mantiene valores positivos y negativos durante escalas temporales aproximadamente iguales, provocando que el c\'alculo de su tiempo promedio sea aproximadamente 0. Por otra parte, para soluciones donde se observa movimiento persistente, es posible observar una ruptura en la simetr\'ia del promedio en la velocidad, generando un sesgo hacia alguna orientaci\'on preferida, y provocando que se observen velocidades promedio no nulas \cite{Moctezuma_2025}. El objetivo principal de este trabajo consiste en obtener un mayor entendimiento en las condiciones necesarias para poder observar este comportamiento para una escala temporal dada, al resolver num\'ericamente, utilizando una versi\'on modificada del m\'etodo de Runge-Kutta de orden 5, la ecuaci\'on \ref{ec1}, y buscar los valores del par\'ametro de amortiguaci\'on y la frecuencia donde pueda ser observado este comportamiento, asumiendo que el sistema inicia en reposo y su momento magn\'etico se encuentra en un \'angulo inicial aleatorio.
+
+\section{Objetivo particular}
+
+Para corroborar la hip\'otesis descrita en la secci\'on de \textit{Motivaci\'on}, se resolvieron tanto la versi\'on linealizada de la ecuaci\'on \ref{ec1}, como la ecuaci\'on de Mathieu utilizando el mismo m\'etodo que el descrito para resolver la ecuaci\'on \ref{ec1}, y obteniendo las tendencias de la velocidad promedio como funci\'on de $2 \pi f$ y como funci\'on de $\beta$ para la misma escala de tiempo, permitiendo notar si los fen\'omenos de ruptura de simetr\'ia son posibles de replicar para estos casos, y observando las limitaciones que pueden presentarse para estas formas alternativas de la ecuaci\'on \ref{ec1}.

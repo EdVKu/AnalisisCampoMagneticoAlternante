@@ -1,0 +1,61 @@
+\babel@toc {spanish}{}\relax 
+\contentsline {chapter}{Agradecimientos}{\es@scroman {ii}}{chapter*.2}%
+\contentsline {chapter}{Notaci\'on}{\es@scroman {iii}}{chapter*.3}%
+\contentsline {chapter}{\numberline {1}Introducci\'on}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Motivaci\'on}{1}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Objetivo general}{3}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Objetivo particular}{3}{section.1.3}%
+\contentsline {chapter}{\numberline {2}Marco Te\'orico}{4}{chapter.2}%
+\contentsline {section}{\numberline {2.1}El p\'endulo simple}{4}{section.2.1}%
+\contentsline {subsubsection}{Formas de solucionar algunos casos particulares de la ecuaci\'on \ref {pendulo1}}{5}{section*.5}%
+\contentsline {subsection}{\numberline {2.1.1}Aproximaci\'on de \'angulos pequeños vs r\'egimen no lineal}{7}{subsection.2.1.1}%
+\contentsline {section}{\numberline {2.2}Osciladores Param\'etricos}{7}{section.2.2}%
+\contentsline {subsection}{\numberline {2.2.1}Definiciones y tipos de osciladores param\'etricos}{7}{subsection.2.2.1}%
+\contentsline {section}{\numberline {2.3}Ecuaciones cl\'asicas de osciladores param\'etricos}{8}{section.2.3}%
+\contentsline {subsection}{\numberline {2.3.1}Ecuaci\'on de Mathieu}{8}{subsection.2.3.1}%
+\contentsline {subsubsection}{Fronteras de estabilidad para la ecuaci\'on \ref {mathieu}}{10}{section*.6}%
+\contentsline {subsection}{\numberline {2.3.2}Ecuaci\'on de Mathieu amortiguada}{14}{subsection.2.3.2}%
+\contentsline {section}{\numberline {2.4}Amortiguamiento en sistemas din\'amicos}{15}{section.2.4}%
+\contentsline {subsection}{\numberline {2.4.1}Influencia en la estabilidad y la amplitud}{16}{subsection.2.4.1}%
+\contentsline {section}{\numberline {2.5}M\'etodos anal\'iticos y M\'etodos Num\'ericos}{17}{section.2.5}%
+\contentsline {subsection}{\numberline {2.5.1}Impacto en soluciones ca\'oticas de los par\'ametros fijos}{18}{subsection.2.5.1}%
+\contentsline {subsubsection}{Caso particular: presencia de dos campos peri\'odicos}{18}{section*.7}%
+\contentsline {subsubsection}{Dependencia de frecuencia $\Omega $ para el control de soluciones ca\'oticas}{19}{section*.8}%
+\contentsline {subsubsection}{Rol del par\'ametro de atenuaci\'on $\alpha $ para el control de soluciones ca\'oticas}{20}{section*.9}%
+\contentsline {subsubsection}{Rol de las simetr\'ias del sistema \ref {gitterman1} para la presencia de caos}{21}{section*.10}%
+\contentsline {subsubsection}{Rol de la difusi\'on en p\'endulos ca\'oticos}{22}{section*.11}%
+\contentsline {subsection}{\numberline {2.5.2}M\'etodos Anal\'iticos}{22}{subsection.2.5.2}%
+\contentsline {subsubsection}{Bifurcaciones que duplican periodos}{22}{section*.12}%
+\contentsline {subsubsection}{M\'etodo de Melinkov}{23}{section*.13}%
+\contentsline {subsubsection}{Funciones de Melinkov}{24}{section*.14}%
+\contentsline {section}{\numberline {2.6}Sistemas no lineales y Caos}{24}{section.2.6}%
+\contentsline {subsection}{\numberline {2.6.1}¿Cómo se define al caos en el contexto de este trabajo?}{24}{subsection.2.6.1}%
+\contentsline {subsection}{\numberline {2.6.2}Sensibilidad a condiciones iniciales}{25}{subsection.2.6.2}%
+\contentsline {subsubsection}{Coeficientes de Lyapunov}{25}{section*.15}%
+\contentsline {subsection}{\numberline {2.6.3}Mapas de Poincar\'e y caracterizaci\'on cualitativa}{26}{subsection.2.6.3}%
+\contentsline {chapter}{\numberline {3}Resultados}{28}{chapter.3}%
+\contentsline {section}{\numberline {3.1}An\'alisis Energ\'etico}{28}{section.3.1}%
+\contentsline {section}{\numberline {3.2}M\'etodo num\'erico utilizado para la obtenci\'on de resultados}{30}{section.3.2}%
+\contentsline {section}{\numberline {3.3}C\'alculo del promedio de la velocidad}{32}{section.3.3}%
+\contentsline {section}{\numberline {3.4}Resultados para $\vert \left <v\right >\vert $}{34}{section.3.4}%
+\contentsline {chapter}{\numberline {4}Conclusiones}{39}{chapter.4}%
+\contentsline {chapter}{\numberline {A}Código de Simulación del Sistema Dinámico}{41}{appendix.Alph1}%
+\contentsline {section}{\numberline {A.1}Descripción General}{41}{section.Alph1.1}%
+\contentsline {section}{\numberline {A.2}Parámetros y Configuración Inicial}{41}{section.Alph1.2}%
+\contentsline {subsection}{\numberline {A.2.1}Configuración Temporal}{41}{subsection.Alph1.2.1}%
+\contentsline {subsection}{\numberline {A.2.2}Parámetros del Sistema}{42}{subsection.Alph1.2.2}%
+\contentsline {subsection}{\numberline {A.2.3}Rangos de Parámetros}{42}{subsection.Alph1.2.3}%
+\contentsline {section}{\numberline {A.3}Implementación del Sistema Dinámico}{42}{section.Alph1.3}%
+\contentsline {subsection}{\numberline {A.3.1}Función del Espacio de Fases asociada a la ecuaci\'on \ref {ec1}}{42}{subsection.Alph1.3.1}%
+\contentsline {subsection}{\numberline {A.3.2}Propuesta para la ecuaci\'on de Mathieu Amortiguada}{42}{subsection.Alph1.3.2}%
+\contentsline {subsection}{\numberline {A.3.3}Aproximaci\'on linealizada}{43}{subsection.Alph1.3.3}%
+\contentsline {subsection}{\numberline {A.3.4}Aproximaci\'on linealizada acotada m\'odulo $2 \pi $}{43}{subsection.Alph1.3.4}%
+\contentsline {section}{\numberline {A.4}Configuración de la Simulación}{44}{section.Alph1.4}%
+\contentsline {subsection}{\numberline {A.4.1}Condiciones Iniciales Específicas}{44}{subsection.Alph1.4.1}%
+\contentsline {subsection}{\numberline {A.4.2}Función de Promediado Temporal}{44}{subsection.Alph1.4.2}%
+\contentsline {section}{\numberline {A.5}Ejecución y Solución}{45}{section.Alph1.5}%
+\contentsline {subsection}{\numberline {A.5.1}Resolución Numérica para Diferentes Frecuencias}{45}{subsection.Alph1.5.1}%
+\contentsline {section}{\numberline {A.6}Visualización de Resultados}{45}{section.Alph1.6}%
+\contentsline {subsection}{\numberline {A.6.1}Generación de los Gráficos}{45}{subsection.Alph1.6.1}%
+\contentsline {section}{\numberline {A.7}Paquetes y Dependencias}{47}{section.Alph1.7}%
+\contentsline {section}{\numberline {A.8}Consideraciones Numéricas}{47}{section.Alph1.8}%

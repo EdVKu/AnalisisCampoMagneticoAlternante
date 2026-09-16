@@ -1,0 +1,204 @@
+
+
+\chapter{Código de Simulación del Sistema Dinámico}
+\label{anexo:A}
+
+\section{Descripción General}
+Este anexo contiene el código completo utilizado para la simulación de los distintos sistemas dinámicos utilizados en el trabajo de tesis. El sistema está descrito por ecuaciones diferenciales en el espacio de fases y se resuelve numéricamente utilizando el m\'etodo de Tsitouras de orden 5(4), de la paquetería \textit{DifferentialEquations.jl} del lenguaje de programación \textit{Julia} \cite{rackauckas2017differentialequations}.
+
+\section{Parámetros y Configuración Inicial}
+\subsection{Configuración Temporal}
+\begin{align*}
+&t_{\text{inicio}} = 0 \\
+&t_{\text{final}} = 1000 \\
+&t_{\text{span}} = (t_{\text{inicio}}, t_{\text{final}})
+\end{align*}
+
+\subsection{Parámetros del Sistema}
+\begin{align*}
+&D = 110 \quad \text{(Dimensión del sistema)} \\
+&F = 1000 \quad \text{(Número de frecuencias)} \\
+&X_f = 5000 \quad \text{(Número de coeficientes de amortiguamiento)} \\
+&\omega = 1 \quad \text{(Frecuencia natural)} \\
+&x_o \sim \mathcal{U}(-1,1)^D \cdot \pi \quad \text{(Condiciones iniciales aleatorias)} \\
+&y_o = 0 \quad \text{(Velocidad inicial)}
+\end{align*}
+
+\subsection{Rangos de Parámetros}
+\begin{align*}
+&\beta = [0.01, 0.9] \quad \text{(Coeficiente de amortiguamiento)} \\
+&f = [0.1, 1.5] \cdot 2\pi \quad \text{(Frecuencias de excitación)}
+\end{align*}
+
+\section{Implementación del Sistema Dinámico}
+
+\subsection{Función del Espacio de Fases asociada a la ecuaci\'on \ref{ec1}}
+\begin{verbatim}
+@inline function PhaseSpace!(du::Vector{Float64}, 
+                           u::Vector{Float64}, 
+                           Omega::Vector{Float64}, 
+                           t::Float64)
+    x, y = u
+    beta, w, p = Omega
+    du[1] = y
+    du[2] = -(beta*y + w^2 * sin(p*t) * sin(x))
+end
+\end{verbatim}
+
+\subsection{Propuesta para la ecuaci\'on de Mathieu Amortiguada}
+
+\begin{verbatim}
+@inline function Mathieu!(du::Vector{Float64}, 
+u::Vector{Float64}, Omega::Vector{Float64}, t::Float64)
+    x, y = u
+    b, w, p = Omega
+    du[1] = y*p/2
+    du[2] = -(p)/2*(b*y +  (1 +  sin(p*t)) * x * w^2)
+end
+\end{verbatim}
+
+\subsection{Aproximaci\'on linealizada}
+
+\begin{verbatim}
+
+@inline function PhaseSpaceLE!(du::Vector{Float64}, 
+                             u::Vector{Float64}, 
+                             Omega::Vector{Float64}, 
+                             t::Float64)
+    x, y = u
+    beta, w, p = Omega
+    du[1] = y
+    du[2] = -(beta*y + w^2 * sin(p*t) * x)
+end
+
+\end{verbatim}
+
+\subsection{Aproximaci\'on linealizada acotada m\'odulo $2 \pi$}
+
+\begin{verbatim}
+
+@inline function PhaseSpaceLEmod2pi!(du::Vector{Float64}, 
+                                   u::Vector{Float64}, 
+                                   Omega::Vector{Float64}, 
+                                   t::Float64)
+    x, y = u
+    beta, w, p = Omega
+    du[1] = y
+    du[2] = -(beta*y + w^2 * sin(p*t) * (x \% (2 * pi)))
+end
+\end{verbatim}
+
+\section{Configuración de la Simulación}
+
+\subsection{Condiciones Iniciales Específicas}
+\begin{verbatim}
+# Selección de 5 condiciones iniciales diferentes
+xos = [i*20 for i in 1:5]  # Índices: 20, 40, 60, 80, 100
+# Valores correspondientes de x_o
+# x_o[xos[1]], x_o[xos[2]], ..., x_o[xos[5]]
+\end{verbatim}
+
+\subsection{Función de Promediado Temporal}
+\begin{verbatim}
+function vprom(b_, xo::Float64, w_::Float64, f_, yo::Float64, func)
+    yr = zeros(length(b_))
+    incond = [xo, yo]
+    for i in eachindex(b_)
+        Omega = [b_[i], w_, f_]
+        probl = ODEProblem(func, incond, tspan, Omega)
+        sol = solve(probl, Tsit5(), reltol=1e-8, abstol=1e-8)
+        Ymean = trapz(sol.t, [u[2] for u in sol.u]) / (t_end - t_start)
+        yr[i] = Ymean
+    end
+    return yr
+end
+\end{verbatim}
+
+Se utiliza un m\'etodo de integraci\'on trapezoidal para aproximar la integral asociada al promedio temporal.
+
+\section{Ejecución y Solución}
+
+\subsection{Resolución Numérica para Diferentes Frecuencias}
+\begin{verbatim}
+for j in eachindex(1:5)
+    # Frecuencia f = 0.63
+    vtot[j,:] = abs.(vprom(b, x_o[xos[j]], w, 0.63, y_o, PhaseSpaceLE2!) .+ 1e-10)
+    # Frecuencia f = 0.66
+    vtot2[j,:] = abs.(vprom(b, x_o[xos[j]], w, 0.66, y_o, PhaseSpaceLE2!) .+ 1e-10)
+    # Frecuencia f = 0.75
+    vtot3[j,:] = abs.(vprom(b, x_o[xos[j]], w, 0.75, y_o, PhaseSpaceLE2!) .+ 1e-10)
+    # Frecuencia f = 0.84
+    vtot4[j,:] = abs.(vprom(b, x_o[xos[j]], w, 0.84, y_o, PhaseSpaceLE2!) .+ 1e-10)
+    println("listo ", j)
+end
+\end{verbatim}
+
+\section{Visualización de Resultados}
+
+\subsection{Generación de los Gráficos}
+\begin{verbatim}
+# Etiquetas para las diferentes condiciones iniciales
+labels = [string(L"$x_o =$ ", round(x_o[xos[i]]; digits = 2)) for i in 1:5]
+
+# Figura (a): f = 0.63
+f1 = scatter(b, [vtot[1,:] vtot[2,:] vtot[3,:] vtot[4,:] vtot[5,:]], 
+    label = false,
+    xlabel = L"$\beta$",
+    ylabel = L"$\vert\left<v\right>\vert$",
+    annotation = (0.95, 0.95, text("(a)", :right, 10)))
+
+# Figura (b): f = 0.66
+f2 = scatter(b, [vtot2[1,:] vtot2[2,:] vtot2[3,:] vtot2[4,:] vtot2[5,:]], 
+    label = false,
+    xlabel = L"$\beta$",
+    ylabel = L"$\vert\left<v\right>\vert$",
+    annotation = (0.95, 0.95, text("(b)", :right, 10)))
+
+# Figura (c): f = 0.75
+f3 = scatter(b, [vtot3[1,:] vtot3[2,:] vtot3[3,:] vtot3[4,:] vtot3[5,:]], 
+    label = false,
+    xlabel = L"$\beta$",
+    ylabel = L"$\vert\left<v\right>\vert$",
+    annotation = (0.95, 0.95, text("(c)", :right, 10)))
+
+# Figura (d): f = 0.84
+f4 = scatter(b, [vtot4[1,:] vtot4[2,:] vtot4[3,:] vtot4[4,:] vtot4[5,:]], 
+    label = [labels[1] labels[2] labels[3] labels[4] labels[5]],
+    xlabel = L"$\beta$",
+    ylabel = L"$\vert\left<v\right>\vert$", 
+    annotation = (0.95, 0.95, text("(d)", :right, 10)))
+
+# Composición de las cuatro figuras
+plot(f1, f2, f3, f4, 
+    layout = (2,2),
+    size = (900, 500),
+    top_margin = 15mm,
+    right_margin = 15mm,
+    left_margin = 5mm,
+    bottom_margin = 5mm)  
+
+savefig("solsobreBeta_Mathieu_2_f_a_0.63_f_b_0.66_f_c_0.75_f_d_0.84.png")
+\end{verbatim}
+
+\section{Paquetes y Dependencias}
+\begin{itemize}
+\item \texttt{Random}: Generación de números aleatorios (semilla: 5678)
+\item \texttt{Trapz}: Integración numérica mediante método trapezoidal
+\item \texttt{Distributions}: Distribuciones de probabilidad
+\item \texttt{Plots}: Visualización de resultados
+\item \texttt{LaTeXStrings}: Soporte para notación LaTeX en gráficos
+\item \texttt{Statistics}: Análisis estadístico
+\item \texttt{DifferentialEquations}: Resolución de ecuaciones diferenciales
+\end{itemize}
+
+\section{Consideraciones Numéricas}
+\begin{itemize}
+\item Tolerancia relativa: $10^{-8}$
+\item Tolerancia absoluta: $10^{-8}$
+\item Método de integración: Tsit5 (método de Tsitouras de orden 5(4))
+\item Dominio espacial: $D = 110$ condiciones iniciales
+\item Rango de $\beta$: 5000 valores entre 0.01 y 0.9
+\item Rango de $f$: 1000 valores entre 0.1 y 1.5 (en unidades de $2\pi$)
+\item Pequeña constante añadida: $10^{-10}$ (para evitar singularidades)
+\end{itemize}
+
