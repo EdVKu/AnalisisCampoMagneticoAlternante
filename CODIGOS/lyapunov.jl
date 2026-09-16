@@ -21,7 +21,7 @@ const F2::Int64 = 350
 const x_o = LinRange(-pi, pi, Dom)
 const y_o::Float64 = 0
 const w = range(0.005, 0.9, length = F)
-const a = range(0.00005, 0.32, length = F) 
+const a = range(0.00005, 0.9, length = F) 
 const a2 = range(0.20, 0.90, length = F)
 const b = range(0.0005, 1.0, length = F)
 const b1 = range(0.00005, 0.32, length = F2).*1.90
@@ -67,6 +67,56 @@ Sup_x = zeros(Float64, F, F)
 Sup_x_pen = zeros(Float64, F2)
 Sup_x_pen2 = zeros(Float64, F2)
 Sup_x2 = zeros(Float64, F, F)
+
+
+
+Threads.@threads for j in eachindex(a)
+    for i in eachindex(b)
+        Lyap1 = Vector{Float64}()
+        #Lyap2 = Vector{Float64}()
+        Ω = [a[j], 1.0, b[i]]
+        #Ω2 = [a2[j], 1.0, b[i]]
+        for xo in x_o
+            incond = [xo, 0, t_start]
+            ds = CoupledODEs(Mathieu!, incond, Ω)
+            #ds2 = CoupledODEs(PhaseSpaceLE!, incond, Ω2)
+            lambd1 = lyapunovspectrum(ds, 1000; Ttr = 500.0, Δt = 0.001) 
+            #lambd2 = lyapunovspectrum(ds2, 1000; Ttr = 500.0, Δt = 0.01) 
+            push!(Lyap1, lambd1[1])
+            #push!(Lyap2, lambd2[1])
+        end
+        Sup_x[i, j] = maximum(Lyap1)
+        #Sup_x2[j, i] = maximum(Lyap2)
+    end
+println("listo ", j)
+end
+
+s1 = heatmap(b, a, Sup_x, 
+    ylabel = L"$\frac{\beta}{\omega}$",
+    xlabel = L"$\frac{2 \pi f}{\omega}$",
+    #label = L"$\lambda_1$",
+    #size = (2300, 2100),
+    xtickfontsize = 35,
+    ytickfontsize = 35,
+    #titlefontsize = 52,
+    xguidefontsize = 38,
+    yguidefontsize = 43,
+    color = :seismic,  # Azul → Blanco → Rojo
+    clim = (-maximum(abs.(Sup_x)), maximum(abs.(Sup_x)))  
+)
+
+plot(s1, 
+    #plot_title = L"$\max_{\theta_o}\left(\lambda\right)$",
+    #plot_titlefontsize = 26,
+    layout = (1,1),
+    size = (3467, 1600),
+    top_margin = 25mm,
+    right_margin = 15mm,
+    left_margin = 30mm,
+    bottom_margin = 30mm)
+ 
+savefig("resultados_finales/Lyapunov/Lyapunov_Mathieu_sobre_a_b.png")
+exit()
 
 #L"$\frac{\beta}{\Omega}$",
 #L"$\left(\frac{\omega}{\Omega}\right)^2$",
@@ -154,53 +204,6 @@ linewidth = 6)
 
 savefig("resultados_finales/Lyapunov/Lyapunov_pendulo_sobre_b_2.png")
 
-
-Threads.@threads for j in eachindex(a)
-    for i in eachindex(b)
-        Lyap1 = Vector{Float64}()
-        #Lyap2 = Vector{Float64}()
-        Ω = [a[j], 1.0, b[i]]
-        #Ω2 = [a2[j], 1.0, b[i]]
-        for xo in x_o
-            incond = [xo, 0, t_start]
-            ds = CoupledODEs(Pendulum!, incond, Ω)
-            #ds2 = CoupledODEs(PhaseSpaceLE!, incond, Ω2)
-            lambd1 = lyapunovspectrum(ds, 1000; Ttr = 500.0, Δt = 0.001) 
-            #lambd2 = lyapunovspectrum(ds2, 1000; Ttr = 500.0, Δt = 0.01) 
-            push!(Lyap1, lambd1[1])
-            #push!(Lyap2, lambd2[1])
-        end
-        Sup_x[i, j] = maximum(Lyap1)
-        #Sup_x2[j, i] = maximum(Lyap2)
-    end
-println("listo ", j)
-end
-
-s1 = heatmap(b, a, Sup_x, 
-    ylabel = L"$\frac{\beta}{\omega^2}\sqrt{\frac{g}{r}}$",
-    xlabel = L"$\Omega\sqrt{\frac{r}{g}}$",
-    #label = L"$\lambda_1$",
-    #size = (2300, 2100),
-    xtickfontsize = 35,
-    ytickfontsize = 35,
-    #titlefontsize = 52,
-   xguidefontsize = 38,
-    yguidefontsize = 43,
-    color = :seismic,  # Azul → Blanco → Rojo
-    clim = (-maximum(abs.(Sup_x)), maximum(abs.(Sup_x)))  
-)
-
-plot(s1, 
-    #plot_title = L"$\max_{\theta_o}\left(\lambda\right)$",
-    #plot_titlefontsize = 26,
-    layout = (1,1),
-    size = (3467, 1600),
-    top_margin = 25mm,
-    right_margin = 15mm,
-    left_margin = 30mm,
-    bottom_margin = 30mm)
- 
-savefig("resultados_finales/Lyapunov/Lyapunov_pendulo_sobre_a_b.png")
 
 
 #=

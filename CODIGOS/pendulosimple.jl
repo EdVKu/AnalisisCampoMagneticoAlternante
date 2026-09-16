@@ -1,3 +1,6 @@
+ENV["QT_QPA_PLATFORM"] = "xcb" # usado para resolver problemas de compatibilidad gráfica en Wayland, 
+                               # puede retirarse si se usa W11 (gracias totales al usuario
+                               # mkitti del blog de Julialang)
 using Random
 using Distributions
 using Plots, Measures
@@ -13,7 +16,7 @@ const t_end::Int64 =1000
 const Dom::Int64 = 110*3
 const F::Int64 = 1000
 const Xf::Int64 = 5000
-const x_o = range(-1.0*pi, 1.0*pi, length = Dom)
+const x_o = range(-2.9, 2.9, length = Dom)
 const y_o::Float64 = 0
 const w::Float64 = 1
 const b = range(0.01, 0.9, length = Xf).*w
@@ -270,7 +273,6 @@ errores_1_plot = plot(x_o, [errores_1_x errores_1_y],
     label = [L"$\theta$" L"$\frac{d \theta}{dt}$"], 
     title = L"$\beta = 0.1\ \sqrt{\frac{g}{r}}$",
     titlefontsize = 52,
-
     legendmarkerspacing = 10,
     markersize = 14,
     xtickfontsize = 37,
@@ -286,7 +288,6 @@ errores_2_plot = plot(x_o, [errores_2_x errores_2_y],
     label = [L"$\theta$" L"$\frac{d \theta}{dt}$"], 
     title = L"$\beta = 2\ \sqrt{\frac{g}{r}}$",
     titlefontsize = 52,
-
     legendmarkerspacing = 10,
     markersize = 14,
     xtickfontsize = 37,
@@ -302,7 +303,6 @@ errores_3_plot = plot(x_o, [errores_3_x errores_3_y],
     label = [L"$\theta$" L"$\frac{d \theta}{dt}$"], 
     title = L"$\beta = 3.5\ \sqrt{\frac{g}{r}}$",
     titlefontsize = 52,
-
     legendmarkerspacing = 10,
     markersize = 14,
     xtickfontsize = 37,
@@ -317,12 +317,15 @@ layout = (1,3),
 ylabelfontsize = 40,
     xlabelfontsize = 45,
     size = (3467, 1600),
+
     top_margin = 35mm,
     right_margin = 20mm,
     left_margin = 40mm,
     bottom_margin = 30mm)
 
 savefig("errores_plot.png")
+
+exit()
 
 #=
 
