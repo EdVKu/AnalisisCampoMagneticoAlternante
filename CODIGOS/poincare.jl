@@ -256,6 +256,8 @@ plot(es1, es2, es3,
     bottom_margin = 30mm)
 savefig("resultados_finales/Poincare/poincare/pendulos.png")
 
+
+
 #=
 
 for i in 2:Dom
