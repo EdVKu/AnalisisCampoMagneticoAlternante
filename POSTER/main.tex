@@ -56,7 +56,7 @@
 % ====================
 
 \footercontent{
-  \includegraphics[height=2cm]{graph/logo_unam.png} \hfill
+  \includegraphics[height=5cm]{graph/logo_unam.png} \hfill
   \href{mailto:eduardovkuri@ciencias.unam.mx}{eduardovkuri@ciencias.unam.mx} \hfill
   Congreso Mexicano de Física, 2026 \hfill
   \shortstack{c\'odigo disponible aqu\'i\\ \qrcode[height=2.4cm]{https://github.com/EdVKu/Tesis}}
@@ -159,12 +159,17 @@
       \caption{...}
     \end{figure}
     
-    \begin{figure}
-      \centering
-      \includegraphics[width=0.55\linewidth]{graph/solsobreBeta_LE_qa_0.63_qb_0.66_qc_0.75_qd_0.84.png}
-      \includegraphics[width=0.4\linewidth]{graph/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8]_Mathieu.png}
-      \caption{...}
-    \end{figure}
+  \begin{block}{Distribuci\'on de Coeficientes de Lyapunov}
+  \centering
+    \includegraphics[width=0.6\linewidth]{graph/Lyapunov_sobre_a_b-2.png}
+    \captionof{figure}{$\max_{\theta_0}(\lambda)$ vs $\frac{\beta}{\omega^2}\sqrt{\frac{r}{g}}$ y $\Omega\sqrt{\frac{r}{g}}$.}
+    
+    \vspace{0.3cm}
+    
+    \includegraphics[width=0.6\linewidth]{graph/Lyapunov_LE_sobre_a_b-2.png}
+    \captionof{figure}{$\max_{\theta_0}(\lambda_1)$ para la ec. linealizada (3.10).}
+
+  \end{block}
 
   \end{block}
   
@@ -173,21 +178,8 @@
 \separatorcolumn
 
 \begin{column}{\colwidth}
-  \begin{block}{Distribuci\'on de Coeficientes de Lyapunov}
-  \centering
-    \includegraphics[width=0.5\linewidth]{graph/Lyapunov_sobre_a_b-2.png}
-    \captionof{figure}{$\max_{\theta_0}(\lambda)$ vs $\frac{\beta}{\omega^2}\sqrt{\frac{r}{g}}$ y $\Omega\sqrt{\frac{r}{g}}$.}
-    
-    \vspace{0.3cm}
-    
-    \includegraphics[width=0.5\linewidth]{graph/Lyapunov_LE_sobre_a_b-2.png}
-    \captionof{figure}{$\max_{\theta_0}(\lambda_1)$ para la ec. linealizada (3.10).}
 
-
-
-  \end{block}
-  
-     \vspace{0.5cm}
+ 
   
   \begin{block}{Hallazgos sobre Caos}
     \begin{itemize}
