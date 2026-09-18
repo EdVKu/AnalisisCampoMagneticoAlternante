@@ -21,7 +21,7 @@ const F2::Int64 = 350
 const x_o = LinRange(-pi, pi, Dom)
 const y_o::Float64 = 0
 const w = range(0.005, 0.9, length = F)
-const a = range(0.00005, 0.9, length = F) 
+const a = range(0.00005, 0.2, length = F) 
 const a2 = range(0.20, 0.90, length = F)
 const b = range(0.0005, 1.0, length = F)
 const b1 = range(0.00005, 0.32, length = F2).*1.90
@@ -69,8 +69,7 @@ Sup_x_pen2 = zeros(Float64, F2)
 Sup_x2 = zeros(Float64, F, F)
 
 
-
-Threads.@threads for j in eachindex(a)
+for j in eachindex(a)
     for i in eachindex(b)
         Lyap1 = Vector{Float64}()
         Lyap2 = Vector{Float64}()
@@ -79,14 +78,14 @@ Threads.@threads for j in eachindex(a)
         for xo in x_o
             incond = [xo, 0, t_start]
             ds = CoupledODEs(Mathieu!, incond, Ω)
-            ds2 = CoupledODEs(PhaseSpaceLE!, incond, Ω2)
+            ds2 = CoupledODEs(Mathieu!, incond, Ω2)
             lambd1 = lyapunovspectrum(ds, 1000; Ttr = 500.0, Δt = 0.001) 
             lambd2 = lyapunovspectrum(ds2, 1000; Ttr = 500.0, Δt = 0.01) 
             push!(Lyap1, lambd1[1])
             push!(Lyap2, lambd2[1])
         end
         Sup_x[i, j] = maximum(Lyap1)
-        Sup_x2[j, i] = maximum(Lyap2)
+        Sup_x2[i, j] = maximum(Lyap2)
     end
 println("listo ", j)
 end
