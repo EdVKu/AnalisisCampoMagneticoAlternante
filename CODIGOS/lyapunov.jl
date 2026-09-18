@@ -73,23 +73,37 @@ Sup_x2 = zeros(Float64, F, F)
 Threads.@threads for j in eachindex(a)
     for i in eachindex(b)
         Lyap1 = Vector{Float64}()
-        #Lyap2 = Vector{Float64}()
+        Lyap2 = Vector{Float64}()
         Ω = [a[j], 1.0, b[i]]
-        #Ω2 = [a2[j], 1.0, b[i]]
+        Ω2 = [a2[j], 1.0, b[i]]
         for xo in x_o
             incond = [xo, 0, t_start]
             ds = CoupledODEs(Mathieu!, incond, Ω)
-            #ds2 = CoupledODEs(PhaseSpaceLE!, incond, Ω2)
+            ds2 = CoupledODEs(PhaseSpaceLE!, incond, Ω2)
             lambd1 = lyapunovspectrum(ds, 1000; Ttr = 500.0, Δt = 0.001) 
-            #lambd2 = lyapunovspectrum(ds2, 1000; Ttr = 500.0, Δt = 0.01) 
+            lambd2 = lyapunovspectrum(ds2, 1000; Ttr = 500.0, Δt = 0.01) 
             push!(Lyap1, lambd1[1])
-            #push!(Lyap2, lambd2[1])
+            push!(Lyap2, lambd2[1])
         end
         Sup_x[i, j] = maximum(Lyap1)
-        #Sup_x2[j, i] = maximum(Lyap2)
+        Sup_x2[j, i] = maximum(Lyap2)
     end
 println("listo ", j)
 end
+
+s2 = heatmap(b, a2, Sup_x2, 
+    ylabel = L"$\frac{\beta}{\omega}$",
+    xlabel = L"$\frac{2 \pi f}{\omega}$",
+    #label = L"$\lambda_1$",
+    #size = (2300, 2100),
+    xtickfontsize = 35,
+    ytickfontsize = 35,
+    #titlefontsize = 52,
+   xguidefontsize = 38,
+    yguidefontsize = 43,
+    color = :seismic,  # Azul → Blanco → Rojo
+    clim = (-maximum(abs.(Sup_x)), maximum(abs.(Sup_x)))  
+)
 
 s1 = heatmap(b, a, Sup_x, 
     ylabel = L"$\frac{\beta}{\omega}$",
@@ -105,10 +119,10 @@ s1 = heatmap(b, a, Sup_x,
     clim = (-maximum(abs.(Sup_x)), maximum(abs.(Sup_x)))  
 )
 
-plot(s1, 
+plot(s1, s2,
     #plot_title = L"$\max_{\theta_o}\left(\lambda\right)$",
     #plot_titlefontsize = 26,
-    layout = (1,1),
+    layout = (1,2),
     size = (3467, 1600),
     top_margin = 25mm,
     right_margin = 15mm,
@@ -208,19 +222,7 @@ savefig("resultados_finales/Lyapunov/Lyapunov_pendulo_sobre_b_2.png")
 
 #=
 
-s2 = heatmap(b, a2, Sup_x2, 
-    ylabel = L"$\frac{\beta}{\omega}$",
-    xlabel = L"$\frac{2 \pi f}{\omega}$",
-    #label = L"$\lambda_1$",
-    #size = (2300, 2100),
-    xtickfontsize = 35,
-    ytickfontsize = 35,
-    #titlefontsize = 52,
-   xguidefontsize = 38,
-    yguidefontsize = 43,
-    color = :seismic,  # Azul → Blanco → Rojo
-    clim = (-maximum(abs.(Sup_x)), maximum(abs.(Sup_x)))  
-)
+
 
 s2 = heatmap(b, a2, Sup_x2, 
     ylabel = L"$\frac{\beta}{\omega}$",
