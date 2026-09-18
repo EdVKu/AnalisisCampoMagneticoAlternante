@@ -21,12 +21,13 @@
 
 \usefonttheme{professionalfonts}
 
-\setsansfont{Lato}[
-%   UprightFont=*-Light,
-%   ItalicFont=*-LightItalic,
-%   BoldFont=*-Regular,
-%   BoldItalicFont=*-Italic
-]
+\setsansfont{Raleway}[
+  UprightFont    = *-Bold,
+  BoldFont       = *-ExtraBold,
+  ItalicFont     = *-BoldItalic,
+  BoldItalicFont = *-ExtraBoldItalic,
+  Ligatures      = TeX
+]  
 
 \setbeamerfont{headline}{family=\Raleway}
 \setbeamerfont{headline title}{size=\Huge,series=\bfseries}
@@ -77,8 +78,7 @@
 \setlength{\belowcaptionskip}{1ex}
 
 % Bibliography
-\setbeamertemplate{bibliography item}[text]
-
+\setbeamertemplate{bibliography item}{\insertbiblabel}
 % Navigation
 \beamertemplatenavigationsymbolsempty
 

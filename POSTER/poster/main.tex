@@ -9,6 +9,7 @@
 % ====================
 \usepackage{amsfonts}
 \usepackage{amsmath}
+\usepackage[default, bold]{raleway}
 \usepackage{caption}
 \usepackage[utf8]{inputenc}
 \usepackage[spanish,es-nodecimaldot]{babel}
@@ -19,6 +20,8 @@
 \geometry{paperwidth=42in,paperheight=32.5in}
 \usetheme{gemini}
 \usecolortheme{ucf}
+
+
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{tikz}
@@ -64,15 +67,14 @@
 % ====================
 
 % use this to include logos on the left and/or right side of the header:
-\logoright{\includegraphics[height=7cm]{ciencias-escudo.png}}
-\logoleft{\includegraphics[height=7cm]{Instituto+Fisica+escudo.png}}
+\logoright{\includegraphics[height=7cm]{graph/fciencias-escudo.png}}
+\logoleft{\includegraphics[height=7cm]{graph/Instituto+Fisica+escudo.png}}
 
 % ====================
 % Body
 % ====================
 
 \begin{document}
-
 
 \begin{frame}[t]
 \begin{columns}[t]
@@ -82,7 +84,7 @@
 
   \begin{block}{Introducción y Motivación}
 
-    Se estudia el movimiento de un balín ferromagnético sobre una superficie de vidrio, perturbado por un campo magnético alternante generado por bobinas de Helmholtz \cite{moctezuma2025}.
+    Se estudia el movimiento de un balín ferromagnético sobre una superficie de vidrio, perturbado por un campo magnético alternante generado por bobinas de Helmholtz \cite{Moctezuma2025}.
     
     \vspace{0.3cm}
     El sistema se modela mediante la ecuación de movimiento:
@@ -107,8 +109,9 @@
       \item Caracterizar el caos de cada una mediante coeficientes de Lyapunov.
     \end{itemize}
   \end{block}
+ 
 
-  \begin{alertblock}{Metodología}
+  \begin{block}{Metodología}
 
 	\begin{enumerate}
       \item \textbf{Integración numérica:} Método de Runge-Kutta 5(4) de Tsitouras \cite{tsitouras2011} implementado en Julia (\texttt{DifferentialEquations.jl}).
@@ -117,13 +120,7 @@
       \item \textbf{Coeficientes de Lyapunov:} Método H2 de Geist et al. \cite{geist1990} con \texttt{ChaosTools.jl}.
     \end{enumerate}
 
-  \end{alertblock}
-
-\end{column}
-
-\separatorcolumn
-
-\begin{column}{\colwidth}
+  \end{block}
 
   \begin{block}{Resultados: Ruptura de Simetría}
 
@@ -137,38 +134,51 @@
     \end{itemize}
 
   \end{block}
+  
+\end{column}
+
+\separatorcolumn
+
+\begin{column}{\colwidth}
 
   \begin{block}{Ventana de Ruptura de Simetría}
 
     \begin{figure}
       \centering
-      \begin{tikzpicture}
-        \begin{axis}[
-            scale only axis,
-            no markers,
-            domain=0:2*pi,
-            samples=100,
-            axis lines=center,
-            axis line style={-},
-            ticks=none]
-          \addplot[red] {sin(deg(x))};
-          \addplot[blue] {cos(deg(x))};
-        \end{axis}
-      \end{tikzpicture}
-      \caption{Another figure caption.}
+      \includegraphics[width=0.65\linewidth]{graph/solsobreBeta_f_a_0.63_f_b_0.66_f_c_0.75_f_d_0.84.png}
+      \includegraphics[width=0.4\linewidth]{graph/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8].png}
+      \caption{...}
+    \end{figure}
+    
+    \begin{figure}
+      \centering
+      \includegraphics[width=0.65\linewidth]{graph/solsobreBeta_LE_qa_0.63_qb_0.66_qc_0.75_qd_0.84.png}
+      \includegraphics[width=0.4\linewidth]{graph/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8]_LE.png}
+      \caption{...}
+    \end{figure}
+    
+    \begin{figure}
+      \centering
+      \includegraphics[width=0.65\linewidth]{graph/solsobreBeta_LE_qa_0.63_qb_0.66_qc_0.75_qd_0.84.png}
+      \includegraphics[width=0.4\linewidth]{graph/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8]_Mathieu.png}
+      \caption{...}
     \end{figure}
 
   \end{block}
   
+\end{column}
 
+\separatorcolumn
+
+\begin{column}{\colwidth}
   \begin{block}{Coeficientes de Lyapunov}
   \centering
-    \includegraphics[width=0.95\linewidth]{figura_2_7.png}
+    \includegraphics[width=0.8\linewidth]{graph/Lyapunov_sobre_a_b-2.png}
     \captionof{figure}{$\max_{\theta_0}(\lambda)$ vs $\frac{\beta}{\omega^2}\sqrt{\frac{r}{g}}$ y $\Omega\sqrt{\frac{r}{g}}$.}
     
     \vspace{0.3cm}
     
-    \includegraphics[width=0.95\linewidth]{figura_3_10.png}
+    \includegraphics[width=0.8\linewidth]{graph/Lyapunov_LE_sobre_a_b-2.png}
     \captionof{figure}{$\max_{\theta_0}(\lambda_1)$ para la ec. linealizada (3.10).}
 
 
@@ -181,7 +191,7 @@
     \begin{itemize}
       \item Para $\beta < 0.1493\omega$: $>70\%$ de configuraciones con $\lambda_1 > 0$ (caos).
       \item La ec. (1) presenta caos genuino por no linealidad.
-      \item La aproximación lineal muestra inestabilidad paramétrica (coeficiente de Floquet), no caos \cite{stoker1950}.
+      \item La aproximación lineal muestra inestabilidad paramétrica (coeficiente de Floquet) en vez de caos \cite{stoker1950nonlinear}.
     \end{itemize}
   \end{block}
 
@@ -194,24 +204,18 @@
       \item La no linealidad genera caos para amortiguamiento bajo.
     \end{enumerate}
   \end{block}
-\end{column}
-
-\separatorcolumn
-
-  \begin{block}{Referencias}
-
-    \nocite{*}
-    \footnotesize{\bibliographystyle{plain}\bibliography{poster}}
-
-  \end{block}
+  
+\begin{block}{Referencias}
+  \bibliographystyle{plain}
+  \bibliography{poster}
+\end{block}
   
   \begin{block}{Agradecimientos}
     \small Investigación realizada gracias al Programa de Apoyo a Proyectos de Investigación e Innovación Tecnológica (PAPIIT) de la UNAM IN110626. Agradezco a la DGAPA-UNAM la beca recibida.
   \end{block}
+\end{column}
 
 
-
-\separatorcolumn
 \end{columns}
 
 \vspace{0.5cm}
@@ -220,7 +224,7 @@
 \begin{columns}
   \begin{column}{.30\paperwidth}
     \centering
-    \includegraphics[height=3cm]{logo_unam.png}
+    \includegraphics[height=3cm]{graph/logo_unam.png}
   \end{column}
   \begin{column}{.30\paperwidth}
     \centering
