@@ -101,14 +101,14 @@
 
   \begin{block}{Objetivos}
 
-    \textbf{Objetivo General:} 
+    \textbf{Objetivo General:} Evaluar la efectividad en la que la aproximaci\'on de \'angulos cortos de a la ecuaci\'on \eqref{ec1} replica fen\'omenos de ruptura de simer\'ia y sensibilidad ante condiciones iniciales vistas en las ecuaci\'on \eqref{ec1}.
     
     \vspace{0.3cm}
-    \textbf{Particulares:}
+    \textbf{Objetivos Particulares:}
     \begin{itemize}
       \item Entender las condiciones para observar ruptura de simetría en $\langle v \rangle$ (velocidad angular promedio).
-      \item Comparar el comportamiento presentado en $\langle v \rangle$ por la ecuacion 1, su aproximacion no lineal y la ecuacion de Mathieu.
-      \item Caracterizar el caos de cada una mediante coeficientes de Lyapunov.
+      \item Comparar el comportamiento presentado en $\langle v \rangle$ por la ecuacion \eqref{ec1} y la aproximaci\'on de \'angulos cortos.
+      \item Caracterizar sensibilidad a condiciones iniciales de cada una mediante coeficientes de Lyapunov.
     \end{itemize}
   \end{block}
  
@@ -116,7 +116,7 @@
   \begin{block}{Metodología}
 
 	\begin{enumerate}
-      \item \textbf{Integración numérica:} Método de Runge-Kutta 5(4) de Tsitouras \cite{tsitouras2011} implementado en Julia (\texttt{DifferentialEquations.jl}).
+      \item \textbf{Integración numérica:} Método de Runge-Kutta 5(4) de Tsitouras \cite{tsitouras2011} implementado en Julia mediante el paquete \texttt{DifferentialEquations.jl}.
       \item \textbf{Condiciones iniciales:} $\theta_0 \in [-\pi,\pi]$, $\dot{\theta}_0 = 0$.
       \item \textbf{Promedio temporal:} Uso de la regla trapezoidal para calcular la integral asociada a $\langle v \rangle = \frac{1}{T}\int_0^T \dot{\theta}\,dt$.
       \item \textbf{Coeficientes de Lyapunov:} Método H2 de Geist et al. \cite{geist1990} con \texttt{ChaosTools.jl}.
@@ -126,8 +126,7 @@
 
   \begin{block}{Resultados: Ruptura de Simetría}
 
-
-    Al modular $|\langle v \rangle|$ respecto a $\beta$ se observa un intervalo donde $|\langle v \rangle| \neq 0$, independiente del ángulo inicial. Este intervalo se desplaza hacia valores menores de $\beta$ conforme aumenta $2\pi f$.
+    Al modular $|\langle v \rangle|$ respecto a $\beta$ se observa un intervalo donde $|\langle v \rangle|$ se mantiene constante respecto de $\beta$, independiente del ángulo inicial elegido. Este intervalo se desplaza hacia rangos de valores de $\beta$ cada vez menores conforme aumenta $2\pi f$.
 
     \vspace{0.3cm}
     \begin{itemize}
@@ -143,7 +142,7 @@
 
 \begin{column}{\colwidth}
 
-  \begin{block}{Ventana de Ruptura de Simetría}
+  \begin{block}{Ventanas de Ruptura de Simetría}
 
     \begin{figure}
       \centering
@@ -183,7 +182,7 @@
   
   \begin{block}{Hallazgos sobre Caos}
     \begin{itemize}
-      \item Para $\beta < 0.1493\omega$: $>70\%$ de configuraciones con $\lambda_1 > 0$ (caos).
+      \item Para $\beta < 0.1493\omega$: $>70\%$ de configuraciones con $\lambda_1 > 0$.
       \item La ecuaci\'on \eqref{ec1} presenta caos por su naturaleza no lineal.
       \item La teor\'ia de Floquet permite argumentar que la aproximaci\'on lineal presenta divergencias en vez de caos \cite{stoker1950nonlinear}.
     \end{itemize}
@@ -194,9 +193,13 @@
     \begin{enumerate}
       \item Se confirma la ruptura de simetría en $\langle v \rangle$ para frecuencias medias.
       \item La ventana de amortiguamiento se modula linealmente con la frecuencia.
-      \item La ecuación de Mathieu amortiguada no reproduce el fenómeno.
-      \item La no linealidad genera caos para amortiguamiento bajo.
+      \item La ecuaci\'on \eqref{ec1} presenta sensibilidad a condiciones iniciales para amortiguamiento bajo.
     \end{enumerate}
+  \end{block}
+  
+
+  \begin{block}{Trabajo a futuro}
+    Se recomienda aplicar los resultados de la caracterizaci\'on de coeficientes de Lyapunov a arreglos experimentales para corroborar la presencia de caos.
   \end{block}
   
 \begin{block}{Referencias}
