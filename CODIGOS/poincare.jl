@@ -8,13 +8,13 @@ gr()
 using LaTeXStrings
 # using FFTW
 using Statistics
-using DifferentialEquations
+using DifferentialEquations, DynamicalSystems
 using Printf
 
 Random.seed!(5678)
 const Dom::Int64 = 5
 const F::Int64 = 300
-const x_o = [2.3776795463339164]
+const x_o = range(-pi, pi, length = Dom)
 x_o_round = [round(i; digits = 4) for i in x_o]
 const y_o::Float64 = 0
 const w::Float64 = 1
@@ -116,21 +116,21 @@ end
 function estrobo(xo, params_, yo, func, N)
     soluciones_estrobox = Vector{Vector{Float64}}(undef, length(xo))
     soluciones_estroboy = Vector{Vector{Float64}}(undef, length(xo))
+    estrobox = zeros(Float64, N)
+    estroboy = zeros(Float64, N)
     for (idx, x_) in enumerate(xo)
-        estrobox = zeros(Float64, N)
-        estroboy = zeros(Float64, N)
-        u0 = [x_, yo, 0]
+        u0 = [x_, yo]
         for i in 1:N
             tspanE = (0.0, (2*pi)/params_[3])       
             probl = ODEProblem(func, u0, tspanE, params_)
             sol = solve(probl, Tsit5(), reltol=1e-8, abstol=1e-8)
             x = Float64[w[1] for w in sol.u]
             y = Float64[w[2] for w in sol.u]
-            x_end = mod(x[end], 2.0*pi)
+            x_end = mod(x[end], 2.0*pi) - pi
             y_end = y[end]
             estrobox[i] = x_end
             estroboy[i] = y_end
-            u0 = [x_end, y_end, tspanE[end]]
+            u0 = [x_end, y_end]
         end
         soluciones_estrobox[idx] = estrobox
         soluciones_estroboy[idx] = estroboy
@@ -139,35 +139,60 @@ function estrobo(xo, params_, yo, func, N)
     return (soluciones_estrobox, soluciones_estroboy)
 end
 
+function estrobo3(xo, params_, yo, func, N)
+    soluciones_estrobox = Vector{Vector{Float64}}(undef, length(xo))
+    soluciones_estroboy = Vector{Vector{Float64}}(undef, length(xo))
+    for (idx, x_) in enumerate(xo)
+        u0 = [x_, yo]
+        T = (2*pi)/params_[3]
+        ds = CoupledODEs(func, u0, params_)
+        smap = StroboscopicMap(ds, T)
+        tr_X, tr_T = trajectory(smap, N, Ttr=1000)
+        soluciones_estrobox[idx] = tr_X[:,1]
+        soluciones_estroboy[idx] = tr_X[:,2]
+        
+    end 
+    return (soluciones_estrobox, soluciones_estroboy)
+end
+
 #xformatter = val -> @sprintf("%.7f", val),
 #yformatter = val -> @sprintf("%.7f", val),
 
-Ω1 = [1.9, 0.01, 1.0]
-Ω2 = [0.001, 1.9, 1.0]
-Ω3 = [1.5, 0.95, 1.0]
-#Estrobo2_x, Estrobo2_y = estrobo2(Ω2, y_o, 2000)
-#Estrobo3_x, Estrobo3_y = estrobo2(Ω3, y_o, 2000)
-#Estrobo1_x, Estrobo1_y = estrobo2(Ω1, y_o, 2000)
-Estrobo1_x, Estrobo1_y = estrobo(x_o, Ω1, y_o, Pendulum!, 2000)
-Estrobo2_x, Estrobo2_y = estrobo(x_o, Ω2, y_o, Pendulum!, 2000)
-Estrobo3_x, Estrobo3_y = estrobo(x_o, Ω3, y_o, Pendulum!, 2000)
+Ω1 = [0.1, 1.0, 0.75]
+Ω2 = [0.8, 1.0, 0.4]
+Ω3 = [0.77, 1.0, 1.0]
+#Estrobo2_x, Estrobo2_y = estrobo2(Ω2, y_o, 20000)
+#Estrobo3_x, Estrobo3_y = estrobo2(Ω3, y_o, 20000)
+#Estrobo1_x, Estrobo1_y = estrobo2(Ω1, y_o, 20000)
+Estrobo1_x, Estrobo1_y = estrobo(x_o, Ω1, y_o, Pendulum!, 500000)
+Estrobo2_x, Estrobo2_y = estrobo(x_o, Ω2, y_o, Pendulum!, 500000)
+Estrobo3_x, Estrobo3_y = estrobo(x_o, Ω3, y_o, Pendulum!, 500000)
+#Estrobo1_x, Estrobo1_y = estrobo3(x_o, Ω1, y_o, Pendulum!, 6000)
+#Estrobo2_x, Estrobo2_y = estrobo3(x_o, Ω2, y_o, Pendulum!, 6000)
+#Estrobo3_x, Estrobo3_y = estrobo3(x_o, Ω3, y_o, Pendulum!, 6000)
 println("Listos los resultados")
 
+#title = string(L"$\frac{\beta}{\omega} = $",Ω1[1], L" $, \frac{2 \pi f}{\omega} = $",Ω1[3]),
+#title =  string(L"$\beta = \frac{1}{1900}  \omega^2\sqrt{\frac{r}{g}}$"),
+
+
 es1 = scatter(Estrobo1_x[1], Estrobo1_y[1], 
-    #title = string(L"$\beta = 190 \omega^2\sqrt{\frac{r}{g}} $"),
-    label = "",
-    ylims =(-0.005, -0.004),
-    xlims = (-1.5, 0),
-    xtickfontsize = 35,
-    ytickfontsize = 35,
+    title =  string(L"$\beta = 190  \omega^2\sqrt{\frac{r}{g}}$"),
+    label = string(L"$\theta_o = $",x_o_round[1]),
+    #yformatter = v -> string(round(v, digits=3)),
+    #xformatter = v -> string(round(v, digits=1)),
+    #ylims =(-0.005, -0.004),
+    #xlims = (-1.5, 0),
+    xtickfontsize = 30,
+    ytickfontsize = 30,
     legendspacing = 9,
     legendfontsize = 31,
     legendmarkerspacing = 10,
-    markersize = 11,
+    markersize = 5,
     titlefontsize = 42,
-    legend = false
+    color = :red
+    #legend = false
     )
-
 
 
 
@@ -175,8 +200,8 @@ es1 = scatter(Estrobo1_x[1], Estrobo1_y[1],
 for i in 2:Dom
     scatter!(Estrobo1_x[i], Estrobo1_y[i], 
     label = string(L"$\theta_o = $",x_o_round[i]),
-    xtickfontsize = 35,
-    ytickfontsize = 35,
+    xtickfontsize = 30,
+    ytickfontsize = 30,
     legendspacing = 9,
     legendfontsize = 31,
     legendmarkerspacing = 10,
@@ -187,26 +212,30 @@ end
 
 #L"$\frac{\beta}{\omega} = 0.001, \frac{2 \pi f}{\omega} = 1.00$"
 
-es2 = scatter(Estrobo2_x[1], Estrobo2_y[1], 
-    #title = string(L"$\beta = \frac{1}{1900}  \omega^2\sqrt{\frac{r}{g}}$"),
-    label = "",
-    yformatter = v -> string(round(v, digits=3)),
-    xtickfontsize = 35,
-    ytickfontsize = 35,
+es2 = scatter(Estrobo1_x[5], Estrobo1_y[5], 
+    title =  string(L"$\beta = \frac{1}{1900}  \omega^2\sqrt{\frac{r}{g}}$"),
+    label = string(L"$\theta_o = $",x_o_round[5]),
+    #yformatter = v -> string(round(v, digits=3)),
+    #xformatter = v -> string(round(v, digits=2)),
+    xtickfontsize = 30,
+    ytickfontsize = 30,
     legendspacing = 9,
     legendfontsize = 31,
     legendmarkerspacing = 10,
-    markersize = 11,
+    markersize = 5,
     titlefontsize = 42,
-    legend = false
+    color = :green
+    #legend = false
 )
+
+
 
 #=
 for i in 2:Dom
     scatter!(Estrobo2_x[i], Estrobo2_y[i], 
     label = string(L"$\theta_o = $",x_o_round[i]),
-    xtickfontsize = 35,
-    ytickfontsize = 35,
+    xtickfontsize = 30,
+    ytickfontsize = 30,
     legendspacing = 9,
     legendfontsize = 31,
     legendmarkerspacing = 10,
@@ -216,25 +245,27 @@ end
 =#
 
 
-es3 = scatter(Estrobo3_x[1], Estrobo3_y[1],
-    #title = string(L"$\beta = \frac{150}{95}  \omega^2\sqrt{\frac{r}{g}}$"),
-    label = "Sol. Ecuación 2.26",
-    yformatter = v -> string(round(v, digits=3)),
-    xtickfontsize = 35,
-    ytickfontsize = 35,
+es3 = scatter(Estrobo1_x[4], Estrobo1_y[4],
+    title =  string(L"$\beta = \frac{150}{95}  \omega^2\sqrt{\frac{r}{g}}$"),
+    label = string(L"$\theta_o = $",x_o_round[4]),
+    #yformatter = v -> string(round(v, digits=3)),
+    #xformatter = v -> string(round(v, digits=2)),
+    xtickfontsize = 30,
+    ytickfontsize = 30,
     legendspacing = 9,
     legendfontsize = 31,
     legendmarkerspacing = 10,
-    markersize = 11,
+    markersize = 5,
     titlefontsize = 42  
 )
+
 
 #=
 for i in 2:Dom
     scatter!(Estrobo3_x[i], Estrobo3_y[i], 
     label = string(L"$\theta_o = $",x_o_round[i]),
-    xtickfontsize = 35,
-    ytickfontsize = 35,
+    xtickfontsize = 30,
+    ytickfontsize = 30,
     legendspacing = 9,
     legendfontsize = 31,
     legendmarkerspacing = 10,
@@ -244,17 +275,19 @@ end
 =#
 
 plot(es1, es2, es3,
+    plot_title = string(L"$\frac{\beta}{\omega} = $",Ω1[1], L" $, \frac{2 \pi f}{\omega} = $",Ω1[3]),
     xlabel = L"$\theta$",
     ylabel = L"$\frac{d\theta}{dt}$",
     ylabelfontsize = 38,
     xlabelfontsize = 43,
+    plot_titlefontsize = 42,  
     layout = (1, 3),
-    size = (3467, 1600),
+    size = (3567, 1600),
     top_margin = 25mm,
     right_margin = 15mm,
     left_margin = 30mm,
     bottom_margin = 30mm)
-savefig("resultados_finales/Poincare/poincare/pendulos.png")
+savefig("resultados_finales/Poincare/ec1-caos.png")
 
 
 
@@ -304,7 +337,7 @@ for i in eachindex(x_o)
     for j in eachindex(b)
         incond = [x_o_round[i], 0]
         Ω = [a[60], b[j]]
-        probl = ODEProblem(PhaseSpace!, incond, tspan, Ω)
+        probl = ODEProblem(Pendulum!, incond, tspan, Ω)
         sol_ = solve(probl, Tsit5(), reltol=1e-8, abstol=1e-8)
         x = [w[1] for w in sol_.u]
         y = [w[2] for w in sol_.u]

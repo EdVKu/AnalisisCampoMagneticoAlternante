@@ -4,13 +4,14 @@ ENV["QT_QPA_PLATFORM"] = "xcb" # usado para resolver problemas de compatibilidad
 using Random
 using Distributions
 using Plots, Measures
-using Base.Threads
 gr()
 using LaTeXStrings
 # using FFTW
 using Statistics
 using DifferentialEquations, ChaosTools
 Random.seed!(5678)
+
+
 
 const t_start::Int64 = 0
 const t_end::Int64 = 1000
