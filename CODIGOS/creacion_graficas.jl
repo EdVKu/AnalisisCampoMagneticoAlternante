@@ -26,18 +26,14 @@ const b2 = range(0.32, 3.0, length = F2).*1.90
 
 
 Sup_x = Matrix(CSV.read("datos_graficas/Lyapunov_ec1.csv", DataFrame; header=false))
-Sup_x2 = Matrix(CSV.read("datos_graficas/Lyapunov_ec1_2.csv", DataFrame; header=false))
+Sup_x2 = transpose(Matrix(CSV.read("datos_graficas/Lyapunov_ec1_2.csv", DataFrame; header=false)))
 
 s2 = heatmap(b, a2, Sup_x2, 
     ylabel = L"$\frac{\beta}{\omega}$",
     xlabel = L"$\frac{2 \pi f}{\omega}$",
     #label = L"$\lambda_1$",
     #size = (2300, 2100),
-    xtickfontsize = 35,
-    ytickfontsize = 35,
     #titlefontsize = 52,
-   xguidefontsize = 38,
-    yguidefontsize = 43,
     color = :seismic,  # Azul → Blanco → Rojo
     clim = (-maximum(abs.(Sup_x)), maximum(abs.(Sup_x)))  
 )
@@ -47,11 +43,9 @@ s1 = heatmap(b, a, Sup_x,
     xlabel = L"$\frac{2 \pi f}{\omega}$",
     #label = L"$\lambda_1$",
     #size = (2300, 2100),
-    xtickfontsize = 35,
-    ytickfontsize = 35,
+    
     #titlefontsize = 52,
-    xguidefontsize = 38,
-    yguidefontsize = 43,
+
     color = :seismic,  # Azul → Blanco → Rojo
     clim = (-maximum(abs.(Sup_x)), maximum(abs.(Sup_x)))  
 )
@@ -59,11 +53,15 @@ s1 = heatmap(b, a, Sup_x,
 plot(s1, s2,
     #plot_title = L"$\max_{\theta_o}\left(\lambda\right)$",
     #plot_titlefontsize = 26,
+    xguidefontsize = 50,
+    yguidefontsize = 50,
+    xtickfontsize = 39,
+    ytickfontsize = 39,
     layout = (1,2),
-    size = (3467, 1600),
+    size = (3467, 1400),
     top_margin = 25mm,
     right_margin = 15mm,
-    left_margin = 30mm,
-    bottom_margin = 30mm)
+    left_margin = 35mm,
+    bottom_margin = 35mm)
 
-savefig("resultados_finales/Lyapunov/Lyapunov_sobre_a_b.png")
+savefig("resultados_finales/Lyapunov/Lyapunov_sobre_a_b-2.png")
