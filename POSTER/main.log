@@ -1,4 +1,4 @@
-This is LuaHBTeX, Version 1.17.1 (MiKTeX 24.1) (format=lualatex 2026.9.18)  23 SEP 2026 19:52
+This is LuaHBTeX, Version 1.17.1 (MiKTeX 24.1) (format=lualatex 2026.9.18)  23 SEP 2026 20:30
  restricted system commands enabled.
 **main.tex
 (./main.tex
@@ -2460,49 +2460,49 @@ LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 2
 (C:/Users/lalit/AppData/Local/Programs/MiKTeX/tex/latex/lm/t1lmtt.fd
 File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-<graph/solsobreBeta_f_a_0.63_f_b_0.66_f_c_0.75_f_d_0.84.png, id=28, 903.375pt x
- 501.875pt>
-File: graph/solsobreBeta_f_a_0.63_f_b_0.66_f_c_0.75_f_d_0.84.png Graphic file (
-type png)
-<use graph/solsobreBeta_f_a_0.63_f_b_0.66_f_c_0.75_f_d_0.84.png>
-Package luatex.def Info: graph/solsobreBeta_f_a_0.63_f_b_0.66_f_c_0.75_f_d_0.84
-.png  used on input line 221.
-(luatex.def)             Requested size: 500.83896pt x 278.24525pt.
-<graph/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8].png, id=29, 3011.25pt x 3011.25pt
->
-File: graph/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8].png Graphic file (type png)
-<use graph/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8].png>
-Package luatex.def Info: graph/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8].png  used
- on input line 221.
-(luatex.def)             Requested size: 364.23894pt x 364.22913pt.
-<graph/solsobreBeta_LE_qa_0.63_qb_0.66_qc_0.75_qd_0.84.png, id=30, 3478.9975pt 
-x 1606.0pt>
+<graph/solsobreBeta_original_qa_0.63_qb_0.66_qc_0.75_qd_0.84.png, id=28, 3478.9
+975pt x 2007.5pt>
+File: graph/solsobreBeta_original_qa_0.63_qb_0.66_qc_0.75_qd_0.84.png Graphic f
+ile (type png)
+<use graph/solsobreBeta_original_qa_0.63_qb_0.66_qc_0.75_qd_0.84.png>
+Package luatex.def Info: graph/solsobreBeta_original_qa_0.63_qb_0.66_qc_0.75_qd
+_0.84.png  used on input line 221.
+(luatex.def)             Requested size: 446.20451pt x 257.46149pt.
+<graph/solsobref_b_[0.05, 0.5, 0.7, 0.8]_original.png, id=29, 3478.9975pt x 200
+7.5pt>
+File: graph/solsobref_b_[0.05, 0.5, 0.7, 0.8]_original.png Graphic file (type p
+ng)
+<use graph/solsobref_b_[0.05, 0.5, 0.7, 0.8]_original.png>
+Package luatex.def Info: graph/solsobref_b_[0.05, 0.5, 0.7, 0.8]_original.png  
+used on input line 221.
+(luatex.def)             Requested size: 455.30562pt x 262.69955pt.
+<graph/solsobreBeta_LE_qa_0.63_qb_0.66_qc_0.75_qd_0.84.png, id=32, 3478.9975pt 
+x 2007.5pt>
 File: graph/solsobreBeta_LE_qa_0.63_qb_0.66_qc_0.75_qd_0.84.png Graphic file (t
 ype png)
 <use graph/solsobreBeta_LE_qa_0.63_qb_0.66_qc_0.75_qd_0.84.png>
 Package luatex.def Info: graph/solsobreBeta_LE_qa_0.63_qb_0.66_qc_0.75_qd_0.84.
 png  used on input line 221.
-(luatex.def)             Requested size: 500.83896pt x 231.18541pt.
-<graph/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8]_LE.png, id=31, 3011.25pt x 2710.1
-25pt>
-File: graph/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8]_LE.png Graphic file (type pn
-g)
-<use graph/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8]_LE.png>
-Package luatex.def Info: graph/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8]_LE.png  u
-sed on input line 221.
-(luatex.def)             Requested size: 364.23894pt x 327.80621pt.
-<graph/Lyapunov_sobre_a_b-2.png, id=32, 3478.9975pt x 1606.0pt>
+(luatex.def)             Requested size: 446.20451pt x 257.46149pt.
+<graph/solsobref_b_[0.05, 0.5, 0.7, 0.8]_LE.png, id=33, 3478.9975pt x 2007.5pt>
+
+File: graph/solsobref_b_[0.05, 0.5, 0.7, 0.8]_LE.png Graphic file (type png)
+<use graph/solsobref_b_[0.05, 0.5, 0.7, 0.8]_LE.png>
+Package luatex.def Info: graph/solsobref_b_[0.05, 0.5, 0.7, 0.8]_LE.png  used o
+n input line 221.
+(luatex.def)             Requested size: 455.30562pt x 262.69955pt.
+<graph/Lyapunov_sobre_a_b-2.png, id=36, 3478.9975pt x 1405.25pt>
 File: graph/Lyapunov_sobre_a_b-2.png Graphic file (type png)
 <use graph/Lyapunov_sobre_a_b-2.png>
 Package luatex.def Info: graph/Lyapunov_sobre_a_b-2.png  used on input line 221
 .
-(luatex.def)             Requested size: 546.3723pt x 252.21117pt.
-<graph/Lyapunov_LE_sobre_a_b-2.png, id=33, 3478.9975pt x 1606.0pt>
+(luatex.def)             Requested size: 610.10786pt x 246.43704pt.
+<graph/Lyapunov_LE_sobre_a_b-2.png, id=39, 3478.9975pt x 1606.0pt>
 File: graph/Lyapunov_LE_sobre_a_b-2.png Graphic file (type png)
 <use graph/Lyapunov_LE_sobre_a_b-2.png>
 Package luatex.def Info: graph/Lyapunov_LE_sobre_a_b-2.png  used on input line 
 221.
-(luatex.def)             Requested size: 546.3723pt x 252.21117pt.
+(luatex.def)             Requested size: 610.10786pt x 281.64235pt.
 
 (./main.bbl
 
@@ -2510,9 +2510,6 @@ LaTeX Font Warning: Font shape `T1/Raleway(0)/m/it' undefined
 (Font)              using `T1/Raleway(0)/m/n' instead on input line 6.
 
 )
-Overfull \vbox (9.79622pt too high) detected at line 221
- []
-
 File: graph/Instituto+Fisica+escudo.png Graphic file (type png)
 <use graph/Instituto+Fisica+escudo.png>
 Package luatex.def Info: graph/Instituto+Fisica+escudo.png  used on input line 
@@ -2526,7 +2523,7 @@ File: graph/logo_unam.png Graphic file (type png)
 <use graph/logo_unam.png>
 Package luatex.def Info: graph/logo_unam.png  used on input line 221.
 (luatex.def)             Requested size: 126.5356pt x 142.26378pt.
-
+ 
 
 <QR code requested for "https://github.com/EdVKu/Tesis" in version 0-M.>
 <Error-correction level increased from M to Q at no cost.>
@@ -2536,10 +2533,10 @@ viously calculated.>
 [1{C:/Users/lalit/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}
 
 <./graph/Instituto+Fisica+escudo.png><./graph/fciencias-escudo.png><./graph/sols
-obreBeta_f_a_0.63_f_b_0.66_f_c_0.75_f_d_0.84.png><./graph/solsobref_b_[0.05, 0.1
-, 0.5, 0.7, 0.8].png><./graph/solsobreBeta_LE_qa_0.63_qb_0.66_qc_0.75_qd_0.84.pn
-g><./graph/solsobref_b_[0.05, 0.1, 0.5, 0.7, 0.8]_LE.png><./graph/Lyapunov_sobre
-_a_b-2.png><./graph/Lyapunov_LE_sobre_a_b-2.png><./graph/logo_unam.png>]
+obreBeta_original_qa_0.63_qb_0.66_qc_0.75_qd_0.84.png><./graph/solsobref_b_[0.05
+, 0.5, 0.7, 0.8]_original.png><./graph/solsobreBeta_LE_qa_0.63_qb_0.66_qc_0.75_q
+d_0.84.png><./graph/solsobref_b_[0.05, 0.5, 0.7, 0.8]_LE.png><./graph/Lyapunov_s
+obre_a_b-2.png><./graph/Lyapunov_LE_sobre_a_b-2.png><./graph/logo_unam.png>]
 \tf@nav=\write6
 
 \openout6 = main.nav
@@ -2549,7 +2546,8 @@ _a_b-2.png><./graph/Lyapunov_LE_sobre_a_b-2.png><./graph/logo_unam.png>]
 \tf@snm=\write8
 
 \openout8 = main.snm
- (./main.aux
+
+(./main.aux
 LaTeX Info: Redefining \. on input line 22.
 LaTeX Info: Redefining \% on input line 22.
 )
@@ -2570,18 +2568,18 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 )
 
 Here is how much of LuaTeX's memory you used:
- 47066 strings out of 476497
- 381574,1977958 words of node,token memory allocated
- 66125 words of node memory still in use:
-   500 hlist, 56 vlist, 75 rule, 658 disc, 86 local_par, 62 math, 1428 glue, 410
- kern, 251 penalty, 4189 glyph, 2460 attribute, 83 glue_spec, 1232 attribute_lis
-t, 6 write, 176 pdf_literal, 12 pdf_start_link, 12 pdf_end_link, 5 pdf_dest, 12 
+ 47071 strings out of 476497
+ 381544,1977958 words of node,token memory allocated
+ 70292 words of node memory still in use:
+   548 hlist, 61 vlist, 80 rule, 681 disc, 86 local_par, 84 math, 1505 glue, 446
+ kern, 257 penalty, 4476 glyph, 2600 attribute, 83 glue_spec, 1302 attribute_lis
+t, 6 write, 176 pdf_literal, 16 pdf_start_link, 16 pdf_end_link, 5 pdf_dest, 16 
 pdf_action, 348 pdf_colorstack, 8 pdf_setmatrix, 8 pdf_save, 8 pdf_restore nodes
 
-   avail lists: 1:1,2:6045,3:1557,4:1191,5:1299,6:382,7:18247,8:28,9:9089,10:16,
-11:2034
- 67783 multiletter control sequences out of 65536+600000
- 143 fonts using 19060279 bytes
+   avail lists: 1:1,2:6045,3:1587,4:1191,5:1407,6:382,7:19405,8:41,9:9275,10:16,
+11:2103
+ 67788 multiletter control sequences out of 65536+600000
+ 144 fonts using 19143079 bytes
  128i,20n,225p,724b,1685s stack positions out of 10000i,1000n,20000p,200000b,200000s
 {C:/Users/lalit/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-rm.enc}<<C:\
 Users\lalit\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm2074.pk>
@@ -2599,9 +2597,9 @@ it/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr12.pfb><C:/Users/lalit
 /AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr17.pfb><C:/Users/lalit/A
 ppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Users/lalit/Ap
 pData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt12.pfb>
-Output written on main.pdf (1 page, 2477795 bytes).
+Output written on main.pdf (1 page, 2960971 bytes).
 
-PDF statistics: 227 PDF objects out of 1000 (max. 8388607)
+PDF statistics: 237 PDF objects out of 1000 (max. 8388607)
  8 named destinations out of 1000 (max. 131072)
  16 words of extra memory for PDF output out of 10000 (max. 100000000)
 
