@@ -12,7 +12,7 @@ using DifferentialEquations, DynamicalSystems
 using Printf
 
 Random.seed!(5678)
-const Dom::Int64 = 5
+const Dom::Int64 = 50
 const F::Int64 = 300
 const x_o = range(-pi, pi, length = Dom)
 x_o_round = [round(i; digits = 4) for i in x_o]
@@ -139,6 +139,32 @@ function estrobo(xo, params_, yo, func, N)
     return (soluciones_estrobox, soluciones_estroboy)
 end
 
+function estrobo4(xo, params_, yo, func, N)
+    soluciones_estrobox = Vector{Float64}(undef, length(xo))
+    soluciones_estroboy = Vector{Float64}(undef, length(xo))
+    estrobox = zeros(Float64, N)
+    estroboy = zeros(Float64, N)
+    for (idx, x_) in enumerate(xo)
+        u0 = [x_, yo]
+        for i in 1:N
+            tspanE = (0.0, (2*pi)/params_[3])       
+            probl = ODEProblem(func, u0, tspanE, params_)
+            sol = solve(probl, Tsit5(), reltol=1e-8, abstol=1e-8)
+            x = Float64[w[1] for w in sol.u]
+            y = Float64[w[2] for w in sol.u]
+            x_end = mod(x[end], 2.0*pi) - pi
+            y_end = y[end]
+            estrobox[i] = x_end
+            estroboy[i] = y_end
+            u0 = [x_end, y_end]
+        end
+        soluciones_estrobox[idx] = maximum(estrobox)
+        soluciones_estroboy[idx] = maximum(estroboy)
+
+    end 
+    return (soluciones_estrobox, soluciones_estroboy)
+end
+
 function estrobo3(xo, params_, yo, func, N)
     soluciones_estrobox = Vector{Vector{Float64}}(undef, length(xo))
     soluciones_estroboy = Vector{Vector{Float64}}(undef, length(xo))
@@ -164,9 +190,9 @@ end
 #Estrobo2_x, Estrobo2_y = estrobo2(Ω2, y_o, 20000)
 #Estrobo3_x, Estrobo3_y = estrobo2(Ω3, y_o, 20000)
 #Estrobo1_x, Estrobo1_y = estrobo2(Ω1, y_o, 20000)
-Estrobo1_x, Estrobo1_y = estrobo(x_o, Ω1, y_o, Pendulum!, 500000)
-Estrobo2_x, Estrobo2_y = estrobo(x_o, Ω2, y_o, Pendulum!, 500000)
-Estrobo3_x, Estrobo3_y = estrobo(x_o, Ω3, y_o, Pendulum!, 500000)
+Estrobo1_x, Estrobo1_y = estrobo4(x_o, Ω1, y_o, PhaseSpace!, 100000)
+#Estrobo2_x, Estrobo2_y = estrobo(x_o, Ω3, y_o, Pendulum!, 5000)
+#Estrobo3_x, Estrobo3_y = estrobo(x_o, Ω3, y_o, Pendulum!, 500000)
 #Estrobo1_x, Estrobo1_y = estrobo3(x_o, Ω1, y_o, Pendulum!, 6000)
 #Estrobo2_x, Estrobo2_y = estrobo3(x_o, Ω2, y_o, Pendulum!, 6000)
 #Estrobo3_x, Estrobo3_y = estrobo3(x_o, Ω3, y_o, Pendulum!, 6000)
@@ -176,9 +202,9 @@ println("Listos los resultados")
 #title =  string(L"$\beta = \frac{1}{1900}  \omega^2\sqrt{\frac{r}{g}}$"),
 
 
-es1 = scatter(Estrobo1_x[1], Estrobo1_y[1], 
-    title =  string(L"$\beta = 190  \omega^2\sqrt{\frac{r}{g}}$"),
-    label = string(L"$\theta_o = $",x_o_round[1]),
+es1 = scatter(x_o, Estrobo1_x, 
+    #title =  string(L"$\beta = 190  \omega^2\sqrt{\frac{r}{g}}$"),
+    #label = [x_o_round[1] x_o_round[2] x_o_round[3] x_o_round[4] x_o_round[5]],
     #yformatter = v -> string(round(v, digits=3)),
     #xformatter = v -> string(round(v, digits=1)),
     #ylims =(-0.005, -0.004),
@@ -190,10 +216,9 @@ es1 = scatter(Estrobo1_x[1], Estrobo1_y[1],
     legendmarkerspacing = 10,
     markersize = 5,
     titlefontsize = 42,
-    color = :red
-    #legend = false
+    color = :red,
+    legend = false
     )
-
 
 
 #=
@@ -212,6 +237,7 @@ end
 
 #L"$\frac{\beta}{\omega} = 0.001, \frac{2 \pi f}{\omega} = 1.00$"
 
+#=
 es2 = scatter(Estrobo1_x[5], Estrobo1_y[5], 
     title =  string(L"$\beta = \frac{1}{1900}  \omega^2\sqrt{\frac{r}{g}}$"),
     label = string(L"$\theta_o = $",x_o_round[5]),
@@ -227,6 +253,7 @@ es2 = scatter(Estrobo1_x[5], Estrobo1_y[5],
     color = :green
     #legend = false
 )
+=#
 
 
 
@@ -245,6 +272,7 @@ end
 =#
 
 
+#=
 es3 = scatter(Estrobo1_x[4], Estrobo1_y[4],
     title =  string(L"$\beta = \frac{150}{95}  \omega^2\sqrt{\frac{r}{g}}$"),
     label = string(L"$\theta_o = $",x_o_round[4]),
@@ -258,6 +286,7 @@ es3 = scatter(Estrobo1_x[4], Estrobo1_y[4],
     markersize = 5,
     titlefontsize = 42  
 )
+=#
 
 
 #=
@@ -274,93 +303,19 @@ for i in 2:Dom
 end
 =#
 
-plot(es1, es2, es3,
+plot(es1, 
     plot_title = string(L"$\frac{\beta}{\omega} = $",Ω1[1], L" $, \frac{2 \pi f}{\omega} = $",Ω1[3]),
     xlabel = L"$\theta$",
     ylabel = L"$\frac{d\theta}{dt}$",
     ylabelfontsize = 38,
     xlabelfontsize = 43,
     plot_titlefontsize = 42,  
-    layout = (1, 3),
-    size = (3567, 1600),
+    layout = (1, 1),
+    size = (2567, 1600),
     top_margin = 25mm,
     right_margin = 15mm,
     left_margin = 30mm,
     bottom_margin = 30mm)
-savefig("resultados_finales/Poincare/ec1-caos.png")
-
-
-
-#=
-
-for i in 2:Dom
-    scatter!(Estrobo2_x[i], Estrobo2_y[i], 
-    label = string(L"$\theta_o = $",x_o_round[i]),
-    xtickfontsize = 27,
-    ytickfontsize = 27,
-    xguidefontsize = 30,
-    yguidefontsize = 28,
-    markersize = 20,
-    titlefontsize = 42,
-    legendspacing = 9,              # Cambios en espaciado vertical
-    legendfontsize = 22,            # Tamaño de fuente
-    legendmarkerspacing = 10       # Espacio marcador-texto
-    )
-end
-
-
-
-for i in 2:Dom
-    scatter!(Estrobo3_x[i], Estrobo3_y[i], 
-    label = string(L"$\theta_o = $",x_o_round[i]),
-    xtickfontsize = 27,
-    ytickfontsize = 27,
-    xguidefontsize = 30,
-    yguidefontsize = 28,
-    markersize = 20,
-    titlefontsize = 42,
-    legendspacing = 9,              # Cambios en espaciado vertical
-    legendfontsize = 22,            # Tamaño de fuente
-    legendmarkerspacing = 10       # Espacio marcador-texto
-    )
-end
-
-=#
-#=
-
-Sup_x = Array{Float64, 2}(undef, Dom, F)
-Sup_y = Array{Float64, 2}(undef, Dom, F)
-
-for i in eachindex(x_o)
-    #Lyap1 = Vector{Float64}()
-    #Lyap2 = Vector{Float64}()
-    for j in eachindex(b)
-        incond = [x_o_round[i], 0]
-        Ω = [a[60], b[j]]
-        probl = ODEProblem(Pendulum!, incond, tspan, Ω)
-        sol_ = solve(probl, Tsit5(), reltol=1e-8, abstol=1e-8)
-        x = [w[1] for w in sol_.u]
-        y = [w[2] for w in sol_.u]
-        l1, l2 = Lyapunov(x, y)
-        #push!(Lyap1, l1)
-        #push!(Lyap2, l2)
-        Sup_x[i, j] = l1
-        Sup_y[i, j] = l2
-    end
-    println("listo", i)
-end
-
-E1 = heatmap(x_o, b, Sup_x, label = L"$x$", 
-xlabel = L"$x_o$", ylabel = L"$\frac{\beta}{2\pi f}$")
-E2 = heatmap(x_o, b, Sup_y, label = L"$\dot{x}$", 
-xlabel = L"$x_o$", ylabel = L"$\frac{\beta}{2\pi f}$")
-
-plot(E1, E2,
-    layout = (2,1),
-    size = (800, 800))  
-
-savefig("resultados_finales/Lyapunov/Lyapunov_sobre_b_xo.png")
-
-=#
+savefig("resultados_finales/Poincare/ec1-atractores.png")
 
 

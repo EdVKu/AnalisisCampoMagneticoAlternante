@@ -91,16 +91,17 @@ function vprom(b_,xo::Float64,f_,yo::Float64, func)
     end
     return yr
 end
+dospif = [0.63, 0.66, 0.70, 0.80]
 
 vtot, vtot2, vtot3, vtot4 = zeros(5,length(a)),zeros(5,length(a)),zeros(5,length(a)),zeros(5,length(a))
 xos = [i*20 for i in 1:5]
 lambda_ = [-1,-0.5,-0.3,0.3,0.5,1]
 # [b[i],w,f[1,5,15,25]]
 for j in 1:5
-    vtot[j,:] =abs.(vprom(a,x_o[xos[j]],0.63,y_o, PhaseSpaceLEmod2pi!))
-    vtot2[j,:] = abs.(vprom(a,x_o[xos[j]],0.66,y_o, PhaseSpaceLEmod2pi!))
-    vtot4[j,:] = abs.(vprom(a,x_o[xos[j]],0.84,y_o, PhaseSpaceLEmod2pi!))
-    vtot3[j,:] = abs.(vprom(a,x_o[xos[j]],0.75,y_o, PhaseSpaceLEmod2pi!))
+    vtot[j,:] =abs.(vprom(a,x_o[xos[j]],dospif[1],y_o, PhaseSpaceLEmod2pi!))
+    vtot2[j,:] = abs.(vprom(a,x_o[xos[j]],dospif[2],y_o, PhaseSpaceLEmod2pi!))
+    vtot4[j,:] = abs.(vprom(a,x_o[xos[j]],dospif[4],y_o, PhaseSpaceLEmod2pi!))
+    vtot3[j,:] = abs.(vprom(a,x_o[xos[j]],dospif[3],y_o, PhaseSpaceLEmod2pi!))
     println("listo ", j)
 end
 labels = [string(L"$\theta_o =$ ", round(x_o[xos[i]]; digits = 2)) for i in 1:5]
@@ -109,25 +110,25 @@ f1 = scatter(a, [vtot[1,:] vtot[2,:] vtot[3,:] vtot[4,:] vtot[5,:]],
     label = false,
     xlabel = L"$\beta$",
     ylabel = L"$\vert\left<v\right>\vert$",
-    title = "(a)")
+    title = string(L"$2 \pi f = $ ",dospif[1]))
 
 f2 = scatter(a, [vtot2[1,:] vtot2[2,:] vtot2[3,:] vtot2[4,:] vtot2[5,:]], 
     label = false,
     xlabel = L"$\beta$",
     ylabel = L"$\vert\left<v\right>\vert$",
-    title = "(b)")
+    title = string(L"$2 \pi f = $ ",dospif[2]))
 
 f3 = scatter(a, [vtot3[1,:] vtot3[2,:] vtot3[3,:] vtot3[4,:] vtot3[5,:]], 
     label = false,
     xlabel = L"$\beta$",
     ylabel = L"$\vert\left<v\right>\vert$",
-    title = "(c)")
+    title = string(L"$2 \pi f = $ ",dospif[3]))
 
 f4 = scatter(a, [vtot4[1,:] vtot4[2,:] vtot4[3,:] vtot4[4,:] vtot4[5,:]], 
     label = [labels[1] labels[2] labels[3] labels[4] labels[5]],
     xlabel = L"$\beta$",
     ylabel = L"$\vert\left<v\right>\vert$", 
-    title = "(d)")
+    title = string(L"$2 \pi f = $ ",dospif[4]))
 
 plot(f1, f2, f3, f4, 
     layout = (2, 2),
@@ -146,7 +147,7 @@ plot(f1, f2, f3, f4,
     left_margin = 35mm,
     bottom_margin = 35mm)  
 
-savefig("solsobreBeta_LE_qa_0.63_qb_0.66_qc_0.75_qd_0.84.png")
+savefig("solsobreBeta_LE_qa_0.63_qb_0.66_qc_0.70_qd_0.80.png")
 println("todo listo")
 
 #=
