@@ -1,4 +1,4 @@
-This is LuaHBTeX, Version 1.17.1 (MiKTeX 24.1) (format=lualatex 2026.9.18)  23 SEP 2026 20:30
+This is LuaHBTeX, Version 1.17.1 (MiKTeX 24.1) (format=lualatex 2026.9.18)  25 SEP 2026 09:45
  restricted system commands enabled.
 **main.tex
 (./main.tex
@@ -2220,12 +2220,11 @@ File: graph/fciencias-escudo.png Graphic file (type png)
 <use graph/fciencias-escudo.png>
 Package luatex.def Info: graph/fciencias-escudo.png  used on input line 72.
 (luatex.def)             Requested size: 679.86331pt x 199.16928pt.
-<graph/Instituto+Fisica+escudo.png, id=11, 199.10385pt x 217.5327pt>
-File: graph/Instituto+Fisica+escudo.png Graphic file (type png)
-<use graph/Instituto+Fisica+escudo.png>
-Package luatex.def Info: graph/Instituto+Fisica+escudo.png  used on input line 
-73.
-(luatex.def)             Requested size: 208.3391pt x 227.62204pt.
+<graph/smf-logo.png, id=11, 448.67625pt x 448.67625pt>
+File: graph/smf-logo.png Graphic file (type png)
+<use graph/smf-logo.png>
+Package luatex.def Info: graph/smf-logo.png  used on input line 73.
+(luatex.def)             Requested size: 227.61691pt x 227.62204pt.
  (./main.aux
 LaTeX Info: Redefining \. on input line 22.
 LaTeX Info: Redefining \% on input line 22.
@@ -2411,11 +2410,10 @@ LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line
 File: omslmsy.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 ) done.>
 
-File: graph/Instituto+Fisica+escudo.png Graphic file (type png)
-<use graph/Instituto+Fisica+escudo.png>
-Package luatex.def Info: graph/Instituto+Fisica+escudo.png  used on input line 
-79.
-(luatex.def)             Requested size: 208.3391pt x 227.62204pt.
+File: graph/smf-logo.png Graphic file (type png)
+<use graph/smf-logo.png>
+Package luatex.def Info: graph/smf-logo.png  used on input line 79.
+(luatex.def)             Requested size: 227.61691pt x 227.62204pt.
 LaTeX Font Info:    External font `cmex7' loaded for size
 (Font)              <6> on input line 79.
 LaTeX Font Info:    Calculating math sizes for size <35.83> on input line 79.
@@ -2433,7 +2431,7 @@ Package luatex.def Info: graph/fciencias-escudo.png  used on input line 79.
 (luatex.def)             Requested size: 679.86331pt x 199.16928pt.
 File: graph/logo_unam.png Graphic file (type png)
 <use graph/logo_unam.png>
-Package luatex.def Info: graph/logo_unam.png  used on input line 221.
+Package luatex.def Info: graph/logo_unam.png  used on input line 225.
 (luatex.def)             Requested size: 126.5356pt x 142.26378pt.
 
 
@@ -2442,31 +2440,30 @@ Package luatex.def Info: graph/logo_unam.png  used on input line 221.
 
 <Copying the QR code for "https://github.com/EdVKu/Tesis" in version 3-Q as pre
 viously calculated.>
-File: graph/Instituto+Fisica+escudo.png Graphic file (type png)
-<use graph/Instituto+Fisica+escudo.png>
-Package luatex.def Info: graph/Instituto+Fisica+escudo.png  used on input line 
-221.
-(luatex.def)             Requested size: 208.3391pt x 227.62204pt.
+File: graph/smf-logo.png Graphic file (type png)
+<use graph/smf-logo.png>
+Package luatex.def Info: graph/smf-logo.png  used on input line 225.
+(luatex.def)             Requested size: 227.61691pt x 227.62204pt.
 File: graph/fciencias-escudo.png Graphic file (type png)
 <use graph/fciencias-escudo.png>
-Package luatex.def Info: graph/fciencias-escudo.png  used on input line 221.
+Package luatex.def Info: graph/fciencias-escudo.png  used on input line 225.
 (luatex.def)             Requested size: 679.86331pt x 199.16928pt.
 
 LaTeX Font Warning: Font shape `T1/Raleway(0)/b/n' undefined
-(Font)              using `T1/Raleway(0)/m/n' instead on input line 221.
+(Font)              using `T1/Raleway(0)/m/n' instead on input line 225.
 
 LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 2
-21.
+25.
 (C:/Users/lalit/AppData/Local/Programs/MiKTeX/tex/latex/lm/t1lmtt.fd
 File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-<graph/solsobreBeta_original_qa_0.63_qb_0.66_qc_0.75_qd_0.84.png, id=28, 3478.9
+<graph/solsobreBeta_original_qa_0.63_qb_0.66_qc_0.70_qd_0.80.png, id=28, 3478.9
 975pt x 2007.5pt>
-File: graph/solsobreBeta_original_qa_0.63_qb_0.66_qc_0.75_qd_0.84.png Graphic f
+File: graph/solsobreBeta_original_qa_0.63_qb_0.66_qc_0.70_qd_0.80.png Graphic f
 ile (type png)
-<use graph/solsobreBeta_original_qa_0.63_qb_0.66_qc_0.75_qd_0.84.png>
-Package luatex.def Info: graph/solsobreBeta_original_qa_0.63_qb_0.66_qc_0.75_qd
-_0.84.png  used on input line 221.
+<use graph/solsobreBeta_original_qa_0.63_qb_0.66_qc_0.70_qd_0.80.png>
+Package luatex.def Info: graph/solsobreBeta_original_qa_0.63_qb_0.66_qc_0.70_qd
+_0.80.png  used on input line 225.
 (luatex.def)             Requested size: 446.20451pt x 257.46149pt.
 <graph/solsobref_b_[0.05, 0.5, 0.7, 0.8]_original.png, id=29, 3478.9975pt x 200
 7.5pt>
@@ -2474,34 +2471,34 @@ File: graph/solsobref_b_[0.05, 0.5, 0.7, 0.8]_original.png Graphic file (type p
 ng)
 <use graph/solsobref_b_[0.05, 0.5, 0.7, 0.8]_original.png>
 Package luatex.def Info: graph/solsobref_b_[0.05, 0.5, 0.7, 0.8]_original.png  
-used on input line 221.
-(luatex.def)             Requested size: 455.30562pt x 262.69955pt.
-<graph/solsobreBeta_LE_qa_0.63_qb_0.66_qc_0.75_qd_0.84.png, id=32, 3478.9975pt 
+used on input line 225.
+(luatex.def)             Requested size: 446.20451pt x 257.46149pt.
+<graph/solsobreBeta_LE_qa_0.63_qb_0.66_qc_0.70_qd_0.80.png, id=32, 3478.9975pt 
 x 2007.5pt>
-File: graph/solsobreBeta_LE_qa_0.63_qb_0.66_qc_0.75_qd_0.84.png Graphic file (t
+File: graph/solsobreBeta_LE_qa_0.63_qb_0.66_qc_0.70_qd_0.80.png Graphic file (t
 ype png)
-<use graph/solsobreBeta_LE_qa_0.63_qb_0.66_qc_0.75_qd_0.84.png>
-Package luatex.def Info: graph/solsobreBeta_LE_qa_0.63_qb_0.66_qc_0.75_qd_0.84.
-png  used on input line 221.
+<use graph/solsobreBeta_LE_qa_0.63_qb_0.66_qc_0.70_qd_0.80.png>
+Package luatex.def Info: graph/solsobreBeta_LE_qa_0.63_qb_0.66_qc_0.70_qd_0.80.
+png  used on input line 225.
 (luatex.def)             Requested size: 446.20451pt x 257.46149pt.
 <graph/solsobref_b_[0.05, 0.5, 0.7, 0.8]_LE.png, id=33, 3478.9975pt x 2007.5pt>
 
 File: graph/solsobref_b_[0.05, 0.5, 0.7, 0.8]_LE.png Graphic file (type png)
 <use graph/solsobref_b_[0.05, 0.5, 0.7, 0.8]_LE.png>
 Package luatex.def Info: graph/solsobref_b_[0.05, 0.5, 0.7, 0.8]_LE.png  used o
-n input line 221.
-(luatex.def)             Requested size: 455.30562pt x 262.69955pt.
+n input line 225.
+(luatex.def)             Requested size: 446.20451pt x 257.46149pt.
 <graph/Lyapunov_sobre_a_b-2.png, id=36, 3478.9975pt x 1405.25pt>
 File: graph/Lyapunov_sobre_a_b-2.png Graphic file (type png)
 <use graph/Lyapunov_sobre_a_b-2.png>
-Package luatex.def Info: graph/Lyapunov_sobre_a_b-2.png  used on input line 221
+Package luatex.def Info: graph/Lyapunov_sobre_a_b-2.png  used on input line 225
 .
 (luatex.def)             Requested size: 610.10786pt x 246.43704pt.
 <graph/Lyapunov_LE_sobre_a_b-2.png, id=39, 3478.9975pt x 1606.0pt>
 File: graph/Lyapunov_LE_sobre_a_b-2.png Graphic file (type png)
 <use graph/Lyapunov_LE_sobre_a_b-2.png>
 Package luatex.def Info: graph/Lyapunov_LE_sobre_a_b-2.png  used on input line 
-221.
+225.
 (luatex.def)             Requested size: 610.10786pt x 281.64235pt.
 
 (./main.bbl
@@ -2510,18 +2507,17 @@ LaTeX Font Warning: Font shape `T1/Raleway(0)/m/it' undefined
 (Font)              using `T1/Raleway(0)/m/n' instead on input line 6.
 
 )
-File: graph/Instituto+Fisica+escudo.png Graphic file (type png)
-<use graph/Instituto+Fisica+escudo.png>
-Package luatex.def Info: graph/Instituto+Fisica+escudo.png  used on input line 
-221.
-(luatex.def)             Requested size: 208.3391pt x 227.62204pt.
+File: graph/smf-logo.png Graphic file (type png)
+<use graph/smf-logo.png>
+Package luatex.def Info: graph/smf-logo.png  used on input line 225.
+(luatex.def)             Requested size: 227.61691pt x 227.62204pt.
 File: graph/fciencias-escudo.png Graphic file (type png)
 <use graph/fciencias-escudo.png>
-Package luatex.def Info: graph/fciencias-escudo.png  used on input line 221.
+Package luatex.def Info: graph/fciencias-escudo.png  used on input line 225.
 (luatex.def)             Requested size: 679.86331pt x 199.16928pt.
 File: graph/logo_unam.png Graphic file (type png)
 <use graph/logo_unam.png>
-Package luatex.def Info: graph/logo_unam.png  used on input line 221.
+Package luatex.def Info: graph/logo_unam.png  used on input line 225.
 (luatex.def)             Requested size: 126.5356pt x 142.26378pt.
  
 
@@ -2532,11 +2528,11 @@ Package luatex.def Info: graph/logo_unam.png  used on input line 221.
 viously calculated.>
 [1{C:/Users/lalit/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}
 
-<./graph/Instituto+Fisica+escudo.png><./graph/fciencias-escudo.png><./graph/sols
-obreBeta_original_qa_0.63_qb_0.66_qc_0.75_qd_0.84.png><./graph/solsobref_b_[0.05
-, 0.5, 0.7, 0.8]_original.png><./graph/solsobreBeta_LE_qa_0.63_qb_0.66_qc_0.75_q
-d_0.84.png><./graph/solsobref_b_[0.05, 0.5, 0.7, 0.8]_LE.png><./graph/Lyapunov_s
-obre_a_b-2.png><./graph/Lyapunov_LE_sobre_a_b-2.png><./graph/logo_unam.png>]
+<./graph/smf-logo.png><./graph/fciencias-escudo.png><./graph/solsobreBeta_origin
+al_qa_0.63_qb_0.66_qc_0.70_qd_0.80.png><./graph/solsobref_b_[0.05, 0.5, 0.7, 0.8
+]_original.png><./graph/solsobreBeta_LE_qa_0.63_qb_0.66_qc_0.70_qd_0.80.png><./g
+raph/solsobref_b_[0.05, 0.5, 0.7, 0.8]_LE.png><./graph/Lyapunov_sobre_a_b-2.png>
+<./graph/Lyapunov_LE_sobre_a_b-2.png><./graph/logo_unam.png>]
 \tf@nav=\write6
 
 \openout6 = main.nav
@@ -2546,8 +2542,7 @@ obre_a_b-2.png><./graph/Lyapunov_LE_sobre_a_b-2.png><./graph/logo_unam.png>]
 \tf@snm=\write8
 
 \openout8 = main.snm
-
-(./main.aux
+ (./main.aux
 LaTeX Info: Redefining \. on input line 22.
 LaTeX Info: Redefining \% on input line 22.
 )
@@ -2568,17 +2563,17 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 )
 
 Here is how much of LuaTeX's memory you used:
- 47071 strings out of 476497
- 381544,1977958 words of node,token memory allocated
- 70292 words of node memory still in use:
-   548 hlist, 61 vlist, 80 rule, 681 disc, 86 local_par, 84 math, 1505 glue, 446
- kern, 257 penalty, 4476 glyph, 2600 attribute, 83 glue_spec, 1302 attribute_lis
-t, 6 write, 176 pdf_literal, 16 pdf_start_link, 16 pdf_end_link, 5 pdf_dest, 16 
+ 47073 strings out of 476497
+ 381559,1977958 words of node,token memory allocated
+ 71754 words of node memory still in use:
+   562 hlist, 63 vlist, 80 rule, 693 disc, 87 local_par, 88 math, 1531 glue, 471
+ kern, 265 penalty, 4574 glyph, 2640 attribute, 83 glue_spec, 1322 attribute_lis
+t, 8 write, 176 pdf_literal, 16 pdf_start_link, 16 pdf_end_link, 6 pdf_dest, 16 
 pdf_action, 348 pdf_colorstack, 8 pdf_setmatrix, 8 pdf_save, 8 pdf_restore nodes
 
-   avail lists: 1:1,2:6045,3:1587,4:1191,5:1407,6:382,7:19405,8:41,9:9275,10:16,
-11:2103
- 67788 multiletter control sequences out of 65536+600000
+   avail lists: 2:6045,3:1617,4:1191,5:1482,6:385,7:19789,8:41,9:9326,10:17,11:2
+139
+ 67789 multiletter control sequences out of 65536+600000
  144 fonts using 19143079 bytes
  128i,20n,225p,724b,1685s stack positions out of 10000i,1000n,20000p,200000b,200000s
 {C:/Users/lalit/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-rm.enc}<<C:\
@@ -2597,9 +2592,9 @@ it/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr12.pfb><C:/Users/lalit
 /AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr17.pfb><C:/Users/lalit/A
 ppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Users/lalit/Ap
 pData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt12.pfb>
-Output written on main.pdf (1 page, 2960971 bytes).
+Output written on main.pdf (1 page, 2999205 bytes).
 
-PDF statistics: 237 PDF objects out of 1000 (max. 8388607)
- 8 named destinations out of 1000 (max. 131072)
+PDF statistics: 238 PDF objects out of 1000 (max. 8388607)
+ 9 named destinations out of 1000 (max. 131072)
  16 words of extra memory for PDF output out of 10000 (max. 100000000)
 

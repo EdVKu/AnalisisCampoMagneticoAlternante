@@ -70,7 +70,7 @@
 % use this to include logos on the left and/or right side of the header:
 %
 \logoright{\includegraphics[height=7cm]{graph/fciencias-escudo.png}}
-\logoleft{\includegraphics[height=8cm]{graph/Instituto+Fisica+escudo.png}}
+\logoleft{\includegraphics[height=8cm]{graph/smf-logo.png}}
 
 % ====================
 % Body
@@ -95,7 +95,12 @@
         \label{ec1}
     \end{equation}
     donde $\theta$ es el ángulo entre el momento magnético y el campo, $\beta$ el indice de amortiguamiento y $f$ la frecuencia de oscilación del campo.
-    Se explora hasta que punto la aproximacion de angulos cortos $sin(\theta) \approx x$ puede aplicarse al sistema descrito por la ecuacion \eqref{ec1} sin perder fenomenos de ruptura de simetria vistos en el calculo del modulo del promedio temporal de velocidad angular de la ecuacion \eqref{ec1}.
+    Se explora hasta que punto la aproximacion de angulos cortos $sin(\theta) \approx \theta$, descria entonces como
+    \begin{equation}
+        \ddot{\theta} + \beta \dot{\theta} + \omega^2 \sin(2\pi f t)\theta = 0
+        \label{ec1-le}
+    \end{equation}
+     puede aplicarse al sistema descrito por la ecuacion \eqref{ec1} sin perder fenomenos de ruptura de simetria vistos en el calculo del modulo del promedio temporal de velocidad angular de la ecuacion \eqref{ec1}.
 
   \end{block}
 
@@ -124,17 +129,6 @@
 
   \end{block}
 
-  \begin{block}{Resultados: Ruptura de Simetría}
-
-    Al modular $|\langle v \rangle|$ respecto a $\beta$ se observa un intervalo donde $|\langle v \rangle|$ no cambia al cambiar $\beta$. Este fen\'omeno emerge en todos los valores de $\theta_o$ observados, y parece ocurrir sin importar la elecci\'on de este valor. Este intervalo se desplaza hacia valores de $\beta$ cada vez menores si $2\pi f$ aumenta.
-
-    \vspace{0.3cm}
-    \begin{itemize}
-      \item Para amortiguamiento bajo, los valores nulos de $|\langle v \rangle|$ corresponden a movimiento periódico.
-      \item Para amortiguamiento alto, el sistema tiende al reposo por disipación.
-    \end{itemize}
-
-  \end{block}
   
 \end{column}
 
@@ -146,16 +140,16 @@
 
     \begin{figure}
       \centering
-      \includegraphics[width=0.49\linewidth]{graph/solsobreBeta_original_qa_0.63_qb_0.66_qc_0.75_qd_0.84.png}
-      \includegraphics[width=0.5\linewidth]{graph/solsobref_b_[0.05, 0.5, 0.7, 0.8]_original.png}
+      \includegraphics[width=0.49\linewidth]{graph/solsobreBeta_original_qa_0.63_qb_0.66_qc_0.70_qd_0.80.png}
+      \includegraphics[width=0.49\linewidth]{graph/solsobref_b_[0.05, 0.5, 0.7, 0.8]_original.png}
       \caption{Valores de $|\langle v\rangle|$ respecto a $\beta$ con $2 \pi f = 0.63 \text{ (a), } 0.66 \text{ (b), } 0.75 \text{ (c), } 0.84 \text{ (d)}$, y respecto a $2 \pi f$ con $\theta_o = -1.668$ rad para la ecuaci\'on \eqref{ec1}}
     \end{figure}
     
     \begin{figure}
       \centering
-      \includegraphics[width=0.49\linewidth]{graph/solsobreBeta_LE_qa_0.63_qb_0.66_qc_0.75_qd_0.84.png}
-      \includegraphics[width=0.5\linewidth]{graph/solsobref_b_[0.05, 0.5, 0.7, 0.8]_LE.png}
-      \caption{Valores de $|\langle v\rangle|$ respecto a $\beta$ con $2 \pi f = 0.63 \text{ (a), } 0.66 \text{ (b), } 0.75 \text{ (c), } 0.84 \text{ (d)}$, y respecto a $2 \pi f$ con $\theta_o = -1.668$ rad para la linearizaci\'on de la ecuaci\'on \eqref{ec1}}
+      \includegraphics[width=0.49\linewidth]{graph/solsobreBeta_LE_qa_0.63_qb_0.66_qc_0.70_qd_0.80.png}
+      \includegraphics[width=0.49\linewidth]{graph/solsobref_b_[0.05, 0.5, 0.7, 0.8]_LE.png}
+      \caption{Valores de $|\langle v\rangle|$ respecto a $\beta$ con $2 \pi f = 0.63 \text{ (a), } 0.66 \text{ (b), } 0.75 \text{ (c), } 0.84 \text{ (d)}$, y respecto a $2 \pi f$ con $\theta_o = -1.668$ rad para la ecuaci\'on \eqref{ec1-le}}
     \end{figure}
     
   \begin{block}{Distribuci\'on de Coeficientes de Lyapunov}
@@ -166,7 +160,7 @@
     \vspace{0.3cm}
     
     \includegraphics[width=0.67\linewidth]{graph/Lyapunov_LE_sobre_a_b-2.png}
-    \captionof{figure}{$\max_{\theta_0}(\lambda)$ vs $\frac{\beta}{\omega^2}\sqrt{\frac{r}{g}}$ y $\Omega\sqrt{\frac{r}{g}}$ para la linealizaci\'on de la ecuaci\'on \eqref{ec1}.}
+    \captionof{figure}{$\max_{\theta_0}(\lambda)$ vs $\frac{\beta}{\omega^2}\sqrt{\frac{r}{g}}$ y $\Omega\sqrt{\frac{r}{g}}$ para la ecuaci\'on \eqref{ec1-le}.}
 
   \end{block}
 
@@ -178,9 +172,19 @@
 
 \begin{column}{\colwidth}
 
- 
+   \begin{block}{Resultados: Ruptura de Simetría}
+
+    Al modular $|\langle v \rangle|$ respecto a $\beta$ se observa un intervalo donde $|\langle v \rangle|$ no cambia al modificar $\beta$. Este fen\'omeno emerge en todos los valores de $\theta_o$ observados, y parece ocurrir sin importar la elecci\'on de este valor. Este intervalo se desplaza hacia valores de $\beta$ cada vez menores si $2\pi f$ aumenta.
+
+    \vspace{0.3cm}
+    \begin{itemize}
+      \item Para amortiguamiento bajo, los valores nulos de $|\langle v \rangle|$ corresponden a movimiento periódico.
+      \item Para amortiguamiento alto, el sistema tiende al reposo por disipación.
+    \end{itemize}
+
+  \end{block}
   
-  \begin{block}{Hallazgos sobre Caos}
+  \begin{block}{Resultados: Caracterizaci\'on de Lyapunov}
     \begin{itemize}
       \item Para $\beta < 0.1493\omega$: $>70\%$ de configuraciones con $\lambda_1 > 0$.
       \item La ecuaci\'on \eqref{ec1} presenta caos por su naturaleza no lineal.
@@ -192,8 +196,8 @@
   \begin{block}{Conclusiones}
     \begin{enumerate}
       \item Se confirma la ruptura de simetría en $\langle v \rangle$ para frecuencias medias.
-      \item La ventana de amortiguamiento se modula linealmente con la frecuencia.
-      \item La ecuaci\'on \eqref{ec1} presenta sensibilidad a condiciones iniciales para amortiguamiento bajo.
+      \item La ventana de amortiguamiento se modula con la frecuencia.
+      \item La ventana de amortiguamiento bajo donde la ecuaci\'on \eqref{ec1} presenta sensibilidad a condiciones iniciales se acota por $\beta = 0.1493 \omega$, para todos los valores elegidos para $2 \pi f$.
     \end{enumerate}
   \end{block}
   
