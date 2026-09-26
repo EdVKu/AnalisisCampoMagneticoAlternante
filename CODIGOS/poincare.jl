@@ -158,8 +158,8 @@ function estrobo4(xo, params_, yo, func, N)
             estroboy[i] = y_end
             u0 = [x_end, y_end]
         end
-        soluciones_estrobox[idx] = maximum(estrobox)
-        soluciones_estroboy[idx] = maximum(estroboy)
+        soluciones_estrobox[idx] = estrobox[end]
+        soluciones_estroboy[idx] = estroboy[end]
 
     end 
     return (soluciones_estrobox, soluciones_estroboy)
@@ -190,7 +190,7 @@ end
 #Estrobo2_x, Estrobo2_y = estrobo2(Ω2, y_o, 20000)
 #Estrobo3_x, Estrobo3_y = estrobo2(Ω3, y_o, 20000)
 #Estrobo1_x, Estrobo1_y = estrobo2(Ω1, y_o, 20000)
-Estrobo1_x, Estrobo1_y = estrobo4(x_o, Ω1, y_o, PhaseSpace!, 100000)
+Estrobo1_x, Estrobo1_y = estrobo4(x_o, Ω2, y_o, PhaseSpace!, 20000)
 #Estrobo2_x, Estrobo2_y = estrobo(x_o, Ω3, y_o, Pendulum!, 5000)
 #Estrobo3_x, Estrobo3_y = estrobo(x_o, Ω3, y_o, Pendulum!, 500000)
 #Estrobo1_x, Estrobo1_y = estrobo3(x_o, Ω1, y_o, Pendulum!, 6000)
@@ -303,10 +303,12 @@ for i in 2:Dom
 end
 =#
 
+
+
 plot(es1, 
-    plot_title = string(L"$\frac{\beta}{\omega} = $",Ω1[1], L" $, \frac{2 \pi f}{\omega} = $",Ω1[3]),
-    xlabel = L"$\theta$",
-    ylabel = L"$\frac{d\theta}{dt}$",
+    plot_title = string(L"$\frac{\beta}{\omega} = $",Ω2[1], L" $, \frac{2 \pi f}{\omega} = $",Ω2[3]),
+    xlabel = L"$\theta_o$",
+    ylabel = L"$\theta$",
     ylabelfontsize = 38,
     xlabelfontsize = 43,
     plot_titlefontsize = 42,  
@@ -316,6 +318,4 @@ plot(es1,
     right_margin = 15mm,
     left_margin = 30mm,
     bottom_margin = 30mm)
-savefig("resultados_finales/Poincare/ec1-atractores.png")
-
-
+savefig("resultados_finales/Poincare/ec1-atractores-2.png")
