@@ -26,7 +26,7 @@ const Xf::Int64 = 2000
 const x_o = rand(Uniform(-1,1), Dom) .* (π)
 const y_o::Float64 = 0
 const w::Float64 = 1
-const a = range(0.1, 0.9, length = Xf)
+const a = range(0.01, 0.9, length = Xf)
 const q = range(0.1, 2, length = F).*(2*pi)
 tspan = (t_start, t_end)
 
@@ -98,10 +98,10 @@ xos = [i*20 for i in 1:5]
 lambda_ = [-1,-0.5,-0.3,0.3,0.5,1]
 # [b[i],w,f[1,5,15,25]]
 for j in 1:5
-    vtot[j,:] =abs.(vprom(a,x_o[xos[j]],dospif[1],y_o, PhaseSpaceLEmod2pi!))
-    vtot2[j,:] = abs.(vprom(a,x_o[xos[j]],dospif[2],y_o, PhaseSpaceLEmod2pi!))
-    vtot4[j,:] = abs.(vprom(a,x_o[xos[j]],dospif[4],y_o, PhaseSpaceLEmod2pi!))
-    vtot3[j,:] = abs.(vprom(a,x_o[xos[j]],dospif[3],y_o, PhaseSpaceLEmod2pi!))
+    vtot[j,:] =abs.(vprom(a,x_o[xos[j]],dospif[1],y_o, PhaseSpace!))
+    vtot2[j,:] = abs.(vprom(a,x_o[xos[j]],dospif[2],y_o, PhaseSpace!))
+    vtot4[j,:] = abs.(vprom(a,x_o[xos[j]],dospif[4],y_o, PhaseSpace!))
+    vtot3[j,:] = abs.(vprom(a,x_o[xos[j]],dospif[3],y_o, PhaseSpace!))
     println("listo ", j)
 end
 labels = [string(L"$\theta_o =$ ", round(x_o[xos[i]]; digits = 2)) for i in 1:5]
@@ -133,10 +133,10 @@ f4 = scatter(a, [vtot4[1,:] vtot4[2,:] vtot4[3,:] vtot4[4,:] vtot4[5,:]],
 plot(f1, f2, f3, f4, 
     layout = (2, 2),
     xguidefontsize = 55,
+    titlefontsize = 55,
     yguidefontsize = 55,
     xtickfontsize = 40,
     ytickfontsize = 40,
-    titlefontsize = 55,
     legendspacing = 15,
     legendfontsize = 35,
     legendmarkerspacing = 15,
@@ -147,7 +147,7 @@ plot(f1, f2, f3, f4,
     left_margin = 35mm,
     bottom_margin = 35mm)  
 
-savefig("solsobreBeta_LE_qa_0.63_qb_0.66_qc_0.70_qd_0.80.png")
+savefig("solsobreBeta_original_qa_0.63_qb_0.66_qc_0.70_qd_0.80.png")
 println("todo listo")
 
 #=

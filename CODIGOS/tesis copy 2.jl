@@ -26,7 +26,7 @@ const Xf::Int64 = 5000
 const x_o = rand(Uniform(-1,1), Dom) .* (π)
 const y_o::Float64 = 0
 const w::Float64 = 1
-const b = range(0.01, 0.9, length = Xf).*w
+const b = range(0.1, 0.9, length = Xf).*w
 const f = range(0.01, 1.5, length = F)
 tspan = (t_start, t_end)
 
@@ -103,7 +103,7 @@ beta_ = [0.05, 0.5, 0.7, 0.8]
 
 
 for j in eachindex(beta_)
-    vtot[j,:] = abs.(vprom(beta_[j],x_o[xos[1]],w,f,y_o, PhaseSpace!))
+    vtot[j,:] = abs.(vprom(beta_[j],x_o[xos[1]],w,f,y_o, PhaseSpaceLEmod2pi!))
     println("listo ", j)
 end
 #labels = [string(L"$x_o =$ ", round(x_o[xos[i]]; digits = 2)) for i in 1:5]
@@ -147,7 +147,7 @@ plot(b1, b2, b3, b4,
     yguidefontsize = 55,
     xtickfontsize = 40,
     ytickfontsize = 40,
-    titlefontsize = 55,
+    titlefontsize = 65,
     legendspacing = 15,
     legendfontsize = 29,
     legendmarkerspacing = 15,
@@ -158,7 +158,7 @@ plot(b1, b2, b3, b4,
     left_margin = 35mm,
     bottom_margin = 35mm)  
 
-savefig("solsobref_b_$(beta_)_original.png")
+savefig("solsobref_b_$(beta_)_LE.png")
 println("todo listo")
 
 # Encontrar los valores para T(α), T(̇α)
