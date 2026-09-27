@@ -8,6 +8,8 @@ t_end = 30
 h = 5e-1
 m = 1
 
+
+
 b, t_range, w = 0.1, t_end - t_start, 0.67
 
 n_steps = int((t_range) / h)
