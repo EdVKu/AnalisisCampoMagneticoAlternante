@@ -18,6 +18,7 @@ using DifferentialEquations
 Random.seed!(5678)
 
 const t_start::Int64 = 0
+const Trange::Int64 = 90
 const t_end::Int64 = 1000
 const t_range = t_end - t_start
 const Dom::Int64 = 110
@@ -26,8 +27,9 @@ const Xf::Int64 = 2000
 const x_o = rand(Uniform(-1,1), Dom) .* (π)
 const y_o::Float64 = 0
 const w::Float64 = 1
-const a = range(0.01, 0.9, length = Xf)
+const a = range(0.01, 0.2, length = Xf)
 const q = range(0.1, 2, length = F).*(2*pi)
+const T_ = range(5, t_end, length = Trange)
 tspan = (t_start, t_end)
 
 # xo = sort(x_o)
@@ -46,6 +48,13 @@ end
     b, w, p = Ω
     du[1] = y*p/2
     du[2] = -(p)/2*(b*y +  (0.5 +  sin(p*t)) * (x % (2 * π)) * w)
+end
+
+@inline function Mathieu0!(du::Vector{Float64}, u::Vector{Float64}, Ω::Vector{Float64}, t::Float64)
+    x, y = u
+    b, w, p = Ω
+    du[1] = y*p/2
+    du[2] = -(p)/2*(b*y +  (0.5 +  sin(p*t)) * (x) * w)
 end
 
 @inline function PhaseSpaceLE2!(du::Vector{Float64}, u::Vector{Float64}, Ω::Vector{Float64}, t::Float64, m::Int64)
@@ -79,32 +88,46 @@ end
     du[2] = -(b*y + w * sin(p*t) * (x % (2 * π)))
 end
 
-function vprom(b_,xo::Float64,f_,yo::Float64, func)
+function vprom(b_,xo::Float64,f_,yo::Float64, func, T)
     yr = zeros(length(b_))
     incond = [xo,yo]
     for i in eachindex(b_)
         Ω = [b_[i],1.0,f_]
-        probl = ODEProblem(func, incond, tspan, Ω)
+        probl = ODEProblem(func, incond, T, Ω)
         sol = solve(probl, Tsit5(), reltol=1e-8, abstol=1e-8)
         Ymean = trapz(sol.t,[t[2] for t in sol.u])/(t_end-t_start)
         yr[i] = Ymean
     end
     return yr
 end
+
+function vpromTest(b_,xo::Float64,f_,yo::Float64, func, t_end)
+    T = (t_start, t_end)
+    incond = [xo,yo]
+    Ω = [b_,1.0,f_]
+    probl = ODEProblem(func, incond, T, Ω)
+    sol = solve(probl, Tsit5(), reltol=1e-8, abstol=1e-8)
+    Ymean = trapz(sol.t,[t[2] for t in sol.u])/(t_end-t_start)
+    return Ymean
+end
 dospif = [0.63, 0.66, 0.70, 0.80]
 
 vtot, vtot2, vtot3, vtot4 = zeros(5,length(a)),zeros(5,length(a)),zeros(5,length(a)),zeros(5,length(a))
+prueba, prueba2, prueba3, prueba4 = zeros(5, length(T_)),zeros(5, length(T_)),zeros(5, length(T_)),zeros(5, length(T_))
 xos = [i*20 for i in 1:5]
 lambda_ = [-1,-0.5,-0.3,0.3,0.5,1]
+labels = [string(L"$\theta_o =$ ", round(x_o[xos[i]]; digits = 2)) for i in 1:5]
+
+#=
 # [b[i],w,f[1,5,15,25]]
 for j in 1:5
-    vtot[j,:] =abs.(vprom(a,x_o[xos[j]],dospif[1],y_o, PhaseSpace!))
-    vtot2[j,:] = abs.(vprom(a,x_o[xos[j]],dospif[2],y_o, PhaseSpace!))
-    vtot4[j,:] = abs.(vprom(a,x_o[xos[j]],dospif[4],y_o, PhaseSpace!))
-    vtot3[j,:] = abs.(vprom(a,x_o[xos[j]],dospif[3],y_o, PhaseSpace!))
+    vtot[j,:] =abs.(vprom(a,x_o[xos[j]],dospif[1],y_o, Mathieu!, tspan))
+    vtot2[j,:] = abs.(vprom(a,x_o[xos[j]],dospif[2],y_o, Mathieu!, tspan))
+    vtot4[j,:] = abs.(vprom(a,x_o[xos[j]],dospif[4],y_o, Mathieu!, tspan))
+    vtot3[j,:] = abs.(vprom(a,x_o[xos[j]],dospif[3],y_o, Mathieu!, tspan))
     println("listo ", j)
 end
-labels = [string(L"$\theta_o =$ ", round(x_o[xos[i]]; digits = 2)) for i in 1:5]
+
 
 f1 = scatter(a, [vtot[1,:] vtot[2,:] vtot[3,:] vtot[4,:] vtot[5,:]], 
     label = false,
@@ -141,18 +164,79 @@ plot(f1, f2, f3, f4,
     legendfontsize = 35,
     legendmarkerspacing = 15,
     size = (3467, 2000),
-    markersize = 15,
+    markersize = 10,
     top_margin = 30mm,
     right_margin = 15mm,
     left_margin = 35mm,
     bottom_margin = 35mm)  
 
 savefig("solsobreBeta_original_qa_0.63_qb_0.66_qc_0.70_qd_0.80.png")
+=#
+
+for i in 1:5
+    for (k, j) in enumerate(T_)          
+        prueba[i,k]  = abs.(vpromTest(0.2, x_o[xos[i]], dospif[1], y_o, PhaseSpaceLE!, j))
+        prueba2[i,k] = abs.(vpromTest(0.2, x_o[xos[i]], dospif[2], y_o, PhaseSpaceLE!, j))
+        prueba3[i,k] = abs.(vpromTest(0.2, x_o[xos[i]], dospif[3], y_o, PhaseSpaceLE!, j))
+        prueba4[i,k] = abs.(vpromTest(0.2, x_o[xos[i]], dospif[4], y_o, PhaseSpaceLE!, j))
+    end
+    println("listo ", i)
+
+end
+
+p1 = plot(T_, [prueba[1,:] prueba[2,:] prueba[3,:] prueba[4,:] prueba[5,:]], 
+    label = false,
+    xlabel = L"$T$",
+    ylabel = L"$\vert\left<v\right>\vert$, escala $\log_{10}$",
+    title = string(L"$2 \pi f = $ ",dospif[1]),
+    yaxis = :log10)
+
+p2 = plot(T_, [prueba2[1,:] prueba2[2,:] prueba2[3,:] prueba2[4,:] prueba2[5,:]], 
+    label = false,
+    xlabel = L"$T$",
+    ylabel = L"$\vert\left<v\right>\vert$, escala $\log_{10}$",
+    title = string(L"$2 \pi f = $ ",dospif[2]),
+    yaxis = :log10)
+
+p3 = plot(T_, [prueba3[1,:] prueba3[2,:] prueba3[3,:] prueba3[4,:] prueba3[5,:]], 
+    label = false,
+    xlabel = L"$T$",
+    ylabel = L"$\vert\left<v\right>\vert$, escala $\log_{10}$",
+    title = string(L"$2 \pi f = $ ",dospif[3]),
+    yaxis = :log10)
+
+p4 = plot(T_, [prueba4[1,:] prueba4[2,:] prueba4[3,:] prueba4[4,:] prueba4[5,:]], 
+    label = [labels[1] labels[2] labels[3] labels[4] labels[5]],
+    xlabel = L"$T$",
+    ylabel = L"$\vert\left<v\right>\vert$, escala $\log_{10}$",
+    title = string(L"$2 \pi f = $ ",dospif[4]),
+    yaxis = :log10)
+
+plot(p1, p2, p3, p4, 
+    layout = (2, 2),
+    xguidefontsize = 55,
+    titlefontsize = 55,
+    yguidefontsize = 55,
+    xtickfontsize = 40,
+    ytickfontsize = 40,
+    legendspacing = 15,
+    legendfontsize = 35,
+    legendmarkerspacing = 15,
+    size = (3467, 2000),
+    linewidth = 5,
+    top_margin = 30mm,
+    right_margin = 15mm,
+    left_margin = 35mm,
+    bottom_margin = 35mm)  
+
 println("todo listo")
+
+savefig("Pruebas/Pruebas_solsobreBeta_LE_sin2pi_qa_0.63_qb_0.66_qc_0.70_qd_0.80_log_0.2.png")
+
 
 #=
 incond1 = [xo[end-20],y_o]
-probl = ODEProblem(PhaseSpaceLEmod2pi!, incond1, tspan, Ω1)
+probl = ODEProblem(Mathieu!, incond1, tspan, Ω1)
 sol = solve(probl, Tsit5(), reltol=1e-8, abstol=1e-8)
 xp = [i[1] for i in sol.u]
 yp = [i[2] for i in sol.u] 
@@ -223,11 +307,11 @@ incond1 = [x_o[10], y_o]
 incond2 = [x_o[15], y_o]
 incond3 = [x_o[20], y_o]
 om0 = (b, w, f[end])
-prob = ODEProblem(PhaseSpaceLEmod2pi!, incond1, tspan, om0)
+prob = ODEProblem(Mathieu!, incond1, tspan, om0)
 sol = solve(prob, Tsit5())
-prob2 = ODEProblem(PhaseSpaceLEmod2pi!, incond2, tspan, om0)
+prob2 = ODEProblem(Mathieu!, incond2, tspan, om0)
 sol2 = solve(prob2, Tsit5())
-prob3 = ODEProblem(PhaseSpaceLEmod2pi!, incond3, tspan, om0)
+prob3 = ODEProblem(Mathieu!, incond3, tspan, om0)
 sol3 = solve(prob3, Tsit5())
 
 x = [Q[1] for Q in sol.u]
@@ -285,7 +369,7 @@ for i in eachindex(x_o)
     incond = [x_o[i], y_o]
     for j in eachindex(f)
         Ω0 = (b, w, f[j])
-        probl = ODEProblem(PhaseSpaceLEmod2pi!, incond, tspan, Ω0)
+        probl = ODEProblem(Mathieu!, incond, tspan, Ω0)
         sol = solve(probl, Tsit5())
         θ_t[i,j] = mean([Q[1] for Q in sol.u])
         ω_t[i,j] = mean([Q[2] for Q in sol.u])
@@ -305,7 +389,7 @@ savefig("poin$(f[1])_$(f[end]).png")
 =#
 
 #=
-probl =ODEProblem(PhaseSpaceLEmod2pi!, incond, tspan, Ω0)
+probl =ODEProblem(Mathieu!, incond, tspan, Ω0)
 plot!(f, poin2
 , label = "<v>(t)")
 sol = solve(probl, Tsit5())

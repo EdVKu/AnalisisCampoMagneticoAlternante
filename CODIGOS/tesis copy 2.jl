@@ -18,6 +18,7 @@ using DifferentialEquations
 Random.seed!(5678)
 
 const t_start::Int64 = 0
+const Trange::Int64 = 90
 const t_end::Int64 = 1000
 const t_range = t_end - t_start
 const Dom::Int64 = 110
@@ -28,17 +29,20 @@ const y_o::Float64 = 0
 const w::Float64 = 1
 const b = range(0.1, 0.9, length = Xf).*w
 const f = range(0.01, 1.5, length = F)
+const T_ = range(5, t_end, length = Trange)
+
 tspan = (t_start, t_end)
 
 # xo = sort(x_o)
 
 # revisar β ∈ [0.01,0.1999], f ∈ (0.1,2.2] 
 
+
 @inline function PhaseSpace!(du::Vector{Float64}, u::Vector{Float64}, Ω::Vector{Float64}, t::Float64)
     x, y = u
-    b, w, p = Ω
+    a, b, p = Ω
     du[1] = y
-    du[2] = -(b*y + w^2 * sin(p*t) * sin(x))
+    du[2] = -(a*y + b * sin(p*t) * sin(x))
 end
 
 @inline function PhaseSpaceLE2!(du::Vector{Float64}, u::Vector{Float64}, Ω::Vector{Float64}, t::Float64, m::Int64)
@@ -78,7 +82,7 @@ end
     du[1] = y
     du[2] = -(b*y + w^2 * sin(p*t) * x)
 end
-
+prueba, prueba2, prueba3, prueba4 = zeros(length(T_)),zeros(length(T_)),zeros(length(T_)),zeros(length(T_))
 vtot, vtot2, vtot3, vtot4 = zeros(5, length(f)), zeros(5, length(f)), zeros(5, length(f)), zeros(5, length(f))
 xos = [i*20 for i in 1:5]
 # [b[i],w,f[1,5,15,25]]
@@ -99,8 +103,19 @@ function vprom(b_,xo::Float64,w_::Float64,f_,yo::Float64, func)
     return yr
 end
 
+function vpromTest(b_,xo::Float64,f_,yo::Float64, func, t_end)
+    T = (t_start, t_end)
+    incond = [xo,yo]
+    Ω = [b_,1.0,f_]
+    probl = ODEProblem(func, incond, T, Ω)
+    sol = solve(probl, Tsit5(), reltol=1e-8, abstol=1e-8)
+    Ymean = trapz(sol.t,[t[2] for t in sol.u])/(t_end-t_start)
+    return Ymean
+end
+
 beta_ = [0.05, 0.5, 0.7, 0.8]
 
+#=
 
 for j in eachindex(beta_)
     vtot[j,:] = abs.(vprom(beta_[j],x_o[xos[1]],w,f,y_o, PhaseSpaceLEmod2pi!))
@@ -160,6 +175,62 @@ plot(b1, b2, b3, b4,
 
 savefig("solsobref_b_$(beta_)_LE.png")
 println("todo listo")
+
+=#
+
+for (k, j) in enumerate(T_)          
+    prueba[k]  = abs.(vpromTest(beta_[1], x_o[xos[1]], 0.5, y_o, Mathieu!, j))
+    prueba2[k] = abs.(vpromTest(beta_[2], x_o[xos[1]], 0.5, y_o, Mathieu!, j))
+    prueba3[k] = abs.(vpromTest(beta_[3], x_o[xos[1]], 0.5, y_o, Mathieu!, j))
+    prueba4[k] = abs.(vpromTest(beta_[4], x_o[xos[1]], 0.5, y_o, Mathieu!, j))
+end
+
+p1 = plot(T_, prueba, 
+    label = false,
+    xlabel = L"$T$",
+    ylabel = L"$\vert\left<v\right>\vert$",
+    title = string(L"$\beta = $ ",beta_[1]))
+
+p2 = plot(T_, prueba2, 
+    label = false,
+    xlabel = L"$T$",
+    ylabel = L"$\vert\left<v\right>\vert$",
+    title = string(L"$\beta = $ ",beta_[2]))
+
+p3 = plot(T_, prueba3, 
+    label = false,
+    xlabel = L"$T$",
+    ylabel = L"$\vert\left<v\right>\vert$",
+    title = string(L"$\beta = $ ",beta_[3]))
+
+p4 = plot(T_, prueba4, 
+    label = false,
+    xlabel = L"$T$",
+    ylabel = L"$\vert\left<v\right>\vert$",
+
+    title = string(L"$\beta = $ ",beta_[4]))
+
+plot(p1, p2, p3, p4, 
+    layout = (2, 2),
+    xguidefontsize = 55,
+    titlefontsize = 55,
+    yguidefontsize = 55,
+    xtickfontsize = 40,
+    ytickfontsize = 40,
+    legendspacing = 15,
+    legendfontsize = 35,
+    legendmarkerspacing = 15,
+    size = (3467, 2000),
+    linewidth = 5,
+    top_margin = 30mm,
+    right_margin = 15mm,
+    left_margin = 35mm,
+    bottom_margin = 35mm)  
+
+
+savefig("Pruebas/Pruebassolsobref_b_$(beta_)_LE.png")
+println("todo listo")
+
 
 # Encontrar los valores para T(α), T(̇α)
 # Utilizar estos valores de T para obtener valores promedio de α, particionando el tiempo total en trozos de periodo T

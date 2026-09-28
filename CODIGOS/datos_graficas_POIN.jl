@@ -4,6 +4,7 @@ ENV["QT_QPA_PLATFORM"] = "xcb" # usado para resolver problemas de compatibilidad
 using Random
 using Distributions
 using Plots, Measures
+using CSV, DataFrames
 gr()
 using LaTeXStrings
 # using FFTW
@@ -22,6 +23,8 @@ const y_o::Float64 = 0
 const w::Float64 = 1
 const a = range(0.01, 2, length = F)
 const b = range(0.01, 2, length = F)
+const bL = range(0.0005, 1.0, length = 85)
+
 
 
 @inline function Pendulum!(du, u, Ω, t)
@@ -211,17 +214,17 @@ function estrobo4(xo, params_, yo, func, N)
     end 
     return (soluciones_estrobox, soluciones_estroboy)
 end
-
+#=
 
 #xformatter = val -> @sprintf("%.7f", val),
 #yformatter = val -> @sprintf("%.7f", val),
-#=
+
 Ω1 = [1.9, 0.01, 1.0]
 Ω2 = [0.001, 1.9, 1.0]
 Ω3 = [1.5, 0.95, 1.0]
-Estrobo1_x, Estrobo1_y = estrobo2(Ω1, y_o, 4000)
-Estrobo2_x, Estrobo2_y = estrobo2(Ω2, y_o, 4000)
-Estrobo3_x, Estrobo3_y = estrobo2(Ω3, y_o, 4000)
+Estrobo1_x, Estrobo1_y = estrobo2(Ω1, y_o, 10000)
+Estrobo2_x, Estrobo2_y = estrobo2(Ω2, y_o, 10000)
+Estrobo3_x, Estrobo3_y = estrobo2(Ω3, y_o, 10000)
 
 println("Listos los resultados")
 es1 = scatter(Estrobo1_x[1], Estrobo1_y[1], 
@@ -229,11 +232,8 @@ es1 = scatter(Estrobo1_x[1], Estrobo1_y[1],
     label = string(L"$\theta_o = $",x_o_round[1]),
     #yformatter = v -> string(round(v, digits=3)),
     #xformatter = v -> string(round(v, digits=2)),
-    xtickfontsize = 30,
-    ytickfontsize = 30,
-    legendspacing = 9,
-    legendfontsize = 31,
-    legendmarkerspacing = 10,
+
+
    
     color = :blue,
     legend = false
@@ -245,11 +245,8 @@ es2 = scatter(Estrobo2_x[1], Estrobo2_y[1],
     #label = string(L"$\theta_o = $",x_o_round[1]),
     ylims = (-3794.045, -3794.025),
     yformatter = v -> string(round(v, digits=2)),
-    xtickfontsize = 30,
-    ytickfontsize = 30,
-    legendspacing = 9,
-    legendfontsize = 31,
-    legendmarkerspacing = 10,
+
+
    
     color = :blue,
     legend = false
@@ -262,11 +259,8 @@ es3 = scatter(Estrobo3_x[1], Estrobo3_y[1],
     label = "Sol. Ecuación 2.28",
     #yformatter = v -> string(round(v, digits=3)),
     #xformatter = v -> string(round(v, digits=2)),
-    xtickfontsize = 30,
-    ytickfontsize = 30,
-    legendspacing = 9,
-    legendfontsize = 31,
-    legendmarkerspacing = 10,
+
+
    
     color = :blue
     #legend = false
@@ -277,9 +271,9 @@ es3 = scatter(Estrobo3_x[1], Estrobo3_y[1],
 
 println("listo Pendulo LE")
 
-Estrobo1_x, Estrobo1_y = estrobo([2.3776795463339164], Ω1, y_o, Pendulum!, 4000)
-Estrobo2_x, Estrobo2_y = estrobo([2.3776795463339164], Ω2, y_o, Pendulum!, 4000)
-Estrobo3_x, Estrobo3_y = estrobo([2.3776795463339164], Ω3, y_o, Pendulum!, 4000)
+Estrobo1_x, Estrobo1_y = estrobo([2.3776795463339164], Ω1, y_o, Pendulum!, 800)
+Estrobo2_x, Estrobo2_y = estrobo([2.3776795463339164], Ω2, y_o, Pendulum!, 800)
+Estrobo3_x, Estrobo3_y = estrobo([2.3776795463339164], Ω3, y_o, Pendulum!, 800)
 println("Listos los resultados")
 
 es4 = scatter(Estrobo1_x[1], Estrobo1_y[1], 
@@ -287,14 +281,10 @@ es4 = scatter(Estrobo1_x[1], Estrobo1_y[1],
     
     #yformatter = v -> string(round(v, digits=3)),
     #xformatter = v -> string(round(v, digits=2)),
-    xtickfontsize = 30,
-    ytickfontsize = 30,
-    legendspacing = 9,
-    legendfontsize = 31,
-    legendmarkerspacing = 10,
-    
-    #titlefontsize = 42,
-    color = :green,
+
+
+
+    color = :red,
     legend = false
 )
 
@@ -305,14 +295,10 @@ es5 = scatter(Estrobo2_x[1], Estrobo2_y[1],
     #label = string(L"$\theta_o = $",x_o_round[1]),
     #yformatter = v -> string(round(v, digits=3)),
     #xformatter = v -> string(round(v, digits=2)),
-    xtickfontsize = 30,
-    ytickfontsize = 30,
-    legendspacing = 9,
-    legendfontsize = 31,
-    legendmarkerspacing = 10,
 
-    #titlefontsize = 42,
-    color = :green,
+
+
+    color = :red,
     legend = false
 )
 
@@ -323,13 +309,10 @@ es6 = scatter(Estrobo3_x[1], Estrobo3_y[1],
     label = "Sol. Ecuación 2.26",
     #yformatter = v -> string(round(v, digits=3)),
     #xformatter = v -> string(round(v, digits=2)),
-    xtickfontsize = 25,
-    ytickfontsize = 30,
-    legendspacing = 9,
-    legendfontsize = 31,
-    legendmarkerspacing = 10,
-    #titlefontsize = 42,
-    color = :green,
+    
+
+
+    color = :red,
     #legend = false
 )
 
@@ -339,24 +322,49 @@ plot(es1, es2, es3, es4, es5, es6,
     #plot_title = string(L"$\frac{\beta}{\omega} = $",Ω2[1], L" $, \frac{2 \pi f}{\omega} = $",Ω2[3]),
     xlabel = L"$\theta$",
     ylabel = L"$\frac{d\theta}{dt}$",
-    titlefontsize = 42,
-    ylabelfontsize = 38,
-    markersize = 10,
-    xlabelfontsize = 43,
-    #plot_titlefontsize = 42,  
+    xtickfontsize = 35,
+    ytickfontsize = 35,
+    titlefontsize = 45,
+    ylabelfontsize = 50,
+    xlabelfontsize = 60,
+    legendspacing = 9, 
+    legendfontsize = 31,
+    legendmarkerspacing = 10,
+    markersize = 15,
+    
+    #plot_titlefontsize = 46,  
     layout = (2, 3),
     size = (3500, 2000),
     top_margin = 25mm,
     right_margin = 25mm,
     left_margin = 35mm,
-    bottom_margin = 30mm)
+    bottom_margin = 40mm)
 println("listo Pendulo")
 
 savefig("resultados_finales/Poincare/pendulos.png")
 =#
+
+Sup_x2 = transpose(Matrix(CSV.read("datos_graficas/Lyapunov_ec1_2.csv", DataFrame; header=false)))
+Sup_x = Matrix(CSV.read("datos_graficas/Lyapunov_ec1.csv", DataFrame; header=false))
+Sup_x2_mat = transpose(Matrix(CSV.read("datos_graficas/Lyapunov_Mathieu_2.csv", DataFrame; header=false)))
+Sup_x_mat = Matrix(CSV.read("datos_graficas/Lyapunov_Mathieu.csv", DataFrame; header=false))
+Sup_x2_le = transpose(Matrix(CSV.read("datos_graficas/Lyapunov_LE_2.csv", DataFrame; header=false)))
+Sup_x_le = Matrix(CSV.read("datos_graficas/Lyapunov_LE.csv", DataFrame; header=false))
+lyappos_ec1 = round(Sup_x[42, 64]; digits = 2)
+lyapcero_ec1 = round(Sup_x2[1, 1]; digits = 2)
+lyapneg_ec1 = round(Sup_x2[49, 66]; digits = 2)
+lyappos_mat = round(Sup_x_mat[end, 21]; digits = 2)
+lyapcero_mat = round(Sup_x2_mat[43, 15]; digits = 2)
+lyapneg_mat = round(Sup_x_mat[79, 73]; digits = 3)
+lyappos_le = round(Sup_x_le[end, 21]; digits = 2)
+lyapcero_le = round(Sup_x_le[44, 63]; digits = 2)
+lyapneg_le = round(Sup_x2_le[25, 2]; digits = 2)
+
+#=
+
 Ω1 = [0.1, 1.0, 0.75]
-Ω2 = [0.8, 1.0, 0.4]
-Ω3 = [0.6, 1.0, 0.75]
+Ω2 = [0.8, 1.0, 0.0005]
+Ω3 = [0.6, 1.0, 0.774]
 
 Estrobo1_x, Estrobo1_y = estrobo(x_o, Ω1, y_o, PhaseSpace!, 20000)
 Estrobo2_x, Estrobo2_y = estrobo(x_o, Ω2, y_o, PhaseSpace!, 20000)
@@ -364,22 +372,18 @@ Estrobo3_x, Estrobo3_y = estrobo(x_o, Ω3, y_o, PhaseSpace!, 20000)
 println("Listos los resultados")
 
 es1 = scatter(Estrobo1_x[1], Estrobo1_y[1],
-    title = string(L"$\frac{\beta}{\omega} = $",Ω1[1], L" $, \frac{2 \pi f}{\omega} = $",Ω1[3]),
+    title = string(L"$\frac{\beta}{\omega} = $",Ω1[1], L" $, \frac{2 \pi f}{\omega} = $",Ω1[3], L", $\lambda_1 = $", lyappos_ec1),
     #label = string(L"$\theta_o = $",x_o_round[1]),
     #yformatter = v -> string(round(v, digits=3)),
     #xformatter = v -> string(round(v, digits=2)),
-    xtickfontsize = 30,
-    ytickfontsize = 30,
-    legendspacing = 9,
-    legendfontsize = 31,
-    legendmarkerspacing = 10,
+
+
     legend = false
 )
 
 for i in 2:Dom
     scatter!(Estrobo1_x[i], Estrobo1_y[i], 
-    xtickfontsize = 30,
-    ytickfontsize = 30,
+
     legendspacing = 9,
     legendfontsize = 31,
     legendmarkerspacing = 10
@@ -388,24 +392,22 @@ for i in 2:Dom
 end
 
 es2 = scatter(Estrobo2_x[1], Estrobo2_y[1],
-    title = string(L"$\frac{\beta}{\omega} = $",Ω2[1], L" $, \frac{2 \pi f}{\omega} = $",Ω2[3]),
+        title = string(L"$\frac{\beta}{\omega} = $",Ω1[1], L" $, \frac{2 \pi f}{\omega} = $",Ω1[3], L", $\lambda_1 = $", lyapcero_ec1),
+
     #label = string(L"$\theta_o = $",x_o_round[1]),
     #yformatter = v -> string(round(v, digits=3)),
     #xformatter = v -> string(round(v, digits=2)),
     ylims = (-1.5,1.5),
-    xtickfontsize = 30,
-    ytickfontsize = 30,
-    legendspacing = 9,
-    legendfontsize = 31,
-    legendmarkerspacing = 10,
+    xlims = (-0.5,0.5),
+
+
     legend = false
 
 )
 
 for i in 2:Dom
     scatter!(Estrobo2_x[i], Estrobo2_y[i], 
-    xtickfontsize = 30,
-    ytickfontsize = 30,
+
     legendspacing = 9,
     legendfontsize = 31,
     legendmarkerspacing = 10
@@ -414,13 +416,13 @@ for i in 2:Dom
 end
 
 es3 = scatter(Estrobo3_x[1], Estrobo3_y[1],
-    title = string(L"$\frac{\beta}{\omega} = $",Ω3[1], L" $, \frac{2 \pi f}{\omega} = $",Ω3[3]),
+    title = string(L"$\frac{\beta}{\omega} = $",Ω3[1], L" $, \frac{2 \pi f}{\omega} = $",Ω3[3], L", $\lambda_1 = $", lyapneg_ec1),
     label = string(L"$\theta_o = $",x_o_round[1]),
-    ylims = (-1.5,1.5),
+    #ylims = (-1.5,1.5),
+    #xlims = (-0.5,0.5),
     #yformatter = v -> string(round(v, digits=3)),
     #xformatter = v -> string(round(v, digits=2)),
-    xtickfontsize = 30,
-    ytickfontsize = 30,
+
     legendspacing = 9,
     legendfontsize = 31,
     legendmarkerspacing = 10
@@ -429,8 +431,7 @@ es3 = scatter(Estrobo3_x[1], Estrobo3_y[1],
 for i in 2:Dom
     scatter!(Estrobo3_x[i], Estrobo3_y[i], 
     label = string(L"$\theta_o = $",x_o_round[i]),
-    xtickfontsize = 30,
-    ytickfontsize = 30,
+
     legendspacing = 9,
     legendfontsize = 31,
     legendmarkerspacing = 10
@@ -442,49 +443,47 @@ plot(es1, es2, es3,
     #plot_title = string(L"$\frac{\beta}{\omega} = $",Ω2[1], L" $, \frac{2 \pi f}{\omega} = $",Ω2[3]),
     xlabel = L"$\theta$",
     ylabel = L"$\frac{d\theta}{dt}$",
-    ylabelfontsize = 38,
-    xlabelfontsize = 43,
-    titlefontsize = 42,
-    markersize = 11,
-    #plot_titlefontsize = 42,  
+    xtickfontsize = 39,
+    ytickfontsize = 39,
+    ylabelfontsize = 50,
+    xlabelfontsize = 60,
+    titlefontsize = 45,
+    markersize = 15,
+    #plot_titlefontsize = 46,  
     layout = (1, 3),
-    size = (3566, 1600),
+    size = (4350, 1550),
     top_margin = 25mm,
-    right_margin = 15mm,
-    left_margin = 30mm,
-    bottom_margin = 30mm)
+    right_margin = 30mm,
+    left_margin = 42mm,
+    bottom_margin = 40mm)
 println("Lista ec1")
 
 savefig("resultados_finales/Poincare/ec1_comparaciones.png")
-exit()
 
+=#
 
-Ω1 = [0.05, 1.0, 0.25]
-Ω2 = [0.39, 1.0, 1.0]
-Ω3 = [0.001, 1.0, 1.0]
-Estrobo1_x, Estrobo1_y = estrobo2pi(x_o, Ω1, y_o, PhaseSpaceLEmod2pi!, 20000)
-Estrobo2_x, Estrobo2_y = estrobo2pi(x_o, Ω2, y_o, PhaseSpaceLEmod2pi!, 20000)
-Estrobo3_x, Estrobo3_y = estrobo2pi(x_o, Ω3, y_o, PhaseSpaceLEmod2pi!, 20000)
+Ω1 = [0.2, 1.0, 0.25]
+Ω2 = [1.0, 1.0, 0.738]
+Ω3 = [0.8, 1.0, 0.012]
+Estrobo1_x, Estrobo1_y = estrobo(x_o, Ω1, y_o, PhaseSpaceLEmod2pi!, 20000)
+Estrobo2_x, Estrobo2_y = estrobo(x_o, Ω2, y_o, PhaseSpaceLEmod2pi!, 20000)
+Estrobo3_x, Estrobo3_y = estrobo(x_o, Ω3, y_o, PhaseSpaceLEmod2pi!, 20000)
 println("Listos los resultados")
 
 
 es1 = scatter(Estrobo1_x[1], Estrobo1_y[1],
-    title = string(L"$\frac{\beta}{\omega} = $",Ω1[1], L" $, \frac{2 \pi f}{\omega} = $",Ω1[3]),
+    title = string(L"$\frac{\beta}{\omega} = $",Ω1[1], L" $, \frac{2 \pi f}{\omega} = $",Ω1[3], L", $\lambda_1 = $", lyappos_le),
     #label = string(L"$\theta_o = $",x_o_round[1]),
     #yformatter = v -> string(round(v, digits=3)),
     #xformatter = v -> string(round(v, digits=2)),
-    xtickfontsize = 30,
-    ytickfontsize = 30,
-    legendspacing = 9,
-    legendfontsize = 31,
-    legendmarkerspacing = 10,
+
+
     legend = false
 )
 
 for i in 2:Dom
     scatter!(Estrobo1_x[i], Estrobo1_y[i], 
-    xtickfontsize = 30,
-    ytickfontsize = 30,
+
     legendspacing = 9,
     legendfontsize = 31,
     legendmarkerspacing = 10
@@ -493,23 +492,19 @@ for i in 2:Dom
 end
 
 es2 = scatter(Estrobo2_x[1], Estrobo2_y[1],
-    title = string(L"$\frac{\beta}{\omega} = $",Ω2[1], L" $, \frac{2 \pi f}{\omega} = $",Ω2[3]),
+    title = string(L"$\frac{\beta}{\omega} = $",Ω2[1], L" $, \frac{2 \pi f}{\omega} = $",Ω2[3], L", $\lambda_1 = $", lyapcero_le),
     #label = string(L"$\theta_o = $",x_o_round[1]),
     #yformatter = v -> string(round(v, digits=3)),
     #xformatter = v -> string(round(v, digits=2)),
-    xtickfontsize = 30,
-    ytickfontsize = 30,
-    legendspacing = 9,
-    legendfontsize = 31,
-    legendmarkerspacing = 10,
+
+
     legend = false
 
 )
 
 for i in 2:Dom
     scatter!(Estrobo2_x[i], Estrobo2_y[i], 
-    xtickfontsize = 30,
-    ytickfontsize = 30,
+
     legendspacing = 9,
     legendfontsize = 31,
     legendmarkerspacing = 10
@@ -518,12 +513,11 @@ for i in 2:Dom
 end
 
 es3 = scatter(Estrobo3_x[1], Estrobo3_y[1],
-    title = string(L"$\frac{\beta}{\omega} = $",Ω3[1], L" $, \frac{2 \pi f}{\omega} = $",Ω3[3]),
+    title = string(L"$\frac{\beta}{\omega} = $",Ω3[1], L" $, \frac{2 \pi f}{\omega} = $",Ω3[3], L", $\lambda_1 = $", lyapneg_le),
     label = string(L"$\theta_o = $",x_o_round[1]),
     #yformatter = v -> string(round(v, digits=3)),
     #xformatter = v -> string(round(v, digits=2)),
-    xtickfontsize = 30,
-    ytickfontsize = 30,
+
     legendspacing = 9,
     legendfontsize = 31,
     legendmarkerspacing = 10
@@ -532,8 +526,7 @@ es3 = scatter(Estrobo3_x[1], Estrobo3_y[1],
 for i in 2:Dom
     scatter!(Estrobo3_x[i], Estrobo3_y[i], 
     label = string(L"$\theta_o = $",x_o_round[i]),
-    xtickfontsize = 30,
-    ytickfontsize = 30,
+
     legendspacing = 9,
     legendfontsize = 31,
     legendmarkerspacing = 10
@@ -545,24 +538,26 @@ plot(es1, es2, es3,
     #plot_title = string(L"$\frac{\beta}{\omega} = $",Ω2[1], L" $, \frac{2 \pi f}{\omega} = $",Ω2[3]),
     xlabel = L"$\theta$",
     ylabel = L"$\frac{d\theta}{dt}$",
-    ylabelfontsize = 38,
-    xlabelfontsize = 43,
-    titlefontsize = 42,
-    markersize = 11,
-    #plot_titlefontsize = 42,  
+    xtickfontsize = 39,
+    ytickfontsize = 39,
+    ylabelfontsize = 50,
+    xlabelfontsize = 60,
+    titlefontsize = 45,
+    markersize = 15,
+    #plot_titlefontsize = 46,  
     layout = (1, 3),
-    size = (4566, 1600),
+    size = (4350, 1550),
     top_margin = 25mm,
-    right_margin = 15mm,
-    left_margin = 30mm,
-    bottom_margin = 30mm)
+    right_margin = 30mm,
+    left_margin = 42mm,
+    bottom_margin = 40mm)
 println("Lista ec1 LE")
 
-savefig("resultados_finales/Poincare/ec1_comparaciones_LE-.png")
+savefig("resultados_finales/Poincare/ec1_comparaciones_LE.png")
 
 Ω1 = [0.2, 1.0, 0.25]
-Ω2 = [0.15, 1.0, 0.95]
-Ω3 = [0.77, 1.0, 1.0]
+Ω2 = [0.55, 1.0, 0.167]
+Ω3 = [0.15, 1.0, 0.857]
 
 Estrobo1_x, Estrobo1_y = estrobo(x_o, Ω1, y_o, Mathieu!, 20000)
 Estrobo2_x, Estrobo2_y = estrobo(x_o, Ω2, y_o, Mathieu!, 20000)
@@ -570,22 +565,18 @@ Estrobo3_x, Estrobo3_y = estrobo(x_o, Ω3, y_o, Mathieu!, 20000)
 println("Listos los resultados")
 
 es1 = scatter(Estrobo1_x[1], Estrobo1_y[1],
-    title = string(L"$\frac{\beta}{\omega} = $",Ω1[1], L" $, \frac{2 \pi f}{\omega} = $",Ω1[3]),
+    title = string(L"$\frac{\beta}{\omega} = $",Ω1[1], L" $, \frac{2 \pi f}{\omega} = $",Ω1[3], L", $\lambda_1 = $", lyappos_mat),
     #label = string(L"$\theta_o = $",x_o_round[1]),
     #yformatter = v -> string(round(v, digits=3)),
     #xformatter = v -> string(round(v, digits=2)),
-    xtickfontsize = 30,
-    ytickfontsize = 30,
-    legendspacing = 9,
-    legendfontsize = 31,
-    legendmarkerspacing = 10,
+
+
     legend = false
 )
 
 for i in 2:Dom
     scatter!(Estrobo1_x[i], Estrobo1_y[i], 
-    xtickfontsize = 30,
-    ytickfontsize = 30,
+
     legendspacing = 9,
     legendfontsize = 31,
     legendmarkerspacing = 10
@@ -594,23 +585,19 @@ for i in 2:Dom
 end
 
 es2 = scatter(Estrobo2_x[1], Estrobo2_y[1],
-    title = string(L"$\frac{\beta}{\omega} = $",Ω2[1], L" $, \frac{2 \pi f}{\omega} = $",Ω2[3]),
+    title = string(L"$\frac{\beta}{\omega} = $",Ω2[1], L" $, \frac{2 \pi f}{\omega} = $",Ω2[3], L", $\lambda_1 = $", lyapcero_mat),
     #label = string(L"$\theta_o = $",x_o_round[1]),
     #yformatter = v -> string(round(v, digits=3)),
     #xformatter = v -> string(round(v, digits=2)),
-    xtickfontsize = 30,
-    ytickfontsize = 30,
-    legendspacing = 9,
-    legendfontsize = 31,
-    legendmarkerspacing = 10,
+
+
     legend = false
 
 )
 
 for i in 2:Dom
     scatter!(Estrobo2_x[i], Estrobo2_y[i], 
-    xtickfontsize = 30,
-    ytickfontsize = 30,
+
     legendspacing = 9,
     legendfontsize = 31,
     legendmarkerspacing = 10
@@ -619,12 +606,11 @@ for i in 2:Dom
 end
 
 es3 = scatter(Estrobo3_x[1], Estrobo3_y[1],
-    title = string(L"$\frac{\beta}{\omega} = $",Ω3[1], L" $, \frac{2 \pi f}{\omega} = $",Ω3[3]),
+    title = string(L"$\frac{\beta}{\omega} = $",Ω3[1], L" $, \frac{2 \pi f}{\omega} = $",Ω3[3], L", $\lambda_1 = $", lyapneg_mat),
     label = string(L"$\theta_o = $",x_o_round[1]),
     #yformatter = v -> string(round(v, digits=3)),
     #xformatter = v -> string(round(v, digits=2)),
-    xtickfontsize = 30,
-    ytickfontsize = 30,
+
     legendspacing = 9,
     legendfontsize = 31,
     legendmarkerspacing = 10
@@ -633,8 +619,7 @@ es3 = scatter(Estrobo3_x[1], Estrobo3_y[1],
 for i in 2:Dom
     scatter!(Estrobo3_x[i], Estrobo3_y[i], 
     label = string(L"$\theta_o = $",x_o_round[i]),
-    xtickfontsize = 30,
-    ytickfontsize = 30,
+
     legendspacing = 9,
     legendfontsize = 31,
     legendmarkerspacing = 10
@@ -645,17 +630,19 @@ plot(es1, es2, es3,
     #plot_title = string(L"$\frac{\beta}{\omega} = $",Ω2[1], L" $, \frac{2 \pi f}{\omega} = $",Ω2[3]),
     xlabel = L"$\theta$",
     ylabel = L"$\frac{d\theta}{dt}$",
-    ylabelfontsize = 38,
-    xlabelfontsize = 43,
-    titlefontsize = 42,
-    markersize = 11,
-    #plot_titlefontsize = 42,  
+    xtickfontsize = 39,
+    ytickfontsize = 39,
+    ylabelfontsize = 50,
+    xlabelfontsize = 60,
+    titlefontsize = 45,
+    markersize = 15,
+    #plot_titlefontsize = 46,  
     layout = (1, 3),
-    size = (3566, 1600),
+    size = (4350, 1550),
     top_margin = 25mm,
-    right_margin = 15mm,
-    left_margin = 30mm,
-    bottom_margin = 30mm)
+    right_margin = 30mm,
+    left_margin = 42mm,
+    bottom_margin = 40mm)
 
 
 

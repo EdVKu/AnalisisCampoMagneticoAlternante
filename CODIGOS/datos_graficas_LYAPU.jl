@@ -64,6 +64,28 @@ Sup_x_pen = zeros(Float64, F2)
 Sup_x_pen2 = zeros(Float64, F2)
 Sup_x2 = zeros(Float64, F, F)
 
+for j in eachindex(a1)
+    for i in eachindex(b)
+        Lyap1 = Vector{Float64}()
+        Ω = [a1[j], 1.0, b[i]]
+        for xo in x_o
+            incond = [xo, 0]
+            ds = CoupledODEs(Pendulum!, incond, Ω)
+            lambd1 = lyapunovspectrum(ds, 1000; Ttr = 500.0, Δt = 0.001) 
+            push!(Lyap1, lambd1[1])
+        end
+        Sup_x[j, i] = maximum(Lyap1)
+    end
+
+end
+C1 = DataFrame(
+    Sup_x, :auto
+)
+
+CSV.write("datos_graficas/Lyapunov_pendulo.csv", C1; header = false)
+println("listo pendulo")
+exit()
+
 for j in eachindex(a)
     for i in eachindex(b)
         Lyap1 = Vector{Float64}()
