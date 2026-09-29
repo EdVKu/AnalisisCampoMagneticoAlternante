@@ -1,7 +1,4 @@
-# figura de duplicación de periodos
-# revisar lo que ocurre con las trayectorias en el espacio fase a baja frecuencias 
-# sacar periodos temporales
-# investigar diagramas de bifurcacion
+
 ENV["QT_QPA_PLATFORM"] = "xcb" # usado para resolver problemas de compatibilidad gráfica en Wayland, 
                                # puede retirarse si se usa W11 (gracias totales al usuario
                                # mkitti del blog de Julialang)
@@ -11,7 +8,7 @@ using Distributions
 using Plots, Measures
 gr()
 using LaTeXStrings
-# using FFTW
+
 using Statistics
 using DifferentialEquations
 
@@ -115,10 +112,10 @@ end
 
 beta_ = [0.05, 0.5, 0.7, 0.8]
 
-#=
+
 
 for j in eachindex(beta_)
-    vtot[j,:] = abs.(vprom(beta_[j],x_o[xos[1]],w,f,y_o, PhaseSpaceLEmod2pi!))
+    vtot[j,:] = abs.(vprom(beta_[j],x_o[xos[1]],w,f,y_o, PhaseSpace!))
     println("listo ", j)
 end
 #labels = [string(L"$x_o =$ ", round(x_o[xos[i]]; digits = 2)) for i in 1:5]
@@ -173,10 +170,10 @@ plot(b1, b2, b3, b4,
     left_margin = 35mm,
     bottom_margin = 35mm)  
 
-savefig("solsobref_b_$(beta_)_LE.png")
+savefig("solsobref_b_$(beta_)_original.png")
 println("todo listo")
 
-=#
+exit()
 
 for (k, j) in enumerate(T_)          
     prueba[k]  = abs.(vpromTest(beta_[1], x_o[xos[1]], 0.5, y_o, Mathieu!, j))
@@ -231,7 +228,3 @@ plot(p1, p2, p3, p4,
 savefig("Pruebas/Pruebassolsobref_b_$(beta_)_LE.png")
 println("todo listo")
 
-
-# Encontrar los valores para T(α), T(̇α)
-# Utilizar estos valores de T para obtener valores promedio de α, particionando el tiempo total en trozos de periodo T
-# Obtener las soluciones y presentarlas en un diagrama de bifurcacion respecto a f
