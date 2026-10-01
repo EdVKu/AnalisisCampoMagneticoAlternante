@@ -246,45 +246,21 @@ errores_1_plot = plot(x_o, [errores_1_x errores_1_y],
     xlabel = L"$\theta_o$ (rad)",
     ylabel = "RMSD",
     label = [L"$\theta$" L"$\frac{d \theta}{dt}$"], 
-    title = L"$\beta = 0.1\ \sqrt{\frac{g}{r}}$",
-    titlefontsize = 52,
-    legendmarkerspacing = 10,
-    markersize = 14,
-    xtickfontsize = 37,
-    ytickfontsize = 37,
-    linewidth = 10,    
-    legendspacing = 15,              # Cambios en espaciado vertical
-    legendfontsize = 29           # Tamaño de fuente 
+    title = L"$\beta = 0.1\ \sqrt{\frac{g}{r}}$"
     )
 
 errores_2_plot = plot(x_o, [errores_2_x errores_2_y], 
     xlabel = L"$\theta_o$ (rad)",
     ylabel = "RMSD",
     label = [L"$\theta$" L"$\frac{d \theta}{dt}$"], 
-    title = L"$\beta = 2\ \sqrt{\frac{g}{r}}$",
-    titlefontsize = 52,
-    legendmarkerspacing = 10,
-    markersize = 14,
-    xtickfontsize = 37,
-    ytickfontsize = 37,
-    linewidth = 10,    
-    legendspacing = 15,              # Cambios en espaciado vertical
-    legendfontsize = 29           # Tamaño de fuente 
+    title = L"$\beta = 2\ \sqrt{\frac{g}{r}}$"
     )
 
 errores_3_plot = plot(x_o, [errores_3_x errores_3_y], 
     xlabel = L"$\theta_o$ (rad)",
     ylabel = "RMSD",
     label = [L"$\theta$" L"$\frac{d \theta}{dt}$"], 
-    title = L"$\beta = 3.5\ \sqrt{\frac{g}{r}}$",
-    titlefontsize = 52,
-    legendmarkerspacing = 10,
-    markersize = 14,
-    xtickfontsize = 37,
-    ytickfontsize = 37,
-    linewidth = 10,    
-    legendspacing = 15,              # Cambios en espaciado vertical
-    legendfontsize = 29           # Tamaño de fuente 
+    title = L"$\beta = 3.5\ \sqrt{\frac{g}{r}}$"
     )
 
 plot(errores_1_plot, errores_2_plot, errores_3_plot,
@@ -292,12 +268,20 @@ layout = (1,3),
 ylabelfontsize = 40,
     xlabelfontsize = 45,
     size = (3467, 1600),
-
+    titlefontsize = 52,
+    legendmarkerspacing = 10,
+    markersize = 14,
+    xtickfontsize = 37,
+    ytickfontsize = 37,
+    linewidth = 10,    
+    legendspacing = 15,              # Cambios en espaciado vertical
+    legendfontsize = 29,           # Tamaño de fuente 
     top_margin = 35mm,
     right_margin = 20mm,
     left_margin = 40mm,
     bottom_margin = 30mm)
 
+    # Se guarda el multiplot
 savefig("errores_plot.png")
 
 exit()
