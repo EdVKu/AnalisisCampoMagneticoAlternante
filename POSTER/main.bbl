@@ -1,0 +1,27 @@
+\begin{thebibliography}{1}
+
+\bibitem{geist1990}
+Karlheinz Geist, Ulrich Parlitz, and Werner Lauterborn.
+\newblock Comparison of different methods for computing lyapunov exponents.
+\newblock {\em Progress of theoretical physics}, 83(5):875--893, 1990.
+
+\bibitem{Moctezuma2025}
+R~E Moctezuma, Fernanda~H Flores, F~Donado, and Francisco~J Sevilla.
+\newblock Dry-active motion induced by resonant dynamics through an alternating
+  magnetic field.
+\newblock {\em Physica Scripta}, 100(5):055231, apr 2025.
+
+\bibitem{stoker1950nonlinear}
+James~Johnston Stoker.
+\newblock {\em Nonlinear vibrations in mechanical and electrical systems},
+  volume~2.
+\newblock Interscience publishers New York, 1950.
+
+\bibitem{tsitouras2011}
+Ch~Tsitouras.
+\newblock Runge-kutta pairs of order 5 (4) satisfying only the first column
+  simplifying assumption.
+\newblock {\em Computers \& mathematics with applications}, 62(2):770--775,
+  2011.
+
+\end{thebibliography}
