@@ -28,7 +28,7 @@ tspan = (t_start, t_end)
 
 # Ecuación general del péndulo amortiguado y accionado
 
-@inline function PhaseSpace!(du, u, p, t)
+@inline function Pendulum!(du, u, p, t)
     x, y = u
     b, w, p_forcing, c = p  # Renombro p_forcing para no confundir con tiempo
     du[1] = y
@@ -172,7 +172,7 @@ soluciones_estrobo = []
 
 for i in Q[1:3]
     u0 = [x_o[290], y_o]
-    probl = ODEProblem(PhaseSpace!, u0, tspan, i)
+    probl = ODEProblem(Pendulum!, u0, tspan, i)
     println("Resolviendo con parámetros: ", i, ", ", u0)
     sol = solve(probl, Tsit5(), reltol=1e-8, abstol=1e-8)
     push!(soluciones_guardadas, sol)  # Guardo la solución completa, no solo sol.u
@@ -195,7 +195,7 @@ for h in x_o
     u0 = [h, y_o]
     for i in Q
         
-        probl = ODEProblem(PhaseSpace!, u0, tspan, i)
+        probl = ODEProblem(Pendulum!, u0, tspan, i)
     
         sol = solve(probl, Tsit5(), saveat = t2, reltol=1e-8, abstol=1e-8)
         push!(soluciones_guardadas0, sol)  # Guardo la solución completa, no solo sol.u
