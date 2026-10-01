@@ -189,10 +189,6 @@ mediax_3 = []
 mediay_1 = []
 mediay_2 = []
 mediay_3 = []
-#media_1_ell = []
-#media_2_ell = []
-#media_3_ell = []
-
 for h in x_o
 
     soluciones_guardadas0 = []
@@ -212,7 +208,6 @@ for h in x_o
 
     for param in params_exp
         x_exp, y_exp = exp_points(h, param, 100)
-        #x_ell, y_ell = ellipse_points(h,param,100)
         
         # Crear un NamedTuple con la información
         exp_data = (
@@ -227,7 +222,6 @@ for h in x_o
     
         push!(datos_exp, exp_data)
 
-        #push!(datos_ell, ell_data)
     end
     
     x_num = [[j[1] for j in soluciones_guardadas0[k].u] for k in eachindex([1,2,3])]
@@ -237,25 +231,6 @@ for h in x_o
     push!(Rmsd_x, correcciones_x)
     push!(Rmsd_y, correcciones_y)
 
-    #x_1 = mean([j[1] for j in soluciones_guardadas0[4].u])
-    #x_2 = mean([j[1] for j in soluciones_guardadas0[5].u])
-    #x_3 = mean([j[1] for j in soluciones_guardadas0[6].u])
-    #y_1 = mean([j[2] for j in soluciones_guardadas0[4].u])
-    #y_2 = mean([j[2] for j in soluciones_guardadas0[5].u])
-    #y_3 = mean([j[2] for j in soluciones_guardadas0[6].u])
-    # obtener RMSE entre la solución numérica y la aproximación de ángulos cortos para el ángulo inicial theta_t dado (entre -2pi y 2pi)
-
-    #push!(media_1, num_1)
-    #push!(media_2, num_2)
-    #push!(media_3, num_3)
-
-
-    #push!(mediax_1, x_1)
-    #push!(mediax_2, x_2)
-    #push!(mediax_3, x_3)
-    #push!(mediay_1, y_1)
-    #push!(mediay_2, y_2)
-    #push!(mediay_3, y_3)
 
 end
 
@@ -327,93 +302,6 @@ savefig("errores_plot.png")
 
 exit()
 
-#=
-
-
-mx1 = plot(x_o[5:end], mediax_1[5:end], label = L"$\theta$", ylabel = "promedio", xlabel = L"\theta_o", title = L"$\beta = 0.1\ \sqrt{\frac{g}{r}}$",
-    xguidefontsize = 20,
-    xtickfontsize = 12,
-    ytickfontsize = 12,
-    yguidefontsize = 15,
-    linewidth = 3,
-    linecolor = :orange,
-    titlefontsize = 52,
-    legendspacing = 9,              # Cambios en espaciado vertical
-    legendfontsize = 20,           # Tamaño de fuente
-    legendmarkerspacing = 7       # Espacio marcador-texto
-    )
-mx2 = plot(x_o[5:end], mediax_2[5:end], label = L"$\theta$", ylabel = "promedio", xlabel = L"\theta_o", title = L"$\beta = 2\ \sqrt{\frac{g}{r}}$",
-    xguidefontsize = 20,
-    xtickfontsize = 12,
-    ytickfontsize = 12,
-    yguidefontsize = 15,
-    linewidth = 3,
-    linecolor = :green,
-    titlefontsize = 52,
-    legendspacing = 9,              # Cambios en espaciado vertical
-    legendfontsize = 20,           # Tamaño de fuente
-    legendmarkerspacing = 7       # Espacio marcador-texto
-    )
-mx3 = plot(x_o[5:end], mediax_3[5:end], label = L"$\theta$", ylabel = "promedio", xlabel = L"\theta_o", title = L"$\beta = 3.5\ \sqrt{\frac{g}{r}}$",
-    xguidefontsize = 20,
-    xtickfontsize = 12,
-    ytickfontsize = 12,
-    linewidth = 3,
-    linecolor = :red,
-    yguidefontsize = 15,
-    titlefontsize = 52,
-    legendspacing = 9,              # Cambios en espaciado vertical
-    legendfontsize = 20,           # Tamaño de fuente
-    legendmarkerspacing = 7       # Espacio marcador-texto
-    )
-my1 = plot(x_o[5:end], mediay_1[5:end], label = L"$\frac{d \theta}{d t}$", ylabel = "promedio", xlabel = L"\theta_o",
-    xguidefontsize = 20,
-    xtickfontsize = 12,
-    ytickfontsize = 12,
-    linewidth = 3,
-    linecolor = :orange,
-    yguidefontsize = 15,
-    titlefontsize = 52,
-    legendspacing = 9,              # Cambios en espaciado vertical
-    legendfontsize = 20,           # Tamaño de fuente
-    legendmarkerspacing = 7       # Espacio marcador-texto
-    )
-my2 = plot(x_o[5:end], mediay_2[5:end], label = L"$\frac{d \theta}{d t}$", ylabel = "promedio", xlabel = L"\theta_o",
-    xguidefontsize = 20,
-    xtickfontsize = 12,
-    ytickfontsize = 12,
-    linewidth = 3,
-    linecolor = :green,
-    yguidefontsize = 15,
-    titlefontsize = 52,
-    legendspacing = 9,              # Cambios en espaciado vertical
-    legendfontsize = 20,           # Tamaño de fuente
-    legendmarkerspacing = 7       # Espacio marcador-texto
-    )
-my3 = plot(x_o[5:end], mediay_3[5:end], label = L"$\frac{d \theta}{d t}$", ylabel = "promedio", xlabel = L"\theta_o",
-    xguidefontsize = 20,
-    xtickfontsize = 12,
-    ytickfontsize = 12,
-    linewidth = 3,
-    linecolor = :red,
-    yguidefontsize = 15,
-    titlefontsize = 52,
-    legendspacing = 9,              # Cambios en espaciado vertical
-    legendfontsize = 20,           # Tamaño de fuente
-    legendmarkerspacing = 7       # Espacio marcador-texto
-    )
-
-plot(mx1,mx2,mx3,
-my1,my2,my3,
-layout = (2,3),
-size = (1800, 1500),
-top_margin = 5mm,
-right_margin = 2mm,
-left_margin = 8mm,
-bottom_margin = 5mm)
-savefig("promedios_forzado.png")
-
-=#
 
 x_exp1, y_exp1 = exp_points(x_o[290], 1, 100)
 x_exp2, y_exp2 = exp_points(x_o[290], 20, 100)
@@ -518,55 +406,6 @@ plot!(x_exp3, y_exp3,
 x_Laplace, y_Laplace = Laplace_points(x_o[290], Ω5[2], Ω5[3], Ω5[4], Ω5[1])
 
 
-#=
-PS2_3 = scatter(soluciones_guardadas[4],
-    idxs=(1,2),  
-    title = string(L"$\beta = 190 \omega^2 \sqrt{\frac{r}{g}}$"),
-    label = "Sol. Ecuación (2.26)",
-    xlabel = L"$\theta$",
-    ylabel = L"$\frac{d\theta}{d\tau}$",
-    xtickfontsize = 37,
-    ytickfontsize = 37,
-    xguidefontsize = 35,
-    yguidefontsize = 33,
-    titlefontsize = 52,
-    legendspacing = 9,              # Cambios en espaciado vertical
-    legendfontsize = 22,            # Tamaño de fuente
-    legendmarkerspacing = 10       # Espacio marcador-texto
-   )
-PS2_4 = scatter(soluciones_guardadas[5],
-    idxs=(1,2),      
-    title = string(L"$\beta = \frac{1}{190} \omega^2 \sqrt{\frac{r}{g}}$"),
-    xlabel = L"$\theta$",
-    label = "Sol. Ecuación (2.26)",   
-    ylabel = L"$\frac{d\theta}{d\tau}$",
-    xtickfontsize = 37,
-    ytickfontsize = 37,
-    xguidefontsize = 35,
-    yguidefontsize = 33,
-    titlefontsize = 52,
-    legendspacing = 9,              # Cambios en espaciado vertical
-    legendfontsize = 22,            # Tamaño de fuente
-    legendmarkerspacing = 10       # Espacio marcador-texto
-    )
-
-PS2_5 = scatter(soluciones_guardadas[6],
-    idxs=(1,2),  
-    title = L"\beta = \frac{150}{95} \omega^2\sqrt{\frac{r}{g}}",
-    label = "Sol. Ecuación (2.26)",
-    xlabel = L"$\theta$",    
-    ylabel = L"$\frac{d\theta}{d\tau}$",
-    xtickfontsize = 37,
-    ytickfontsize = 37,
-    xguidefontsize = 35,
-    yguidefontsize = 33,
-    titlefontsize = 52,
-    legendspacing = 9,              # Cambios en espaciado vertical
-    legendfontsize = 22,            # Tamaño de fuente
-    legendmarkerspacing = 10       # Espacio marcador-texto
-    )
-
-=#
 PS2_3_LE = plot(x_Laplace, y_Laplace,   linecolor=:orange, label="Sol. Ecuación (2.28)",
     title = string(L"$\beta = 190 \omega^2 \sqrt{\frac{r}{g}}$"),
     xlabel = L"$\theta$",

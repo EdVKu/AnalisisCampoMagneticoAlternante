@@ -22,9 +22,9 @@ const a = range(0.01, 2, length = F)
 const b = range(0.01, 2, length = F)
 
 
-@inline function Pendulum!(du, u, Ω, t)
+@inline function Pendulum!(du, u, omega, t)
     x, y = u
-    a, b, p = Ω  
+    a, b, p = omega  
     du[1] = y
     du[2] = -(a*y + b * cos(p*t) + sin(x))
 end
@@ -39,9 +39,9 @@ end
     du[2] = -(a * y + w * sin(b*t) * sin(x))
 end
 
-@inline function PhaseSpaceLE!(du, u, Ω, t)
+@inline function PhaseSpaceLE!(du, u, omega, t)
     x, y, tau = u   
-    a, b, p = Ω
+    a, b, p = omega
     du[1] = y
     du[2] = -(a*y + b * sin(tau) * mod(x, 2*pi))
     du[3] = p
@@ -49,7 +49,7 @@ end
 
 @inline function Mathieu1!(du, u, p, t)
     x, y, tau = u
-    a, b, p = Ω
+    a, b, p = omega
     du[1] = y
     du[2] = -(a * y + b * sin(tau) * mod(x, 2*pi))
     du[3] = p
@@ -57,9 +57,9 @@ end
 
 
 
-@inline function Mathieu!(du, u, Ω, t)
+@inline function Mathieu!(du, u, omega, t)
     x, y, tau = u
-    a, b, p = Ω
+    a, b, p = omega
     du[1] = y*p/2
     du[2] = -(p)/2*(a*y + b * (0.5 +  sin(tau)) * (mod(x, 2*pi)))
     du[3] = p
@@ -87,32 +87,6 @@ function Laplace_points(xo, yo, om2, om, gr, b, t2)
     return x, y
 end
 
-
-
-function estrobo2(params_, yo, N)
-    soluciones_estrobox = Vector{Vector{Float64}}(undef, 1)
-    soluciones_estroboy = Vector{Vector{Float64}}(undef, 1)
-    for (idx, x_) in enumerate([2.3776795463339164])
-        estrobox = zeros(Float64, N)
-        estroboy = zeros(Float64, N)
-        u0 = [x_, yo]
-        for i in 1:N     
-            x, y = Laplace_points(u0[1], u0[2], params_[2], params_[3], 1.0, params_[1], LinRange(0, 2.0*pi/params_[3], 60000))
-            x_end = mod(x[end], 2.0*pi)
-            y_end = y[end]
-            estrobox[i] = x_end
-            estroboy[i] = y_end
-            u0 = [x_end, y_end]
-        end
-        soluciones_estrobox[idx] = estrobox
-        soluciones_estroboy[idx] = estroboy
-
-    end 
-    return (soluciones_estrobox, soluciones_estroboy)
-    
-end
-
-
 function estrobo(xo, params_, yo, func, N)
     soluciones_estrobox = Vector{Vector{Float64}}(undef, length(xo))
     soluciones_estroboy = Vector{Vector{Float64}}(undef, length(xo))
@@ -138,6 +112,45 @@ function estrobo(xo, params_, yo, func, N)
     end 
     return (soluciones_estrobox, soluciones_estroboy)
 end
+function estrobo2(params_, yo, N)
+    soluciones_estrobox = Vector{Vector{Float64}}(undef, 1)
+    soluciones_estroboy = Vector{Vector{Float64}}(undef, 1)
+    for (idx, x_) in enumerate([2.3776795463339164])
+        estrobox = zeros(Float64, N)
+        estroboy = zeros(Float64, N)
+        u0 = [x_, yo]
+        for i in 1:N     
+            x, y = Laplace_points(u0[1], u0[2], params_[2], params_[3], 1.0, params_[1], LinRange(0, 2.0*pi/params_[3], 60000))
+            x_end = mod(x[end], 2.0*pi)
+            y_end = y[end]
+            estrobox[i] = x_end
+            estroboy[i] = y_end
+            u0 = [x_end, y_end]
+        end
+        soluciones_estrobox[idx] = estrobox
+        soluciones_estroboy[idx] = estroboy
+
+    end 
+    return (soluciones_estrobox, soluciones_estroboy)
+    
+end
+
+function estrobo3(xo, params_, yo, func, N)
+    soluciones_estrobox = Vector{Vector{Float64}}(undef, length(xo))
+    soluciones_estroboy = Vector{Vector{Float64}}(undef, length(xo))
+    for (idx, x_) in enumerate(xo)
+        u0 = [x_, yo]
+        T = (2*pi)/params_[3]
+        ds = CoupledODEs(func, u0, params_)
+        smap = StroboscopicMap(ds, T)
+        tr_X, tr_T = trajectory(smap, N, Ttr=1000)
+        soluciones_estrobox[idx] = tr_X[:,1]
+        soluciones_estroboy[idx] = tr_X[:,2]
+        
+    end 
+    return (soluciones_estrobox, soluciones_estroboy)
+end
+
 
 function estrobo4(xo, params_, yo, func, N)
     soluciones_estrobox = Vector{Float64}(undef, length(xo))
@@ -165,50 +178,30 @@ function estrobo4(xo, params_, yo, func, N)
     return (soluciones_estrobox, soluciones_estroboy)
 end
 
-function estrobo3(xo, params_, yo, func, N)
-    soluciones_estrobox = Vector{Vector{Float64}}(undef, length(xo))
-    soluciones_estroboy = Vector{Vector{Float64}}(undef, length(xo))
-    for (idx, x_) in enumerate(xo)
-        u0 = [x_, yo]
-        T = (2*pi)/params_[3]
-        ds = CoupledODEs(func, u0, params_)
-        smap = StroboscopicMap(ds, T)
-        tr_X, tr_T = trajectory(smap, N, Ttr=1000)
-        soluciones_estrobox[idx] = tr_X[:,1]
-        soluciones_estroboy[idx] = tr_X[:,2]
-        
-    end 
-    return (soluciones_estrobox, soluciones_estroboy)
-end
-
 #xformatter = val -> @sprintf("%.7f", val),
 #yformatter = val -> @sprintf("%.7f", val),
 
-Ω1 = [0.1, 1.0, 0.75]
-Ω2 = [0.8, 1.0, 0.4]
-Ω3 = [0.77, 1.0, 1.0]
-#Estrobo2_x, Estrobo2_y = estrobo2(Ω2, y_o, 20000)
-#Estrobo3_x, Estrobo3_y = estrobo2(Ω3, y_o, 20000)
-#Estrobo1_x, Estrobo1_y = estrobo2(Ω1, y_o, 20000)
-Estrobo1_x, Estrobo1_y = estrobo4(x_o, Ω2, y_o, PhaseSpace!, 20000)
-#Estrobo2_x, Estrobo2_y = estrobo(x_o, Ω3, y_o, Pendulum!, 5000)
-#Estrobo3_x, Estrobo3_y = estrobo(x_o, Ω3, y_o, Pendulum!, 500000)
-#Estrobo1_x, Estrobo1_y = estrobo3(x_o, Ω1, y_o, Pendulum!, 6000)
-#Estrobo2_x, Estrobo2_y = estrobo3(x_o, Ω2, y_o, Pendulum!, 6000)
-#Estrobo3_x, Estrobo3_y = estrobo3(x_o, Ω3, y_o, Pendulum!, 6000)
+omega1 = [0.1, 1.0, 0.75]
+omega2 = [0.8, 1.0, 0.4]
+omega3 = [0.77, 1.0, 1.0]
+#Estrobo2_x, Estrobo2_y = estrobo2(omega2, y_o, 20000)
+#Estrobo3_x, Estrobo3_y = estrobo2(omega3, y_o, 20000)
+#Estrobo1_x, Estrobo1_y = estrobo2(omega1, y_o, 20000)
+Estrobo1_x, Estrobo1_y = estrobo4(x_o, omega2, y_o, PhaseSpace!, 20000)
+#Estrobo2_x, Estrobo2_y = estrobo(x_o, omega3, y_o, Pendulum!, 5000)
+#Estrobo3_x, Estrobo3_y = estrobo(x_o, omega3, y_o, Pendulum!, 500000)
+#Estrobo1_x, Estrobo1_y = estrobo3(x_o, omega1, y_o, Pendulum!, 6000)
+#Estrobo2_x, Estrobo2_y = estrobo3(x_o, omega2, y_o, Pendulum!, 6000)
+#Estrobo3_x, Estrobo3_y = estrobo3(x_o, omega3, y_o, Pendulum!, 6000)
 println("Listos los resultados")
 
-#title = string(L"$\frac{\beta}{\omega} = $",Ω1[1], L" $, \frac{2 \pi f}{\omega} = $",Ω1[3]),
+#title = string(L"$\frac{\beta}{\omega} = $",omega1[1], L" $, \frac{2 \pi f}{\omega} = $",omega1[3]),
 #title =  string(L"$\beta = \frac{1}{1900}  \omega^2\sqrt{\frac{r}{g}}$"),
 
 
 es1 = scatter(x_o, Estrobo1_x, 
-    #title =  string(L"$\beta = 190  \omega^2\sqrt{\frac{r}{g}}$"),
-    #label = [x_o_round[1] x_o_round[2] x_o_round[3] x_o_round[4] x_o_round[5]],
-    #yformatter = v -> string(round(v, digits=3)),
-    #xformatter = v -> string(round(v, digits=1)),
-    #ylims =(-0.005, -0.004),
-    #xlims = (-1.5, 0),
+    title =  string(L"$\beta = 190  \omega^2\sqrt{\frac{r}{g}}$"),
+    label = [x_o_round[1] x_o_round[2] x_o_round[3] x_o_round[4] x_o_round[5]],
     xtickfontsize = 30,
     ytickfontsize = 30,
     legendspacing = 9,
@@ -305,17 +298,16 @@ end
 
 
 
-plot(es1, 
-    plot_title = string(L"$\frac{\beta}{\omega} = $",Ω2[1], L" $, \frac{2 \pi f}{\omega} = $",Ω2[3]),
+plot(es1, es2, es3,
     xlabel = L"$\theta_o$",
     ylabel = L"$\theta$",
     ylabelfontsize = 38,
     xlabelfontsize = 43,
     plot_titlefontsize = 42,  
-    layout = (1, 1),
+    layout = (1, 3),
     size = (2567, 1600),
     top_margin = 25mm,
     right_margin = 15mm,
     left_margin = 30mm,
     bottom_margin = 30mm)
-savefig("resultados_finales/Poincare/ec1-atractores-2.png")
+savefig("resultados_finales/Poincare/ec1-comparaciones.png")
