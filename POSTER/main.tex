@@ -45,14 +45,14 @@
 % Title
 % ====================
 
-\title{Análisis de un modelo de propulsión de una partícula magnética en un campo magnético externo alternante}
+\title{An\'alisis de un modelo de propulsi\'on de una part\'icula magn\'etica en un campo magn\'etico externo alternante}
 
-\author{Eduardo Vázquez Kuri \inst{1} \and Dr. Francisco Javier Sevilla Pérez \inst{2}}
+\author{Eduardo V\'azquez Kuri \inst{1} \and Dr. Francisco Javier Sevilla P\'erez \inst{2}}
 
 \institute[shortinst]{%
-  \inst{1} \textit{Facultad de Ciencias, UNAM, México D.F.}%
+  \inst{1} \textit{Facultad de Ciencias, UNAM, M\'exico D.F.}%
   \samelineand
-  \inst{2} Instituto de Física, UNAM, México D.F.%
+  \inst{2} Instituto de F\'isica, UNAM, M\'exico D.F.%
 }
 
 % ====================
@@ -60,9 +60,9 @@
 % ====================
 
 \footercontent{
-  \includegraphics[height=2.5cm]{graph/logo_unam.png} \hfill
+  \includegraphics[height=3cm]{graph/logo_unam.png} \hfill
   \href{mailto:eduardovkuri@ciencias.unam.mx}{eduardovkuri@ciencias.unam.mx} \hfill
-  Congreso Mexicano de Física, 2026 \hfill
+  Congreso Mexicano de F\'isica, 2026 \hfill
   \shortstack{c\'odigo disponible aqu\'i\\ \qrcode[height=2.4cm]{https://github.com/EdVKu/Tesis}}
 }
 % (can be left out to remove footer)
@@ -73,8 +73,8 @@
 
 % use this to include logos on the left and/or right side of the header:
 %
-\logoright{\includegraphics[height=4cm]{graph/fciencias-escudo.png}}
-\logoleft{\includegraphics[height=5cm]{graph/smf-logo.png}}
+\logoright{\includegraphics[height=3cm]{graph/fciencias-escudo.png}}
+\logoleft{\includegraphics[height=6cm]{graph/smf-logo.png}}
 
 % ====================
 % Body
@@ -88,47 +88,47 @@
 
 \begin{column}{\colwidth}
 
-  \begin{block}{Introducción y Motivación}
+  \begin{block}{Introducci\'on y Motivaci\'on}
 
-    Se estudia el movimiento de un balín ferromagnético sobre una superficie de vidrio, perturbado por un campo magnético alternante generado por bobinas de Helmholtz \cite{Moctezuma2025}.
+    Se estudia el movimiento de un bal\'in ferromagn\'etico sobre una superficie de vidrio, perturbado por un campo magn\'etico alternante generadianeso por bobinas de Helmholtz \cite{Moctezuma2025}.
     
     \vspace{0.3cm}
-    El sistema se modela mediante la ecuación de movimiento:
+    El sistema se modela mediante la ecuaci\'on de movimiento:
     \begin{equation}
         \ddot{\theta} + \beta \dot{\theta} + \omega^2 \sin(2\pi f t) \sin(\theta) = 0
         \label{ec1}
     \end{equation}
-    donde $\theta$ es el ángulo entre el momento magnético y el campo, $\beta$ el indice de amortiguamiento y $f$ la frecuencia de oscilación del campo.
-    Se explora hasta que punto la aproximacion de angulos cortos $sin(\theta) \approx \theta$, descria entonces como
+    donde $\theta$ es el \'angulo entre el momento magn\'etico y el campo, $\beta$ el indice de amortiguamiento y $f$ la frecuencia de oscilaci\'on del campo.
+    Se explora hasta que punto la aproximacion de angulos cortos $sin(\theta) \approx \theta$, descrita entonces como
     \begin{equation}
         \ddot{\theta} + \beta \dot{\theta} + \omega^2 \sin(2\pi f t)\theta = 0
         \label{ec1-le}
     \end{equation}
-     puede aplicarse al sistema descrito por la ecuacion \eqref{ec1} sin perder fenomenos de ruptura de simetria vistos en el calculo del modulo del promedio temporal de velocidad angular de la ecuacion \eqref{ec1}.
+     puede aplicarse al sistema descrito por la ecuacion \eqref{ec1} sin perder fen\'omenos de ruptura de simetr\'ia vistos en el calculo del m\'odulo del promedio temporal de velocidad angular de la ecuaci\'on \eqref{ec1}.
 
   \end{block}
 
   \begin{block}{Objetivos}
 
-    \textbf{Objetivo General:} Evaluar la efectividad en la que la aproximaci\'on de \'angulos cortos de a la ecuaci\'on \eqref{ec1} replica fen\'omenos de ruptura de simer\'ia y sensibilidad ante condiciones iniciales vistas en las ecuaci\'on \eqref{ec1}.
+    \textbf{Objetivo General:} Evaluar la efectividad en la que la aproximaci\'on de \'angulos cortos de la ecuaci\'on \eqref{ec1-le} replica fen\'omenos de ruptura de simer\'ia y sensibilidad ante condiciones iniciales vistas en las ecuaci\'on \eqref{ec1}.
     
     \vspace{0.3cm}
     \textbf{Objetivos Particulares:}
     \begin{itemize}
-      \item Entender las condiciones para observar ruptura de simetría aplicada a $\langle v \rangle$ (velocidad angular promedio).
+      \item Entender las condiciones para observar ruptura de simetr\'ia aplicada a $\langle v \rangle$ (velocidad angular promedio).
       \item Comparar el comportamiento presentado en $\langle v \rangle$ por la ecuacion \eqref{ec1} y la aproximaci\'on de \'angulos cortos.
       \item Caracterizar sensibilidad a condiciones iniciales de la ecuaci\'on \eqref{ec1} y su aproximaci\'on de \'angulos cortos mediante coeficientes de Lyapunov.
     \end{itemize}
   \end{block}
  
 
-  \begin{block}{Metodología}
+  \begin{block}{Metodolog\'ia}
 
 	\begin{enumerate}
-      \item \textbf{Integración numérica:} Método de Runge-Kutta 5(4) de Tsitouras \cite{tsitouras2011} implementado en Julia mediante el paquete \texttt{DifferentialEquations.jl}.
+      \item \textbf{Integraci\'on num\'erica:} M\'etodo de Runge-Kutta 5(4) de Tsitouras \cite{tsitouras2011} implementado en Julia mediante el paquete \texttt{DifferentialEquations.jl}.
       \item \textbf{Condiciones iniciales:} $\theta_0 \in [-\pi,\pi]$, $\dot{\theta}_0 = 0$.
       \item \textbf{Promedio temporal:} Uso de la regla trapezoidal para calcular la integral asociada a $\langle v \rangle = \frac{1}{T}\int_0^T \dot{\theta}\,dt$.
-      \item \textbf{Coeficientes de Lyapunov:} Método H2 de Geist et al. \cite{geist1990} con \texttt{ChaosTools.jl}.
+      \item \textbf{Coeficientes de Lyapunov:} M\'etodo H2 de Geist et al. \cite{geist1990} con \texttt{ChaosTools.jl}.
     \end{enumerate}
 
   \end{block}
@@ -140,30 +140,30 @@
 
 \begin{column}{\colwidth}
 
-  \begin{block}{Ventanas de Ruptura de Simetría}
+  \begin{block}{Ventanas de Ruptura de Simetr\'ia}
 
     \begin{figure}
       \centering
-      \includegraphics[width=\linewidth]{graph/solsobreBeta_original_qa_0.63_qb_0.66_qc_0.70_qd_0.80.png}
-      \includegraphics[width=\linewidth]{graph/solsobref_b_[0.05, 0.5, 0.7, 0.8]_original.png}
-      \caption{Valores de $|\langle v\rangle|$ respecto a $\beta$ con $2 \pi f = 0.63 \text{ (a), } 0.66 \text{ (b), } 0.75 \text{ (c), } 0.84 \text{ (d)}$, y respecto a $2 \pi f$ con $\theta_o = -1.668$ rad para la ecuaci\'on \eqref{ec1}}
+      \includegraphics[width=0.6\linewidth]{graph/solsobreBeta_original_qa_0.63_qb_0.66_qc_0.70_qd_0.80.png}
+      \includegraphics[width=0.6\linewidth]{graph/solsobref_b_[0.05, 0.5, 0.7, 0.8]_original.png}
+      \caption{Valores de $|\langle v\rangle|$ respecto a $\beta$ con $2 \pi f = 0.63 \text{ (a), } 0.66 \text{ (b), } 0.75 \text{ (c), } 0.84 \text{ (d)}$, y respecto a $2 \pi f$ con $\theta_o = -1.668$ radianes para la ecuaci\'on \eqref{ec1}}
     \end{figure}
     
     \begin{figure}
       \centering
-      \includegraphics[width=\linewidth]{graph/solsobreBeta_LE_qa_0.63_qb_0.66_qc_0.70_qd_0.80.png}
-      \includegraphics[width=\linewidth]{graph/solsobref_b_[0.05, 0.5, 0.7, 0.8]_LE.png}
-      \caption{Valores de $|\langle v\rangle|$ respecto a $\beta$ con $2 \pi f = 0.63 \text{ (a), } 0.66 \text{ (b), } 0.75 \text{ (c), } 0.84 \text{ (d)}$, y respecto a $2 \pi f$ con $\theta_o = -1.668$ rad para la ecuaci\'on \eqref{ec1-le}}
+      \includegraphics[width=0.6\linewidth]{graph/solsobreBeta_LE_qa_0.63_qb_0.66_qc_0.70_qd_0.80.png}
+      \includegraphics[width=0.6\linewidth]{graph/solsobref_b_[0.05, 0.5, 0.7, 0.8]_LE.png}
+      \caption{Valores de $|\langle v\rangle|$ respecto a $\beta$ con $2 \pi f = 0.63 \text{ (a), } 0.66 \text{ (b), } 0.75 \text{ (c), } 0.84 \text{ (d)}$, y respecto a $2 \pi f$ con $\theta_o = -1.668$ radianes para la ecuaci\'on \eqref{ec1-le}}
     \end{figure}
     
   \begin{block}{Distribuci\'on de Coeficientes de Lyapunov}
   \centering
-    \includegraphics[width=\linewidth]{graph/Lyapunov_sobre_a_b.png}
+    \includegraphics[width=0.65\linewidth]{graph/Lyapunov_sobre_a_b.png}
     \captionof{figure}{$\max_{\theta_0}(\lambda)$ vs $\frac{\beta}{\omega^2}\sqrt{\frac{r}{g}}$ y $\Omega\sqrt{\frac{r}{g}}$ para la ecuaci\'on \eqref{ec1}.}
     
     \vspace{0.3cm}
     
-    \includegraphics[width=\linewidth]{graph/Lyapunov_LE_sobre_a_b.png}
+    \includegraphics[width=0.65\linewidth]{graph/Lyapunov_LE_sobre_a_b.png}
     \captionof{figure}{$\max_{\theta_0}(\lambda)$ vs $\frac{\beta}{\omega^2}\sqrt{\frac{r}{g}}$ y $\Omega\sqrt{\frac{r}{g}}$ para la ecuaci\'on \eqref{ec1-le}.}
 
   \end{block}
@@ -176,14 +176,14 @@
 
 \begin{column}{\colwidth}
 
-   \begin{block}{Resultados: Ruptura de Simetría}
+   \begin{block}{Resultados: Ruptura de Simetr\'ia}
 
     Al modular $|\langle v \rangle|$ respecto a $\beta$ se observa un intervalo donde $|\langle v \rangle|$ no cambia al modificar $\beta$. Este fen\'omeno emerge en todos los valores de $\theta_o$ observados, y parece ocurrir sin importar la elecci\'on de este valor. Este intervalo se desplaza hacia valores de $\beta$ cada vez menores si $2\pi f$ aumenta.
 
     \vspace{0.3cm}
     \begin{itemize}
-      \item Para amortiguamiento bajo, los valores nulos de $|\langle v \rangle|$ corresponden a movimiento periódico.
-      \item Para amortiguamiento alto, el sistema tiende al reposo por disipación.
+      \item Para amortiguamiento bajo, los valores nulos de $|\langle v \rangle|$ corresponden a movimiento peri\'odico.
+      \item Para amortiguamiento alto, el sistema tiende al reposo por disipaci\'on.
     \end{itemize}
 
   \end{block}
@@ -199,7 +199,7 @@
 
   \begin{block}{Conclusiones}
     \begin{enumerate}
-      \item Se confirma la ruptura de simetría en $\langle v \rangle$ para frecuencias medias.
+      \item Se confirma la ruptura de simetr\'ia en $\langle v \rangle$ para frecuencias medias.
       \item La ventana de amortiguamiento se modula con la frecuencia.
       \item La ventana de amortiguamiento bajo donde la ecuaci\'on \eqref{ec1} presenta sensibilidad a condiciones iniciales se acota por $\beta = 0.1493 \omega$, para todos los valores elegidos para $2 \pi f$.
     \end{enumerate}
@@ -216,7 +216,7 @@
 \end{block}
   
   \begin{block}{Agradecimientos}
-    \small Investigación realizada gracias al Programa de Apoyo a Proyectos de Investigación e Innovación Tecnológica (PAPIIT) de la UNAM IN110626. Agradezco a la DGAPA-UNAM la beca recibida.
+    \small Investigaci\'on realizada gracias al Programa de Apoyo a Proyectos de Investigaci\'on e Innovaci\'on Tecnol\'ogica (PAPIIT) de la UNAM IN110626. Agradezco a la DGAPA-UNAM la beca recibida.
   \end{block}
 \end{column}
 
@@ -224,7 +224,7 @@
 \end{columns}
 
 
-% ===== Pie de página =====
+% ===== Pie de p\'agina =====
 
 \end{frame}
 
