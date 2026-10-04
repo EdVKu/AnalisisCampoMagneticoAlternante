@@ -115,7 +115,7 @@ beta_ = [0.05, 0.5, 0.7, 0.8]
 
 
 for j in eachindex(beta_)
-    vtot[j,:] = abs.(vprom(beta_[j],x_o[xos[1]],w,f,y_o, PhaseSpace!))
+    vtot[j,:] = abs.(vprom(beta_[j],x_o[xos[1]],w,f,y_o, PhaseSpaceLEmod2pi!))
     println("listo ", j)
 end
 #labels = [string(L"$x_o =$ ", round(x_o[xos[i]]; digits = 2)) for i in 1:5]
@@ -163,14 +163,14 @@ plot(b1, b2, b3, b4,
     legendspacing = 15,
     legendfontsize = 29,
     legendmarkerspacing = 15,
-    size = (3467, 2000),
+    size = (3467, 1500),
     markersize = 15,
     top_margin = 30mm,
     right_margin = 15mm,
     left_margin = 35mm,
     bottom_margin = 35mm)  
 
-savefig("solsobref_b_$(beta_)_original.png")
+savefig("solsobref_b_$(beta_)_LE-poster.png")
 println("todo listo")
 
 exit()
@@ -227,4 +227,3 @@ plot(p1, p2, p3, p4,
 
 savefig("Pruebas/Pruebassolsobref_b_$(beta_)_LE.png")
 println("todo listo")
-

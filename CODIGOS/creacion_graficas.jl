@@ -25,8 +25,10 @@ const b1 = range(0.00005, 0.32, length = F2).*1.90
 const b2 = range(0.32, 3.0, length = F2).*1.90
 
 
-Sup_x = Matrix(CSV.read("datos_graficas/Lyapunov_LE.csv", DataFrame; header=false))
-Sup_x2 = transpose(Matrix(CSV.read("datos_graficas/Lyapunov_LE_2.csv", DataFrame; header=false)))
+dir = joinpath(@__DIR__, "datos_graficas")
+
+Sup_x  = Matrix(CSV.read(joinpath(dir, "Lyapunov_ec1.csv"),   DataFrame; header=false))
+Sup_x2 = transpose(Matrix(CSV.read(joinpath(dir, "Lyapunov_ec1_2.csv"), DataFrame; header=false)))
 
 s2 = heatmap(b, a2, Sup_x2, 
     ylabel = L"$\frac{\beta}{\omega}$",
@@ -64,4 +66,6 @@ plot(s1, s2,
     left_margin = 35mm,
     bottom_margin = 35mm)
 
-savefig("resultados_finales/Lyapunov/Lyapunov_LE_sobre_a_b.png")
+dir_out = joinpath(@__DIR__, "resultados_finales", "Lyapunov")
+
+savefig(joinpath(dir_out, "Lyapunov_sobre_a_b-poster.png"))

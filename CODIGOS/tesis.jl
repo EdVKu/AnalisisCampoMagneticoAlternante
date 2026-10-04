@@ -24,7 +24,7 @@ const Xf::Int64 = 2000
 const x_o = rand(Uniform(-1,1), Dom) .* (pi)
 const y_o::Float64 = 0
 const w::Float64 = 1
-const beta_ = range(0.1, 0.9, length = Xf)
+const beta_ = range(0.01, 0.9, length = Xf)
 const q = range(0.1, 2, length = F).*(2*pi)
 const T_ = range(5, t_end, length = Trange)
 tspan = (t_start, t_end)
@@ -166,14 +166,14 @@ plot(f1, f2, f3, f4,
     legendspacing = 15,
     legendfontsize = 35,
     legendmarkerspacing = 15,
-    size = (3467, 2000),
+    size = (3467, 1500),
     markersize = 10,
     top_margin = 30mm,
     right_margin = 15mm,
     left_margin = 35mm,
     bottom_margin = 35mm)  
 
-savefig("solsobreBeta_LE_qa_0.63_qb_0.66_qc_0.70_qd_0.80.png")
+savefig("solsobreBeta_original_qa_0.63_qb_0.66_qc_0.70_qd_0.80-poster.png")
 
 println("todo listo")
 
@@ -228,7 +228,7 @@ plot(p1, p2, p3, p4,
     legendspacing = 15,
     legendfontsize = 35,
     legendmarkerspacing = 15,
-    size = (3467, 2000),
+    size = (3467, 1400),
     linewidth = 5,
     top_margin = 30mm,
     right_margin = 15mm,
